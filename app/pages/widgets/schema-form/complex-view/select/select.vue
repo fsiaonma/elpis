@@ -35,6 +35,7 @@
 
 <script setup>
 import { ref, toRefs, watch, inject, onMounted } from 'vue';
+import { t } from '$elpisCommon/i18n.js';
 const ajv = inject('ajv');
 
 const props = defineProps({
@@ -67,7 +68,7 @@ const validate = () => {
 
 	// 校验是否必填
 	if (schema.option?.required && !dtoValue.value) {
-		validTips.value = '不能为空';
+		validTips.value = t('valid.required');
 		return false;
 	}
 
@@ -84,10 +85,10 @@ const validate = () => {
 		const valid = validate(dtoValue.value);
 		if (!valid && validate.errors && validate.errors[0]) {
 			if (validate.errors[0].keyword === 'enum') {
-				validTips.value = '取值超出枚举范围';
+				validTips.value = t('valid.enum');
 			} else {
 				console.log(validate.errors[0]);
-				validTips.value = '不符合要求';
+				validTips.value = t('valid.invalid');
 			}
 			return false;
 		}

@@ -17,7 +17,7 @@
 			</template>
 			<el-table-column
 				v-if="buttons?.length > 0"
-				label="操作"
+				:label="t('table.operation')"
 				fixed="right"
 				:width="operationWidth"
 			>
@@ -56,6 +56,7 @@ import {
 } from 'vue';
 
 import $curl from '$elpisCommon/curl.js';
+import { t } from '$elpisCommon/i18n.js';
 
 const props = defineProps({
 	/**

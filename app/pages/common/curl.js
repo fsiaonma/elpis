@@ -1,6 +1,7 @@
 import md5 from 'md5';
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
+import { t } from './i18n.js';
 
 /**
  * 前端封装的 curl 方法
@@ -14,7 +15,7 @@ const curl = ({
 	data = {}, // post body
 	responseType = 'json', // response data type
 	timeout = 60000, // timeout
-	errorMessage = '网络异常'
+	errorMessage = t('curl.networkError')
 }) => {
 	// 接口签名处理(让接口变动态)
 	const signKey = 'klx05hb3n1c9ujp8uhxbs2ikkiowp212';
@@ -50,11 +51,11 @@ const curl = ({
 		if (!success) {
 			const { message, code } = resData;
 			if (code === 442) {
-				ElMessage.error('请求参数异常');
+				ElMessage.error(t('curl.invalidParams'));
 			} else if (code === 445) {
-				ElMessage.error('请求不合法');
+				ElMessage.error(t('curl.illegalRequest'));
 			} else if (code === 446) {
-				ElMessage.error('缺少项目必要参数');
+				ElMessage.error(t('curl.missingProjKey'));
 			} else if (code === 50000) {
 				ElMessage.error(message);
 			} else {

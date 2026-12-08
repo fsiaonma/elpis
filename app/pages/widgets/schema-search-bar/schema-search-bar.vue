@@ -26,18 +26,19 @@
 				plain
 				class="search-btn"
 				@click="search"
-			>搜索</el-button>
+			>{{ t('search.submit') }}</el-button>
 			<el-button
 				plain
 				class="reset-btn"
 				@click="reset"
-			>重置</el-button>
+			>{{ t('search.reset') }}</el-button>
 		</el-form-item>
 	</el-form>
 </template>
 
 <script setup>
 import { ref, toRefs } from 'vue';
+import { t } from '$elpisCommon/i18n.js';
 import SearchItemConfig from './search-item-config.js';
 
 const props = defineProps({

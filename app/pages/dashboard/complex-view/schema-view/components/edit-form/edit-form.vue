@@ -29,6 +29,7 @@
 import { ref, inject } from 'vue';
 import { ElNotification } from 'element-plus';
 import $curl from '$elpisCommon/curl';
+import { t } from '$elpisCommon/i18n.js';
 import SchemaForm from '$elpisWidgets/schema-form/schema-form';
 
 const {
@@ -108,8 +109,8 @@ const save = async () => {
 	}
 
 	ElNotification({
-		title: '修改成功',
-		message: '修改成功',
+		title: t('form.editSuccess'),
+		message: t('form.editSuccess'),
 		type: 'success'
 	});
 

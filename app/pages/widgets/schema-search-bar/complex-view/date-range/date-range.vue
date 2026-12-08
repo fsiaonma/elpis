@@ -3,9 +3,9 @@
 		v-model="dtoValue"
 		v-bind="schema.option"
 		type="daterange"
-		range-separator="至"
-		:start-placeholder="schema.label + '(开始)'"
-		:end-placeholder="schema.label + '(结束)'"
+		:range-separator="t('search.rangeSeparator')"
+		:start-placeholder="schema.label + t('search.rangeStart')"
+		:end-placeholder="schema.label + t('search.rangeEnd')"
 		class="date-range"
 	></el-date-picker>
 </template>
@@ -13,6 +13,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import moment from 'moment';
+import { t } from '$elpisCommon/i18n.js';
 
 const { schemaKey, schema } = defineProps({
 	schemaKey: String,

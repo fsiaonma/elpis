@@ -30,6 +30,7 @@
 
 <script setup>
 import { ref, toRefs, watch, inject, onMounted } from 'vue';
+import { t } from '$elpisCommon/i18n.js';
 const ajv = inject('ajv');
 
 const props = defineProps({
@@ -60,13 +61,13 @@ const initData = () => {
 		ruleList.push(schema.option.placeholder);
 	}
 	if (minLength) {
-		ruleList.push(`最小长度: ${minLength}`);
+		ruleList.push(t('form.minLength', { value: minLength }));
 	}
 	if (maxLength) {
-		ruleList.push(`最大长度: ${maxLength}`);
+		ruleList.push(t('form.maxLength', { value: maxLength }));
 	}
 	if (pattern) {
-		ruleList.push(`格式: ${pattern}`);
+		ruleList.push(t('form.pattern', { value: pattern }));
 	}
 	placeholder.value = ruleList.join('|');	
 }
@@ -86,7 +87,7 @@ const validate = () => {
 
 	// 校验是否必填
 	if (schema.option?.required && !dtoValue.value) {
-		validTips.value = '不能为空';
+		validTips.value = t('valid.required');
 		return false;
 	}
 
@@ -97,16 +98,16 @@ const validate = () => {
 		if (!valid && validate.errors && validate.errors[0]) {
 			const { keyword, params } = validate.errors[0];
 			if (keyword === 'type') {
-				validTips.value = `类型必须为 ${type}`;
+				validTips.value = t('valid.type', { type });
 			} else if (keyword === 'maxLength') {
-				validTips.value = `最大长度应为 ${params.limit}`;
+				validTips.value = t('valid.maxLength', { limit: params.limit });
 			} else if (keyword === 'minLength') {
-				validTips.value = `最小长度应为 ${params.limit}`;
+				validTips.value = t('valid.minLength', { limit: params.limit });
 			} else if (keyword === 'pattern') {
-				validTips.value = '格式不正确';
+				validTips.value = t('valid.pattern');
 			} else {
 				console.log(validate.errors[0]);
-				validTips.value = '不符合要求';
+				validTips.value = t('valid.invalid');
 			}
 			return false;
 		}

@@ -31,6 +31,7 @@
 
 <script setup>
 import { ref, toRefs, watch, inject, onMounted } from 'vue';
+import { t } from '$elpisCommon/i18n.js';
 const ajv = inject('ajv');
 
 const props = defineProps({
@@ -60,10 +61,10 @@ const initData = () => {
 		ruleList.push(schema.option.placeholder);
 	}
 	if (minimum !== undefined) {
-		ruleList.push(`最小值: ${minimum}`);
+		ruleList.push(t('form.minimum', { value: minimum }));
 	}
 	if (maximum !== undefined) {
-		ruleList.push(`最大值: ${maximum}`);
+		ruleList.push(t('form.maximum', { value: maximum }));
 	}
 	placeholder.value = ruleList.join('|');	
 }
@@ -83,7 +84,7 @@ const validate = () => {
 
 	// 校验是否必填
 	if (schema.option?.required && !dtoValue.value) {
-		validTips.value = '不能为空';
+		validTips.value = t('valid.required');
 		return false;
 	}
 
@@ -94,14 +95,14 @@ const validate = () => {
 		if (!valid && validate.errors && validate.errors[0]) {
 			const { keyword, params } = validate.errors[0];
 			if (keyword === 'type') {
-				validTips.value = `类型必须为 ${type}`;
+				validTips.value = t('valid.type', { type });
 			} else if (keyword === 'minimum') {
-				validTips.value = `最小值应为 ${params.limit}`;
+				validTips.value = t('valid.minimum', { limit: params.limit });
 			} else if (keyword === 'maximum') {
-				validTips.value = `最大值应为 ${params.limit}`;
+				validTips.value = t('valid.maximum', { limit: params.limit });
 			} else {
 				console.log(validate.errors[0]);
-				validTips.value = '不符合要求';
+				validTips.value = t('valid.invalid');
 			}
 			return false;
 		}

@@ -28,6 +28,7 @@
 import { ref, inject } from 'vue';
 import { ElMessageBox, ElNotification } from 'element-plus';
 import $curl from '$elpisCommon/curl.js';
+import { t } from '$elpisCommon/i18n.js';
 import SchemaTable from '$elpisWidgets/schema-table/schema-table.vue';
 
 const emit = defineEmits([ 'operate' ]);
@@ -67,11 +68,11 @@ function removeData({ btnConfig, rowData }) {
 	}
 
 	ElMessageBox.confirm(
-		`确认删除 ${removeKey} 为：${removeValue} 数据？`,
+		t('table.removeConfirm', { key: removeKey, value: removeValue }),
 		'Warning',
 		{
-			confirmButtonText: '确认',
-			cancelButtonText: '取消',
+			confirmButtonText: t('common.confirm'),
+			cancelButtonText: t('common.cancel'),
 			type: 'warning'
 		}
 	).then(async () => {
@@ -82,7 +83,7 @@ function removeData({ btnConfig, rowData }) {
 			data: {
 				[removeKey]: removeValue
 			},
-			errorMessage: '删除失败'
+			errorMessage: t('table.removeFailed')
 		});
 		schemaTabelRef.value.hideLoading();
 
@@ -91,8 +92,8 @@ function removeData({ btnConfig, rowData }) {
 		}
 
 		ElNotification({
-			title: '删除成功',
-			message: '删除成功',
+			title: t('table.removeSuccess'),
+			message: t('table.removeSuccess'),
 			type: 'success'
 		});
 

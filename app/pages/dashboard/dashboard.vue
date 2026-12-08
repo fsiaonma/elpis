@@ -1,5 +1,5 @@
 <template>
-	<el-config-provider :locale="zhCn">
+	<el-config-provider :locale="elementLocale">
 		<header-view :proj-name="projName" @menu-select="onMenuSelect">
 			<template #main-content>
 				<router-view></router-view>
@@ -11,7 +11,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import zhCn from 'element-plus/es/locale/lang/zh-cn';
+import { elementLocale } from '$elpisCommon/i18n.js';
 import HeaderView from './complex-view/header-view/header-view.vue';
 import $curl from '$elpisCommon/curl.js';
 import { useMenuStore } from '$elpisStore/menu.js';
