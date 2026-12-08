@@ -14,7 +14,7 @@
 | `beta` | `config/config.beta.js` |
 | `production` | `config/config.prod.js` |
 
-4. `serverStart(options)` 传入的 `name`、`homePage`
+4. `serverStart(options)` 传入的 `name`、`homePage`（`locale` 只用于前端界面语言，见 [页面入口](#frontend/entry.md)）
 
 ## 读取配置
 

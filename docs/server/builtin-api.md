@@ -18,7 +18,7 @@
 | `env` | `_ENV` |
 | `options` | `serverStart(options)` 的 JSON |
 
-模板不存在（例如访问了一个没有入口的 page）时会 302 到配置的 `homePage`。
+模板不存在（例如访问了一个没有入口的 page）时会 302 到配置的 `homePage`。如果没有配置 `homePage`，或者缺失的正是 `homePage` 所在页面的模板（通常是前端还没有构建），则返回一个状态码为 500 的说明页，提示先构建前端。
 
 ## 项目接口 `api/project`
 

@@ -28,8 +28,30 @@ interface ToolDefinition {
   inputSchema: Record<string, unknown>; // JSON Schema
   execute(input: unknown): Promise<unknown>;
   source?: 'builtin' | 'mcp';
+  result?: ToolResultOptions;           // 可选，结果回填给模型前的处理方式
 }
 ```
+
+### 结果回填规则
+
+工具结果回填给模型前默认会压缩：超过 60 字符的字符串被截短，整体超过 2400 字符时只保留 id 类字段。返回长文本的工具（读文件、查日志）可以用 `result` 调整，Skill 的 `result` 字段含义相同：
+
+```ts
+interface ToolResultOptions {
+  compact?: boolean;         // false：原样回填，不压缩
+  maxTextLength?: number;    // 单个字符串的长度上限
+  maxPayloadLength?: number; // 回填内容整体的长度上限
+}
+```
+
+| 写法 | 效果 |
+| --- | --- |
+| 不配置 | 默认规则 |
+| `{ compact: false }` | 原样回填，长度不限 |
+| `{ compact: false, maxPayloadLength: 20000 }` | 原样回填，超过上限时截断并带 `truncated: true` |
+| `{ maxTextLength: 2000, maxPayloadLength: 20000 }` | 仍按默认规则整理结构，只放宽长度上限 |
+
+失败结果（`execute` 抛错）不受这项配置影响。
 
 ## 业务注册工具
 
@@ -37,33 +59,12 @@ interface ToolDefinition {
 
 **1. 取得 ToolRegistryService**
 
-`ToolRegistryService` 未在公共入口导出，通过框架 dist 路径加载类，再从 `ModuleRef` 获取实例：
+`ToolRegistryService` 从 `@fsiaonma/elpis/nest` 导入，实例通过 `ModuleRef` 获取：
 
 ```ts
-// app/modules/ai-tools/elpis-ai-bridge.ts
-import { createRequire } from 'module';
-import { dirname, join } from 'path';
+import { ToolRegistryService } from '@fsiaonma/elpis/nest';
 
-const nestEntry = require.resolve('@fsiaonma/elpis/nest');
-const elpisRoot = dirname(nestEntry);
-const elpisRequire = createRequire(nestEntry);
-
-export type ToolDefinition = {
-  name: string;
-  description: string;
-  inputSchema: Record<string, unknown>;
-  source?: 'builtin' | 'mcp';
-  execute(input: unknown): Promise<unknown>;
-};
-
-export type ToolRegistryService = {
-  get(name: string): ToolDefinition | undefined;
-  register(tool: ToolDefinition): void;
-};
-
-export function resolveToolRegistryClass(): new (...args: unknown[]) => ToolRegistryService {
-  return elpisRequire(join(elpisRoot, 'dist/ai/tool/tool-registry.service.js')).ToolRegistryService;
-}
+const registry = this.moduleRef.get(ToolRegistryService, { strict: false });
 ```
 
 **2. 在启动钩子中注册**
@@ -72,8 +73,7 @@ export function resolveToolRegistryClass(): new (...args: unknown[]) => ToolRegi
 // app/modules/ai-tools/order-tools.service.ts
 import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { DatabaseProvider } from '@fsiaonma/elpis/nest';
-import { resolveToolRegistryClass, type ToolRegistryService } from './elpis-ai-bridge';
+import { DatabaseProvider, ToolRegistryService } from '@fsiaonma/elpis/nest';
 
 @Injectable()
 export class OrderToolsService implements OnApplicationBootstrap {
@@ -83,9 +83,7 @@ export class OrderToolsService implements OnApplicationBootstrap {
   ) {}
 
   onApplicationBootstrap() {
-    const registry = this.moduleRef.get(resolveToolRegistryClass(), {
-      strict: false,
-    }) as ToolRegistryService;
+    const registry = this.moduleRef.get(ToolRegistryService, { strict: false });
 
     registry.register({
       name: 'query_order',
@@ -137,7 +135,7 @@ const agent: AgentDefinition = {
 
 ```ts
 onApplicationBootstrap() {
-  const registry = this.moduleRef.get(resolveToolRegistryClass(), { strict: false }) as ToolRegistryService;
+  const registry = this.moduleRef.get(ToolRegistryService, { strict: false });
 
   const original = registry.get('parse_resume');
   if (!original) return;

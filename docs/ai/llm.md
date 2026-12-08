@@ -119,6 +119,24 @@ async chat(messages: LlmMessage[], options?: LlmChatOptions): Promise<LlmMessage
 }
 ```
 
+### 用量与取消
+
+- 在返回的消息上带 `usage`，框架会把它记到对应的 `plan` 步骤并汇总进 `RunResult.usage`。不带则这次调用不计用量。`openai-compatible` 的模型由框架自动读取，无需处理。
+- 调用方取消运行时 `options.signal` 会触发，把它传给底层请求即可及时中止；不处理也可以，运行会在这次调用返回后停止。
+
+```ts
+const resp = await myGateway.chat({ messages, tools: options?.tools }, { signal: options?.signal });
+return {
+  role: 'assistant',
+  content: resp.content ?? '',
+  usage: {
+    inputTokens: resp.usage.prompt_tokens,
+    outputTokens: resp.usage.completion_tokens,
+    totalTokens: resp.usage.total_tokens,
+  },
+};
+```
+
 ### 类型
 
 ```ts
@@ -127,12 +145,20 @@ interface LlmMessage {
   content: string;
   tool_calls?: { id?: string; type?: string; function: { name: string; arguments: string } }[];
   tool_call_id?: string;   // role 为 tool 时对应的调用 id
+  usage?: LlmUsage;        // 可选，本次调用的用量
+}
+
+interface LlmUsage {
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
 }
 
 interface LlmChatOptions {
   model?: string;
   tools?: Record<string, unknown>[];
   stream?: boolean;
+  signal?: AbortSignal;    // 调用方取消运行时触发
 }
 
 interface LlmProvider {

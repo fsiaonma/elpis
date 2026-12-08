@@ -40,6 +40,28 @@ export default projectQuery;
 | `description` | 给模型看的用途说明，直接影响调用准确率 |
 | `inputSchema` | JSON Schema，模型据此生成参数 |
 | `execute(input, ctx)` | 执行函数，返回值会序列化后回填给模型 |
+| `result` | 可选。结果回填给模型前的处理方式，见 [结果回填规则](#ai/tool.md) |
+
+## 运行上下文 ctx
+
+`execute` 的第二个参数是本次运行的上下文：
+
+| 字段 | 说明 |
+| --- | --- |
+| `ctx.runId` | 本次运行的 id，可用来关联 Trace。被委派的 Agent 里是子运行的 id |
+| `ctx.agentName` | 正在调用这个 Skill 的 Agent |
+| `ctx.context` | 调用方通过 `run(agent, input, { context })` 传入的对象；经 HTTP 接口运行时为空对象 |
+| `ctx.signal` | 调用方传了取消信号时才有，耗时操作可以据此提前结束 |
+
+```ts
+async execute(input: unknown, ctx: SkillContext) {
+  const { orderId } = ctx.context as { orderId: string };   // 由服务端调用方传入，不经过模型
+  const { field } = input as { field: string };             // 由模型生成
+  return readOrderField(orderId, field);
+}
+```
+
+需要可信的标识（当前用户、当前处理的是哪条数据）时放进 `context`，不要让模型在参数里转述。服务端如何传入见 [服务端调用](#ai/api.md)。
 
 ## 注册规则
 
@@ -53,7 +75,7 @@ export default projectQuery;
 
 ## 在 Skill 中访问业务能力
 
-Skill 是普通模块，可以 `import` 任何业务代码。当前 `ctx` 为空对象，Skill 不在 Nest 依赖注入容器中。常见做法：
+Skill 是普通模块，可以 `import` 任何业务代码。Skill 不在 Nest 依赖注入容器中，`ctx` 里只有运行上下文，没有服务实例。常见做法：
 
 **直接调用纯函数 / 外部接口**
 

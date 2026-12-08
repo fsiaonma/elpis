@@ -143,30 +143,18 @@ const send = (text) => {
 
 ## 服务端调用
 
-在 Nest Service 中直接调用编排器，不经过 HTTP：
+在 Nest Service 中直接调用编排器，不经过 HTTP。`LangGraphOrchestratorService` 从 `@fsiaonma/elpis/nest` 导入，实例通过 `ModuleRef` 获取：
 
 ```ts
 import { Injectable } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
-import { createRequire } from 'module';
-import { dirname, join } from 'path';
-import type { RunResult, AgentStreamEvent } from '@fsiaonma/elpis/nest';
-
-type Orchestrator = {
-  run(agent: string, input: unknown, threadId?: string): Promise<RunResult>;
-  streamRun(agent: string, input: unknown, threadId?: string): AsyncGenerator<AgentStreamEvent>;
-};
-
-const nestEntry = require.resolve('@fsiaonma/elpis/nest');
-const { LangGraphOrchestratorService } = createRequire(nestEntry)(
-  join(dirname(nestEntry), 'dist/ai/runtime/langgraph/langgraph-orchestrator.service.js'),
-);
+import { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
 
 @Injectable()
 export class ResumeService {
   constructor(private readonly moduleRef: ModuleRef) {}
 
-  private get orchestrator(): Orchestrator {
+  private get orchestrator(): LangGraphOrchestratorService {
     return this.moduleRef.get(LangGraphOrchestratorService, { strict: false });
   }
 
@@ -177,6 +165,46 @@ export class ResumeService {
 }
 ```
 
+### 运行参数
+
+`run` 与 `streamRun` 的第三个参数可以是 `threadId` 字符串，也可以是一个对象：
+
+```ts
+const controller = new AbortController();
+
+const result = await this.orchestrator.run('studio-supervisor', { resumeId }, {
+  threadId,                       // 可选，多轮对话的会话 id
+  context: { resumeId, userId },  // 可选，原样传给本次运行里的每个 Skill
+  signal: controller.signal,      // 可选，用于取消
+});
+```
+
+| 字段 | 说明 |
+| --- | --- |
+| `threadId` | 与直接传字符串等价 |
+| `context` | 调用方上下文。Skill 在 `ctx.context` 里读取；被委派的 Agent 沿用同一份 |
+| `signal` | 取消信号，见下 |
+
+### 取消运行
+
+调用 `controller.abort()` 后，运行在下一次规划或执行前停止，`run` / `streamRun` 抛出 `AgentRunAbortedError`（`code` 为 `RUN_ABORTED`）。信号同时传给模型请求和 Skill（`ctx.signal`），正在进行的模型请求会被中止；Skill 是否提前结束由 Skill 自己决定。
+
+```ts
+import { AgentRunAbortedError } from '@fsiaonma/elpis/nest';
+
+try {
+  await this.orchestrator.run('studio-supervisor', input, { signal });
+} catch (error) {
+  if (error instanceof AgentRunAbortedError) {
+    // 已取消，error.runId 可用于查看 Trace
+  }
+}
+```
+
+### 模型用量
+
+模型服务返回用量时，每个 `plan` 步骤带 `usage`，`RunResult.usage` 是本次运行（含被委派的 Agent）的合计。模型服务不返回用量时，这两处都没有 `usage` 字段。
+
 ## 类型
 
 ```ts
@@ -185,6 +213,19 @@ interface RunResult {
   output: string;
   steps: Step[];
   threadId: string;
+  usage?: LlmUsage;   // 模型服务返回用量时才有
+}
+
+interface LlmUsage {
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+}
+
+interface RunOptions {
+  threadId?: string;
+  context?: Record<string, unknown>;
+  signal?: AbortSignal;
 }
 
 interface Step {

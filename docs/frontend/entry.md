@@ -78,7 +78,24 @@ boot(App, { libs: [MonacoEditor] });
 | --- | --- |
 | `window.projKey` | URL 中的 `proj_key` |
 | `window.env` | `_ENV` |
-| `window.options` | `serverStart(options)`，例如 `name`、`icon`、`homePage` |
+| `window.options` | `serverStart(options)`，例如 `name`、`icon`、`homePage`、`locale` |
+
+## 界面语言
+
+dashboard 内置中文和英文两套文案，由 `serverStart` 的 `locale` 决定，不配置时为中文：
+
+```js
+serverStart({ name: 'my-app', homePage: '/view/dashboard', locale: 'en' });
+```
+
+| 取值 | 效果 |
+| --- | --- |
+| 不配置、`'zh-cn'` 或其他认不出的值 | 中文 |
+| `'en'`（或 `'en-US'` 等以 `en` 开头的写法） | 英文 |
+
+受影响的范围：Element Plus 组件自带文案（分页、空数据、日期选择等）、表格操作列、搜索栏按钮、表单校验提示、增删改的提示消息，以及 `$curl` 的默认错误提示。菜单名、字段 `label` 这类来自 model 配置的文字不在其内，由业务自己书写。
+
+业务页面需要同一套判断时，可从 `$elpisCommon/i18n.js` 导入 `locale`（`'zh-cn'` 或 `'en'`）。
 
 ## 别名
 
