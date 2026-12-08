@@ -3,6 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const vuePlugin = require('@vitejs/plugin-vue');
 const elpisTplPlugin = require('../plugins/elpis-tpl-plugin');
+const elpisDepsFallbackPlugin = require('../plugins/elpis-deps-fallback-plugin');
 
 const vue = vuePlugin.default || vuePlugin;
 
@@ -49,7 +50,7 @@ const bussinessHeaderConfig = path.resolve(process.cwd(), './app/pages/widgets/h
 aliasMap['$bussinessHeaderConfig'] = fs.existsSync(bussinessHeaderConfig) ? bussinessHeaderConfig : blankModulePath;
 
 const baseConfig = {
-	plugins: [vue(), elpisTplPlugin()],
+	plugins: [elpisDepsFallbackPlugin(), vue(), elpisTplPlugin()],
 	css: {
 		preprocessorOptions: {
 			less: {}
@@ -62,7 +63,7 @@ const baseConfig = {
 	},
 	resolve: {
 		extensions: ['.js', '.vue', '.less', '.css'],
-		dedupe: ['vue', 'element-plus'],
+		dedupe: ['vue', 'element-plus', 'vue-router', 'pinia'],
 		alias: {
 			'vue': require.resolve('vue'),
 			'@babel/runtime/helpers/toConsumableArray': require.resolve('@babel/runtime/helpers/toConsumableArray'),
