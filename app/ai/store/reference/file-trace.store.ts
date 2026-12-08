@@ -3,13 +3,23 @@ import path from 'path';
 import { TraceRun, TraceStore } from '../store.interface';
 
 export class FileTraceStore implements TraceStore {
+  private sequence = 0;
+
   constructor(private readonly rootDir: string) {
     fs.mkdirSync(this.rootDir, { recursive: true });
   }
 
   async save(run: TraceRun): Promise<void> {
     const filePath = this.resolvePath(run.runId);
-    await fs.promises.writeFile(filePath, JSON.stringify(run, null, 2), 'utf-8');
+    // 先写临时文件再改名：读取方不会读到写了一半的文件。
+    const temporary = `${filePath}.${process.pid}.${(this.sequence += 1)}.tmp`;
+    try {
+      await fs.promises.writeFile(temporary, JSON.stringify(run, null, 2), 'utf-8');
+      await fs.promises.rename(temporary, filePath);
+    } catch (error) {
+      await fs.promises.rm(temporary, { force: true }).catch(() => undefined);
+      throw error;
+    }
   }
 
   async load(runId: string): Promise<TraceRun | null> {

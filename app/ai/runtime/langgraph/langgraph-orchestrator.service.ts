@@ -505,6 +505,7 @@ export class LangGraphOrchestratorService {
         ? error
         : new AgentRunAbortedError(runId);
     }
+    this.traceService.close(runId);
     return error;
   }
 

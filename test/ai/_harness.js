@@ -70,7 +70,8 @@ function createOrchestrator({ agents, skills = [], tools = [] }) {
 				return runId;
 			},
 			addStep: (runId, step) => traces[runId].steps.push(step),
-			finalize: (runId, output) => { traces[runId].output = output; }
+			finalize: (runId, output) => { traces[runId].output = output; },
+			close: () => undefined
 		},
 		{
 			ensureThread: threadId => threadId || 'thread-auto',
