@@ -8,6 +8,40 @@ import {
 import { ConfigService } from '../../config/config.service';
 import { LoggerProvider } from '../../extend/logger.provider';
 
+function viewPageOf(url: string): string | undefined {
+  const pathname = url.split(/[?#]/)[0] ?? '';
+  return pathname.match(/^\/view\/([^/]+)/)?.[1];
+}
+
+/** 请求的页面与 homePage 是否指向同一个页面模板（/view/<page>）。 */
+export function isSameViewPage(requestPath: string, homePage: string): boolean {
+  const requested = viewPageOf(requestPath);
+  return requested !== undefined && requested === viewPageOf(homePage);
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function renderTemplateMissingPage(requestPath: string, detail: string): string {
+  return [
+    '<!DOCTYPE html>',
+    '<html><head><meta charset="utf-8"><title>Page template not found</title></head>',
+    '<body style="font-family: sans-serif; padding: 40px; line-height: 1.6;">',
+    '<h2>Page template not found / 页面模板不存在</h2>',
+    `<p>Requested: <code>${escapeHtml(requestPath)}</code></p>`,
+    `<p><code>${escapeHtml(detail)}</code></p>`,
+    '<p>The front end has not been built yet. Run the front-end build of this project ',
+    '(the script that calls <code>frontendBuild</code>) and reload this page.</p>',
+    '<p>前端产物尚未生成。请先执行本项目的前端构建（调用 <code>frontendBuild</code> 的脚本），再刷新页面。</p>',
+    '</body></html>',
+  ].join('\n');
+}
+
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   constructor(
@@ -56,6 +90,22 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     if (message && message.indexOf('template not found') > -1) {
       const homePage = this.configService.get('homePage') as string | undefined;
+      const requestPath = String(
+        (ctx.getRequest() as { path?: string; url?: string }).path ??
+          (ctx.getRequest() as { url?: string }).url ??
+          '',
+      );
+
+      // 没有配置 homePage，或者缺失的正是 homePage 自己的模板：
+      // 重定向只会跳到 "undefined" 或原地打转，改为直接说明原因。
+      if (!homePage || isSameViewPage(requestPath, homePage)) {
+        response
+          .status(HttpStatus.INTERNAL_SERVER_ERROR)
+          .type('html')
+          .send(renderTemplateMissingPage(requestPath, message));
+        return;
+      }
+
       response.redirect(302, `${homePage}`);
       return;
     }
