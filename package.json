@@ -32,7 +32,7 @@
     "url": "git+https://github.com/fsiaonma/elpis.git"
   },
   "author": "哲玄",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@babel/runtime": "^7.28.3",
     "@element-plus/icons-vue": "^2.3.1",
