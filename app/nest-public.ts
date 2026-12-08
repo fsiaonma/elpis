@@ -18,5 +18,12 @@ export {
   type SkillContext,
   type SkillDefinition,
 } from './ai/skill/skill.interface';
+export {
+  type BuiltinToolFactory,
+  type ToolDefinition,
+  type ToolListItem,
+} from './ai/tool/tool.interface';
+export { ToolRegistryService } from './ai/tool/tool-registry.service';
+export { LangGraphOrchestratorService } from './ai/runtime/langgraph/langgraph-orchestrator.service';
 export { RagModule } from './ai/rag/rag.module';
 export { RetrieverService } from './ai/rag/retriever.service';

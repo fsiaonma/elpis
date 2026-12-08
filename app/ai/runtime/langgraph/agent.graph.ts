@@ -1,11 +1,13 @@
 import { END, START, StateGraph } from '@langchain/langgraph';
 import {
+  AgentRunAbortedError,
   ExecuteResult,
   LlmMessage,
   PlanAction,
   PlanActionType,
   Step,
 } from '../../contracts';
+import { SkillContext } from '../../skill/skill.interface';
 import { ExecutorService } from '../../tool/executor.service';
 import { LangChainPlannerService } from '../langchain/langchain-planner.service';
 import { AgentGraphAnnotation, AgentGraphState } from './agent.state';
@@ -37,6 +39,11 @@ export interface BuildAgentGraphOptions {
   toolNames: Set<string>;
   model?: string;
   hooks: AgentGraphHooks;
+  /** 传给 Skill 的运行上下文。 */
+  skillContext?: SkillContext;
+  /** 取消信号：每次规划和执行前检查。 */
+  signal?: AbortSignal;
+  runId?: string;
 }
 
 const MAX_ITER_OUTPUT = 'Reached maximum iterations without a final answer.';
@@ -68,6 +75,12 @@ export function buildAgentGraph(options: BuildAgentGraphOptions) {
   return graph.compile();
 }
 
+function assertNotAborted(options: BuildAgentGraphOptions): void {
+  if (options.signal?.aborted) {
+    throw new AgentRunAbortedError(options.runId);
+  }
+}
+
 function resolveMaxIterationOutput(state: AgentGraphState): string {
   if (
     typeof state.output === 'string' &&
@@ -83,6 +96,7 @@ async function planNode(
   state: AgentGraphState,
   options: BuildAgentGraphOptions,
 ): Promise<Partial<AgentGraphState>> {
+  assertNotAborted(options);
   const iteration = state.iteration + 1;
 
   if (iteration > options.maxIterations && !state.done) {
@@ -105,7 +119,9 @@ async function planNode(
     skillNames: options.skillNames,
     toolNames: options.toolNames,
     model: options.model,
+    signal: options.signal,
   });
+  assertNotAborted(options);
 
   options.hooks.onPlanStep({
     type: 'plan',
@@ -113,6 +129,7 @@ async function planNode(
     action: planResult.action,
     planner: 'langchain',
     node: 'plan',
+    ...(planResult.usage ? { usage: planResult.usage } : {}),
   });
 
   const messages = [...state.messages, planResult.response];
@@ -152,6 +169,7 @@ async function executeNode(
   state: AgentGraphState,
   options: BuildAgentGraphOptions,
 ): Promise<Partial<AgentGraphState>> {
+  assertNotAborted(options);
   const toolCalls = collectToolCalls(state, options);
   if (toolCalls.length === 0) {
     return {};
@@ -162,6 +180,7 @@ async function executeNode(
     const executeResult = await options.executor.execute(call.action, {
       skillNames: options.skillNames,
       toolNames: options.toolNames,
+      skillContext: options.skillContext,
     });
     recordExecuteStep(options, state.iteration, call.action, executeResult);
 
@@ -176,6 +195,7 @@ async function executeNode(
       const executeResult = await options.executor.execute(call.action, {
         skillNames: options.skillNames,
         toolNames: options.toolNames,
+        skillContext: options.skillContext,
       });
       recordExecuteStep(options, state.iteration, call.action, executeResult);
       return {
@@ -376,5 +396,10 @@ function parseToolArgs(raw: string): unknown {
 }
 
 function observe(result: ExecuteResult): string {
-  return observeToolResult(result.success, result.result, result.error);
+  return observeToolResult(
+    result.success,
+    result.result,
+    result.error,
+    result.resultOptions,
+  );
 }

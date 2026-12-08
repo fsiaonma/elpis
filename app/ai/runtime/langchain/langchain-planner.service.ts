@@ -3,6 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '../../../config/config.service';
 import {
   LlmMessage,
+  LlmUsage,
   PlanAction,
   PlanActionType,
   PlanResult,
@@ -19,6 +20,21 @@ export interface LangChainPlannerContext {
   skillNames: Set<string>;
   toolNames: Set<string>;
   model?: string;
+  signal?: AbortSignal;
+}
+
+/** 把 LangChain 消息上的 usage_metadata 转成统一的用量结构；没有时返回 undefined。 */
+export function usageFromAIMessage(
+  message: { usage_metadata?: { input_tokens?: number; output_tokens?: number; total_tokens?: number } },
+): LlmUsage | undefined {
+  const meta = message.usage_metadata;
+  if (!meta) {
+    return undefined;
+  }
+  const inputTokens = Number(meta.input_tokens) || 0;
+  const outputTokens = Number(meta.output_tokens) || 0;
+  const totalTokens = Number(meta.total_tokens) || inputTokens + outputTokens;
+  return { inputTokens, outputTokens, totalTokens };
 }
 
 @Injectable()
@@ -50,15 +66,25 @@ export class LangChainPlannerService {
 
     if (resolved.kind === 'langchain') {
       const llmWithTools = tools.length > 0 ? resolved.model.bindTools(tools) : resolved.model;
-      const response = await llmWithTools.invoke(toLangChainMessages(messages));
-      return this.toPlanResult(response as AIMessage, context);
+      const response = await llmWithTools.invoke(
+        toLangChainMessages(messages),
+        context.signal ? { signal: context.signal } : undefined,
+      );
+      return withUsage(
+        this.toPlanResult(response as AIMessage, context),
+        usageFromAIMessage(response as AIMessage),
+      );
     }
 
     const response = await resolved.provider.chat(messages, {
       model: context.model,
       tools: toolJsonSchemas.length > 0 ? toolJsonSchemas : undefined,
+      ...(context.signal ? { signal: context.signal } : {}),
     });
-    return this.toPlanResultFromLlmMessage(response, context);
+    return withUsage(
+      this.toPlanResultFromLlmMessage(response, context),
+      response.usage,
+    );
   }
 
   private toPlanResult(response: AIMessage, context: LangChainPlannerContext): PlanResult {
@@ -168,6 +194,10 @@ export class LangChainPlannerService {
     }
     return null;
   }
+}
+
+function withUsage(result: PlanResult, usage: LlmUsage | undefined): PlanResult {
+  return usage ? { ...result, usage } : result;
 }
 
 function toLangChainMessages(messages: LlmMessage[]): BaseMessage[] {

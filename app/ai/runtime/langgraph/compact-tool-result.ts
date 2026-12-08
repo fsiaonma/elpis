@@ -1,3 +1,5 @@
+import { ToolResultOptions } from '../../contracts';
+
 const MODEL_TEXT_LIMIT = 60;
 const MODEL_PAYLOAD_LIMIT = 2400;
 const RAG_HIT_TEXT_LIMIT = 500;
@@ -10,11 +12,24 @@ const DROPPED_KEYS = new Set([
   'resumeText',
 ]);
 
-function clipModelText(value: string): string {
-  if (value.length <= MODEL_TEXT_LIMIT) {
+// 未配置 maxTextLength 时沿用原规则：超过 60 字符的字符串保留前 40 个字符。
+function clipModelText(value: string, textLimit?: number): string {
+  if (textLimit === undefined) {
+    if (value.length <= MODEL_TEXT_LIMIT) {
+      return value;
+    }
+    return `${value.slice(0, 40)}…`;
+  }
+  if (value.length <= textLimit) {
     return value;
   }
-  return `${value.slice(0, 40)}…`;
+  return `${value.slice(0, textLimit)}…`;
+}
+
+function positiveLimit(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+    ? Math.floor(value)
+    : undefined;
 }
 
 function clipRagText(value: string, limit: number): string {
@@ -91,7 +106,7 @@ function compactRetrieveResult(result: unknown): Record<string, unknown> | null 
   };
 }
 
-function compactArray(value: unknown[], depth: number): unknown {
+function compactArray(value: unknown[], depth: number, textLimit?: number): unknown {
   const objects = value.filter(
     (item): item is Record<string, unknown> =>
       !!item && typeof item === 'object' && !Array.isArray(item),
@@ -117,7 +132,7 @@ function compactArray(value: unknown[], depth: number): unknown {
     return objects.slice(0, 20).map((item) => ({
       jobId: item.jobId,
       title:
-        typeof item.title === 'string' ? clipModelText(item.title) : undefined,
+        typeof item.title === 'string' ? clipModelText(item.title, textLimit) : undefined,
     }));
   }
 
@@ -137,32 +152,32 @@ function compactArray(value: unknown[], depth: number): unknown {
     }));
   }
 
-  const head = value.slice(0, 8).map((item) => compactForModel(item, depth + 1));
+  const head = value.slice(0, 8).map((item) => compactForModel(item, depth + 1, textLimit));
   if (value.length > 8) {
     return { count: value.length, head };
   }
   return head;
 }
 
-function compactForModel(value: unknown, depth: number): unknown {
+function compactForModel(value: unknown, depth: number, textLimit?: number): unknown {
   if (typeof value === 'string') {
     const trimmed = value.trim();
     if (
       depth < 4 &&
       (trimmed.startsWith('{') || trimmed.startsWith('[')) &&
-      trimmed.length > MODEL_TEXT_LIMIT
+      trimmed.length > (textLimit ?? MODEL_TEXT_LIMIT)
     ) {
       try {
-        return compactForModel(JSON.parse(trimmed) as unknown, depth + 1);
+        return compactForModel(JSON.parse(trimmed) as unknown, depth + 1, textLimit);
       } catch {
-        return clipModelText(value);
+        return clipModelText(value, textLimit);
       }
     }
-    return clipModelText(value);
+    return clipModelText(value, textLimit);
   }
 
   if (Array.isArray(value)) {
-    return compactArray(value, depth);
+    return compactArray(value, depth, textLimit);
   }
 
   if (!value || typeof value !== 'object') {
@@ -184,7 +199,7 @@ function compactForModel(value: unknown, depth: number): unknown {
       compact[key] = clipRagText(item, RAG_EXCERPT_LIMIT);
       continue;
     }
-    compact[key] = compactForModel(item, depth + 1);
+    compact[key] = compactForModel(item, depth + 1, textLimit);
   }
   return compact;
 }
@@ -225,11 +240,15 @@ function idsOnly(value: unknown): unknown {
   return { fields: Object.keys(record).slice(0, 8) };
 }
 
-export function compactToolResultForModel(result: unknown): unknown {
+export function compactToolResultForModel(
+  result: unknown,
+  options?: ToolResultOptions,
+): unknown {
+  const textLimit = positiveLimit(options?.maxTextLength);
   return (
     compactInvokeAgentResult(result) ??
     compactRetrieveResult(result) ??
-    compactForModel(result, 0)
+    compactForModel(result, 0, textLimit)
   );
 }
 
@@ -237,12 +256,44 @@ export function compactToolErrorForModel(error: unknown): unknown {
   return compactForModel(error, 0);
 }
 
-export function observeToolResult(success: boolean, result: unknown, error: unknown): string {
+function serializeRaw(payload: unknown, payloadLimit: number | undefined, success: boolean): string {
+  const text = JSON.stringify(payload);
+  if (payloadLimit === undefined || text.length <= payloadLimit) {
+    return text;
+  }
+  return JSON.stringify({
+    ok: success,
+    truncated: true,
+    note: `结果过长，只保留前 ${payloadLimit} 个字符`,
+    result: text.slice(0, payloadLimit),
+  });
+}
+
+/**
+ * 把 Skill / Tool 的执行结果转成回填给模型的文本。
+ * 不传 options 时行为与原先一致：字符串截短，整体超过 2400 字符只保留 id。
+ */
+export function observeToolResult(
+  success: boolean,
+  result: unknown,
+  error: unknown,
+  options?: ToolResultOptions,
+): string {
+  if (success && options?.compact === false) {
+    return serializeRaw(
+      { ok: true, result },
+      positiveLimit(options.maxPayloadLength),
+      true,
+    );
+  }
+
   const payload = success
-    ? { ok: true, result: compactToolResultForModel(result) }
+    ? { ok: true, result: compactToolResultForModel(result, options) }
     : { ok: false, error: compactToolErrorForModel(error) };
   const text = JSON.stringify(payload);
-  if (text.length <= MODEL_PAYLOAD_LIMIT) {
+  const payloadLimit = (success ? positiveLimit(options?.maxPayloadLength) : undefined)
+    ?? MODEL_PAYLOAD_LIMIT;
+  if (text.length <= payloadLimit) {
     return text;
   }
   return JSON.stringify({

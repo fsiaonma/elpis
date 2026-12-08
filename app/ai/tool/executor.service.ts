@@ -1,11 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { ExecuteResult, PlanAction } from '../contracts';
 import { SkillScannerService } from '../skill/skill-scanner.service';
+import { SkillContext } from '../skill/skill.interface';
 import { ToolRegistryService } from './tool-registry.service';
 
 export interface ExecutorContext {
   skillNames: Set<string>;
   toolNames: Set<string>;
+  /** 传给 Skill 的运行上下文，不传时为空对象。 */
+  skillContext?: SkillContext;
 }
 
 @Injectable()
@@ -38,7 +41,7 @@ export class ExecutorService {
     }
 
     if (context.skillNames.has(name)) {
-      return this.executeSkill(name, action.args);
+      return this.executeSkill(name, action.args, context.skillContext);
     }
 
     if (context.toolNames.has(name)) {
@@ -54,7 +57,11 @@ export class ExecutorService {
     };
   }
 
-  private async executeSkill(name: string, args: unknown): Promise<ExecuteResult> {
+  private async executeSkill(
+    name: string,
+    args: unknown,
+    skillContext?: SkillContext,
+  ): Promise<ExecuteResult> {
     const skill = this.skillScannerService.get(name);
     if (!skill) {
       return {
@@ -67,8 +74,12 @@ export class ExecutorService {
     }
 
     try {
-      const result = await skill.execute(args ?? {}, {});
-      return { success: true, result };
+      const result = await skill.execute(args ?? {}, { ...(skillContext ?? {}) });
+      return {
+        success: true,
+        result,
+        ...(skill.result ? { resultOptions: skill.result } : {}),
+      };
     } catch (error) {
       return {
         success: false,
@@ -98,6 +109,7 @@ export class ExecutorService {
         success: true,
         result: this.formatToolResult(result),
         source: tool.source,
+        ...(tool.result ? { resultOptions: tool.result } : {}),
       };
     } catch (error) {
       return {

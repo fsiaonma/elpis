@@ -4,9 +4,12 @@ import { AgentDefinition } from '../../agent/agent.interface';
 import { AgentScannerService } from '../../agent/agent-scanner.service';
 import { GuardrailService } from '../../guardrail/guardrail.service';
 import {
+  AgentRunAbortedError,
   AgentStreamEvent,
   ExecuteError,
   LlmMessage,
+  LlmUsage,
+  RunOptions,
   RunResult,
   Step,
 } from '../../contracts';
@@ -39,6 +42,47 @@ interface RunContext {
 
 const MAX_ITER_OUTPUT = 'Reached maximum iterations without a final answer.';
 
+/** 第三个参数既可以是 threadId 字符串（原有写法），也可以是 RunOptions。 */
+function normalizeRunOptions(threadIdOrOptions?: string | RunOptions): RunOptions {
+  if (typeof threadIdOrOptions === 'string') {
+    return { threadId: threadIdOrOptions };
+  }
+  return threadIdOrOptions ?? {};
+}
+
+function isUsage(value: unknown): value is LlmUsage {
+  if (!value || typeof value !== 'object') {
+    return false;
+  }
+  const usage = value as Record<string, unknown>;
+  return (
+    typeof usage.inputTokens === 'number' &&
+    typeof usage.outputTokens === 'number' &&
+    typeof usage.totalTokens === 'number'
+  );
+}
+
+/** 汇总步骤（含委派步骤里的子步骤）上记录的模型用量；没有任何用量时返回 undefined。 */
+export function sumStepUsage(steps: Step[]): LlmUsage | undefined {
+  let total: LlmUsage | undefined;
+  const visit = (list: Step[]): void => {
+    for (const step of list) {
+      if (isUsage(step.usage)) {
+        total = {
+          inputTokens: (total?.inputTokens ?? 0) + step.usage.inputTokens,
+          outputTokens: (total?.outputTokens ?? 0) + step.usage.outputTokens,
+          totalTokens: (total?.totalTokens ?? 0) + step.usage.totalTokens,
+        };
+      }
+      if (Array.isArray(step.steps)) {
+        visit(step.steps);
+      }
+    }
+  };
+  visit(steps);
+  return total;
+}
+
 @Injectable()
 export class LangGraphOrchestratorService {
   constructor(
@@ -52,8 +96,13 @@ export class LangGraphOrchestratorService {
     private readonly checkpointService: CheckpointService,
   ) {}
 
-  async run(agentName: string, input: unknown, threadId?: string): Promise<RunResult> {
-    const resolvedThreadId = this.threadService.ensureThread(threadId);
+  async run(
+    agentName: string,
+    input: unknown,
+    threadIdOrOptions?: string | RunOptions,
+  ): Promise<RunResult> {
+    const options = normalizeRunOptions(threadIdOrOptions);
+    const resolvedThreadId = this.threadService.ensureThread(options.threadId);
     const userContent =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 
@@ -72,17 +121,24 @@ export class LangGraphOrchestratorService {
 
     const checkpoint = await this.checkpointService.load(resolvedThreadId);
     const context = this.buildContext(agentName, input, checkpoint);
-    const result = await runWithDelegationContext(
-      {
-        runId,
-        agentName,
-        agentStack: [agentName],
-        depth: 0,
-        parentSteps: steps,
-        iteration: 0,
-      },
-      () => this.runGraph(runId, context, steps),
-    );
+    let result: Omit<RunResult, 'threadId'>;
+    try {
+      result = await runWithDelegationContext(
+        {
+          runId,
+          agentName,
+          agentStack: [agentName],
+          depth: 0,
+          parentSteps: steps,
+          iteration: 0,
+          callerContext: options.context,
+          signal: options.signal,
+        },
+        () => this.runGraph(runId, context, steps, undefined, options),
+      );
+    } catch (error) {
+      throw this.handleRunError(runId, error, options.signal);
+    }
 
     this.traceService.finalize(runId, result.output);
     await this.persistTurn(resolvedThreadId, checkpoint, context.userContent, result.output);
@@ -93,9 +149,10 @@ export class LangGraphOrchestratorService {
   async *streamRun(
     agentName: string,
     input: unknown,
-    threadId?: string,
+    threadIdOrOptions?: string | RunOptions,
   ): AsyncGenerator<AgentStreamEvent> {
-    const resolvedThreadId = this.threadService.ensureThread(threadId);
+    const options = normalizeRunOptions(threadIdOrOptions);
+    const resolvedThreadId = this.threadService.ensureThread(options.threadId);
     const userContent =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 
@@ -118,7 +175,12 @@ export class LangGraphOrchestratorService {
     const checkpoint = await this.checkpointService.load(resolvedThreadId);
     const context = this.buildContext(agentName, input, checkpoint);
 
-    const result = yield* this.runGraphStream(runId, context, steps);
+    let result: Omit<RunResult, 'threadId'>;
+    try {
+      result = yield* this.runGraphStream(runId, context, steps, options);
+    } catch (error) {
+      throw this.handleRunError(runId, error, options.signal);
+    }
 
     this.traceService.finalize(runId, result.output);
     await this.persistTurn(resolvedThreadId, checkpoint, context.userContent, result.output);
@@ -228,8 +290,14 @@ export class LangGraphOrchestratorService {
         parentSteps: parent.parentSteps,
         iteration: 0,
         emit: parent.emit,
+        callerContext: parent.callerContext,
+        signal: parent.signal,
       },
-      () => this.runGraph(childRunId, childContext, childSteps, forwardChildStep),
+      () =>
+        this.runGraph(childRunId, childContext, childSteps, forwardChildStep, {
+          context: parent.callerContext,
+          signal: parent.signal,
+        }),
     );
 
     delegationStep.status = 'done';
@@ -249,6 +317,7 @@ export class LangGraphOrchestratorService {
     context: RunContext,
     steps: Step[],
     forwardEmit?: StepEmitter,
+    options: RunOptions = {},
   ): Promise<Omit<RunResult, 'threadId'>> {
     const maxIterations = resolveMaxIterations(this.configService);
     const recursionLimit = resolveRecursionLimit(this.configService);
@@ -262,6 +331,9 @@ export class LangGraphOrchestratorService {
       toolNames: context.toolNames,
       model: context.agent.model,
       hooks,
+      skillContext: this.buildSkillContext(runId, context.agent.name, options),
+      signal: options.signal,
+      runId,
     });
 
     const initialState: AgentGraphState = {
@@ -278,17 +350,14 @@ export class LangGraphOrchestratorService {
     const finalState = await graph.invoke(initialState, { recursionLimit });
     const output = this.resolveGraphOutput(finalState, steps);
 
-    return {
-      runId,
-      output,
-      steps,
-    };
+    return this.buildRunResult(runId, output, steps);
   }
 
   private async *runGraphStream(
     runId: string,
     context: RunContext,
     steps: Step[],
+    options: RunOptions = {},
   ): AsyncGenerator<AgentStreamEvent, Omit<RunResult, 'threadId'>> {
     const maxIterations = resolveMaxIterations(this.configService);
     const recursionLimit = resolveRecursionLimit(this.configService);
@@ -316,6 +385,8 @@ export class LangGraphOrchestratorService {
       parentSteps: previous?.parentSteps ?? steps,
       iteration: previous?.iteration ?? 0,
       emit,
+      callerContext: options.context,
+      signal: options.signal,
     });
 
     const hooks = this.createHooks(steps, runId, emit);
@@ -328,6 +399,9 @@ export class LangGraphOrchestratorService {
       toolNames: context.toolNames,
       model: context.agent.model,
       hooks,
+      skillContext: this.buildSkillContext(runId, context.agent.name, options),
+      signal: options.signal,
+      runId,
     });
 
     const initialState: AgentGraphState = {
@@ -393,11 +467,45 @@ export class LangGraphOrchestratorService {
 
     const output = this.resolveGraphOutput(finalState, steps);
 
+    return this.buildRunResult(runId, output, steps);
+  }
+
+  private buildRunResult(
+    runId: string,
+    output: string,
+    steps: Step[],
+  ): Omit<RunResult, 'threadId'> {
+    const usage = sumStepUsage(steps);
     return {
       runId,
       output,
       steps,
+      ...(usage ? { usage } : {}),
     };
+  }
+
+  private buildSkillContext(
+    runId: string,
+    agentName: string,
+    options: RunOptions,
+  ): Record<string, unknown> {
+    return {
+      runId,
+      agentName,
+      context: options.context ?? {},
+      ...(options.signal ? { signal: options.signal } : {}),
+    };
+  }
+
+  /** 运行出错时收尾：被取消的运行统一抛出 AgentRunAbortedError，并在 Trace 里留下结果。 */
+  private handleRunError(runId: string, error: unknown, signal?: AbortSignal): unknown {
+    if (error instanceof AgentRunAbortedError || signal?.aborted) {
+      this.traceService.finalize(runId, 'Run aborted.');
+      return error instanceof AgentRunAbortedError
+        ? error
+        : new AgentRunAbortedError(runId);
+    }
+    return error;
   }
 
   private createHooks(
