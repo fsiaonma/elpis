@@ -111,7 +111,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     }
 
     response.status(HttpStatus.OK).json({
-      succes: false,
+      success: false,
       code: 50000,
       message: '网络异常 请稍后重试',
     });

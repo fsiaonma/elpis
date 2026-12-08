@@ -100,7 +100,7 @@ new ValidationPipe({
 | `HttpException`，响应体是含 `code` 的对象 | 原样返回该对象，HTTP 状态码沿用 |
 | `HttpException` 状态为 `403` / `302` | 不处理（交给 Guard 已经写好的响应，例如重定向） |
 | 渲染页面时模板不存在 | 302 重定向到 `homePage`；未配置 `homePage` 或缺失的就是 `homePage` 所在页面时，返回 500 说明页 |
-| 其他任何错误 | `{ succes: false, code: 50000, message: '网络异常 请稍后重试' }`，并记录日志 |
+| 其他任何错误 | `{ success: false, code: 50000, message: '网络异常 请稍后重试' }`，并记录日志 |
 
 因此业务里推荐用下面方式返回可读的错误：
 

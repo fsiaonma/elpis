@@ -55,7 +55,7 @@ describe('E4 页面模板缺失', function() {
 	it('其他异常的兜底响应不变', () => {
 		assert.deepStrictEqual(
 			handle({ homePage: '/view/project-list', requestPath: '/api/x', error: new Error('boom') }),
-			[ { status: 200 }, { json: { succes: false, code: 50000, message: '网络异常 请稍后重试' } } ]
+			[ { status: 200 }, { json: { success: false, code: 50000, message: '网络异常 请稍后重试' } } ]
 		);
 	});
 
