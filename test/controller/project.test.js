@@ -1,6 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const net = require('net');
 const supertest = require('supertest');
 const md5 = require('md5');
 
@@ -9,6 +10,19 @@ const st = Date.now();
 const demoDir = path.resolve(__dirname, '../../../elpis-demo');
 
 const describeFn = fs.existsSync(demoDir) ? describe : describe.skip;
+
+// 取一个空闲端口。不用默认的 8080：本机若已有服务监听 127.0.0.1:8080，
+// 请求会打到那个服务上，断言随之失败。
+function getFreePort() {
+	return new Promise((resolve, reject) => {
+		const server = net.createServer();
+		server.once('error', reject);
+		server.listen(0, '127.0.0.1', () => {
+			const { port } = server.address();
+			server.close(() => resolve(port));
+		});
+	});
+}
 
 describeFn('测试 project 相关接口', function() {
 	this.timeout(60000);
@@ -21,6 +35,8 @@ describeFn('测试 project 相关接口', function() {
 	const modulesDir = path.join(demoDir, 'dist/modules');
 	const modulesBak = path.join(demoDir, 'dist/modules.__test_bak__');
 	let modulesHidden = false;
+	const originalPort = process.env.PORT;
+	const originalIp = process.env.IP;
 
 	it('启动服务', async () => {
 		if (fs.existsSync(modulesDir)) {
@@ -28,6 +44,8 @@ describeFn('测试 project 相关接口', function() {
 			modulesHidden = true;
 		}
 		process.chdir(demoDir);
+		process.env.PORT = String(await getFreePort());
+		process.env.IP = '127.0.0.1';
 		const { bootstrap } = require('../../dist/main');
 		app = await bootstrap({});
 		modelList = require('../../model/index.js')(app);
@@ -45,9 +63,19 @@ describeFn('测试 project 相关接口', function() {
 			await app.close();
 		}
 		process.chdir(originalCwd);
+		if (originalPort === undefined) { delete process.env.PORT; } else { process.env.PORT = originalPort; }
+		if (originalIp === undefined) { delete process.env.IP; } else { process.env.IP = originalIp; }
 		if (modulesHidden && fs.existsSync(modulesBak)) {
 			fs.renameSync(modulesBak, modulesDir);
 		}
+	});
+
+	it('公开导出的 Orchestrator 与 Tool 注册表可以从运行中的应用里取到实例', () => {
+		const { LangGraphOrchestratorService, ToolRegistryService } = require('../../nest.js');
+		const orchestrator = app.get(LangGraphOrchestratorService, { strict: false });
+		const registry = app.get(ToolRegistryService, { strict: false });
+		assert.strictEqual(typeof orchestrator.run, 'function');
+		assert(registry.listNames().indexOf('invoke_agent') > -1);
 	});
 
 	it ('GET /api/project without proj_key', async () => {
