@@ -81,30 +81,47 @@ defineExpose({
 </script>
 
 <style lang="less">
-.schema-form {
+// 两列网格：标签列取最长标签的宽度，各行控件的起点因此对齐
+// （标签各占各的宽度时，长短不一的标签会让控件错开）。
+// 带上 .el-row：根节点是 el-row，要盖过它的 display: flex。
+.schema-form.el-row {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-items: center;
+	row-gap: 20px;
+
+	// 根节点不是 .form-item 的自定义控件独占一行
+	> :not(.form-item) {
+		grid-column: 1 / -1;
+	}
+
 	.form-item {
-		margin-bottom: 20px;
-		min-width: 500px;
+		// 行容器不参与布局，标签和控件直接成为网格的单元格；
+		// 被隐藏的表单项带着行内的 display: none，不受影响
+		display: contents;
 
 		.item-label {
+			grid-column: 1;
 			margin-right: 15px;
 			min-width: 70px;
+			flex-wrap: nowrap;
+			white-space: nowrap;
 			text-align: right;
 			font-size: 14px;
 			color: #ffffff;
-			word-break: break-all;
 
 			.required {
-				top: 2px;
-				padding-left: 4px;
+				margin-right: 4px;
 				color: #f56c6c;
 				font-size: 20px;
 			}
 		}
 
 		.item-value {
+			grid-column: 2;
+
 			.component {
-				width: 320px;
+				width: 100%;
 			}
 			.valid-border {
 				.el-input__wrapper {
@@ -117,11 +134,11 @@ defineExpose({
 				}
 			}
 		}
+		// 校验提示在控件正下方
 		.valid-tips {
-			margin-left: 10px;
-			height: 36px;
-			line-height: 36px;
-			overflow: hidden;
+			grid-column: 2;
+			margin-top: -16px;
+			line-height: 1.4;
 			font-size: 12px;
 			color: #F93F3F;
 		}

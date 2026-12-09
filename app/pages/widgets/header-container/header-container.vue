@@ -42,7 +42,8 @@ defineProps({
 
 	.header {
 		max-height: 120px;
-		border-bottom: 1px solid #E8E8E8;
+		// 跟随主题：写死浅色时，深色页面上是一条近乎白色的线
+		border-bottom: 1px solid var(--el-border-color-lighter);
 
 		.header-row {
 			height: 60px;
