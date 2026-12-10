@@ -1,6 +1,6 @@
 {
   "name": "@fsiaonma/elpis",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "企业级全栈应用框架",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
