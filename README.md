@@ -7,8 +7,6 @@ English | [简体中文](./README.zh-CN.md)
 [![npm](https://img.shields.io/npm/v/@fsiaonma/elpis.svg)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![license](https://img.shields.io/npm/l/@fsiaonma/elpis.svg)](./LICENSE)
 
-![Elpis](./docs/assets/hero.jpg)
-
 **Documentation:** <https://fsiaonma.github.io/elpis/> (in Chinese). The home page has 12 diagrams of the architecture, the request pipeline, page rendering and the agent loop.
 
 ## Why Elpis

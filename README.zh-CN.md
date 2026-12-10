@@ -7,8 +7,6 @@
 [![npm](https://img.shields.io/npm/v/@fsiaonma/elpis.svg)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![license](https://img.shields.io/npm/l/@fsiaonma/elpis.svg)](./LICENSE)
 
-![Elpis](./docs/assets/hero.jpg)
-
 **文档：**<https://fsiaonma.github.io/elpis/>。首页有 12 张图，讲整体架构、请求链路、页面渲染和 Agent 运行循环。
 
 ## 为什么是 Elpis
@@ -20,6 +18,8 @@
 3. **Agent 和你的服务跑在一起。** Skill 就是业务仓库里的一个函数，能调用 Controller 用的同一批服务。每次运行都逐步记录下来。
 
 ## 包含什么
+
+![Elpis 整体架构](./docs/assets/architecture.svg)
 
 | 层 | 你写什么 | Elpis 做什么 |
 |---|---|---|
