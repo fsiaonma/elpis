@@ -1,6 +1,6 @@
 {
   "name": "@fsiaonma/elpis",
-  "version": "2.1.0",
+  "version": "2.1.5",
   "description": "企业级全栈应用框架",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
@@ -49,6 +49,7 @@
     "class-validator": "^0.15.1",
     "echarts": "^5.5.0",
     "element-plus": "^2.3.7",
+    "express": "5.2.1",
     "generate-password": "^1.7.1",
     "glob": "^7.1.4",
     "jsonwebtoken": "^9.0.2",
