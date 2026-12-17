@@ -5,10 +5,13 @@ import { ElpisModule } from './elpis.module';
 
 @Module({})
 export class AppModule {
-  static register(options: BootstrapOptions = {}): DynamicModule {
+  static register(
+    options: BootstrapOptions = {},
+    mode: 'server' | 'job' = 'server',
+  ): DynamicModule {
     return {
       module: AppModule,
-      imports: [ConfigModule.register(options), ElpisModule.register()],
+      imports: [ConfigModule.register(options), ElpisModule.register(mode)],
     };
   }
 }

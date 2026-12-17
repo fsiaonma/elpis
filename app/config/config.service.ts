@@ -5,32 +5,26 @@ import { BOOTSTRAP_OPTIONS, BootstrapOptions } from './bootstrap-options';
 
 const runtimeRequire = createRequire(__filename);
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== 'object') return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+// Do not merge per-job overrides into the cached exports of a config file.
 function mergeDeep(
   target: Record<string, unknown>,
   source: Record<string, unknown>,
 ): Record<string, unknown> {
-  for (const key of Object.keys(source)) {
-    const sourceValue = source[key];
-    const targetValue = target[key];
-
-    if (
-      sourceValue &&
-      typeof sourceValue === 'object' &&
-      !Array.isArray(sourceValue) &&
-      targetValue &&
-      typeof targetValue === 'object' &&
-      !Array.isArray(targetValue)
-    ) {
-      mergeDeep(
-        targetValue as Record<string, unknown>,
-        sourceValue as Record<string, unknown>,
-      );
-      continue;
+  for (const [key, value] of Object.entries(source)) {
+    if (key === '__proto__') continue;
+    const current = target[key];
+    if (isPlainObject(value)) {
+      target[key] = mergeDeep(isPlainObject(current) ? current : {}, value);
+    } else {
+      target[key] = Array.isArray(value) ? value.slice() : value;
     }
-
-    target[key] = sourceValue;
   }
-
   return target;
 }
 

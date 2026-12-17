@@ -24,6 +24,7 @@
 | 层 | 你写什么 | Elpis 做什么 |
 |---|---|---|
 | 服务端 | `app/modules/` 里的 Nest 模块 | 扫描并挂载模块、校验入参、校验请求签名、统一错误返回格式、读取分层配置 |
+| 一次性任务 | `app/jobs/**/*.job.ts` | 按名称执行一次任务，复用业务服务、Agent 和 Skill，完成后关闭 Nest 上下文。全程无需监听端口 |
 | 前端 | `model/` 配置；配置不够用时在 `app/pages/` 写页面 | 用 Vite 构建（带热更新的开发服务，或生产构建）、渲染菜单和 schema 页面，并留出五个扩展点接入你自己的组件 |
 | Agent | `app/agents/*.agent.ts`、`app/skills/*.skill.ts` | 运行「计划、执行、观测」循环；工具、MCP 服务、知识库检索、多轮对话、委派其他 Agent、输入拦截、Trace |
 
@@ -32,6 +33,35 @@
 - 业务模块从 `dist/modules/**/*.module.js` 扫描得到，不需要维护清单。
 - 全局的参数校验、异常过滤、签名校验和项目标识拦截已经配好。
 - 配置按顺序合并：框架默认配置、业务的 `config.default.js`，再按 `_ENV` 取 `config.{local|beta|prod}.js`。
+
+### 一次性任务
+
+用 GitHub Actions 或终端触发一次任务。将 `app/jobs/digest.job.ts` 随业务模块一起编译到 `dist/jobs/digest.job.js`。
+
+```ts
+import type { JobDefinition } from '@fsiaonma/elpis';
+import { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
+
+const digest: JobDefinition = {
+  name: 'digest',
+  async run({ get, input, signal }) {
+    return get(LangGraphOrchestratorService).run('assistant', input, { signal });
+  },
+};
+export default digest;
+```
+
+在业务仓库根目录运行以下 CommonJS 脚本。示例依赖已配置的 `assistant` Agent 和模型。
+
+```js
+const { jobStart } = require('@fsiaonma/elpis');
+
+jobStart('digest', { input: '总结以下版本说明…', timeoutMs: 60000 })
+  .then(result => console.log(result.output))
+  .catch(error => { console.error(error); process.exitCode = 1; });
+```
+
+Elpis 在关闭上下文后返回 `run` 的结果。执行失败、超时或取消时 Promise 会拒绝。可通过 `signal` 传入外部取消信号。超时只计算处理函数的执行时间，耗时操作要接收并响应 `signal`。详见[一次性任务指南](docs/server/job.md)。
 
 ### 前端
 

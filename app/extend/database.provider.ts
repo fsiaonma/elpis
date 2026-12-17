@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, OnModuleDestroy } from '@nestjs/common';
 import knex from 'knex';
 import { ConfigService } from '../config/config.service';
 
 @Injectable()
-export class DatabaseProvider {
+export class DatabaseProvider implements OnModuleDestroy {
   readonly db: ReturnType<typeof knex> | undefined;
 
   constructor(private readonly configService: ConfigService) {
@@ -12,5 +12,9 @@ export class DatabaseProvider {
       return;
     }
     this.db = knex(dbConfig as knex.Config);
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    await this.db?.destroy();
   }
 }

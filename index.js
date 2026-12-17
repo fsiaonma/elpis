@@ -1,18 +1,16 @@
-const { bootstrap } = require('./dist/main');
-// 引入 前端工程化构建方法
-const FEBuildDev = require('./app/vite/dev.js');
-const FEBuildProd = require('./app/vite/prod.js');
+const { jobStart } = require('./dist/job/job');
 
 module.exports = {
+	jobStart,
 	/**
 	 * 编译构建前端工程
 	 * @params env 环境变量 local/production
 	 */
 	frontendBuild(env) {
 		if (env === 'local') {
-			FEBuildDev();
+			require('./app/vite/dev.js')();
 		} else if (env === 'production') {
-			FEBuildProd();
+			require('./app/vite/prod.js')();
 		}
 	},
 
@@ -21,6 +19,6 @@ module.exports = {
 	 * @params options 项目配置，透传到 Nest bootstrap
 	 */
 	serverStart(options = {}) {
-		return bootstrap(options);
+		return require('./dist/main').bootstrap(options);
 	}
 }

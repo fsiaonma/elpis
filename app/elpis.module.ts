@@ -42,48 +42,40 @@ function findModuleFiles(dir: string): string[] {
   return results;
 }
 
-function loadBusinessModule(filePath: string): Type<unknown> | undefined {
+function loadBusinessModule(filePath: string, strict: boolean): Type<unknown> | undefined {
   try {
-    ensureDemoModuleResolution();
     const loaded = runtimeRequire(filePath) as Record<string, unknown>;
     for (const value of Object.values(loaded)) {
       if (typeof value === 'function' && value.name.endsWith('Module')) {
         return value as Type<unknown>;
       }
     }
-  } catch {
+  } catch (error) {
+    if (strict) throw error;
     return undefined;
   }
   return undefined;
 }
 
-function scanBusinessModules(): Type<unknown>[] {
+function scanBusinessModules(strict: boolean): Type<unknown>[] {
   const modulesRoot = path.resolve(process.cwd(), 'dist/modules');
   const moduleFiles = findModuleFiles(modulesRoot).sort();
+  if (strict || moduleFiles.length) ensureDemoModuleResolution();
   return moduleFiles
-    .map((filePath) => loadBusinessModule(filePath))
+    .map((filePath) => loadBusinessModule(filePath, strict))
     .filter((item): item is Type<unknown> => item !== undefined);
 }
 
-function buildElpisImports(): Type<unknown>[] {
-  return [
-    ExtendModule,
-    ProjectModule,
-    ViewModule,
-    AiModule,
-    ...scanBusinessModules(),
-    FallbackModule,
-  ];
-}
-
-@Module({
-  imports: buildElpisImports(),
-})
+// 只在启动时扫描，避免导入包时就按错误的 cwd 加载业务模块。
+@Module({})
 export class ElpisModule {
-  static register(): DynamicModule {
+  static register(mode: 'server' | 'job' = 'server'): DynamicModule {
+    const business = scanBusinessModules(mode === 'job');
     return {
       module: ElpisModule,
-      imports: buildElpisImports(),
+      imports: mode === 'job'
+        ? [ExtendModule, AiModule, ...business]
+        : [ExtendModule, ProjectModule, ViewModule, AiModule, ...business, FallbackModule],
     };
   }
 

@@ -9,6 +9,7 @@ Elpis 的核心思想是**约定优于配置**：业务仓库按目录与文件�
 | 位置（编译后） | 文件规则 | 注册为 | 说明 |
 | --- | --- | --- | --- |
 | `dist/modules/**` | `*.module.js`，导出类名以 `Module` 结尾 | Nest 模块 | 所有业务 Controller / Service 的入口 |
+| `dist/jobs/**` | `*.job.js`，`export default` | Job | 仅在 `jobStart` 时扫描，见[一次性任务](#server/job.md) |
 | `dist/agents/**` | `*.agent.js`，`export default` | Agent | 见 [Agent](#ai/agent.md) |
 | `dist/skills/**` | `*.skill.js`，`export default` | Skill | 见 [Skill](#ai/skill.md) |
 | `app/prompts/**` | 任意 | — | 不扫描，由 Agent 通过 `import` 或 `promptFile` 引用 |
@@ -41,6 +42,7 @@ my-app/
 │   │       ├── schema-form/form-item-config.js    # 扩展表单控件
 │   │       ├── schema-search-bar/search-item-config.js
 │   │       └── header-container/header-config.js  # 扩展头部区域
+│   ├── jobs/
 │   ├── agents/
 │   ├── skills/
 │   ├── prompts/
@@ -64,12 +66,13 @@ elpis/
 │   ├── config/              # ConfigService
 │   ├── extend/              # DatabaseProvider、LoggerProvider
 │   ├── modules/             # 内置 project / view 模块
+│   ├── job/                 # 一次性任务扫描与执行
 │   ├── ai/                  # Agent 运行时（llm/agent/skill/tool/mcp/rag/memory/...）
 │   ├── pages/               # 前端通用页面与 widgets
 │   └── vite/                # 前端构建（dev / prod）
 ├── config/config.default.js # 框架默认配置
 ├── model/index.js           # model / project 解析与继承
-├── index.js                 # serverStart / frontendBuild
+├── index.js                 # serverStart / jobStart / frontendBuild
 └── nest.js                  # @fsiaonma/elpis/nest 公共导出
 ```
 
@@ -89,6 +92,9 @@ import {
 
 // 类型
 import type {
+  JobContext,
+  JobDefinition,
+  JobOptions,
   AgentDefinition,
   SkillDefinition,
   SkillContext,
@@ -104,5 +110,5 @@ import type {
 
 ```js
 // 启动与构建
-const { serverStart, frontendBuild } = require('@fsiaonma/elpis');
+const { serverStart, jobStart, frontendBuild } = require('@fsiaonma/elpis');
 ```

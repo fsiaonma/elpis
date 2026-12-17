@@ -22,6 +22,7 @@ Admin frameworks give you tables and forms. Agent frameworks give you a model lo
 | Layer | What you write | What Elpis does |
 |---|---|---|
 | Server | Nest modules in `app/modules/` | Scans and mounts them, validates input, checks the request signature, returns errors in one format, reads layered configuration |
+| One-off jobs | `app/jobs/**/*.job.ts` | Runs a named task in a fresh Nest context with your services, agents and skills, then closes it without listening on a port |
 | Front end | `model/` configuration, and pages in `app/pages/` when configuration is not enough | Builds with Vite (dev server with HMR, or a production build), renders menus and schema pages, and leaves five extension points for your own components |
 | Agents | `app/agents/*.agent.ts`, `app/skills/*.skill.ts` | Runs the plan, execute, observe loop; tools, MCP servers, retrieval, threads, delegation to other agents, input guardrails, traces |
 
@@ -30,6 +31,35 @@ Admin frameworks give you tables and forms. Agent frameworks give you a model lo
 - Business modules are found in `dist/modules/**/*.module.js`; there is no list to maintain.
 - A global validation pipe, exception filter, signature guard and project-key interceptor are already in place.
 - Configuration is merged in order: the framework default, your `config.default.js`, then `config.{local|beta|prod}.js` chosen by `_ENV`.
+
+### Run a job from CI or a terminal
+
+A scheduler such as GitHub Actions can start a script in your project root. Define `app/jobs/digest.job.ts` and compile it to `dist/jobs/digest.job.js` with the rest of your modules.
+
+```ts
+import type { JobDefinition } from '@fsiaonma/elpis';
+import { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
+
+const digest: JobDefinition = {
+  name: 'digest',
+  async run({ get, input, signal }) {
+    return get(LangGraphOrchestratorService).run('assistant', input, { signal });
+  },
+};
+export default digest;
+```
+
+Call it once from a CommonJS script after configuring the `assistant` agent and its model.
+
+```js
+const { jobStart } = require('@fsiaonma/elpis');
+
+jobStart('digest', { input: 'Summarize the release notes below…', timeoutMs: 60000 })
+  .then(result => console.log(result.output))
+  .catch(error => { console.error(error); process.exitCode = 1; });
+```
+
+The promise resolves to the value returned by `run` after cleanup. A thrown error, timeout or cancellation rejects it. Pass an external `AbortSignal` via `signal` to cancel a run. The timeout covers the handler only. Forward the signal to any long-running work, since cancellation is cooperative. See the [Job guide](docs/server/job.md) for the full contract.
 
 ### Front end
 

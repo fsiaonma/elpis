@@ -33,6 +33,7 @@ my-app/
 │   ├── modules/            # Nest 业务模块（*.module.ts）
 │   │   └── hello/
 │   ├── pages/              # 前端页面（entry.*.js）
+│   ├── jobs/               # 一次性任务（*.job.ts，可选）
 │   ├── agents/             # Agent 定义（*.agent.ts）
 │   ├── skills/             # Skill 定义（*.skill.ts）
 │   └── prompts/            # Prompt（*.prompt.ts）
@@ -91,6 +92,7 @@ frontendBuild(process.env._ENV);
   },
   "include": [
     "app/modules/**/*.ts",
+    "app/jobs/**/*.ts",
     "app/skills/**/*.ts",
     "app/agents/**/*.ts",
     "app/prompts/**/*.ts",
