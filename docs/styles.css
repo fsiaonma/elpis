@@ -648,9 +648,10 @@ code, pre, kbd { font-family: var(--font-mono); }
 .stack-group-head .dot-ora { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
 .stack-group-head strong { font-size: 14.5px; font-weight: 700; color: var(--text); }
 .stack-group-head span { margin-left: auto; font-size: 11px; font-family: var(--font-mono); color: var(--muted); }
-.stack-pills { display: flex; flex-wrap: wrap; gap: 9px; }
+.stack-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .stack-pills span {
-  padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   background: var(--bg-2); border: 1px solid var(--border); color: var(--text-2);
   transition: border-color 0.15s, color 0.15s, transform 0.15s;
 }

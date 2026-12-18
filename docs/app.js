@@ -510,19 +510,25 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
             <div class="spot-card stack-group">
               <div class="stack-group-head"><i class="dot-sky"></i><strong>服务端与基础设施</strong><span>Server &amp; Runtime</span></div>
               <div class="stack-pills">
-                <span><b>NestJS</b> 12</span><span><b>Express</b> 5</span><span><b>class-validator</b></span><span><b>Knex</b></span><span><b>log4js</b></span>
+                <span><b>NestJS</b> 12</span><span><b>Express</b> 5</span>
+                <span><b>TypeScript</b></span><span><b>class-validator</b></span>
+                <span><b>Knex</b></span><span><b>log4js</b></span>
               </div>
             </div>
             <div class="spot-card stack-group">
               <div class="stack-group-head"><i class="dot-ind"></i><strong>前端与工程化</strong><span>Frontend &amp; Schema</span></div>
               <div class="stack-pills">
-                <span><b>Vue</b> 3</span><span><b>Vite</b> 8</span><span><b>Element Plus</b></span><span><b>Pinia</b></span><span><b>Ajv</b></span>
+                <span><b>Vue</b> 3</span><span><b>Vite</b> 8</span>
+                <span><b>Element Plus</b></span><span><b>Pinia</b></span>
+                <span><b>Vue Router</b></span><span><b>Ajv</b></span>
               </div>
             </div>
             <div class="spot-card stack-group is-ai">
               <div class="stack-group-head"><i class="dot-ora"></i><strong>AI Agent 与向量</strong><span>AI &amp; Data</span></div>
               <div class="stack-pills">
-                <span><b>LangGraph</b></span><span><b>LangChain</b></span><span><b>MCP</b></span><span><b>Qdrant</b></span><span><b>Zod</b></span>
+                <span><b>LangGraph</b></span><span><b>LangChain</b></span>
+                <span><b>OpenAI</b> API</span><span><b>MCP</b></span>
+                <span><b>Qdrant</b></span><span><b>Zod</b></span>
               </div>
             </div>
           </div>
