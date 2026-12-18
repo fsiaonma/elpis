@@ -360,7 +360,7 @@ serverStart({
               <span class="hero-badge"><i></i>v${esc(window.ELPIS_VERSION || '')} · NestJS 12 · Vue 3 · LangGraph</span>
               <h1>Elpis</h1>
               <p class="hero-sub">中后台 + AI Agent 的企业级全栈框架</p>
-              <p class="hero-desc">业务仓库只写模块、配置和 Agent；启动、扫描、构建、鉴权、页面渲染与 Agent 编排全部交给框架。</p>
+              <p class="hero-desc">只写模块、配置与 Agent，启动、构建、鉴权与编排全部交给框架。</p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>
                 <a class="btn btn-orange" href="#ai/overview.md">AI Agent</a>

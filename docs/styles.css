@@ -327,7 +327,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .hero-grid-inner {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 44px; align-items: center;
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
@@ -363,7 +363,8 @@ code, pre, kbd { font-family: var(--font-mono); }
   margin: 18px 0 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; color: var(--text);
 }
 .hero-desc {
-  margin: 14px 0 0; font-size: 16.5px; line-height: 1.85; color: var(--text-2);
+  margin: 14px 0 0; font-size: clamp(13px, 1vw, 15.5px); line-height: 1.7;
+  color: var(--text-2); white-space: nowrap;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn {
@@ -769,6 +770,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 @media (max-width: 1140px) {
   .hero-grid-inner, .split { grid-template-columns: 1fr; }
+  .hero-desc { white-space: normal; font-size: 15.5px; }
   .split.reverse .split-media { order: 0; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .steps, .stack-groups { grid-template-columns: 1fr; }
