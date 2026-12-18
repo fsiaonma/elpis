@@ -10,57 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" id="hljs-theme" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/tokyo-night-dark.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/tokyo-night-dark.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
   <script>window.ELPIS_VERSION="2.1.5";</script>
   <script src="./docs.bundle.js?v=2.1.5"></script>
   <!-- @elpis-docs-build end -->
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
-<body class="is-home">
-  <!-- Top reading progress bar -->
+<body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Global sticky glass navbar -->
-  <header class="navbar" id="navbar">
-    <div class="navbar-inner">
-      <div class="navbar-left">
-        <button type="button" class="icon-btn nav-menu-btn" id="menu-btn" aria-label="打开菜单">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-        <a class="nav-brand" href="#index.md" data-path="index.md">
-          <img class="nav-brand-logo" src="assets/favicon.svg" alt="Elpis" width="30" height="30" />
-          <span class="nav-brand-name">Elpis</span>
-          <span class="nav-brand-ver" id="nav-version"></span>
-        </a>
-      </div>
-
-      <nav class="navbar-links" aria-label="主导航">
-        <a href="#index.md" data-nav="home">首页</a>
-        <a href="#guide/quick-start.md" data-nav="guide">指南</a>
-        <a href="#server/pipeline.md" data-nav="server">服务端</a>
-        <a href="#frontend/schema-view.md" data-nav="frontend">前端</a>
-        <a href="#ai/overview.md" data-nav="ai">AI Agent</a>
-        <a href="#index.md#diagrams" data-nav="diagrams" id="nav-diagrams-link">架构图解</a>
-      </nav>
-
-      <div class="navbar-right">
-        <button type="button" class="search-trigger" id="search-btn" aria-label="搜索文档">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>搜索文档…</span>
-          <kbd id="search-kbd">⌘K</kbd>
-        </button>
-        <button type="button" class="icon-btn" id="theme-btn" aria-label="切换明暗主题" title="切换明暗主题">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a class="icon-btn" href="https://github.com/fsiaonma/elpis" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-        </a>
-      </div>
-    </div>
+  <!-- Mobile-only topbar -->
+  <header class="topbar">
+    <button type="button" class="topbar-btn" id="menu-btn" aria-label="打开菜单">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="topbar-brand" href="#index.md">
+      <img src="assets/favicon.svg" alt="Elpis" width="24" height="24" />
+      <strong>Elpis</strong>
+    </a>
+    <button type="button" class="topbar-btn topbar-search" id="mobile-search-btn" aria-label="搜索文档">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
   </header>
 
   <div class="backdrop" id="backdrop"></div>
@@ -102,6 +75,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
