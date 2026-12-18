@@ -75,6 +75,17 @@
     { id: 'stream', group: 'AI Agent', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [600, 470], doc: 'ai/api.md', desc: 'plan、工具调用、观察逐步推送为 step 事件，最后是 delta 与 done。' },
   ];
 
+  const INCUBATED_PROJECTS = [
+    { name: 'AI Radar', tag: '资讯 · Job', dot: 'ora', desc: '开发者中文 AI 资讯站与日报 Agent，自动采集出刊与追踪热榜。', site: 'https://fsiaonma.github.io/ai-radar/', repo: 'https://github.com/fsiaonma/ai-radar' },
+    { name: 'Elpis RAG', tag: '知识库', dot: 'sky', desc: 'AI 知识库与 RAG 应用平台，支持文档入库、检索与问答。', site: 'https://fsiaonma.github.io/elpis-rag/', demo: 'https://fsiaonma.github.io/elpis-rag/demo/', repo: 'https://github.com/fsiaonma/elpis-rag' },
+    { name: 'Elpis Eval', tag: '评测平台', dot: 'ind', desc: '自主 AI 产品评测平台，提供多维指标、通过率与逐题原文证据。', site: 'https://fsiaonma.github.io/elpis-eval/', demo: 'https://fsiaonma.github.io/elpis-eval/demo/', repo: 'https://github.com/fsiaonma/elpis-eval' },
+    { name: 'Elpis Observe', tag: '可观测', dot: 'em', desc: 'Agent / RAG Trace 采集、存储与全链路可视化分析平台。', site: 'https://fsiaonma.github.io/elpis-observe/', demo: 'https://fsiaonma.github.io/elpis-observe/demo/', repo: 'https://github.com/fsiaonma/elpis-observe' },
+    { name: 'Elpis Context', tag: '知识档案', dot: 'sky', desc: '代码库结构化工程知识情报，输出带证据引用的项目档案。', site: 'https://fsiaonma.github.io/elpis-context/', repo: 'https://github.com/fsiaonma/elpis-context' },
+    { name: 'Elpis RepoMap', tag: '代码导览 · MCP', dot: 'ora', desc: '可逐行核对的代码库上手报告工具，配套独立 MCP 服务。', site: 'https://fsiaonma.github.io/elpis-repomap/', repo: 'https://github.com/fsiaonma/elpis-repomap' },
+    { name: 'Observe SDK', tag: 'NPM · SDK', dot: 'em', desc: 'LLM / RAG / Agent 轻量埋点 SDK，上报耗时、Token 与成本。', repo: 'https://github.com/fsiaonma/elpis-observe-sdk' },
+    { name: 'Elpis Demo', tag: '官方示例', dot: 'ind', desc: '完整参考业务仓库，含管理端、Agent、RAG 与简历分析实验室。', repo: 'https://github.com/fsiaonma/elpis-demo' },
+  ];
+
   const ICONS = {
     server: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
     table: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>',
@@ -396,6 +407,30 @@ serverStart({
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
+          <div class="incubated-head">
+            <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
+            <strong>生态与孵化项目</strong>
+            <span class="incubated-count">${INCUBATED_PROJECTS.length}</span>
+            <span class="incubated-hint">全部基于 Elpis 全栈框架与 Agent 运行时构建</span>
+          </div>
+          <div class="incubated-grid">
+            ${INCUBATED_PROJECTS.map((p) => `
+              <div class="spot-card proj-card${p.dot === 'ora' ? ' is-ai' : ''}">
+                <div class="proj-top">
+                  <span class="proj-name"><i class="pdot-${p.dot}"></i>${p.name}</span>
+                  <span class="proj-tag">${p.tag}</span>
+                </div>
+                <p class="proj-desc">${p.desc}</p>
+                <div class="proj-links">
+                  ${p.site ? `<a class="proj-link primary" href="${p.site}" target="_blank" rel="noopener">官网 ↗</a>` : ''}
+                  ${p.demo ? `<a class="proj-link demo" href="${p.demo}" target="_blank" rel="noopener">在线体验 ↗</a>` : ''}
+                  <a class="proj-link" href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+              </div>`).join('')}
           </div>
         </section>
 
