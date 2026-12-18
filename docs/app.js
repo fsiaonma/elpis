@@ -481,13 +481,6 @@ serverStart({
           </div>
         </section>
 
-        <div class="stats">
-          <div class="stat reveal in"><b>0 <small>行</small></b><span>注册代码，约定目录自动扫描</span></div>
-          <div class="stat reveal in"><b>1 <small>份</small></b><span>schemaConfig 生成完整 CRUD 页面</span></div>
-          <div class="stat reveal in"><b>7 <small>类</small></b><span>Agent Step 全链路可观测</span></div>
-          <div class="stat reveal in"><b>∞</b><span>MCP 工具，任意语言接入</span></div>
-        </div>
-
         <section class="section">
           <div class="section-head reveal">
             <span class="eyebrow">FEATURES</span>
@@ -504,6 +497,13 @@ serverStart({
               </a>`).join('')}
           </div>
         </section>
+
+        <div class="stats">
+          <div class="stat reveal"><b>0 <small>行</small></b><span>注册代码，约定目录自动扫描</span></div>
+          <div class="stat reveal"><b>1 <small>份</small></b><span>schemaConfig 生成完整 CRUD 页面</span></div>
+          <div class="stat reveal"><b>7 <small>类</small></b><span>Agent Step 全链路可观测</span></div>
+          <div class="stat reveal"><b>∞</b><span>MCP 工具，任意语言接入</span></div>
+        </div>
 
         <section class="section section--tight">
           <div class="section-head reveal">

@@ -367,7 +367,8 @@ code, pre, kbd { font-family: var(--font-mono); }
   margin: 14px 0 0; font-size: clamp(13px, 1vw, 15.5px); line-height: 1.7;
   color: var(--text-2); white-space: nowrap;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; width: 100%; }
+.hero-copy .hero-actions .btn { flex: 1; justify-content: center; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   height: 44px; padding: 0 22px; border-radius: 12px;
@@ -390,7 +391,8 @@ code, pre, kbd { font-family: var(--font-mono); }
 .btn-ghost:hover { border-color: var(--sky); }
 
 .hero-install {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; margin-top: 14px;
   padding: 6px 6px 6px 16px; border-radius: 12px;
   background: var(--code-bg); border: 1px solid var(--border-strong);
   font-family: var(--font-mono); font-size: 13.5px; color: #e2e8f0;
@@ -403,7 +405,8 @@ code, pre, kbd { font-family: var(--font-mono); }
 .hero-install button:hover { background: rgba(56, 189, 248, 0.24); color: #fff; }
 
 .hero-meta {
-  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+  width: 100%; margin-top: 20px;
   font-size: 13px; color: var(--muted);
 }
 .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
@@ -472,7 +475,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 /* ---------- Incubated Ecosystem Projects ---------- */
 .incubated {
   position: relative; z-index: 3;
-  margin: -44px 56px 24px;
+  margin: -44px 56px 0;
   padding: 20px 22px 22px;
   border-radius: 20px;
   background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
@@ -549,7 +552,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 .stats {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  margin: 0 56px;
+  margin: 0 56px 40px;
 }
 .stat {
   padding: 22px 22px; border-radius: 16px;
@@ -866,9 +869,9 @@ code, pre, kbd { font-family: var(--font-mono); }
   .doc-wrap { padding: 16px 12px 48px; }
   .doc-card { padding: 8px 18px 28px; }
   .hero { padding: 48px 20px 80px; }
-  .incubated { margin: -36px 20px 18px; padding: 16px; }
+  .incubated { margin: -36px 20px 0; padding: 16px; }
   .incubated-hint { margin-left: 0; width: 100%; }
-  .stats { margin: 0 20px; }
+  .stats { margin: 0 20px 28px; }
   .section { padding: 52px 20px; }
   .features { grid-template-columns: 1fr; }
   .cta { margin: 0 20px 44px; padding: 36px 20px; }
