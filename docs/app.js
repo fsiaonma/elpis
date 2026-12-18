@@ -503,12 +503,28 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
         <section class="section" style="padding-top:8px">
           <div class="section-head reveal">
             <span class="eyebrow">TECH STACK</span>
-            <h2>站在成熟生态之上</h2>
+            <h2>站在<em>成熟生态</em>之上</h2>
+            <p>服务端、前端与 AI 均选用经过大规模验证的主流开源技术。</p>
           </div>
-          <div class="stack reveal">
-            <span><b>NestJS</b> 12</span><span><b>Express</b> 5</span><span><b>class-validator</b></span><span><b>Knex</b></span>
-            <span><b>Vue</b> 3</span><span><b>Vite</b> 8</span><span><b>Element Plus</b></span><span><b>Pinia</b></span><span><b>Ajv</b></span>
-            <span><b>LangGraph</b></span><span><b>LangChain</b></span><span><b>MCP</b></span><span><b>Qdrant</b></span><span><b>log4js</b></span>
+          <div class="stack-groups reveal">
+            <div class="spot-card stack-group">
+              <div class="stack-group-head"><i class="dot-sky"></i><strong>服务端与基础设施</strong><span>Server &amp; Runtime</span></div>
+              <div class="stack-pills">
+                <span><b>NestJS</b> 12</span><span><b>Express</b> 5</span><span><b>class-validator</b></span><span><b>Knex</b></span><span><b>log4js</b></span>
+              </div>
+            </div>
+            <div class="spot-card stack-group">
+              <div class="stack-group-head"><i class="dot-ind"></i><strong>前端与工程化</strong><span>Frontend &amp; Schema</span></div>
+              <div class="stack-pills">
+                <span><b>Vue</b> 3</span><span><b>Vite</b> 8</span><span><b>Element Plus</b></span><span><b>Pinia</b></span><span><b>Ajv</b></span>
+              </div>
+            </div>
+            <div class="spot-card stack-group is-ai">
+              <div class="stack-group-head"><i class="dot-ora"></i><strong>AI Agent 与向量</strong><span>AI &amp; Data</span></div>
+              <div class="stack-pills">
+                <span><b>LangGraph</b></span><span><b>LangChain</b></span><span><b>MCP</b></span><span><b>Qdrant</b></span><span><b>Zod</b></span>
+              </div>
+            </div>
           </div>
         </section>
 

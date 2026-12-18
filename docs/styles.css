@@ -636,12 +636,27 @@ code, pre, kbd { font-family: var(--font-mono); }
 .step-card pre:hover .copy-btn { opacity: 1; }
 
 /* ---------- Stack ---------- */
-.stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.stack span {
-  padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-  background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+.stack-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.stack-group { padding: 22px 24px 24px; }
+.stack-group-head {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 16px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
 }
-.stack span b { color: var(--sky); }
+.stack-group-head i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stack-group-head .dot-sky { background: var(--sky); box-shadow: 0 0 10px var(--sky); }
+.stack-group-head .dot-ind { background: var(--indigo); box-shadow: 0 0 10px var(--indigo); }
+.stack-group-head .dot-ora { background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+.stack-group-head strong { font-size: 14.5px; font-weight: 700; color: var(--text); }
+.stack-group-head span { margin-left: auto; font-size: 11px; font-family: var(--font-mono); color: var(--muted); }
+.stack-pills { display: flex; flex-wrap: wrap; gap: 9px; }
+.stack-pills span {
+  padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  background: var(--bg-2); border: 1px solid var(--border); color: var(--text-2);
+  transition: border-color 0.15s, color 0.15s, transform 0.15s;
+}
+.stack-pills span:hover { border-color: var(--sky); color: var(--text); transform: translateY(-1px); }
+.stack-group.is-ai .stack-pills span:hover { border-color: var(--orange); }
+.stack-pills span b { color: var(--text); font-weight: 700; }
 
 /* ---------- CTA ---------- */
 .cta {
@@ -715,7 +730,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   .hero-grid-inner, .split { grid-template-columns: 1fr; }
   .split.reverse .split-media { order: 0; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .stack-groups { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
   .topbar { display: flex; }
