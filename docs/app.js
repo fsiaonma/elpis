@@ -75,15 +75,63 @@
     { id: 'stream', group: 'AI Agent', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [600, 470], doc: 'ai/api.md', desc: 'plan、工具调用、观察逐步推送为 step 事件，最后是 delta 与 done。' },
   ];
 
-  const INCUBATED_PROJECTS = [
-    { name: 'AI Radar', tag: '资讯 · Job', dot: 'ora', desc: '开发者中文 AI 资讯站与日报 Agent，自动采集出刊与追踪热榜。', site: 'https://fsiaonma.github.io/ai-radar/', repo: 'https://github.com/fsiaonma/ai-radar' },
-    { name: 'Elpis RAG', tag: '知识库', dot: 'sky', desc: 'AI 知识库与 RAG 应用平台，支持文档入库、检索与问答。', site: 'https://fsiaonma.github.io/elpis-rag/', demo: 'https://fsiaonma.github.io/elpis-rag/demo/', repo: 'https://github.com/fsiaonma/elpis-rag' },
-    { name: 'Elpis Eval', tag: '评测平台', dot: 'ind', desc: '自主 AI 产品评测平台，提供多维指标、通过率与逐题原文证据。', site: 'https://fsiaonma.github.io/elpis-eval/', demo: 'https://fsiaonma.github.io/elpis-eval/demo/', repo: 'https://github.com/fsiaonma/elpis-eval' },
-    { name: 'Elpis Observe', tag: '可观测', dot: 'em', desc: 'Agent / RAG Trace 采集、存储与全链路可视化分析平台。', site: 'https://fsiaonma.github.io/elpis-observe/', demo: 'https://fsiaonma.github.io/elpis-observe/demo/', repo: 'https://github.com/fsiaonma/elpis-observe' },
-    { name: 'Elpis Context', tag: '知识档案', dot: 'sky', desc: '代码库结构化工程知识情报，输出带证据引用的项目档案。', site: 'https://fsiaonma.github.io/elpis-context/', repo: 'https://github.com/fsiaonma/elpis-context' },
-    { name: 'Elpis RepoMap', tag: '代码导览 · MCP', dot: 'ora', desc: '可逐行核对的代码库上手报告工具，配套独立 MCP 服务。', site: 'https://fsiaonma.github.io/elpis-repomap/', repo: 'https://github.com/fsiaonma/elpis-repomap' },
-    { name: 'Observe SDK', tag: 'NPM · SDK', dot: 'em', desc: 'LLM / RAG / Agent 轻量埋点 SDK，上报耗时、Token 与成本。', repo: 'https://github.com/fsiaonma/elpis-observe-sdk' },
-    { name: 'Elpis Demo', tag: '官方示例', dot: 'ind', desc: '完整参考业务仓库，含管理端、Agent、RAG 与简历分析实验室。', repo: 'https://github.com/fsiaonma/elpis-demo' },
+  const PROJECT_LOGOS = {
+    repomap: {
+      from: '#2fd6b4', to: '#0a7f8f', glow: 'rgba(47,214,180,0.32)',
+      mark: '<path d="M32 17 18 34M32 17l14 12M18 34l13 13M46 29 31 47M18 34l28-5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/><circle cx="32" cy="17" r="6" fill="#fff"/><circle cx="18" cy="34" r="5" fill="#fff"/><circle cx="46" cy="29" r="5" fill="#fff"/><circle cx="31" cy="47" r="6" fill="#fff"/><circle cx="32" cy="17" r="2.4" fill="#0a7f8f"/><circle cx="31" cy="47" r="2.4" fill="#0a7f8f"/>',
+    },
+    'elpis-context': {
+      from: '#ffb648', to: '#e8590c', glow: 'rgba(255,182,72,0.32)',
+      mark: '<rect x="14" y="13" width="30" height="38" rx="5" fill="#fff"/><circle cx="21.5" cy="22.5" r="2.2" fill="#e8590c"/><circle cx="21.5" cy="31" r="2.2" fill="#e8590c"/><circle cx="21.5" cy="39.5" r="2.2" fill="#e8590c"/><path d="M27 22.5h11M27 31h8M27 39.5h5" stroke="#f08a24" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="41" r="8" fill="#b8400a"/><circle cx="41" cy="40" r="3.6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="m43.8 42.8 3 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+    },
+    'elpis-rag': {
+      from: '#40c057', to: '#1b7f46', glow: 'rgba(64,192,87,0.32)',
+      mark: '<path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>',
+    },
+    'elpis-eval': {
+      from: '#d966ff', to: '#7c2ae8', glow: 'rgba(217,102,255,0.32)',
+      mark: '<rect x="14" y="34" width="9" height="16" rx="3.2" fill="#fff" opacity="0.72"/><rect x="27.5" y="26" width="9" height="24" rx="3.2" fill="#fff" opacity="0.88"/><rect x="41" y="18" width="9" height="32" rx="3.2" fill="#fff"/><path d="m16.5 26 11-7 15.5-5.5" fill="none" stroke="#ffe066" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="13.5" r="3.4" fill="#ffe066"/>',
+    },
+    'elpis-observe-platform': {
+      from: '#334155', to: '#0f172a', glow: 'rgba(94,234,212,0.28)', border: true,
+      mark: '<path d="M14 21h36M14 33h36M14 45h36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.16"/><path d="M15 43 26 29l9 8 14-18" fill="none" stroke="#5eead4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="43" r="3.2" fill="#fff"/><circle cx="26" cy="29" r="3.2" fill="#fff"/><circle cx="35" cy="37" r="3.2" fill="#fff"/><circle cx="49" cy="19" r="3.8" fill="#5eead4"/>',
+    },
+    'resume-studio': {
+      from: '#8b7bff', to: '#4a32d4', glow: 'rgba(139,123,255,0.34)',
+      mark: '<rect x="17" y="12" width="26" height="36" rx="5" fill="#fff"/><circle cx="25.5" cy="22" r="3.6" fill="#6a55ea"/><path d="M32.5 20.5h6M32.5 24.5h4M22 31.5h16M22 37h10" stroke="#6a55ea" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="45" r="9" fill="#ffc94d"/><path d="m38.8 45.2 3 3 5.4-6" fill="none" stroke="#3b2aa8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    },
+    'ai-radar': {
+      from: '#ff7d9c', to: '#c81e5b', glow: 'rgba(255,125,156,0.34)',
+      mark: '<circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="32" cy="32" r="10" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.6"/><path d="M32 32 44.7 19.3A18 18 0 0 1 50 32Z" fill="#fff" opacity="0.45"/><path d="M32 32 44.7 19.3" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="23" cy="39" r="3" fill="#ffe27a"/>',
+    },
+  };
+
+  function renderProjectLogo(key) {
+    const l = PROJECT_LOGOS[key];
+    const id = `plogo-${key}`;
+    return `<svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:${l.glow}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l.from}"/><stop offset="1" stop-color="${l.to}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"${l.border ? ' stroke="rgba(148,163,184,0.45)" stroke-width="1.5"' : ''}/>${l.mark}</svg>`;
+  }
+
+  const ECOSYSTEM_GROUPS = [
+    {
+      title: 'FDE 工具',
+      dot: 'sky',
+      projects: [
+        { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
+        { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
+        { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
+        { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
+        { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
+      ],
+    },
+    {
+      title: 'AI 应用',
+      dot: 'ora',
+      projects: [
+        { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+        { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/ai-radar/' },
+      ],
+    },
   ];
 
   const ICONS = {
@@ -413,22 +461,21 @@ serverStart({
         <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
           <div class="incubated-head">
             <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
-            <strong>生态与孵化项目</strong>
-            <span class="incubated-count">${INCUBATED_PROJECTS.length}</span>
-            <span class="incubated-hint">全部基于 Elpis 全栈框架与 Agent 运行时构建</span>
+            <strong>Elpis 生态与孵化项目</strong>
+            <span class="incubated-count">${ECOSYSTEM_GROUPS.reduce((n, g) => n + g.projects.length, 0)}</span>
+            <span class="incubated-hint">点击图标访问对应项目官网</span>
           </div>
-          <div class="incubated-grid">
-            ${INCUBATED_PROJECTS.map((p) => `
-              <div class="spot-card proj-card${p.dot === 'ora' ? ' is-ai' : ''}">
-                <div class="proj-top">
-                  <span class="proj-name"><i class="pdot-${p.dot}"></i>${p.name}</span>
-                  <span class="proj-tag">${p.tag}</span>
-                </div>
-                <p class="proj-desc">${p.desc}</p>
-                <div class="proj-links">
-                  ${p.site ? `<a class="proj-link primary" href="${p.site}" target="_blank" rel="noopener">官网 ↗</a>` : ''}
-                  ${p.demo ? `<a class="proj-link demo" href="${p.demo}" target="_blank" rel="noopener">在线体验 ↗</a>` : ''}
-                  <a class="proj-link" href="${p.repo}" target="_blank" rel="noopener">GitHub ↗</a>
+          <div class="eco-groups">
+            ${ECOSYSTEM_GROUPS.map((g) => `
+              <div class="eco-group" style="--cols:${g.projects.length}">
+                <div class="eco-group-title"><i class="pdot-${g.dot}"></i><span>${g.title}</span><b>${g.projects.length}</b></div>
+                <div class="eco-list">
+                  ${g.projects.map((p) => `
+                    <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
+                      ${renderProjectLogo(p.logo)}
+                      <strong>${p.name}</strong>
+                      <span>${p.en}</span>
+                    </a>`).join('')}
                 </div>
               </div>`).join('')}
           </div>
