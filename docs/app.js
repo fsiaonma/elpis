@@ -206,6 +206,47 @@
     canvasRaf = requestAnimationFrame(tick);
   }
 
+  /* ---------- Hero Terminal Tabs ---------- */
+  function renderHeroTerm(tab = 'boot') {
+    const el = document.getElementById('hero-term-content');
+    if (!el) return;
+    if (tab === 'tree') {
+      el.innerHTML = `<pre><span class="t-sky">my-app/</span>
+├── <span class="t-sky">app/</span>
+│   ├── modules/     <span class="t-dim"># *.module.ts 自动装配</span>
+│   └── pages/       <span class="t-dim"># Vite 多页入口自动收集</span>
+├── model/           <span class="t-dim"># model / project 继承配置</span>
+├── <span class="t-ora">agents/</span>          <span class="t-dim"># Agent 声明自动注册</span>
+├── <span class="t-ora">skills/</span>          <span class="t-dim"># Skill 函数扫描</span>
+├── config/          <span class="t-dim"># default / local / beta / prod</span>
+└── <span class="t-ok">server.js</span>        <span class="t-dim"># 一行 serverStart() 启动</span></pre>`;
+      return;
+    }
+    if (tab === 'entry') {
+      const code = `import { serverStart } from '@fsiaonma/elpis';
+
+serverStart({
+  name: 'MyApp',
+  homePage: '/view/project-list',
+});
+
+// ✓ 自动扫描 app/modules/*.module.ts
+// ✓ 自动合并 model/ 与 config/
+// ✓ 自动注册 agents/、skills/ 与 MCP`;
+      el.innerHTML = `<pre><code class="hljs">${hl(code, 'javascript')}</code></pre>`;
+      return;
+    }
+    el.innerHTML = `<pre><span class="t-dim">$</span> npm run dev
+
+<span class="t-sky">[BOOT]</span>   Merging config: default → local          <span class="t-dim">8ms</span>
+<span class="t-sky">[SCAN]</span>   Loaded 6 Nest modules from app/modules  <span class="t-dim">42ms</span>
+<span class="t-sky">[MODEL]</span>  Compiled 2 models → 5 project schemas   <span class="t-dim">19ms</span>
+<span class="t-sky">[VITE]</span>   Multi-page entries HMR ready            <span class="t-dim">64ms</span>
+<span class="t-sky">[JOB]</span>    Standalone job runner initialized       <span class="t-dim">11ms</span>
+<span class="t-ora">[AI]</span>     Registered 3 agents, 8 tools, 2 MCP    <span class="t-dim">115ms</span>
+<span class="t-ok">[READY]</span>  Elpis listening on http://127.0.0.1:8080</pre>`;
+  }
+
   /* ---------- Interactive Demos inside Split ---------- */
   function renderSchemaDemo() {
     const el = document.getElementById('schema-demo-body');
@@ -315,11 +356,11 @@
           <div class="hero-grid" aria-hidden="true"></div>
           <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-grid-inner">
-            <div>
+            <div class="hero-copy">
               <span class="hero-badge"><i></i>v${esc(window.ELPIS_VERSION || '')} · NestJS 12 · Vue 3 · LangGraph</span>
               <h1>Elpis</h1>
               <p class="hero-sub">中后台 + AI Agent 的企业级全栈框架</p>
-              <p class="hero-desc">业务仓库只写模块、配置和 Agent，启动、扫描、构建、鉴权、页面渲染与 Agent 编排全部交给框架。</p>
+              <p class="hero-desc">业务仓库只写模块、配置和 Agent；启动、扫描、构建、鉴权、页面渲染与 Agent 编排全部交给框架。</p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>
                 <a class="btn btn-orange" href="#ai/overview.md">AI Agent</a>
@@ -329,16 +370,31 @@
                 <span><b>$</b> npm install @fsiaonma/elpis</span>
                 <button type="button" data-copy="npm install @fsiaonma/elpis">复制</button>
               </div>
+              <div class="hero-meta">
+                <span><i></i>MIT 开源</span>
+                <span><i></i>TypeScript 原生</span>
+                <span><i></i>约定优于配置</span>
+              </div>
             </div>
-            <div class="hero-term">
-              <div class="term-bar"><i></i><i></i><i></i><span>serverStart() · my-app</span></div>
-              <pre><span class="t-dim">$</span> npm run dev
-<span class="t-sky">[BOOT]</span>  Merging config: default → local <span class="t-dim">8ms</span>
-<span class="t-sky">[SCAN]</span>  Loaded 6 Nest modules from app/modules <span class="t-dim">42ms</span>
-<span class="t-sky">[MODEL]</span> Compiled 2 models → 5 project schemas <span class="t-dim">19ms</span>
-<span class="t-sky">[VITE]</span>  Multi-page entries HMR ready <span class="t-dim">64ms</span>
-<span class="t-ora">[AI]</span>    Registered 3 agents, 8 tools, 2 MCP <span class="t-dim">115ms</span>
-<span class="t-ok">[READY]</span> Elpis listening on http://127.0.0.1:8080</pre>
+            <div class="hero-term-wrap">
+              <div class="hero-term">
+                <div class="term-bar">
+                  <i></i><i></i><i></i>
+                  <div class="term-tabs">
+                    <button type="button" class="term-tab active" data-htab="boot">启动日志</button>
+                    <button type="button" class="term-tab" data-htab="tree">目录约定</button>
+                    <button type="button" class="term-tab" data-htab="entry">server.js</button>
+                  </div>
+                  <span class="term-badge">● READY</span>
+                </div>
+                <div class="term-content" id="hero-term-content"></div>
+                <div class="term-foot">
+                  <div><small>MODULES</small><b>6</b></div>
+                  <div><small>SCHEMAS</small><b>2 → 5</b></div>
+                  <div><small>AGENTS</small><b>3</b></div>
+                  <div><small>MCP</small><b>2</b></div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -544,6 +600,7 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
         </section>
       </div>`;
 
+    renderHeroTerm('boot');
     renderSchemaDemo();
     renderAgentDemo();
     initHeroCanvas(document.getElementById('hero-canvas'));
@@ -855,6 +912,12 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
   mainEl.addEventListener('click', (e) => {
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) return copyText(copyBtn);
+
+    const htab = e.target.closest('[data-htab]');
+    if (htab) {
+      mainEl.querySelectorAll('[data-htab]').forEach((t) => t.classList.toggle('active', t === htab));
+      return renderHeroTerm(htab.dataset.htab);
+    }
 
     const st = e.target.closest('[data-schema-toggle]');
     if (st) {
