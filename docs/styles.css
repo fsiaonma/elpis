@@ -543,7 +543,8 @@ code, pre, kbd { font-family: var(--font-mono); }
   font-size: 11px; font-family: var(--font-mono); color: var(--muted); font-weight: 600;
 }
 .eco-list {
-  display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 10px;
+  display: grid; grid-template-columns: repeat(auto-fill, 140px); gap: 4px;
+  justify-content: start;
 }
 .eco-item {
   display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -1170,8 +1171,6 @@ code, pre, kbd { font-family: var(--font-mono); }
 @media (max-width: 1360px) {
   .toc { display: none; }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .eco-groups { grid-template-columns: minmax(0, 1fr); }
-  .eco-list { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
   .diagram-grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 1140px) {
