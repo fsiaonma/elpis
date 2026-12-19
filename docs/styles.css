@@ -471,7 +471,9 @@ code, pre, kbd { font-family: var(--font-mono); }
 .term-bar > .term-badge {
   margin-left: auto; font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 0.06em;
 }
-.term-content { flex: 1; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
+.term-content { flex: 1; min-height: 260px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.term-pane { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.term-pane.active { visibility: visible; }
 .hero-term pre {
   margin: 0; padding: 24px 28px; font-size: 14px; line-height: 1.95; overflow-x: auto; color: #cbd5e1;
 }

@@ -289,22 +289,12 @@
   }
 
   /* ---------- Hero Terminal Tabs ---------- */
+  // All panes are rendered stacked in one grid cell, so the terminal keeps the
+  // height of the tallest pane and does not jump when switching tabs.
   function renderHeroTerm(tab = 'boot') {
     const el = document.getElementById('hero-term-content');
     if (!el) return;
-    if (tab === 'tree') {
-      el.innerHTML = `<pre><span class="t-sky">my-app/</span>
-├── <span class="t-sky">app/</span>
-│   ├── modules/     <span class="t-dim"># *.module.ts 自动装配</span>
-│   └── pages/       <span class="t-dim"># Vite 多页入口自动收集</span>
-├── model/           <span class="t-dim"># model / project 继承配置</span>
-├── <span class="t-ora">agents/</span>          <span class="t-dim"># Agent 声明自动注册</span>
-├── <span class="t-ora">skills/</span>          <span class="t-dim"># Skill 函数扫描</span>
-├── config/          <span class="t-dim"># default / local / beta / prod</span>
-└── <span class="t-ok">server.js</span>        <span class="t-dim"># 一行 serverStart() 启动</span></pre>`;
-      return;
-    }
-    if (tab === 'entry') {
+    if (!el.firstElementChild) {
       const code = `import { serverStart } from '@fsiaonma/elpis';
 
 serverStart({
@@ -315,10 +305,8 @@ serverStart({
 // ✓ 自动扫描 app/modules/*.module.ts
 // ✓ 自动合并 model/ 与 config/
 // ✓ 自动注册 agents/、skills/ 与 MCP`;
-      el.innerHTML = `<pre><code class="hljs">${hl(code, 'javascript')}</code></pre>`;
-      return;
-    }
-    el.innerHTML = `<pre><span class="t-dim">$</span> npm run dev
+      const panes = {
+        boot: `<pre><span class="t-dim">$</span> npm run dev
 
 <span class="t-sky">[BOOT]</span>   Merging config: default → local          <span class="t-dim">8ms</span>
 <span class="t-sky">[SCAN]</span>   Loaded 6 Nest modules from app/modules  <span class="t-dim">42ms</span>
@@ -326,7 +314,25 @@ serverStart({
 <span class="t-sky">[VITE]</span>   Multi-page entries HMR ready            <span class="t-dim">64ms</span>
 <span class="t-sky">[JOB]</span>    Standalone job runner initialized       <span class="t-dim">11ms</span>
 <span class="t-ora">[AI]</span>     Registered 3 agents, 8 tools, 2 MCP    <span class="t-dim">115ms</span>
-<span class="t-ok">[READY]</span>  Elpis listening on http://127.0.0.1:8080</pre>`;
+<span class="t-ok">[READY]</span>  Elpis listening on http://127.0.0.1:8080</pre>`,
+        tree: `<pre><span class="t-sky">my-app/</span>
+├── <span class="t-sky">app/</span>
+│   ├── modules/     <span class="t-dim"># *.module.ts 自动装配</span>
+│   └── pages/       <span class="t-dim"># Vite 多页入口自动收集</span>
+├── model/           <span class="t-dim"># model / project 继承配置</span>
+├── <span class="t-ora">agents/</span>          <span class="t-dim"># Agent 声明自动注册</span>
+├── <span class="t-ora">skills/</span>          <span class="t-dim"># Skill 函数扫描</span>
+├── config/          <span class="t-dim"># default / local / beta / prod</span>
+└── <span class="t-ok">server.js</span>        <span class="t-dim"># 一行 serverStart() 启动</span></pre>`,
+        entry: `<pre><code class="hljs">${hl(code, 'javascript')}</code></pre>`,
+      };
+      el.innerHTML = Object.entries(panes)
+        .map(([key, html]) => `<div class="term-pane" data-pane="${key}">${html}</div>`)
+        .join('');
+    }
+    el.querySelectorAll('.term-pane').forEach((pane) => {
+      pane.classList.toggle('active', pane.dataset.pane === tab);
+    });
   }
 
   /* ---------- Interactive Demos inside Split ---------- */
