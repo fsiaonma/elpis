@@ -527,7 +527,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 .pdot-sky { background: var(--sky); box-shadow: 0 0 8px var(--sky); }
 .pdot-ora { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
 .eco-groups {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
 }
 .eco-group {
   padding: 14px 16px 16px; border-radius: 14px;
