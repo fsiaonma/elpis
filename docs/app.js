@@ -104,6 +104,18 @@
       from: '#ff7d9c', to: '#c81e5b', glow: 'rgba(255,125,156,0.34)',
       mark: '<circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="32" cy="32" r="10" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.6"/><path d="M32 32 44.7 19.3A18 18 0 0 1 50 32Z" fill="#fff" opacity="0.45"/><path d="M32 32 44.7 19.3" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="23" cy="39" r="3" fill="#ffe27a"/>',
     },
+    'elpis-fitroom': {
+      from: '#ff9f6b', to: '#e85d4c', glow: 'rgba(255,159,107,0.34)',
+      mark: '<path d="M17 32V23l15-11 15 11v9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="24" y="32" width="16" height="13" rx="2" fill="#fff" opacity="0.92"/><path d="M28 37h8M28 41h5" stroke="#e85d4c" stroke-width="2" stroke-linecap="round"/><rect x="36" y="34" width="8" height="6" rx="1.2" fill="#ffe066"/>',
+    },
+    'elpis-wayplay': {
+      from: '#3b9eff', to: '#1d6fd4', glow: 'rgba(59,158,255,0.32)',
+      mark: '<path d="M15 44c9-15 13-23 17-29 4 6 8 14 17 29" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="21" cy="38" r="4" fill="#fff"/><circle cx="41" cy="24" r="4" fill="#ffe066"/><circle cx="46" cy="44" r="3.5" fill="#fff"/>',
+    },
+    'elpis-playlab': {
+      from: '#a855f7', to: '#6366f1', glow: 'rgba(168,85,247,0.34)',
+      mark: '<rect x="15" y="38" width="4" height="12" rx="2" fill="#fff"/><rect x="23" y="30" width="4" height="20" rx="2" fill="#fff"/><rect x="31" y="34" width="4" height="16" rx="2" fill="#fff"/><circle cx="44" cy="22" r="9" fill="#fff" opacity="0.92"/><path d="m40 22 3.5 2.8 5.5-6.5" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    },
   };
 
   function renderProjectLogo(key) {
@@ -129,6 +141,9 @@
       dot: 'ora',
       projects: [
         { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+        { logo: 'elpis-fitroom', name: '2.5D 小屋爆改沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+        { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+        { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
         { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/ai-radar/' },
       ],
     },
@@ -180,7 +195,7 @@
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
   }
-  applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 
   /* ---------- Scroll progress ---------- */
   window.addEventListener('scroll', () => {
@@ -196,7 +211,7 @@
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
       </div>`).join('');
-    const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
         <a class="brand" href="#${HOME}" data-path="${HOME}">
