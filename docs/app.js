@@ -327,12 +327,14 @@ serverStart({
           <div class="mock-btn">查询</div>
           <div class="mock-btn" style="background:rgba(56,189,248,.18);color:#38bdf8">+ 新增</div>
         </div>` : ''}
-      <table class="mock-table">
-        <thead><tr><th>商品名称</th>${schemaState.price ? '<th>价格</th>' : ''}${schemaState.status ? '<th>状态</th>' : ''}<th>操作</th></tr></thead>
-        <tbody>
-          ${rows.map((r) => `<tr><td>${r.name}</td>${schemaState.price ? `<td>${r.price}</td>` : ''}${schemaState.status ? `<td><span class="pill ${r.cls}">${r.status}</span></td>` : ''}<td style="color:#38bdf8">编辑 · 详情</td></tr>`).join('')}
-        </tbody>
-      </table>`;
+      <div class="table-wrap">
+        <table class="mock-table">
+          <thead><tr><th>商品名称</th>${schemaState.price ? '<th>价格</th>' : ''}${schemaState.status ? '<th>状态</th>' : ''}<th>操作</th></tr></thead>
+          <tbody>
+            ${rows.map((r) => `<tr><td>${r.name}</td>${schemaState.price ? `<td>${r.price}</td>` : ''}${schemaState.status ? `<td><span class="pill ${r.cls}">${r.status}</span></td>` : ''}<td style="color:#38bdf8">编辑 · 详情</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
   }
 
   function renderAgentDemo() {
@@ -736,6 +738,12 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
       btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = '复制';
       btn.dataset.copy = code.textContent;
       pre.appendChild(btn);
+    });
+    container.querySelectorAll('table').forEach((table) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
     });
     container.querySelectorAll('a[href^="http"]').forEach((a) => {
       a.target = '_blank'; a.rel = 'noopener';
