@@ -171,15 +171,16 @@
   }
 
   /* ---------- Theme ---------- */
-  function applyTheme(theme) {
+  const THEME_KEY = 'elpis-theme-v2';
+  function applyTheme(theme, persist = false) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('elpis-theme', theme);
+    if (persist) localStorage.setItem(THEME_KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f6f9ff' : '#05070c';
+    if (meta) meta.content = theme === 'light' ? '#f2f6ff' : '#05070c';
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
   }
-  applyTheme(localStorage.getItem('elpis-theme') || 'dark');
+  applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
   /* ---------- Scroll progress ---------- */
   window.addEventListener('scroll', () => {
@@ -195,7 +196,7 @@
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
       </div>`).join('');
-    const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
         <a class="brand" href="#${HOME}" data-path="${HOME}">
@@ -233,29 +234,36 @@
       w = canvas.width = r.width; h = canvas.height = r.height;
     };
     resize();
-    const pts = Array.from({ length: Math.min(42, Math.max(18, Math.floor(w / 30))) }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32,
-      r: Math.random() * 1.5 + 0.8,
-      c: Math.random() > 0.78 ? '249,115,22' : Math.random() > 0.45 ? '56,189,248' : '129,140,248',
-    }));
+    const pts = Array.from({ length: Math.min(42, Math.max(18, Math.floor(w / 30))) }, () => {
+      const pick = Math.random();
+      return {
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.6 + 0.9,
+        cDark: pick > 0.78 ? '255,122,0' : pick > 0.45 ? '94,163,255' : '129,140,248',
+        cLight: pick > 0.84 ? '255,212,112' : '255,255,255',
+      };
+    });
     const onResize = () => resize();
     window.addEventListener('resize', onResize, { passive: true });
     const tick = () => {
       if (!document.body.contains(canvas)) { window.removeEventListener('resize', onResize); return; }
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = `rgba(${p.c},0.85)`;
+        ctx.fillStyle = `rgba(${isLight ? p.cLight : p.cDark},${isLight ? 0.82 : 0.85})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         for (let j = i + 1; j < pts.length; j++) {
           const q = pts[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);
           if (d < 120) {
-            ctx.strokeStyle = `rgba(148,163,184,${(1 - d / 120) * 0.16})`;
+            ctx.strokeStyle = isLight
+              ? `rgba(255,255,255,${(1 - d / 120) * 0.24})`
+              : `rgba(148,163,184,${(1 - d / 120) * 0.16})`;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
@@ -1041,7 +1049,7 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
     if (e.target.closest('#side-search-btn')) return openSearch();
     if (e.target.closest('#theme-btn')) {
       const cur = document.documentElement.getAttribute('data-theme');
-      return applyTheme(cur === 'dark' ? 'light' : 'dark');
+      return applyTheme(cur === 'dark' ? 'light' : 'dark', true);
     }
     const link = e.target.closest('[data-path]');
     if (!link) return;

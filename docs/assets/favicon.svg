@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f172a"/>
-      <stop offset="1" stop-color="#05070c"/>
+      <stop offset="0" stop-color="#2753e8"/>
+      <stop offset="0.55" stop-color="#457bf8"/>
+      <stop offset="1" stop-color="#6fa3ff"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="0.55" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#818cf8"/>
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e2eeff"/>
     </linearGradient>
     <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fdba74"/>
-      <stop offset="1" stop-color="#f97316"/>
+      <stop offset="0" stop-color="#ffd066"/>
+      <stop offset="1" stop-color="#ff7a00"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
   <path d="M18 18h28v7H26v5h16v6H26v5h20v7H18z" fill="url(#accent)"/>
   <circle cx="46" cy="33" r="4" fill="url(#spark)"/>
 </svg>
