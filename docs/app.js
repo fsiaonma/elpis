@@ -141,7 +141,7 @@
       dot: 'ora',
       projects: [
         { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-        { logo: 'elpis-fitroom', name: '2.5D 小屋爆改沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+        { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
         { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
         { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
         { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/ai-radar/' },
