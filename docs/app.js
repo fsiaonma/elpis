@@ -126,7 +126,7 @@
 
   const ECOSYSTEM_GROUPS = [
     {
-      title: 'FDE 工具',
+      title: 'Harness 体系',
       dot: 'sky',
       projects: [
         { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
