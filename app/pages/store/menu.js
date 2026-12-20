@@ -45,9 +45,12 @@ export const useMenuStore = defineStore('menu', () => {
 	 */
 	const findFirstMenuItem = function(mList = menuList.value) {
 		if (!mList || !mList[0]) { return; }
-		let firstMenuItem = mList[0];
-		if (firstMenuItem.subMenu) {
-			firstMenuItem = findMenuItem(firstMenuItem.subMenu);
+		const firstMenuItem = mList[0];
+		if (firstMenuItem.menuType === 'group' && firstMenuItem.subMenu) {
+			return findFirstMenuItem(firstMenuItem.subMenu);
+		}
+		if (firstMenuItem.moduleType === 'sider' && firstMenuItem.siderConfig && firstMenuItem.siderConfig.menu) {
+			return findFirstMenuItem(firstMenuItem.siderConfig.menu);
 		}
 		return firstMenuItem;
 	}
