@@ -638,29 +638,31 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 /* ---------- Fig Map & Diagrams (Original Layout, New Dark Style) ---------- */
 .fig-map {
-  width: 100%; margin: 0; padding: 8px 24px;
+  width: 100%; margin: 0; padding: 14px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
   border-radius: 20px; background: var(--surface); border: 1px solid var(--border);
 }
-.fig-map-row { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; }
-.fig-map-row + .fig-map-row { border-top: 1px solid var(--border); }
-.fig-map-label {
-  flex-shrink: 0; width: 76px; padding-top: 6px;
-  font-size: 12.5px; font-weight: 700; color: var(--muted);
-}
-.fig-map-items { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; }
 .fig-map-item {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 13px 5px 5px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--bg-2); color: var(--text-2);
-  font-size: 13px; transition: border-color 0.15s, color 0.15s, background 0.15s;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  min-width: 0; padding: 13px 14px 14px; text-align: left;
+  border-radius: 14px; border: 1px solid var(--border); background: var(--bg-2); color: var(--text-2);
+  transition: border-color 0.15s, color 0.15s, background 0.15s, transform 0.15s;
 }
-.fig-map-item:hover { border-color: var(--sky); color: var(--text); background: rgba(56, 189, 248, 0.1); }
+.fig-map-item:hover {
+  border-color: var(--sky); color: var(--text); background: rgba(56, 189, 248, 0.08); transform: translateY(-2px);
+}
+.fig-map-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
 .fig-map-item b {
-  display: grid; place-items: center; width: 26px; height: 22px; border-radius: 999px;
+  display: grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 7px;
   background: rgba(56, 189, 248, 0.14); color: var(--sky); font-size: 11px; font-family: var(--font-mono);
 }
+.fig-map-tag { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.fig-map-title {
+  font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--text);
+  overflow-wrap: anywhere;
+}
 .fig-map-item.ai b { background: rgba(249, 115, 22, 0.16); color: var(--amber); }
-.fig-map-item.ai:hover { border-color: var(--orange); background: rgba(249, 115, 22, 0.1); }
+.fig-map-item.ai:hover { border-color: var(--orange); background: rgba(249, 115, 22, 0.08); }
 
 .diagram {
   display: flex; flex-direction: column; margin: 0;
@@ -1176,6 +1178,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   .diagram-grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 1140px) {
+  .fig-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-grid-inner, .split { grid-template-columns: minmax(0, 1fr); }
   .hero-desc { white-space: normal; font-size: 15.5px; }
   .split.reverse .split-media { order: 0; }
@@ -1236,8 +1239,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   .features { grid-template-columns: minmax(0, 1fr); }
   .cta { margin: 0 16px 40px; padding: 32px 16px; }
   .cta h2 { font-size: 24px; }
-  .fig-map { padding: 6px 16px; }
-  .fig-map-row { flex-direction: column; gap: 8px; }
+  .fig-map { padding: 10px; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .diagram { scroll-margin-top: 68px; }
   .diagram-cap { flex-wrap: wrap; }
   .diagram-doc { margin-left: 52px; }
