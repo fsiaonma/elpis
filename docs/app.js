@@ -126,16 +126,6 @@
 
   const ECOSYSTEM_GROUPS = [
     {
-      title: 'Harness 体系',
-      dot: 'sky',
-      projects: [
-        { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
-        { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
-        { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
-        { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
-      ],
-    },
-    {
       title: 'AI 应用',
       dot: 'ora',
       projects: [
@@ -145,6 +135,16 @@
         { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
         { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
         { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/ai-radar/' },
+      ],
+    },
+    {
+      title: 'Harness 体系',
+      dot: 'sky',
+      projects: [
+        { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
+        { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
+        { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
+        { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
       ],
     },
   ];
