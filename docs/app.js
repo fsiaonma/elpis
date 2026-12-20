@@ -112,6 +112,10 @@
       from: '#3b9eff', to: '#1d6fd4', glow: 'rgba(59,158,255,0.32)',
       mark: '<path d="M15 44c9-15 13-23 17-29 4 6 8 14 17 29" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="21" cy="38" r="4" fill="#fff"/><circle cx="41" cy="24" r="4" fill="#ffe066"/><circle cx="46" cy="44" r="3.5" fill="#fff"/>',
     },
+    'elpis-careermap': {
+      from: '#34d399', to: '#0f766e', glow: 'rgba(52,211,153,0.32)',
+      mark: '<path d="M16 46h14V34h10V22h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="46" r="4" fill="#fff"/><circle cx="30" cy="34" r="3.6" fill="#fff" opacity="0.9"/><circle cx="40" cy="22" r="3.6" fill="#fff" opacity="0.9"/><circle cx="48" cy="22" r="4.4" fill="#ffe066"/>',
+    },
     'elpis-playlab': {
       from: '#a855f7', to: '#6366f1', glow: 'rgba(168,85,247,0.34)',
       mark: '<rect x="15" y="38" width="4" height="12" rx="2" fill="#fff"/><rect x="23" y="30" width="4" height="20" rx="2" fill="#fff"/><rect x="31" y="34" width="4" height="16" rx="2" fill="#fff"/><circle cx="44" cy="22" r="9" fill="#fff" opacity="0.92"/><path d="m40 22 3.5 2.8 5.5-6.5" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -132,6 +136,7 @@
         { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
         { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
         { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+        { logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
         { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
         { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
         { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/ai-radar/' },
