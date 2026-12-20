@@ -404,11 +404,11 @@ serverStart({
 
   function renderFigMap() {
     return DIAGRAM_GROUPS.map((group) => {
-      const items = DIAGRAMS.map((d, index) => ({ d, index }))
-        .filter(({ d }) => d.group === group)
+      const matched = DIAGRAMS.map((d, index) => ({ d, index })).filter(({ d }) => d.group === group);
+      const items = matched
         .map(({ d, index }) => `<button type="button" class="fig-map-item${isAiDiagram(d) ? ' ai' : ''}" data-fig="fig-${d.id}"><b>${diagramNo(index)}</b>${d.title}</button>`)
         .join('');
-      return `<div class="fig-map-row"><span class="fig-map-label">${group}</span><div class="fig-map-items">${items}</div></div>`;
+      return `<div class="fig-map-row"><span class="fig-map-label">${group}</span><div class="fig-map-items" style="--fig-cols:${matched.length}">${items}</div></div>`;
     }).join('');
   }
 
