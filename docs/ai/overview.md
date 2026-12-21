@@ -7,9 +7,9 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 | 你要做的 | 放在哪里 | 文档 |
 | --- | --- | --- |
 | 接入大模型 | `config` → `ai.llm` | [LLM 接入](#ai/llm.md) |
+| 在 Nest 服务里注册工具 | `ToolRegistryService.register()` | [Tool](#ai/tool.md) |
 | 定义一个 Agent | `app/agents/*.agent.ts` | [Agent](#ai/agent.md) |
 | 给 Agent 写能力函数 | `app/skills/*.skill.ts` | [Skill](#ai/skill.md) |
-| 在 Nest 服务里注册工具 | `ToolRegistryService.register()` | [Tool](#ai/tool.md) |
 | 接入外部 MCP 服务 | `config` → `ai.mcp` | [MCP](#ai/mcp.md) |
 | 私有知识库检索 | `config` → `ai.rag` / `ai.embedding` | [RAG](#ai/rag.md) |
 | 多轮对话 | 请求携带 `threadId` | [记忆与多轮](#ai/memory.md) |

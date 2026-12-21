@@ -44,9 +44,9 @@
       items: [
         { path: 'ai/overview.md', label: '总览' },
         { path: 'ai/llm.md', label: 'LLM 接入' },
+        { path: 'ai/tool.md', label: 'Tool' },
         { path: 'ai/agent.md', label: 'Agent' },
         { path: 'ai/skill.md', label: 'Skill' },
-        { path: 'ai/tool.md', label: 'Tool' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
