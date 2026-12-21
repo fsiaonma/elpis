@@ -434,14 +434,14 @@ code, pre, kbd { font-family: var(--font-mono); }
 .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); opacity: 0.75; }
 
-.hero-term-wrap { position: relative; display: flex; width: min(100%, 560px); margin-left: auto; min-width: 0; }
+.hero-term-wrap { position: relative; display: flex; width: min(100%, 720px); margin-left: auto; min-width: 0; }
 .hero-term-wrap::before {
   content: ""; position: absolute; inset: -18px; border-radius: 28px; pointer-events: none;
   background: radial-gradient(closest-side, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.1), transparent 72%);
   filter: blur(20px);
 }
 .hero-term {
-  position: relative; width: min(100%, 560px); min-width: 0;
+  position: relative; width: min(100%, 720px); min-width: 0;
   display: flex; flex-direction: column;
   border-radius: 18px; background: rgba(9, 14, 26, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.24);
