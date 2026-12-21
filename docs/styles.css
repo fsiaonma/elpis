@@ -347,7 +347,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .hero-grid-inner {
   position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 56px; align-items: stretch;
+  display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 56px; align-items: center;
 }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-width: 0; }
 .hero-badge {
@@ -434,14 +434,14 @@ code, pre, kbd { font-family: var(--font-mono); }
 .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .hero-meta i { width: 6px; height: 6px; border-radius: 50%; background: var(--sky); opacity: 0.75; }
 
-.hero-term-wrap { position: relative; display: flex; min-width: 0; }
+.hero-term-wrap { position: relative; display: flex; width: min(100%, 560px); margin-left: auto; min-width: 0; }
 .hero-term-wrap::before {
   content: ""; position: absolute; inset: -18px; border-radius: 28px; pointer-events: none;
   background: radial-gradient(closest-side, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.1), transparent 72%);
   filter: blur(20px);
 }
 .hero-term {
-  position: relative; width: 100%; min-width: 0; height: 100%;
+  position: relative; width: min(100%, 560px); min-width: 0;
   display: flex; flex-direction: column;
   border-radius: 18px; background: rgba(9, 14, 26, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.24);
@@ -471,11 +471,11 @@ code, pre, kbd { font-family: var(--font-mono); }
 .term-bar > .term-badge {
   margin-left: auto; font-size: 11px; font-weight: 700; color: #34d399; letter-spacing: 0.06em;
 }
-.term-content { flex: 1; min-height: 260px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.term-content { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 .term-pane { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
 .term-pane.active { visibility: visible; }
 .hero-term pre {
-  margin: 0; padding: 24px 28px; font-size: 14px; line-height: 1.95; overflow-x: auto; color: #cbd5e1;
+  margin: 0; padding: 18px 22px; font-size: 13.5px; line-height: 1.8; overflow-x: auto; color: #cbd5e1;
 }
 .hero-term pre code.hljs { background: transparent; padding: 0; }
 .term-foot {
@@ -1189,6 +1189,8 @@ code, pre, kbd { font-family: var(--font-mono); }
 @media (max-width: 1140px) {
   .fig-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-grid-inner, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero-term-wrap { width: 100%; margin-left: 0; }
+  .hero-term { width: 100%; max-width: none; }
   .hero-desc { white-space: normal; font-size: 15.5px; }
   .split.reverse .split-media { order: 0; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1225,7 +1227,6 @@ code, pre, kbd { font-family: var(--font-mono); }
   .term-bar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; }
   .term-tabs { margin-left: 6px; gap: 4px; min-width: 0; overflow-x: auto; }
   .term-tab { padding: 4px 9px; font-size: 12px; white-space: nowrap; }
-  .term-content { min-height: 210px; }
   .hero-term pre { padding: 16px 14px; font-size: 12px; line-height: 1.75; }
   .term-foot > div { padding: 10px 6px; }
   .term-foot small { font-size: 9.5px; }
