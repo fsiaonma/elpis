@@ -68,6 +68,11 @@ indexHtml = indexHtml.replace(
   markerRe,
   `<!-- @elpis-docs-build version-scripts -->\n  ${versionBlock}\n  <!-- @elpis-docs-build end -->`,
 );
-indexHtml = indexHtml.replace(/(\.\/(?:styles\.css|app\.js)\?v=)[^"]+/g, (_, prefix) => prefix + version);
+const assetVersion = async (file) => {
+  const hash = createHash('sha256').update(await readFile(join(docsDir, file))).digest('hex').slice(0, 12);
+  return `${version}-${hash}`;
+};
+indexHtml = indexHtml.replace(/\.\/styles\.css\?v=[^"]+/, `./styles.css?v=${await assetVersion('styles.css')}`);
+indexHtml = indexHtml.replace(/\.\/app\.js\?v=[^"]+/, `./app.js?v=${await assetVersion('app.js')}`);
 await writeFile(indexPath, indexHtml, 'utf8');
 console.log(`Bundled ${Object.keys(bundle).length} markdown files → docs.bundle.js (v${version}${preview ? ' 待发布' : ''})`);
