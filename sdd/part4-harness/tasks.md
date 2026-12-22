@@ -277,6 +277,22 @@ Node 运行器报告 628 条，624 通过、0 失败、4 跳过。Context、Repo
 - `npm pack --offline` 产物与本地留存包逐字节一致，SHA-512 与上节 T07 报告一致，核对 11 个项目均试装 2.2.0 并通过。本次沿用该轮业务验证结果，未重复执行 T07。平台覆盖限制同上。
 - 本次为源码合入，版本号 2.2.0，更新日志及官网保留待发布状态。未创建版本标签，未发布 npm。正式发布时需将更新日志的待发布标记改为实际发布日期，重新构建并验证最终归档与官网。
 
+## 2.2.0 正式发布（进行中）
+
+按 [spec](spec.md) 和 [plan](plan.md) 执行，起点为 `0693ae4`。
+
+- [x] 核对 npm 版本、发布账号、main 和标签，更新发布日期和升级说明。
+- [x] 独立构建、回归、正式归档对照、T07 复验和发布预演。
+- [ ] 发布 npm，核对 registry 完整性和实际安装。
+- [ ] 推送 main 与 v2.2.0 标签，验证官网及任务状态。
+
+### 2026-12-22 发布前核验
+
+- 确认 npm 官方仓库的 `latest` 为 2.1.6，发布账号有读写权限，2.2.0 与远端标签均未占用。更新日志写入发布日期，升级指南优先说明 npm 安装。回归复现同版本正式文档与预览文档共用缓存地址，改为在文档包地址附加内容摘要。相同内容重复构建地址稳定。
+- macOS、Node 22.22.0、npm 10.9.4。独立检出执行离线 `npm ci`、`npm run build`、`npm run docs:build`、两份脚本的 `node --check`、`npm run lint` 和 `git diff --check` 通过。官网 37 页，专项文档用例 5 通过，隔离 `npm test` 206 通过、0 失败、0 跳过，包含专项。使用临时 demo 模型和空配置。
+- `npm pack --offline` 共 432 个文件，553,838 字节。逐文件比对候选包，清单、文件权限及除 CHANGELOG 和升级指南以外的内容不变。正式包保存在本地 `outputs/releases/2.2.0/final/fsiaonma-elpis-2.2.0.tgz`。实际归档、T07 及 `npm publish --dry-run` 的完整性均为 `sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==`。
+- `npm run compat -- --all` 11/11 通过，核对 20 个前端模板。Node 测试 624 通过、0 失败，Context、RepoMap 各跳过 2 条 Windows 专用测试。另有 4 个业务脚本通过。Demo 无测试脚本，安装、入口、Job 和构建通过。业务目录快照一致。报告见本地 `outputs/compat/2026-12-22T06-43-52-360Z-uhLcyK/report.md` 和同目录 JSON。未在真实外部模型、生产数据库或 Windows 上测试。
+
 ## T03 后续待办（未启动）
 
 - [ ] 预算限制。另行定义用量口径、委派汇总及超限处理。

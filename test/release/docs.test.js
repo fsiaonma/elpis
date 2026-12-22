@@ -32,7 +32,7 @@ describe('文档发布产物', () => {
 		assert.ok(window.DOCS_BUNDLE[guide].includes('@fsiaonma/elpis@2.2.0'));
 	});
 
-	it('官网可先于包版本部署，试装入口能定位到指南内的步骤', () => {
+	it('官网能提前预览，正式发布同一版本后不再复用预览文档缓存', () => {
 		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-docs-'));
 		try {
 			const site = path.join(tmp, 'docs');
@@ -47,6 +47,20 @@ describe('文档发布产物', () => {
 			assert.equal(window.ELPIS_PREVIEW, true);
 			assert.ok(read('guide/upgrade-2.2.md').includes('### 发布前试装'));
 			assert.ok(read('app.js').includes('href="#guide/upgrade-2.2.md#发布前试装"'));
+			const bundleUrl = () => fs.readFileSync(path.join(site, 'index.html'), 'utf8')
+				.match(/src="(\.\/docs\.bundle\.js\?[^"]+)"/)[1];
+			const previewUrl = bundleUrl();
+			fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ version: '2.2.0' }));
+			fs.writeFileSync(path.join(tmp, 'CHANGELOG.md'), '## 2.2.0 · 2026-12-22\n');
+			execFileSync(process.execPath, [path.join(site, 'build.mjs')]);
+			const live = {};
+			vm.runInNewContext(fs.readFileSync(path.join(site, 'docs.bundle.js'), 'utf8'), { window: live });
+			assert.equal(live.ELPIS_VERSION, window.ELPIS_VERSION);
+			assert.equal(live.ELPIS_PREVIEW, false);
+			assert.notEqual(bundleUrl(), previewUrl);
+			const releaseUrl = bundleUrl();
+			execFileSync(process.execPath, [path.join(site, 'build.mjs')]);
+			assert.equal(bundleUrl(), releaseUrl);
 		} finally {
 			fs.rmSync(tmp, { recursive: true, force: true });
 		}

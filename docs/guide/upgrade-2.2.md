@@ -17,11 +17,17 @@ node -p "require.resolve('@fsiaonma/elpis')"
 
 ## 2. 选择一种安装方式
 
+### 从 npm 安装正式版
+
+在业务项目的测试分支执行以下命令。检查清单和锁文件差异，按项目的版本管理策略提交。
+
+```bash
+npm install --save-exact @fsiaonma/elpis@2.2.0
+```
+
 ### 发布前试装
 
-需要有 2.2.0 候选归档或对应的完整框架源码。官网可以先于框架代码上线，只有文档更新的检出目录无法生成新版框架。
-
-在候选源码目录确认 `package.json` 的版本是 2.2.0，然后执行以下命令。已有归档可跳过这一步。
+如果需要在业务发布前通过本地归档验证，可以从框架的 `v2.2.0` 标签构建。已有归档可跳过这一步。请在框架源码目录中执行以下命令。
 
 ```bash
 npm ci
@@ -33,14 +39,6 @@ npm pack
 ```bash
 npm ci
 npm install --no-save --package-lock=false ../fsiaonma-elpis-2.2.0.tgz
-```
-
-### npm 正式发布后升级
-
-仅在所用 registry 已提供该版本后执行。检查清单和锁文件差异，按项目的版本管理策略提交。
-
-```bash
-npm install --save-exact @fsiaonma/elpis@2.2.0
 ```
 
 两种方式都应在业务目录确认实际加载的包版本为 `2.2.0`。

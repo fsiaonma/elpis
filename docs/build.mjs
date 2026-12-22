@@ -3,6 +3,7 @@
  * 正式版跟随 package.json，待发布文档可先于框架代码单独部署。
  * 修改 Markdown 后执行：npm run docs:build
  */
+import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,8 +53,10 @@ window.DOCS_BUNDLE = ${JSON.stringify(bundle)};
 await writeFile(join(docsDir, 'docs.bundle.js'), output, 'utf8');
 
 const indexPath = join(docsDir, 'index.html');
+// 同版本的预览和正式文档内容不同，避免浏览器沿用旧的待发布状态。
+const revision = createHash('sha256').update(output).digest('hex').slice(0, 12);
 const versionBlock = `<script>window.ELPIS_VERSION=${JSON.stringify(version)};</script>
-  <script src="./docs.bundle.js?v=${version}"></script>`;
+  <script src="./docs.bundle.js?v=${version}-${revision}"></script>`;
 let indexHtml = await readFile(indexPath, 'utf8');
 const markerRe = /<!-- @elpis-docs-build version-scripts -->[\s\S]*?<!-- @elpis-docs-build end -->/;
 
