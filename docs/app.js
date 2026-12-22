@@ -15,18 +15,6 @@
       ],
     },
     {
-      label: '服务端',
-      items: [
-        { path: 'server/pipeline.md', label: '请求链路与错误码' },
-        { path: 'server/controller.md', label: 'Module 与 Controller' },
-        { path: 'server/service.md', label: 'Service 与 Provider' },
-        { path: 'server/job.md', label: '一次性任务 Job' },
-        { path: 'server/dto.md', label: 'DTO 与参数校验' },
-        { path: 'server/auth.md', label: '鉴权与 Guard' },
-        { path: 'server/builtin-api.md', label: '内置接口' },
-      ],
-    },
-    {
       label: '前端',
       items: [
         { path: 'frontend/entry.md', label: '页面入口与 boot' },
@@ -39,6 +27,18 @@
         { path: 'frontend/components.md', label: '动态组件' },
         { path: 'frontend/curl.md', label: '$curl 请求' },
         { path: 'frontend/extension.md', label: '扩展点总览' },
+      ],
+    },
+    {
+      label: '服务端',
+      items: [
+        { path: 'server/pipeline.md', label: '请求链路与错误码' },
+        { path: 'server/controller.md', label: 'Module 与 Controller' },
+        { path: 'server/service.md', label: 'Service 与 Provider' },
+        { path: 'server/job.md', label: '一次性任务 Job' },
+        { path: 'server/dto.md', label: 'DTO 与参数校验' },
+        { path: 'server/auth.md', label: '鉴权与 Guard' },
+        { path: 'server/builtin-api.md', label: '内置接口' },
       ],
     },
     {
@@ -62,7 +62,7 @@
   ];
   const FLAT_DOCS = DOC_SECTIONS.flatMap((s) => s.items.map((i) => ({ ...i, section: s.label })));
 
-  const DIAGRAM_GROUPS = ['全局', '服务端', '前端', 'AI Agent'];
+  const DIAGRAM_GROUPS = ['全局', '前端', '服务端', 'AI Agent'];
   const DIAGRAMS = [
     { id: 'architecture', group: '全局', title: '整体架构', src: 'assets/architecture.svg', size: [1200, 660], doc: 'guide/structure.md', desc: '业务仓库只写模块、页面、配置与 Agent；框架提供运行时与通用组件；基础设施按需接入。' },
     { id: 'boot', group: '全局', title: '启动与构建', src: 'assets/boot-flow.svg', size: [1200, 540], doc: 'guide/dev-deploy.md', desc: 'serverStart() 合并配置、扫描并装配模块；frontendBuild() 收集页面入口、生成模板，两条线在页面访问时汇合。' },

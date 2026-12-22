@@ -6,9 +6,9 @@
   --surface-hover: rgba(30, 41, 59, 0.72);
   --border: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.28);
-  --text: #f1f5f9;
-  --text-2: #94a3b8;
-  --muted: #64748b;
+  --text: #f8fafc;
+  --text-2: #e8eef7;
+  --muted: #c5d0e0;
   --sky: #5ea3ff;
   --blue: #4177f6;
   --indigo: #7c8cff;
@@ -31,9 +31,9 @@
   --surface-hover: #eef3ff;
   --border: rgba(59, 110, 248, 0.13);
   --border-strong: rgba(59, 110, 248, 0.25);
-  --text: #0f1d3d;
-  --text-2: #3b4f76;
-  --muted: #6579a0;
+  --text: #0b1733;
+  --text-2: #1b2f55;
+  --muted: #33486e;
   --sky: #2557e6;
   --blue: #3b6ef8;
   --indigo: #6366f1;
@@ -147,7 +147,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 .nav-group-title.ai i { background: var(--orange); }
 .nav-link {
   display: block; padding: 6.5px 12px 6.5px 22px; margin: 1px 0;
-  border-radius: 8px; font-size: 13.5px; color: var(--text-2);
+  border-radius: 8px; font-size: 13.5px; font-weight: 500; color: var(--text);
   transition: background 0.15s, color 0.15s;
 }
 .nav-link:hover { background: var(--surface-hover); color: var(--text); }
@@ -227,7 +227,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .markdown-body h2 { font-size: 22px; font-weight: 700; margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .markdown-body h3 { font-size: 17px; font-weight: 600; margin: 26px 0 10px; }
-.markdown-body p, .markdown-body li { line-height: 1.82; color: var(--text-2); }
+.markdown-body p, .markdown-body li { line-height: 1.82; color: var(--text); }
 .markdown-body strong { color: var(--text); }
 .markdown-body img {
   display: block; max-width: 100%; margin: 20px 0 28px;
@@ -279,13 +279,13 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .markdown-body tr:last-child td { border-bottom: 0; }
 .markdown-body th { background: var(--bg-2); color: var(--text); font-weight: 600; }
-.markdown-body td { color: var(--text-2); }
+.markdown-body td { color: var(--text); }
 .markdown-body blockquote {
   margin: 18px 0; padding: 12px 18px;
   border-left: 3px solid var(--orange); background: rgba(249, 115, 22, 0.08);
   border-radius: 0 10px 10px 0;
 }
-.markdown-body blockquote p { margin: 0; color: var(--text-2); }
+.markdown-body blockquote p { margin: 0; color: var(--text); }
 
 .doc-pager {
   display: flex; justify-content: space-between; gap: 16px;
