@@ -1,8 +1,10 @@
 # Sandbox 外部执行接口
 
-简历工作室需要解析用户上传的 PDF 和 DOCX。现有 [MCP](#ai/mcp.md) 示例用常驻 Python 进程处理 `parse_resume(file_path)`。stdio 子进程继承宿主环境，单次 RPC 超时只结束请求等待。若要求每次解析只能读一份文档、限制资源并在完成后回收，可以从 Skill 显式调用 `runInSandbox`。
-
 **Elpis 提供调用契约。** 应用提供适配器，外部服务负责隔离、授权、执行和回收。框架没有内置隔离环境，不会执行本地命令，也不会在失败时改用 MCP。测试适配器只能验证接口行为。
+
+需要独立的执行服务时，可以试用 [Elpis Sandbox](https://fsiaonma.github.io/elpis-sandbox/)（v0.4.0 预览版）。它在一次性 Linux 容器中运行已登记的任务，限制执行时间、CPU、内存和输出，单独确认资源回收。可先在[在线实验室](https://fsiaonma.github.io/elpis-sandbox/demo/#playground)模拟延迟统计或简历解析。真实执行仅限本机合成样本，参见 [GitHub 仓库](https://github.com/fsiaonma/elpis-sandbox)和[部署指南](https://github.com/fsiaonma/elpis-sandbox/blob/main/docs/console.md)。
+
+以下用简历工作室举例。现有 [MCP](#ai/mcp.md) 示例用常驻 Python 进程处理 `parse_resume(file_path)`。stdio 子进程继承宿主环境，单次 RPC 超时只结束请求等待。若要求每次解析只能读一份文档、限制资源并在完成后回收，可以从 Skill 显式调用 `runInSandbox`。
 
 ## 在 Skill 中使用
 
@@ -15,7 +17,7 @@ await orchestrator.run('resume-analyst', '解析本次上传的简历', {
 });
 ```
 
-下面的 `documentAdapter` 由业务项目实现。模型只触发 Skill，操作名、引用和资源预算由服务端决定。
+下面的 `documentAdapter` 由业务项目实现。模型只触发 Skill，操作名、引用和资源预算由服务端决定。示例中的 8192 字节是框架侧的摘要上限；接入 Elpis Sandbox 时，适配器应按执行端固定预算提交任务（输出上限 256 KiB），并在返回模型前另行限制摘要大小。
 
 ```ts
 // app/skills/parse-document.skill.ts

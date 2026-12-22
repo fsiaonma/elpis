@@ -91,6 +91,10 @@
       from: '#40c057', to: '#1b7f46', glow: 'rgba(64,192,87,0.32)',
       mark: '<path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>',
     },
+    'elpis-sandbox': {
+      from: '#818cf8', to: '#3730a3', glow: 'rgba(129,140,248,0.32)',
+      mark: '<path d="M32 11 50 21.5v21L32 53 14 42.5v-21Z M14 21.5 32 32l18-10.5M32 32v21" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
+    },
     'elpis-eval': {
       from: '#d966ff', to: '#7c2ae8', glow: 'rgba(217,102,255,0.32)',
       mark: '<rect x="14" y="34" width="9" height="16" rx="3.2" fill="#fff" opacity="0.72"/><rect x="27.5" y="26" width="9" height="24" rx="3.2" fill="#fff" opacity="0.88"/><rect x="41" y="18" width="9" height="32" rx="3.2" fill="#fff"/><path d="m16.5 26 11-7 15.5-5.5" fill="none" stroke="#ffe066" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="13.5" r="3.4" fill="#ffe066"/>',
@@ -156,6 +160,7 @@
       projects: [
         { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
         { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
+        { logo: 'elpis-sandbox', name: 'AI Agent 执行沙箱', en: 'Elpis Sandbox', href: 'https://fsiaonma.github.io/elpis-sandbox/' },
         { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
         { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
       ],
