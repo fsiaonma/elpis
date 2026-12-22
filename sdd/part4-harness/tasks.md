@@ -277,14 +277,14 @@ Node 运行器报告 628 条，624 通过、0 失败、4 跳过。Context、Repo
 - `npm pack --offline` 产物与本地留存包逐字节一致，SHA-512 与上节 T07 报告一致，核对 11 个项目均试装 2.2.0 并通过。本次沿用该轮业务验证结果，未重复执行 T07。平台覆盖限制同上。
 - 本次为源码合入，版本号 2.2.0，更新日志及官网保留待发布状态。未创建版本标签，未发布 npm。正式发布时需将更新日志的待发布标记改为实际发布日期，重新构建并验证最终归档与官网。
 
-## 2.2.0 正式发布（进行中）
+## 2.2.0 正式发布（已完成，2026-12-22）
 
 按 [spec](spec.md) 和 [plan](plan.md) 执行，起点为 `0693ae4`。
 
 - [x] 核对 npm 版本、发布账号、main 和标签，更新发布日期和升级说明。
 - [x] 独立构建、回归、正式归档对照、T07 复验和发布预演。
-- [ ] 发布 npm，核对 registry 完整性和实际安装。
-- [ ] 推送 main 与 v2.2.0 标签，验证官网及任务状态。
+- [x] 发布 npm，核对 registry 完整性和实际安装。
+- [x] 推送 main 与 v2.2.0 标签，验证官网及任务状态。
 
 ### 2026-12-22 发布前核验
 
@@ -292,6 +292,13 @@ Node 运行器报告 628 条，624 通过、0 失败、4 跳过。Context、Repo
 - macOS、Node 22.22.0、npm 10.9.4。独立检出执行离线 `npm ci`、`npm run build`、`npm run docs:build`、两份脚本的 `node --check`、`npm run lint` 和 `git diff --check` 通过。官网 37 页，专项文档用例 5 通过，隔离 `npm test` 206 通过、0 失败、0 跳过，包含专项。使用临时 demo 模型和空配置。
 - `npm pack --offline` 共 432 个文件，553,838 字节。逐文件比对候选包，清单、文件权限及除 CHANGELOG 和升级指南以外的内容不变。正式包保存在本地 `outputs/releases/2.2.0/final/fsiaonma-elpis-2.2.0.tgz`。实际归档、T07 及 `npm publish --dry-run` 的完整性均为 `sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==`。
 - `npm run compat -- --all` 11/11 通过，核对 20 个前端模板。Node 测试 624 通过、0 失败，Context、RepoMap 各跳过 2 条 Windows 专用测试。另有 4 个业务脚本通过。Demo 无测试脚本，安装、入口、Job 和构建通过。业务目录快照一致。报告见本地 `outputs/compat/2026-12-22T06-43-52-360Z-uhLcyK/report.md` 和同目录 JSON。未在真实外部模型、生产数据库或 Windows 上测试。
+
+### 发布后验收
+
+- 使用已验收归档执行 `npm publish`，指定公共访问和 `latest`。首次查询时 registry 仍返回旧版本，未重复发布。北京时间 2026-12-22 15:24:39，官方仓库记录了 [@fsiaonma/elpis@2.2.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/2.2.0)。匿名 `npm view` 确认 `latest` 为 2.2.0、SHA-512 和 SHA-1 均匹配。[公开归档](https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-2.2.0.tgz)与验收包逐字节一致。
+- 离线优先安装因旧索引返回 `ETARGET`。在全新临时项目使用独立缓存和 `--prefer-online` 执行 `npm install --save-exact @fsiaonma/elpis@2.2.0 --ignore-scripts`。核对 `npm ls`、锁文件下载地址及完整性，CommonJS 根入口 23 个值、Nest 入口 20 个值，原生 ESM、最小 Job 和 Nest 注入通过。验证未运行第三方安装脚本。
+- 发布提交 [6f764e7](https://github.com/fsiaonma/elpis/commit/6f764e7f63c0b9e4ea89e1b6e1a4c89f589ffc66) 与附注标签 [v2.2.0](https://github.com/fsiaonma/elpis/tree/v2.2.0) 一次性推送。核对远端标签指向发布提交。此后的验收记录单独提交，不移动标签。
+- [GitHub Pages 部署](https://github.com/fsiaonma/elpis/actions/runs/51000716853)成功。线上首页、文档包、脚本和样式均与验收文件逐字节一致。检查 37 页正式文档、[更新日志](https://fsiaonma.github.io/elpis/#changelog.md)和[升级指南](https://fsiaonma.github.io/elpis/#guide/upgrade-2.2.md)，预览开关已关闭。发布未修改业务仓库或升级业务依赖。
 
 ## T03 后续待办（未启动）
 
