@@ -160,7 +160,7 @@
       projects: [
         { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
         { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
-        { logo: 'elpis-sandbox', name: 'AI Agent 执行沙箱', en: 'Elpis Sandbox', href: 'https://fsiaonma.github.io/elpis-sandbox/' },
+        { logo: 'elpis-sandbox', name: 'Agent 执行沙箱', en: 'Elpis Sandbox', href: 'https://fsiaonma.github.io/elpis-sandbox/' },
         { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
         { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
       ],
