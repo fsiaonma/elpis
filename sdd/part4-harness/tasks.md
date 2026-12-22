@@ -300,6 +300,32 @@ Node 运行器报告 628 条，624 通过、0 失败、4 跳过。Context、Repo
 - 发布提交 [6f764e7](https://github.com/fsiaonma/elpis/commit/6f764e7f63c0b9e4ea89e1b6e1a4c89f589ffc66) 与附注标签 [v2.2.0](https://github.com/fsiaonma/elpis/tree/v2.2.0) 一次性推送。核对远端标签指向发布提交。此后的验收记录单独提交，不移动标签。
 - [GitHub Pages 部署](https://github.com/fsiaonma/elpis/actions/runs/51000716853)成功。线上首页、文档包、脚本和样式均与验收文件逐字节一致。检查 37 页正式文档、[更新日志](https://fsiaonma.github.io/elpis/#changelog.md)和[升级指南](https://fsiaonma.github.io/elpis/#guide/upgrade-2.2.md)，预览开关已关闭。发布未修改业务仓库或升级业务依赖。
 
+## T07 · 业务项目升级到 2.2.0（11/11 已完成）
+
+发布时的 11 项隔离验证只证明候选包可用。这里按业务清单、锁文件和实际安装都已切换到官方版本，且构建和回归通过的项目计数。各项目在自己的 `sdd/upgrade-elpis-2.2.0/tasks.md` 中记录实施过程。
+
+| 批次 | 项目 | 核对重点 | 状态 |
+| --- | --- | --- | --- |
+| 1 | elpis-fitroom、elpis-careermap | 原版均为 2.1.6，无链接，工作区干净，有离线业务回归 | 已完成 |
+| 2 | elpis-lens、elpis-eval、elpis-rag、elpis-radar | 浏览器端到端测试、评测与检索、离线内容构建的输出范围 | 已完成 |
+| 3 | elpis-context、elpis-repomap | 从 2.1.0 升级，保护既有工作区改动，覆盖 MCP 和平台差异 | 已完成 |
+| 4 | elpis-demo、elpis-playlab、elpis-wayplay | 本地链接和 file 依赖切换、项目内类型解析、Demo 运行验证 | 已完成 |
+
+### 第一批 · 2026-12-22
+
+- 两个项目均固定 `@fsiaonma/elpis@2.2.0`。旧版和新版副本按各自锁文件独立安装、构建及回归，实际工作区再验证。两边各 432 个包文件与 npm 正式归档逐字节一致。各自执行 `npm run compat -- --project <项目目录名>`，试装、最小 Job、生产构建、2 个模板和业务脚本均通过。
+- FitRoom 的 `test:fitroom` 8 组检查通过。旧版复现临时探测错误后，按原有 POST 成功状态 201 复验布局体检和无密钥 SSE。报告在本地 `outputs/compat/2026-12-22T07-58-30-286Z-QEy1RG/report.md`。
+- Careermap 的 `test:world` 47 项通过，旧 Trace 能查询且文件未改写。用原版锁文件复现根版本过期，两处同步至清单已有的 0.2.0，未更改应用版本。报告在本地 `outputs/compat/2026-12-22T08-10-06-565Z-Bzt3z4/report.md`。
+- 本批未修改产品源码、用户数据或本地链接。两个项目均保留原有大于 500 kB 的分包提示。未调用真实模型、支付服务或进行浏览器交互验收。
+
+### 第二至四批 · 2026-12-22
+
+- 写回后 T07 复验 9/9 通过，报告在本地 `outputs/compat/2026-12-22T09-12-07-385Z-hiHIDA/report.md`。三份报告使用相同的正式归档，11 个项目均从各自的 `node_modules` 加载 2.2.0。
+- Lens、Eval、RAG、Radar 分别通过 42、9、2、99 项测试。Radar 离线生成的快照留在副本中。
+- Context、RepoMap 分别通过 229、237 项测试，各跳过 2 条 Windows 专用测试。RepoMap 另通过 6 项 MCP 测试。
+- 上述两项测试计数包含当时工作区未提交的业务和测试改动。仅提交升级时，两项目原 `npm test` 分别仅运行 1、0 项。随后分别以 `e7ec58e`、`2c04c02` 恢复 TypeScript 回归；GitHub Actions 的 Linux 与 Windows 检查均通过。详见各项目升级记录。
+- Demo、Playlab、Wayplay 改用项目内的 Nest 类型。Playlab、Wayplay 的业务脚本通过。Demo 无通用测试脚本；旧版 2.0.0 缺少 `i18n.js`，构建返回成功却未生成模板。2.2.0 生成 5 个模板，另用本地模型验证登录拦截、6 个 Agent 和 HTTP 请求。未调用真实外部模型。
+
 ## T03 后续待办（未启动）
 
 - [ ] 预算限制。另行定义用量口径、委派汇总及超限处理。
