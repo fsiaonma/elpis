@@ -194,6 +194,12 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .doc-breadcrumb { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 .doc-breadcrumb b { color: var(--sky); font-weight: 600; }
+.release-note {
+  margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--sky);
+  background: var(--bg-2); color: var(--text-2); font-size: 13px; line-height: 1.7;
+}
+.release-note a, .hero-badge a { color: var(--sky); white-space: nowrap; }
+.release-note a:hover, .hero-badge a:hover { text-decoration: underline; }
 
 .toc {
   width: var(--toc-w); flex-shrink: 0;
@@ -351,7 +357,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-width: 0; }
 .hero-badge {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
   padding: 6px 14px; border-radius: 999px;
   font-size: 13px; color: var(--text-2);
   background: var(--surface); border: 1px solid var(--border-strong);

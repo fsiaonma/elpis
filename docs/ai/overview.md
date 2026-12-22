@@ -11,11 +11,12 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 | 定义一个 Agent | `app/agents/*.agent.ts` | [Agent](#ai/agent.md) |
 | 给 Agent 写能力函数 | `app/skills/*.skill.ts` | [Skill](#ai/skill.md) |
 | 接入外部 MCP 服务 | `config` → `ai.mcp` | [MCP](#ai/mcp.md) |
+| 将单次文档解析交给外部隔离环境 | `runInSandbox` + 业务适配器 | [Sandbox 外部执行](#ai/sandbox.md) |
 | 私有知识库检索 | `config` → `ai.rag` / `ai.embedding` | [RAG](#ai/rag.md) |
 | 多轮对话 | 请求携带 `threadId` | [记忆与多轮](#ai/memory.md) |
 | 多 Agent 协作 | 工具 `invoke_agent` | [多 Agent](#ai/multi-agent.md) |
-| 输入安全拦截 | `config` → `ai.guardrail` | [Guardrail](#ai/guardrail.md) |
-| 观测与回归评测 | Trace / Eval | [Trace 与 Eval](#ai/trace-eval.md) |
+| 输入检查与执行前参数校验 | `config` → `ai.guardrail` | [Guardrail](#ai/guardrail.md) |
+| 观测、反馈纠错与回归评测 | Trace / Feedback / Eval | [Trace 与 Eval](#ai/trace-eval.md) |
 | 前端调用 | `POST /api/ai/agent/run(/stream)` | [HTTP 与流式](#ai/api.md) |
 
 ## 运行流程
@@ -23,7 +24,7 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 1. **Guardrail**：检查用户输入，命中规则直接返回一个 `guardrail` 步骤
 2. **构建上下文**：`system`（Agent prompt）+ 线程历史 + 本次 `user` 输入
 3. **plan**：调用 LLM，把该 Agent 可用的 Skill / Tool 作为 function tools 传给模型
-4. **execute**：模型返回 `tool_calls` 时执行它们（支持一次多个），失败也会作为结果回填
+4. **execute** 按需校验并执行模型返回的每个调用，拒绝或失败也会作为结果回填
 5. **observe**：把执行结果作为 `tool` 消息加入上下文，回到 plan
 6. **final**：模型不再调用工具，或达到 `ai.runtime.maxIterations`，输出最终回答
 7. 每一步写入 `steps` 与 Trace，本轮对话写入线程记忆
@@ -37,7 +38,7 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 | `tool` | 执行了一个 Tool（内置 / 自定义 / MCP） |
 | `observe` | 结果回填 |
 | `final` | 最终回答 |
-| `guardrail` | 输入被拦截 |
+| `guardrail` | 输入或执行参数被拦截 |
 | `delegation` | 委派给子 Agent，内含子步骤 `steps` |
 
 ## 五分钟跑通

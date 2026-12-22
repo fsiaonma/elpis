@@ -45,6 +45,8 @@ npm run build:prod       # 前端生产构建，模板写入 app/public/dist，�
 npm run prod             # 编译业务 TS 后以 _ENV=production 启动
 ```
 
+生产构建失败时，`build.js` 会输出错误并以非零状态退出。部署脚本应检查退出码，构建失败时停止部署，避免沿用旧模板。
+
 `_ENV=production` 时：
 
 - 读取 `config/config.prod.js`

@@ -10,6 +10,8 @@
         { path: 'guide/structure.md', label: '项目结构与扫描约定' },
         { path: 'guide/config.md', label: '配置' },
         { path: 'guide/dev-deploy.md', label: '开发与部署' },
+        { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
       ],
     },
     {
@@ -48,6 +50,7 @@
         { path: 'ai/agent.md', label: 'Agent' },
         { path: 'ai/skill.md', label: 'Skill' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
+        { path: 'ai/sandbox.md', label: 'Sandbox 外部执行' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
         { path: 'ai/multi-agent.md', label: '多 Agent 协作' },
@@ -312,26 +315,24 @@ serverStart({
   homePage: '/view/project-list',
 });
 
-// ✓ 自动扫描 app/modules/*.module.ts
-// ✓ 自动合并 model/ 与 config/
-// ✓ 自动注册 agents/、skills/ 与 MCP`;
+// ✓ 自动扫描 dist/modules/**/*.module.js
+// ✓ 加载 model/ 与分层配置
+// ✓ 注册 dist/agents/、dist/skills/ 与已启用的 MCP`;
       const panes = {
         boot: `<pre><span class="t-dim">$</span> npm run dev
 
 <span class="t-sky">[BOOT]</span>   Merging config: default → local          <span class="t-dim">8ms</span>
-<span class="t-sky">[SCAN]</span>   Loaded 6 Nest modules from app/modules  <span class="t-dim">42ms</span>
+<span class="t-sky">[SCAN]</span>   Loaded 6 Nest modules from dist/modules <span class="t-dim">42ms</span>
 <span class="t-sky">[MODEL]</span>  Compiled 2 models → 5 project schemas   <span class="t-dim">19ms</span>
-<span class="t-sky">[VITE]</span>   Multi-page entries HMR ready            <span class="t-dim">64ms</span>
-<span class="t-sky">[JOB]</span>    Standalone job runner initialized       <span class="t-dim">11ms</span>
 <span class="t-ora">[AI]</span>     Registered 3 agents, 8 tools, 2 MCP    <span class="t-dim">115ms</span>
 <span class="t-ok">[READY]</span>  Elpis listening on http://127.0.0.1:8080</pre>`,
         tree: `<pre><span class="t-sky">my-app/</span>
 ├── <span class="t-sky">app/</span>
-│   ├── modules/     <span class="t-dim"># *.module.ts 自动装配</span>
+│   ├── modules/     <span class="t-dim"># 编译后自动装配</span>
+│   ├── <span class="t-ora">agents/</span>      <span class="t-dim"># Agent 声明</span>
+│   ├── <span class="t-ora">skills/</span>      <span class="t-dim"># Skill 函数</span>
 │   └── pages/       <span class="t-dim"># Vite 多页入口自动收集</span>
 ├── model/           <span class="t-dim"># model / project 继承配置</span>
-├── <span class="t-ora">agents/</span>          <span class="t-dim"># Agent 声明自动注册</span>
-├── <span class="t-ora">skills/</span>          <span class="t-dim"># Skill 函数扫描</span>
 ├── config/          <span class="t-dim"># default / local / beta / prod</span>
 └── <span class="t-ok">server.js</span>        <span class="t-dim"># 一行 serverStart() 启动</span></pre>`,
         entry: `<pre><code class="hljs">${hl(code, 'javascript')}</code></pre>`,
@@ -453,7 +454,11 @@ serverStart({
           <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-grid-inner">
             <div class="hero-copy">
-              <span class="hero-badge"><i></i>v${esc(window.ELPIS_VERSION || '')} · NestJS 12 · Vue 3 · LangGraph</span>
+              <div class="hero-badge">
+                <i></i><strong>v${esc(window.ELPIS_VERSION || '')}${window.ELPIS_PREVIEW ? ' 待发布' : ''}</strong>
+                <a href="#changelog.md">更新日志</a>
+                <a href="#guide/upgrade-2.2.md">升级指南 →</a>
+              </div>
               <h1>Elpis</h1>
               <p class="hero-sub">中后台 + AI Agent 的企业级全栈框架</p>
               <p class="hero-desc">只写模块、配置与 Agent，启动、构建、鉴权与编排全部交给框架。</p>
@@ -659,16 +664,17 @@ serverStart({
             <div class="spot-card step-card reveal">
               <span class="step-num">2</span>
               <h3>写入口与模块</h3>
-              <p>server.js 启动服务，modules 下写 Nest 模块。</p>
-              <pre>serverStart({
+              <p>server.js 启动服务，app/modules 下写 Nest 模块。</p>
+              <pre>const { serverStart } = require('@fsiaonma/elpis');
+serverStart({
   name: 'MyApp',
   homePage: '/view/project-list',
-});<button class="copy-btn" type="button" data-copy="serverStart({&#10;  name: 'MyApp',&#10;  homePage: '/view/project-list',&#10;});">复制</button></pre>
+});<button class="copy-btn" type="button" data-copy="const { serverStart } = require('@fsiaonma/elpis');&#10;serverStart({&#10;  name: 'MyApp',&#10;  homePage: '/view/project-list',&#10;});">复制</button></pre>
             </div>
             <div class="spot-card step-card reveal">
               <span class="step-num">3</span>
               <h3>启动开发</h3>
-              <p>前端 Vite HMR，服务端 tsc + nodemon。</p>
+              <p>按快速开始配置脚本，在两个终端分别启动前端和服务端。</p>
               <pre>npm run build:dev
 npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#10;npm run dev">复制</button></pre>
             </div>
@@ -876,6 +882,8 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
       <div class="doc-wrap">
         <article class="doc-card">
           ${meta ? `<div class="doc-breadcrumb">${meta.section} / <b>${meta.label}</b></div>` : ''}
+          ${window.ELPIS_PREVIEW ? `<div class="release-note">v${esc(window.ELPIS_VERSION)} 待发布 · npm 默认安装已发布版本。
+            <a href="#guide/upgrade-2.2.md#发布前试装">查看试装步骤 →</a></div>` : ''}
           <div class="markdown-body" id="md"></div>
           ${renderPager(path)}
         </article>

@@ -78,6 +78,8 @@ elpis/
 
 ## 公共导出
 
+根入口提供启动函数，并转出 `@fsiaonma/elpis/nest` 的公开值和类型。已有项目可继续从 `/nest` 导入服务和注入令牌，两处指向同一实现。Express 请求扩展按[控制器指南](#server/controller.md)单独引入。
+
 ```ts
 // 服务端运行时
 import {
@@ -87,7 +89,13 @@ import {
   ExtendModule,
   RagModule,
   RetrieverService,
+  createFeedbackCandidates,
+  confirmedFeedbackCases,
+  runInSandbox,
+  SandboxError,
   runAssertions,
+  stepsCalled,
+  stepsSucceeded,
 } from '@fsiaonma/elpis/nest';
 
 // 类型
@@ -103,6 +111,15 @@ import type {
   LlmChatOptions,
   EmbeddingProvider,
   RunResult,
+  TraceRun,
+  MemoryStore,
+  ThreadCheckpoint,
+  RunFeedback,
+  FeedbackCandidate,
+  FeedbackReview,
+  SandboxAdapter,
+  SandboxRequest,
+  SandboxOptions,
   Step,
   AgentStreamEvent,
 } from '@fsiaonma/elpis';

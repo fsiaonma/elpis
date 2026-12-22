@@ -129,4 +129,4 @@ download(@Res() res: Response) {
 }
 ```
 
-> 在 `tsconfig.include` 里加入 `node_modules/@fsiaonma/elpis/app/types/express.d.ts`，即可在 `Request` 上获得 `projKey`、`userId` 等字段的类型提示。也可以在业务里自行 `declare module 'express'` 扩展。
+安装 `@types/express@5` 后，在业务类型声明文件中写入 `import type {} from '@fsiaonma/elpis/types/express';`，即可获得 `Request.projKey?: string`。旧项目可以继续在 `tsconfig.include` 中包含 `node_modules/@fsiaonma/elpis/app/types/express.d.ts`。这个入口只提供类型，`userId` 等业务字段由应用自行扩展。

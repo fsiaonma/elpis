@@ -130,6 +130,8 @@ if __name__ == "__main__":
 
 ## 工具结果
 
+对于上传文档，若需限制单次解析的文件访问、CPU 和内存，可参考 [Sandbox 外部执行](#ai/sandbox.md)。MCP 的 `timeoutMs` 只限制请求等待时间。
+
 MCP 工具返回 `{ content: [{ type: 'text', text }] }`，会原样回填给模型。需要结构化数据时，可在服务端返回 JSON 文本，或参考 [Tool · 包装已有工具](#ai/tool.md) 在 Elpis 侧解析。
 
 ## 排查

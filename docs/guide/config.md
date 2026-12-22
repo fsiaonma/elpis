@@ -85,7 +85,7 @@ module.exports = {
     store: {
       trace: './data/trace',
       vector: { driver: 'file', path: './data/vector' },
-      memory: { driver: 'file', path: './data/memory', maxTurns: 20 },
+      memory: { path: './data/memory', maxTurns: 20 }, // 可用 use 指定 MemoryStore 类
     },
     rag: {
       chunk: { size: 800, overlap: 100 },
@@ -93,7 +93,7 @@ module.exports = {
       tool: { name: 'retrieve', description: '从私有知识库检索' },
     },
     mcp: { enabled: true, servers: [] },
-    guardrail: { blockedKeywords: [], blockedPatterns: [] },
+    guardrail: { blockedKeywords: [], blockedPatterns: [], validateArguments: false },
     eval: {
       casesGlob: 'dist/eval/*.cases.js',
       reportPath: './data/eval/report.json',
@@ -103,7 +103,7 @@ module.exports = {
 };
 ```
 
-各 AI 配置项的含义见 [LLM 接入](#ai/llm.md)、[RAG](#ai/rag.md)、[MCP](#ai/mcp.md) 等章节。
+各 AI 配置项的含义见 [LLM 接入](#ai/llm.md)、[记忆与多轮对话](#ai/memory.md)、[RAG](#ai/rag.md)、[MCP](#ai/mcp.md) 等章节。
 
 > apiKey、数据库密码等敏感信息不要提交到仓库，推荐写在 `config.local.js`（加入 `.gitignore`）或通过 `process.env` 读取。
 

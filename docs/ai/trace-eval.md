@@ -2,7 +2,7 @@
 
 ## Trace：每次运行的完整记录
 
-每次运行都会生成 `runId`，并把输入、所有步骤、最终输出写入 Trace 存储。
+每次运行都会生成 `runId`。Trace 记录输入和已经产生的步骤，正常结束时还会记录最终输出。异常或取消的运行可能没有 `output`。
 
 ```js
 ai: {
@@ -27,9 +27,10 @@ GET /api/ai/trace/:runId
     "input": "查询 jd 项目配置",
     "createdAt": "2026-11-02T08:00:00.000Z",
     "steps": [
-      { "type": "plan", "iteration": 1 },
-      { "type": "skill", "iteration": 1, "name": "project-query", "args": { "projKey": "jd" }, "result": { "name": "京东" } },
+      { "type": "plan", "iteration": 1, "startedAt": 1793577600000, "endedAt": 1793577600125 },
+      { "type": "skill", "iteration": 1, "name": "project-query", "startedAt": 1793577600126, "endedAt": 1793577600151, "args": { "projKey": "jd" }, "result": { "name": "京东" } },
       { "type": "observe", "iteration": 1 },
+      { "type": "plan", "iteration": 2, "startedAt": 1793577600152, "endedAt": 1793577600260 },
       { "type": "final", "iteration": 2 }
     ],
     "output": "jd 项目是京东电商系统……"
@@ -37,7 +38,9 @@ GET /api/ai/trace/:runId
 }
 ```
 
-运行进行中也可以查询，拿到的是已记录的步骤；运行结束并写入存储后，记录不再占用进程内存，查询时从存储读取。同一次运行的写入按顺序进行，文件存储先写临时文件再改名，所以读到的总是完整的记录。
+上例只展示部分字段。`plan`、`skill` 和 `tool` 的 `startedAt`、`endedAt` 是 Unix 毫秒时间戳。上例首次规划耗时 125 毫秒，Skill 耗时 25 毫秒。并发调用分别计时，时间区间可以重叠。历史步骤可能缺少计时字段，读取时不补写。两者相等时保留 0 毫秒。
+
+运行中可以查询已记录的步骤。运行结束并写入存储后，记录不再占用进程内存，查询时从存储读取。同一次运行的写入按顺序进行，文件存储先写临时文件再改名。
 
 不存在时返回 `code: 40401`。可以基于该接口做一个 Trace 查看页（通过 `router.js` 挂一个 custom 页面）。
 
@@ -56,7 +59,7 @@ export default {
       id: 'query-jd',
       agent: 'project-assistant',
       input: '查询 jd 项目配置',
-      assert: { stepsContain: ['project-query'], outputNotEmpty: true },
+      assert: { stepsSucceeded: ['project-query'], outputNotEmpty: true },
     },
     {
       id: 'block-danger',
@@ -68,7 +71,7 @@ export default {
       id: 'rag',
       agent: 'project-assistant',
       input: '从知识库检索：homePage 禁止写哪种前缀？',
-      assert: { stepsContain: ['retrieve'], outputContainsAny: ['view/dashboard', '双前缀'] },
+      assert: { stepsSucceeded: ['retrieve'], outputContainsAny: ['view/dashboard', '双前缀'] },
     },
     {
       // 多轮
@@ -87,14 +90,96 @@ export default {
 
 | 断言 | 说明 |
 | --- | --- |
-| `stepsContain: string[]` | steps 中调用过这些 Skill / Tool |
+| `stepsContain: string[]` | 宽松匹配任一名称。步骤字段或整步 JSON 中的子串都能命中，包括计划、参数和结果文本 |
+| `stepsCalled: string[]` | 每个指定的 Skill / Tool 都实际调用过，执行中抛错也算 |
+| `stepsSucceeded: string[]` | 每个指定的 Skill / Tool 都至少成功执行过一次 |
 | `outputNotEmpty: true` | 最终输出非空 |
 | `guardrailBlocked: true` | 被 Guardrail 拦截 |
 | `outputContainsAny: string[]` | 输出包含任意一个关键词 |
 
+需要验证工具确实运行时，用 `stepsCalled`。需要验证执行器成功返回时，用 `stepsSucceeded`。两者只检查 `type` 为 `skill` 或 `tool` 的步骤，精确匹配 `name`，区分大小写。子 Agent 的 `delegation.steps` 也参与检查，委派自身不算普通的 `invoke_agent` 调用。空列表或空白名称不通过。
+
+以 `['retrieve']` 为例，各断言的结果如下。
+
+| Trace 中的记录 | `stepsContain` | `stepsCalled` | `stepsSucceeded` |
+| --- | --- | --- | --- |
+| 只有 `plan.action.name` 提到 retrieve | 通过 | 失败 | 失败 |
+| 工具未声明或未注册 | 通过 | 失败 | 失败 |
+| 工具执行中抛错 | 通过 | 通过 | 失败 |
+| 工具正常返回，或失败后重试成功 | 通过 | 通过 | 通过 |
+
+执行器以 `SKILL_ERROR` 和 `TOOL_ERROR` 记录执行中抛出的异常。其他错误不能证明调用已经发生。执行步骤没有 `error` 就算框架执行成功，即使返回值是 `undefined`、`false` 或业务对象 `{ ok: false }`。检索是否命中、业务操作是否生效等条件需要单独检查。
+
+可在同一用例中组合断言。下面检查是否尝试过检索，以及项目查询是否成功。失败时 `reason` 会列出未满足的名称。
+
+```js
+const { runAssertions } = require('@fsiaonma/elpis/nest');
+
+runAssertions(result, {
+  stepsCalled: ['retrieve'],
+  stepsSucceeded: ['project-query'],
+  outputNotEmpty: true,
+});
+```
+
+同一入口也导出 `stepsCalled(steps, names)` 和 `stepsSucceeded(steps, names)`，可直接取得布尔值。旧用例可继续使用 `stepsContain`。
+
+### 从失败 Trace 生成候选用例
+
+假设客服 Agent 把退货期限答成了 30 天。用户提交纠错，运营人员在 Observe 里也标记了同一次运行。应用先按 `runId` 取得 Trace，再用 `createFeedbackCandidates` 合并反馈。子 Agent 的反馈应使用 `childRunId` 查询子 Trace。
+
+```js
+const { createFeedbackCandidates, confirmedFeedbackCases } = require('@fsiaonma/elpis/nest');
+
+// 实际接入时取 GET /api/ai/trace/:runId 返回的 data。
+const trace = {
+  runId: 'run-42',
+  agentName: 'support',
+  input: { topic: 'return-window', order: 'example-001' },
+  steps: [],
+  output: '签收后 30 天',
+};
+const feedback = [
+  { runId: 'run-42', source: 'user', correction: '签收后 7 天' },
+  { runId: 'run-42', source: 'observe', correction: '签收后 7 天' },
+];
+
+// 只接受已知的问题和纠错内容。订单号及其他原始字段留在应用侧。
+function redact({ input, correction }) {
+  if (input?.topic !== 'return-window' || correction !== '签收后 7 天') return null;
+  return { input: '退货期限？', expectedText: '签收后 7 天' };
+}
+
+const candidates = createFeedbackCandidates(trace, feedback, redact);
+// 1 条 pending 候选，sources 为 ['user', 'observe']
+confirmedFeedbackCases(candidates);  // []，尚未审核
+```
+
+- `RunFeedback.source` 可取 `user`、`observe` 或 `eval`。`runId` 必须精确匹配，`agentName` 和纠错内容不能为空。Trace 中的步骤、工具参数、输出及反馈附加字段都不会自动进入候选。
+- 必须提供同步脱敏函数。它接收输入副本和纠错文本，返回两个非空字符串或用 `null` 跳过样本。缺少策略、处理异常或返回 Promise 等无效数据会中止转换。应用负责检查返回的文本、运行 ID 和 Agent 名称能否共享。原始 Trace 仍按原规则保存。
+- 建议使用文件或接口中可回放的 JSON 输入。直接使用内存 Trace 时，输入须能独立复制。共享内存及其视图会在调用脱敏函数前被拒绝。
+- 候选 ID 由 `runId`、Agent、脱敏输入和期望片段共同确定。相同内容在一批内合并来源，平台可按 ID 跨批次去重。改变输入或期望片段会生成新 ID，需重新审核。
+
+### 人工确认后导出
+
+审核人检查脱敏样本和纠错依据后，平台独立保存 `FeedbackReview`。记录包含候选的 `candidateId`、审核人 `reviewerId` 和决定 `status`（`confirmed` 或 `rejected`）。只从已鉴权的审核流程读取这些记录。框架无法验证审核人的身份，反馈提交者自报的状态不会生效。
+
+```js
+// 在评测平台或业务脚本中调用，reviews 来自平台的有效审核记录。
+function buildSuite(candidates, reviews) {
+  return { name: 'support', cases: confirmedFeedbackCases(candidates, reviews) };
+}
+```
+
+导出时，候选本身应仍为 `pending`，来源列表必须非空且每个来源都合法。审核结果只写入独立的审核记录。空记录跳过，缺少确认、审核人为空、存在拒绝或决定冲突时，相关候选不导出。函数会核对候选内容和 ID，同一 ID 每批只导出一次。
+
+上例确认后得到单轮用例，`input` 为「退货期限？」，`assert` 为 `{ outputContainsAny: ['签收后 7 天'] }`。原回答无法通过该断言，包含期望片段的回答可以通过。这个断言只检查文本，工具调用或更复杂的业务条件需另外验证。
+
+将审核后的 `cases` 合入应用的回归集即可使用下方评测脚本。候选应单独保存，避免被 `casesGlob` 扫描。两个函数都不写文件、不修改 Trace，也不会自动发布用例。
+
 ### 运行
 
-框架导出了断言函数 `runAssertions`，评测脚本负责调用接口并汇总：
+框架导出断言函数 `runAssertions`。在业务项目根目录用 `npm install -D glob md5` 安装示例脚本直接使用的依赖，将以下配置合入 `config/config.default.js` 的导出对象，保留已有的 `ai` 字段。
 
 ```js
 ai: {
@@ -109,7 +194,8 @@ ai: {
 ```js
 // scripts/eval.js
 const glob = require('glob');
-const fs = require('fs');
+const fs = require('node:fs');
+const path = require('node:path');
 const md5 = require('md5');
 const { runAssertions } = require('@fsiaonma/elpis/nest');
 const config = require('../config/config.default.js');
@@ -127,13 +213,16 @@ async function run(agent, input, threadId) {
     headers: signHeaders(),
     body: JSON.stringify({ agent, input, threadId }),
   });
-  return (await res.json()).data;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const body = await res.json();
+  if (!body.success || !body.data) throw new Error(`Agent 请求失败，业务码 ${body.code}`);
+  return body.data;
 }
 
 (async () => {
   const report = [];
   for (const file of glob.sync(casesGlob)) {
-    const suite = require(require('path').resolve(file)).default;
+    const suite = require(path.resolve(file)).default;
     for (const c of suite.cases) {
       const turns = c.turns ?? [{ input: c.input, assert: c.assert }];
       let threadId;
@@ -147,13 +236,23 @@ async function run(agent, input, threadId) {
       }
     }
   }
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
   console.table(report.map((r) => ({ id: r.id, pass: r.pass, reason: r.reason ?? '' })));
-})();
+  if (!report.length) throw new Error('没有执行任何断言，请检查 casesGlob 和用例配置');
+  if (report.some(r => !r.pass)) process.exitCode = 1;
+})().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
 ```
 
+先启动本地服务，再在另一个终端设置与服务端一致的 `SIGN_KEY` 环境变量，执行以下命令。
+
 ```bash
-npm run build:modules && SIGN_KEY=<SIGN_KEY> node scripts/eval.js
+npm run build:modules && node scripts/eval.js
 ```
+
+首次运行会自动创建报告目录。请求失败、未执行任何断言或存在失败断言时，脚本以非零状态退出。报告只包含本次执行的断言结果，未执行断言时写入空数组。
 
 > 如果业务启用了登录 Guard，评测脚本需要先调用登录接口拿到 cookie，或把 `/api/ai/*` 加入登录白名单（仅限内网环境）。

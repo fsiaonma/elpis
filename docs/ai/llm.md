@@ -89,7 +89,7 @@ const { MockProvider } = require('../dist/llm-providers/mock.provider');
 module.exports = {
   ai: {
     llm: {
-      default: 'qwen',
+      default: 'mock',
       models: {
         mock: { use: MockProvider },
       },
@@ -98,7 +98,7 @@ module.exports = {
 };
 ```
 
-记得把 `app/llm-providers/**/*.ts` 加进 `tsconfig.include`。
+确保 `tsconfig.include` 包含 `app/llm-providers/**/*.ts`，先执行 `npm run build:modules`。默认模型名 `mock` 对应 `models.mock`。未指定其他模型的 Agent 会使用此本地实现。
 
 ### 支持工具调用
 

@@ -29,7 +29,10 @@ Content-Type: application/json
   "data": {
     "runId": "6f1c…",
     "output": "jd 项目是京东电商系统……",
-    "steps": [ { "type": "plan", "iteration": 1 }, … ],
+    "steps": [
+      { "type": "plan", "iteration": 1, "startedAt": 1793577600000, "endedAt": 1793577600125 },
+      { "type": "final", "iteration": 1, "output": "jd 项目是京东电商系统……" }
+    ],
     "threadId": "a2b3…"
   },
   "metadata": {}
@@ -44,20 +47,20 @@ Content-Type: application/json
 
 ## 流式运行（SSE）
 
-请求体与同步接口一致，响应为 `text/event-stream`：
+请求体与同步接口一致，响应为 `text/event-stream`。以下示例与上面的同步响应都只展示部分步骤字段。示例中模型直接回答，无需调用工具。
 
 ```text
 event: step
-data: {"type":"plan","iteration":1}
-
-event: step
-data: {"type":"skill","iteration":1,"name":"project-query"}
+data: {"type":"plan","iteration":1,"startedAt":1793577600000,"endedAt":1793577600125}
 
 event: delta
 data: {"content":"jd 项目是京东电商系统……"}
 
+event: step
+data: {"type":"final","iteration":1,"output":"jd 项目是京东电商系统……"}
+
 event: done
-data: {"success":true,"data":{"runId":"…","output":"…","steps":[…],"threadId":"…"}}
+data: {"success":true,"data":{"runId":"6f1c…","output":"jd 项目是京东电商系统……","steps":[{"type":"plan","iteration":1,"startedAt":1793577600000,"endedAt":1793577600125},{"type":"final","iteration":1,"output":"jd 项目是京东电商系统……"}],"threadId":"a2b3…"},"metadata":{}}
 ```
 
 | event | data |
@@ -187,7 +190,9 @@ const result = await this.orchestrator.run('studio-supervisor', { resumeId }, {
 
 ### 取消运行
 
-调用 `controller.abort()` 后，运行在下一次规划或执行前停止，`run` / `streamRun` 抛出 `AgentRunAbortedError`（`code` 为 `RUN_ABORTED`）。信号同时传给模型请求和 Skill（`ctx.signal`），正在进行的模型请求会被中止；Skill 是否提前结束由 Skill 自己决定。
+调用 `controller.abort()` 后，框架会在规划、执行、处理执行结果和提交回答前检查取消状态。`run` / `streamRun` 抛出 `AgentRunAbortedError`（`code` 为 `RUN_ABORTED`）。即使在最后一轮执行时取消，也不会把迭代上限提示写入对话。Trace 保留已经发生的步骤，取消输出为 `Run aborted.`。已经提交给存储的写入无法通过取消撤销。
+
+在服务端直接消费 `streamRun` 时，提前 `break` 或调用迭代器的 `return()` 会停止该流的后续规划，等待已分派的操作收尾，不写入本轮记忆。传入 `signal` 时，Skill 收到同时响应调用方取消与流关闭的信号。关闭一条流不会中止调用方的控制器。未传 `signal` 时，Skill 的上下文字段保持原样。无法响应取消的业务操作仍需自行设置超时。
 
 ```ts
 import { AgentRunAbortedError } from '@fsiaonma/elpis/nest';

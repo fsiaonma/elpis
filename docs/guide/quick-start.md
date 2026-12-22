@@ -1,16 +1,18 @@
 # 快速开始
 
-本页从零搭一个业务仓库，跑通「一个接口 + 一个页面 + 一个 Agent」。
+本页从零搭一个业务仓库，编译并启动一个接口。文末提供页面与 Agent 接入指南。
 
-> 环境要求：Node.js 18+（推荐 22），npm 9+。使用 MySQL 时需要本地数据库；不用数据库可以不配 `db`。
+> 使用 Node.js 20.x（至少 20.19.0）或 22.12.0 及以上版本，搭配 npm 9 或更高版本。使用 MySQL 时需要本地数据库；不用数据库可以不配 `db`。
 
 ## 1. 安装框架
+
+以下命令安装 npm 上的默认版本。要试用 2.2.0 候选包，请按[升级指南](#guide/upgrade-2.2.md)安装本地归档。
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
 npm install @fsiaonma/elpis
-npm install -D typescript @types/node nodemon concurrently
+npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
 ```
 
 本地联调框架源码时，可以用 `npm link`：
@@ -88,6 +90,7 @@ frontendBuild(process.env._ENV);
     "esModuleInterop": true,
     "skipLibCheck": true,
     "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
     "types": ["node"]
   },
   "include": [
@@ -103,6 +106,8 @@ frontendBuild(process.env._ENV);
   ]
 }
 ```
+
+示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。这里保留 `skipLibCheck`，因为当前版本的 Knex 类型声明在严格检查下会报错，业务代码仍由 TypeScript 检查。
 
 `npm link` 联调时追加 `paths`，让 Nest 相关包指向框架那一份：
 

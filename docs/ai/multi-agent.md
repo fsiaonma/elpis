@@ -67,9 +67,11 @@ const agent: AgentDefinition = {
 
 ## 观测
 
-- 父 Agent 的 steps 中出现 `type: 'delegation'` 步骤，包含 `agent`、`childRunId`、`status`（running / done）以及子步骤 `steps`
+- 从服务端显式调用 `run` 或 `streamRun` 会启动独立运行。即使在 Skill 里调用，新运行的事件、步骤和用量也独立记录。要把子步骤纳入父运行，请使用 `invoke_agent`
+- 每个 Agent 只记录直接委派。A → B → C 时，C 的委派放在 B 的 `steps` 中。运行结果与落盘 Trace 使用相同的层级
+- `type: 'delegation'` 步骤包含 `agent`、`childRunId`、`steps` 和 `startedAt`。状态 `status` 从 `running` 变为 `done`（完成）、`failed`（抛错）或 `aborted`（取消），结束时记录 `endedAt`
 - 流式接口中，子 Agent 的每个步骤会实时转发，并带上 `agent` 与 `parentRunId`
-- 子 Agent 有独立的 Trace，可通过 `GET /api/ai/trace/:childRunId` 查看
+- 子 Agent 有独立的 Trace，可通过 `GET /api/ai/trace/:childRunId` 查看。抛错时保留已有步骤，不填充 `output`。取消时沿用 `Run aborted.`
 
 ## 建议
 
