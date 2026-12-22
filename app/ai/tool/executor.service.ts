@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { ExecuteResult, PlanAction } from '../contracts';
+import { ExecuteError, ExecuteResult, PlanAction } from '../contracts';
+import { GuardrailService } from '../guardrail/guardrail.service';
 import { SkillScannerService } from '../skill/skill-scanner.service';
 import { SkillContext } from '../skill/skill.interface';
 import { ToolRegistryService } from './tool-registry.service';
@@ -9,6 +10,8 @@ export interface ExecutorContext {
   toolNames: Set<string>;
   /** 传给 Skill 的运行上下文，不传时为空对象。 */
   skillContext?: SkillContext;
+  /** 旧配置会把无法解析的参数回退为 {}，校验时需要区分这个情况。 */
+  invalidArgumentJson?: boolean;
 }
 
 @Injectable()
@@ -16,6 +19,7 @@ export class ExecutorService {
   constructor(
     private readonly skillScannerService: SkillScannerService,
     private readonly toolRegistryService: ToolRegistryService,
+    private readonly guardrailService?: GuardrailService,
   ) {}
 
   async execute(
@@ -41,11 +45,11 @@ export class ExecutorService {
     }
 
     if (context.skillNames.has(name)) {
-      return this.executeSkill(name, action.args, context.skillContext);
+      return this.executeSkill(name, action.args ?? {}, context);
     }
 
     if (context.toolNames.has(name)) {
-      return this.executeTool(name, action.args);
+      return this.executeTool(name, action.args ?? {}, context);
     }
 
     return {
@@ -57,10 +61,24 @@ export class ExecutorService {
     };
   }
 
+  private rejectInvalidArguments(
+    schema: Record<string, unknown>,
+    args: unknown,
+    context: ExecutorContext,
+  ): ExecuteResult | undefined {
+    const check = this.guardrailService?.checkArguments(schema, args, context.invalidArgumentJson);
+    if (check && !check.safe) {
+      return {
+        success: false,
+        error: { code: 'GUARDRAIL_BLOCKED', message: check.reason ?? 'Invalid arguments' },
+      };
+    }
+  }
+
   private async executeSkill(
     name: string,
     args: unknown,
-    skillContext?: SkillContext,
+    context: ExecutorContext,
   ): Promise<ExecuteResult> {
     const skill = this.skillScannerService.get(name);
     if (!skill) {
@@ -73,8 +91,11 @@ export class ExecutorService {
       };
     }
 
+    const blocked = this.rejectInvalidArguments(skill.inputSchema, args, context);
+    if (blocked) return blocked;
+
     try {
-      const result = await skill.execute(args ?? {}, { ...(skillContext ?? {}) });
+      const result = await skill.execute(args, { ...context.skillContext });
       return {
         success: true,
         result,
@@ -91,7 +112,11 @@ export class ExecutorService {
     }
   }
 
-  private async executeTool(name: string, args: unknown): Promise<ExecuteResult> {
+  private async executeTool(
+    name: string,
+    args: unknown,
+    context: ExecutorContext,
+  ): Promise<ExecuteResult> {
     const tool = this.toolRegistryService.get(name);
     if (!tool) {
       return {
@@ -103,8 +128,18 @@ export class ExecutorService {
       };
     }
 
+    const blocked = this.rejectInvalidArguments(tool.inputSchema, args, context);
+    if (blocked) return blocked;
+
     try {
-      const result = await tool.execute(args ?? {});
+      const result = await tool.execute(args);
+      // 内置委派在启动子运行前还会检查输入。与参数校验拒绝共用执行节点的记录和回填。
+      if (name === 'invoke_agent' && tool.source === 'builtin') {
+        const delegation = result as { ok?: boolean; error?: ExecuteError } | null;
+        if (delegation?.ok === false && delegation.error?.code === 'GUARDRAIL_BLOCKED') {
+          return { success: false, error: delegation.error, source: tool.source };
+        }
+      }
       return {
         success: true,
         result: this.formatToolResult(result),

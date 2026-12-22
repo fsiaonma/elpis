@@ -6,7 +6,11 @@ export class CheckpointService {
   constructor(@Inject(MEMORY_STORE) private readonly memoryStore: MemoryStore) {}
 
   async load(threadId: string): Promise<ThreadCheckpoint | null> {
-    return this.memoryStore.load(threadId);
+    const checkpoint = await this.memoryStore.load(threadId);
+    if (checkpoint && checkpoint.threadId !== threadId) {
+      throw new Error('MemoryStore returned a checkpoint with a mismatched threadId');
+    }
+    return checkpoint;
   }
 
   async save(checkpoint: ThreadCheckpoint): Promise<void> {

@@ -1,0 +1,274 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync, spawnSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '../..');
+const localFiles = [
+	'app/pages/dashboard/.env.local', 'app/public/static/.env', 'app/vite/config.local.js',
+	'app/config/config.local.ts', 'app/ai/__tests__/example.ts',
+	'app/vite/plugins/example.test.js', 'app/ai/example.test.ts', 'app/ai/example.spec.ts',
+];
+
+function writer(dir) {
+	return (name, body) => {
+		const file = path.join(dir, name);
+		fs.mkdirSync(path.dirname(file), { recursive: true });
+		fs.writeFileSync(file, body);
+	};
+}
+
+describe('本地 npm 归档', function() {
+	this.timeout(60000);
+	let temp;
+	let consumer;
+	let installed;
+
+	before(() => {
+		temp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-pack-'));
+		const source = path.join(temp, 'source');
+		consumer = path.join(temp, 'consumer');
+		installed = path.join(consumer, 'node_modules/@fsiaonma/elpis');
+		fs.mkdirSync(installed, { recursive: true });
+		fs.mkdirSync(source);
+		// 两个项目共用锁文件安装的第三方依赖，消费端只从解包目录加载 Elpis。
+		fs.symlinkSync(fs.realpathSync(path.join(root, 'node_modules')), path.join(temp, 'node_modules'), 'junction');
+		for (const file of [
+			'package.json', 'index.js', 'index.d.ts', 'nest.js', 'nest.d.ts', 'README.md', 'README.zh-CN.md',
+			'CHANGELOG.md', 'docs/guide/upgrade-2.2.md',
+			'LICENSE', 'app', 'config/config.default.js', 'model/index.js', 'tsconfig.json', 'tsconfig.build.json',
+			'nest-cli.json', '.gitignore',
+		]) {
+			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
+		}
+		const write = writer(source);
+		for (const file of [
+			'config/config.local.js', 'app/.env.local', 'app/public/dist/business.js',
+			'.elpis/traces/fixture.json', 'test/fixture.js', 'sdd/fixture.md', 'elpis-codex-handoff.md',
+			...localFiles,
+		]) {
+			write(file, file.endsWith('.ts') ? 'export const fixture = true;' : 'fixture');
+		}
+		execFileSync('npm', ['pack', '--silent', '--offline', '--cache', path.join(temp, 'cache')], { cwd: source });
+		const archive = fs.readdirSync(source).find(file => file.endsWith('.tgz'));
+		execFileSync('tar', ['-xzf', path.join(source, archive), '-C', installed, '--strip-components=1']);
+		fs.copyFileSync(path.join(__dirname, 'consumer.ts'), path.join(consumer, 'consumer.ts'));
+	});
+
+	after(() => {
+		if (temp) fs.rmSync(temp, { recursive: true, force: true });
+	});
+
+	it('无 dist 时也打包完整的入口、声明、框架配置与前端资源', () => {
+		for (const file of [
+			'index.js', 'index.d.ts', 'nest.js', 'nest.d.ts', 'app/types/express.d.ts',
+			'dist/main.js', 'dist/job/job.js', 'dist/job/job.d.ts', 'dist/nest-public.js', 'dist/nest-public.d.ts',
+			'dist/ai/eval/feedback.js', 'dist/ai/sandbox/sandbox.js', 'dist/ai/memory/internal/thread-turns.js',
+			'config/config.default.js', 'model/index.js', 'app/vite/dev.js', 'app/vite/prod.js',
+			'app/pages/dashboard/entry.dashboard.js', 'app/view/entry.tpl', 'app/public/static/logo.png',
+		]) assert.ok(fs.existsSync(path.join(installed, file)), file);
+	});
+
+	it('归档包含对应版本的更新日志和升级指南，双语 README 均可直达', () => {
+		const pkg = JSON.parse(fs.readFileSync(path.join(installed, 'package.json'), 'utf8'));
+		assert.equal(pkg.version, require('../../package.json').version);
+		for (const name of ['CHANGELOG.md', 'docs/guide/upgrade-2.2.md']) {
+			const contents = fs.readFileSync(path.join(installed, name), 'utf8');
+			assert.equal(contents, fs.readFileSync(path.join(root, name), 'utf8'));
+			for (const readme of ['README.md', 'README.zh-CN.md']) {
+				assert.ok(fs.readFileSync(path.join(installed, readme), 'utf8').includes('](./' + name + ')'));
+			}
+		}
+		assert.ok(!fs.existsSync(path.join(installed, 'docs/docs.bundle.js')));
+	});
+
+	it('排除本地配置、前端构建产物、运行记录和开发资料', () => {
+		for (const file of [
+			'config/config.local.js', 'app/.env.local', 'app/public/dist',
+			'.elpis', 'test', 'sdd', 'elpis-codex-handoff.md',
+		]) assert.ok(!fs.existsSync(path.join(installed, file)), file);
+	});
+
+	it('前端资源和后端源码子目录也排除本地配置、测试和编译后的测试', () => {
+		const excluded = [...localFiles];
+		for (const file of localFiles.filter(name => name.endsWith('.ts'))) {
+			const stem = file.replace(/^app\//, 'dist/').slice(0, -3);
+			for (const ext of ['.js', '.d.ts', '.js.map']) excluded.push(stem + ext);
+		}
+		assert.deepEqual(excluded.filter(file => fs.existsSync(path.join(installed, file))), []);
+	});
+
+	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
+		execFileSync(process.execPath, ['-e', `
+			const assert = require('node:assert/strict');
+			const root = require('@fsiaonma/elpis');
+			const nest = require('@fsiaonma/elpis/nest');
+			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
+			for (const key of [
+				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
+				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
+				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
+			]) assert.equal(typeof nest[key], 'function', key);
+			for (const key of Object.keys(nest)) assert.equal(root[key], nest[key], key);
+		`], { cwd: consumer });
+	});
+
+	it('Node 原生 ESM 可按名称导入启动函数及 Nest 公开值', () => {
+		execFileSync(process.execPath, ['--input-type=module', '-e', `
+			import assert from 'node:assert/strict';
+			import { serverStart, frontendBuild, jobStart } from '@fsiaonma/elpis';
+			import * as api from '@fsiaonma/elpis';
+			import nest, * as named from '@fsiaonma/elpis/nest';
+			for (const fn of [serverStart, frontendBuild, jobStart]) assert.equal(typeof fn, 'function');
+			for (const key of Object.keys(nest)) {
+				assert.equal(named[key], nest[key], key);
+				assert.equal(api[key], nest[key], key);
+			}
+		`], { cwd: consumer });
+	});
+
+	// NodeNext 下普通 .ts 仍按 CommonJS 解析，另用 .mts 覆盖 ESM 解析路径。
+	for (const [mode, file] of [['commonjs', 'consumer.ts'], ['nodenext', 'consumer.ts'], ['nodenext', 'consumer.mts']]) {
+		it(`TypeScript ${mode} ${file} 可使用旧接口、新类型和 Express 扩展`, () => {
+			const args = [
+				require.resolve('typescript/bin/tsc'), '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck',
+				'--types', 'node', '--target', 'ES2021', '--module', mode, file,
+			];
+			if (mode === 'commonjs') args.push('--moduleResolution', 'node', '--ignoreDeprecations', '6.0');
+			if (file.endsWith('.mts')) {
+				fs.copyFileSync(path.join(__dirname, 'consumer.ts'), path.join(consumer, file));
+				args.push('--verbatimModuleSyntax');
+			}
+			execFileSync(process.execPath, args, { cwd: consumer, stdio: 'inherit' });
+		});
+	}
+
+	it('两个 README 的相对链接在归档内可访问，站点链接有对应文档', () => {
+		const missing = [];
+		for (const name of ['README.md', 'README.zh-CN.md']) {
+			const md = fs.readFileSync(path.join(installed, name), 'utf8');
+			for (const [, url] of md.matchAll(/\]\(([^)]+)\)/g)) {
+				const base = require('../../package.json').homepage;
+				if (url.startsWith(base)) {
+					const file = url.slice(base.length).replace(/^#/, '');
+					if (file && !fs.existsSync(path.join(root, 'docs', file))) missing.push(file);
+				} else if (!url.startsWith('https://') && !fs.existsSync(path.join(installed, url))) missing.push(url);
+			}
+		}
+		assert.deepEqual(missing, []);
+	});
+
+	it('快速开始中的 tsconfig 可直接编译示例模块及 README 中的 Agent', () => {
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
+		const readme = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
+		const write = writer(consumer);
+		write('tsconfig.json', guide.split('```json\n')[1].split('```')[0]);
+		for (const [, file, code] of guide.matchAll(/`(app\/modules\/hello\/[\w.]+\.ts)`[^\n]*\n\n```ts\n([\s\S]*?)```/g)) {
+			write(file, code);
+		}
+		assert.ok(fs.existsSync(path.join(consumer, 'app/modules/hello/hello.module.ts')));
+		write('app/agents/assistant.agent.ts', readme.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
+		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '-p', '.'],
+			{ cwd: consumer, stdio: 'inherit' });
+	});
+
+	it('README 的 Job 和 Agent 使用文档中的 MockProvider 即可离线运行', () => {
+		const dir = path.join(consumer, 'mock-example');
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
+		const llm = fs.readFileSync(path.join(root, 'docs/ai/llm.md'), 'utf8');
+		const zh = fs.readFileSync(path.join(installed, 'README.zh-CN.md'), 'utf8');
+		const en = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
+		const write = writer(dir);
+		write('tsconfig.json', guide.split('```json\n')[1].split('```')[0]);
+		write('app/jobs/digest.job.ts', en.match(/```ts\n(import type \{ JobDefinition \}[\s\S]*?)```/)[1]);
+		write('app/agents/assistant.agent.ts', zh.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
+		write('app/llm-providers/mock.provider.ts', llm.split('// app/llm-providers/mock.provider.ts\n')[1].split('```')[0]);
+		write('config/config.default.js', llm.match(/(const \{ MockProvider \} = require[\s\S]*?)```/)[1]);
+		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', '.'], { cwd: dir, stdio: 'inherit' });
+		execFileSync(process.execPath, ['-e', `
+			const assert = require('node:assert/strict');
+			const { jobStart } = require('@fsiaonma/elpis');
+			jobStart('digest', { input: 'hello' }).then(result => assert.equal(result.output, '[mock] hello'));
+		`], { cwd: dir });
+	});
+
+	it('Eval 文档脚本首次运行写出报告，断言失败或缺少用例时返回非零状态', () => {
+		const dir = path.join(consumer, 'eval-example');
+		const docs = fs.readFileSync(path.join(root, 'docs/ai/trace-eval.md'), 'utf8');
+		const body = docs.split('// scripts/eval.js\n')[1].split('```')[0];
+		const write = writer(dir);
+		write('scripts/eval.js', body);
+		write('config/config.default.js', `
+			module.exports = { ai: { eval: {
+				casesGlob: 'dist/eval/*.cases.js', reportPath: 'data/eval/report.json', apiBase: 'http://local.test'
+			} } };
+		`);
+		const cases = 'dist/eval/demo.cases.js';
+		write(cases, `exports.default = { cases: [
+			{ id: 'demo', agent: 'assistant', input: 'question', assert: { outputContainsAny: ['expected'] } }
+		] };`);
+		const run = output => spawnSync(process.execPath, ['-e', `
+			global.fetch = async () => ({ ok: true, json: async () => ({
+				success: true, data: { output: ${JSON.stringify(output)}, steps: [], threadId: 'thread' }
+			}) });
+			require('./scripts/eval.js');
+		`], { cwd: dir, encoding: 'utf8', env: { ...process.env, SIGN_KEY: 'local-fixture' } });
+		const report = () => JSON.parse(fs.readFileSync(path.join(dir, 'data/eval/report.json'), 'utf8'));
+		const first = run('expected');
+		assert.equal(first.status, 0, first.stderr);
+		assert.equal(report()[0].pass, true);
+		assert.equal(run('other').status, 1);
+		assert.equal(report()[0].pass, false);
+		fs.unlinkSync(path.join(dir, cases));
+		assert.equal(run('expected').status, 1);
+	});
+
+	it('旧版 build.js 调用 frontendBuild 时，生产入口缺失依赖会让构建退出失败', () => {
+		const dir = path.join(consumer, 'broken-build');
+		const pages = path.join(dir, 'app/pages');
+		fs.mkdirSync(pages, { recursive: true });
+		fs.writeFileSync(path.join(pages, 'entry.broken.js'), "import './missing-release-fixture.js';");
+		const result = spawnSync(process.execPath, ['-e', "require('@fsiaonma/elpis').frontendBuild('production')"], {
+			cwd: dir, encoding: 'utf8', timeout: 20000,
+		});
+		assert.ifError(result.error);
+		assert.match(result.stdout + result.stderr, /missing-release-fixture/);
+		assert.equal(result.status, 1);
+	});
+
+	it('旧 Job 可用字符串线程 ID 继续文件会话，旧步骤仍能参与评测', () => {
+		const write = writer(consumer);
+		write('config/config.default.js', `
+			class Echo {
+				async chat(messages) {
+					return { role: 'assistant', content: messages.filter(m => m.role === 'user').map(m => m.content).join('|') };
+				}
+			}
+			module.exports = { ai: {
+				llm: { default: 'echo', models: { echo: { use: Echo } } },
+				store: { memory: { path: './history', maxTurns: 4 } }
+			} };
+		`);
+		write('config/config.local.js', 'module.exports = {};');
+		write('history/old.json', JSON.stringify({
+			threadId: 'old', updatedAt: 1,
+			messages: [{ role: 'user', content: 'first' }, { role: 'assistant', content: 'ok' }],
+		}));
+		write('dist/agents/echo.agent.js', "module.exports = { name: 'echo', prompt: 'echo', skills: [], tools: [] };");
+		write('dist/jobs/test.job.js', `
+			const { LangGraphOrchestratorService } = require('@fsiaonma/elpis/nest');
+			module.exports = { name: 'test', run: ({ get }) => get(LangGraphOrchestratorService).run('echo', 'next', 'old') };
+		`);
+		execFileSync(process.execPath, ['-e', `
+			const assert = require('node:assert/strict');
+			const { jobStart } = require('@fsiaonma/elpis');
+			const { runAssertions } = require('@fsiaonma/elpis/nest');
+			const trace = { steps: [{ type: 'plan', action: { name: 'read' } }], output: 'ok' };
+			assert.equal(runAssertions(trace, { stepsContain: ['read'] }).pass, true);
+			jobStart('test').then(result => assert.equal(result.output, 'first|next'));
+		`], { cwd: consumer });
+		const row = JSON.parse(fs.readFileSync(path.join(consumer, 'history/old.json'), 'utf8'));
+		assert.deepEqual(row.messages.map(m => m.content), ['first', 'ok', 'next', 'first|next']);
+	});
+});

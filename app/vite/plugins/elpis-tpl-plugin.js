@@ -131,9 +131,13 @@ module.exports = function elpisTplPlugin() {
 			writeDevTpls(allEntries);
 			return;
 		},
-		generateBundle(options, bundle) {
-			const { allEntries } = require('../config/vite.base.js');
-			writeProdTpls(allEntries, bundle);
+		generateBundle: {
+			// 等 Vite 把共享样式移至引用方并移除纯 CSS 的占位 JS，再收集模板资源。
+			order: 'post',
+			handler(options, bundle) {
+				const { allEntries } = require('../config/vite.base.js');
+				writeProdTpls(allEntries, bundle);
+			}
 		}
 	};
 };

@@ -10,9 +10,31 @@ export {
   outputContainsAny,
   outputNotEmpty,
   runAssertions,
+  stepsCalled,
   stepsContain,
+  stepsSucceeded,
 } from './ai/eval/assertions';
+export {
+  type FeedbackCandidate,
+  type FeedbackEvalCase,
+  type FeedbackExample,
+  type FeedbackRedactor,
+  type FeedbackReview,
+  type RunFeedback,
+  confirmedFeedbackCases,
+  createFeedbackCandidates,
+} from './ai/eval/feedback';
 export * from './ai/contracts';
+export {
+  type SandboxAdapter,
+  type SandboxErrorCode,
+  type SandboxLimits,
+  type SandboxOptions,
+  type SandboxRequest,
+  SandboxError,
+  runInSandbox,
+} from './ai/sandbox/sandbox';
+export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun } from './ai/store/store.interface';
 export { type AgentDefinition } from './ai/agent/agent.interface';
 export {
   type SkillContext,

@@ -14,6 +14,7 @@ import {
   Step,
 } from '../../contracts';
 import { CheckpointService } from '../../memory/checkpoint.service';
+import { ThreadTurns } from '../../memory/internal/thread-turns';
 import { ThreadService } from '../../memory/thread.service';
 import { ExecutorService } from '../../tool/executor.service';
 import { ThreadCheckpoint } from '../../store/store.interface';
@@ -41,6 +42,7 @@ interface RunContext {
 }
 
 const MAX_ITER_OUTPUT = 'Reached maximum iterations without a final answer.';
+const ABORTED_OUTPUT = 'Run aborted.';
 
 /** 第三个参数既可以是 threadId 字符串（原有写法），也可以是 RunOptions。 */
 function normalizeRunOptions(threadIdOrOptions?: string | RunOptions): RunOptions {
@@ -85,6 +87,8 @@ export function sumStepUsage(steps: Step[]): LlmUsage | undefined {
 
 @Injectable()
 export class LangGraphOrchestratorService {
+  private readonly turns = new ThreadTurns();
+
   constructor(
     private readonly configService: ConfigService,
     private readonly agentScannerService: AgentScannerService,
@@ -119,10 +123,10 @@ export class LangGraphOrchestratorService {
       );
     }
 
-    const checkpoint = await this.checkpointService.load(resolvedThreadId);
-    const context = this.buildContext(agentName, input, checkpoint);
-    let result: Omit<RunResult, 'threadId'>;
+    const turn = this.turns.open(resolvedThreadId, this.checkpointService);
+    let result: Omit<RunResult, 'threadId'> | undefined;
     try {
+      const context = this.buildContext(agentName, input, await turn.load());
       result = await runWithDelegationContext(
         {
           runId,
@@ -136,12 +140,15 @@ export class LangGraphOrchestratorService {
         },
         () => this.runGraph(runId, context, steps, undefined, options),
       );
+      const { output } = result;
+      this.traceService.finalize(runId, output);
+      await turn.commit(base => this.appendTurn(resolvedThreadId, base, context.userContent, output));
     } catch (error) {
+      if (result) throw error; // 模型已完成，记忆写入失败不改写 Trace。
       throw this.handleRunError(runId, error, options.signal);
+    } finally {
+      turn.release();
     }
-
-    this.traceService.finalize(runId, result.output);
-    await this.persistTurn(resolvedThreadId, checkpoint, context.userContent, result.output);
 
     return { ...result, threadId: resolvedThreadId };
   }
@@ -172,18 +179,20 @@ export class LangGraphOrchestratorService {
       return;
     }
 
-    const checkpoint = await this.checkpointService.load(resolvedThreadId);
-    const context = this.buildContext(agentName, input, checkpoint);
-
-    let result: Omit<RunResult, 'threadId'>;
+    const turn = this.turns.open(resolvedThreadId, this.checkpointService);
+    let result: Omit<RunResult, 'threadId'> | undefined;
     try {
+      const context = this.buildContext(agentName, input, await turn.load());
       result = yield* this.runGraphStream(runId, context, steps, options);
+      const { output } = result;
+      this.traceService.finalize(runId, output);
+      await turn.commit(base => this.appendTurn(resolvedThreadId, base, context.userContent, output));
     } catch (error) {
+      if (result) throw error;
       throw this.handleRunError(runId, error, options.signal);
+    } finally {
+      turn.release();
     }
-
-    this.traceService.finalize(runId, result.output);
-    await this.persistTurn(resolvedThreadId, checkpoint, context.userContent, result.output);
 
     yield { event: 'done', data: { ...result, threadId: resolvedThreadId } };
   }
@@ -248,6 +257,7 @@ export class LangGraphOrchestratorService {
 
     const childRunId = this.traceService.createRun({ agentName: targetAgent, input });
     const startedAt = Date.now();
+    const childSteps: Step[] = [];
     const delegationStep: Step = {
       type: 'delegation',
       iteration: parent.iteration,
@@ -255,15 +265,13 @@ export class LangGraphOrchestratorService {
       childRunId,
       status: 'running',
       startedAt,
-      steps: [],
+      steps: childSteps,
     };
 
     parent.parentSteps.push(delegationStep);
     this.traceService.addStep(parent.runId, delegationStep);
-    parent.emit?.({ event: 'step', data: delegationStep });
-
-    const childSteps = delegationStep.steps!;
-    const childContext = this.buildContext(targetAgent, input, null);
+    // 起始事件保留发出时的状态，避免后续追加步骤或收尾时改写它。
+    parent.emit?.({ event: 'step', data: { ...delegationStep, steps: [] } });
 
     const forwardChildStep: StepEmitter | undefined = parent.emit
       ? (event) => {
@@ -281,35 +289,39 @@ export class LangGraphOrchestratorService {
         }
       : undefined;
 
-    const childResult = await runWithDelegationContext(
-      {
-        runId: childRunId,
-        agentName: targetAgent,
-        agentStack: [...parent.agentStack, targetAgent],
-        depth: parent.depth + 1,
-        parentSteps: parent.parentSteps,
-        iteration: 0,
-        emit: parent.emit,
-        callerContext: parent.callerContext,
-        signal: parent.signal,
-      },
-      () =>
-        this.runGraph(childRunId, childContext, childSteps, forwardChildStep, {
-          context: parent.callerContext,
+    try {
+      const childContext = this.buildContext(targetAgent, input, null);
+      const childResult = await runWithDelegationContext(
+        {
+          runId: childRunId,
+          agentName: targetAgent,
+          agentStack: [...parent.agentStack, targetAgent],
+          depth: parent.depth + 1,
+          parentSteps: childSteps,
+          iteration: 0,
+          emit: parent.emit,
+          callerContext: parent.callerContext,
           signal: parent.signal,
-        }),
-    );
+          streamSignal: parent.streamSignal,
+        },
+        () =>
+          this.runGraph(childRunId, childContext, childSteps, forwardChildStep, {
+            context: parent.callerContext,
+            signal: parent.signal,
+          }),
+      );
 
-    delegationStep.status = 'done';
-    delegationStep.endedAt = Date.now();
-    parent.emit?.({ event: 'step', data: { ...delegationStep } });
-
-    this.traceService.finalize(childRunId, childResult.output);
-
-    return {
-      runId: childRunId,
-      output: childResult.output,
-    };
+      this.traceService.finalize(childRunId, childResult.output);
+      delegationStep.status = 'done';
+      return { runId: childRunId, output: childResult.output };
+    } catch (error) {
+      const failure = this.handleRunError(childRunId, error, parent.signal ?? parent.streamSignal);
+      delegationStep.status = failure instanceof AgentRunAbortedError ? 'aborted' : 'failed';
+      throw failure;
+    } finally {
+      delegationStep.endedAt = Date.now();
+      parent.emit?.({ event: 'step', data: { ...delegationStep } });
+    }
   }
 
   private async runGraph(
@@ -322,6 +334,7 @@ export class LangGraphOrchestratorService {
     const maxIterations = resolveMaxIterations(this.configService);
     const recursionLimit = resolveRecursionLimit(this.configService);
     const hooks = this.createHooks(steps, runId, forwardEmit);
+    const signal = options.signal ?? delegationContext.getStore()?.streamSignal;
 
     const graph = buildAgentGraph({
       planner: this.plannerService,
@@ -332,7 +345,7 @@ export class LangGraphOrchestratorService {
       model: context.agent.model,
       hooks,
       skillContext: this.buildSkillContext(runId, context.agent.name, options),
-      signal: options.signal,
+      signal,
       runId,
     });
 
@@ -350,7 +363,7 @@ export class LangGraphOrchestratorService {
     const finalState = await graph.invoke(initialState, { recursionLimit });
     const output = this.resolveGraphOutput(finalState, steps);
 
-    return this.buildRunResult(runId, output, steps);
+    return this.buildRunResult(runId, output, steps, signal);
   }
 
   private async *runGraphStream(
@@ -362,7 +375,9 @@ export class LangGraphOrchestratorService {
     const maxIterations = resolveMaxIterations(this.configService);
     const recursionLimit = resolveRecursionLimit(this.configService);
     const pending: AgentStreamEvent[] = [];
-    const previous = delegationContext.getStore();
+    // 消费者提前 return 时，只中止当前流，不改变调用方持有的信号。
+    const consumer = new AbortController();
+    const signal = options.signal ? AbortSignal.any([options.signal, consumer.signal]) : undefined;
     let wake: (() => void) | undefined;
 
     const pulse = (): void => {
@@ -373,21 +388,8 @@ export class LangGraphOrchestratorService {
 
     const emit: StepEmitter = (event) => {
       pending.push(event);
-      previous?.emit?.(event);
       pulse();
     };
-
-    delegationContext.enterWith({
-      runId,
-      agentName: context.agent.name,
-      agentStack: previous?.agentStack ?? [context.agent.name],
-      depth: previous?.depth ?? 0,
-      parentSteps: previous?.parentSteps ?? steps,
-      iteration: previous?.iteration ?? 0,
-      emit,
-      callerContext: options.context,
-      signal: options.signal,
-    });
 
     const hooks = this.createHooks(steps, runId, emit);
 
@@ -399,8 +401,8 @@ export class LangGraphOrchestratorService {
       toolNames: context.toolNames,
       model: context.agent.model,
       hooks,
-      skillContext: this.buildSkillContext(runId, context.agent.name, options),
-      signal: options.signal,
+      skillContext: this.buildSkillContext(runId, context.agent.name, { ...options, signal }),
+      signal: signal ?? consumer.signal,
       runId,
     });
 
@@ -419,7 +421,7 @@ export class LangGraphOrchestratorService {
     let graphDone = false;
     let graphError: unknown;
 
-    const graphTask = (async (): Promise<void> => {
+    const produce = async (): Promise<void> => {
       try {
         const stream = await graph.stream(initialState, {
           streamMode: 'updates',
@@ -439,24 +441,48 @@ export class LangGraphOrchestratorService {
         graphDone = true;
         pulse();
       }
-    })();
+    };
 
-    while (!graphDone || pending.length > 0) {
-      while (pending.length > 0) {
-        yield pending.shift()!;
-      }
+    // 只有图的生产任务使用当前委派上下文。消费事件的调用方可能同时开启其他流。
+    const graphTask = runWithDelegationContext({
+      runId,
+      agentName: context.agent.name,
+      agentStack: [context.agent.name],
+      depth: 0,
+      parentSteps: steps,
+      iteration: 0,
+      emit,
+      callerContext: options.context,
+      signal,
+      streamSignal: consumer.signal,
+    }, produce);
 
-      if (graphDone) {
-        break;
-      }
-
-      await new Promise<void>((resolve) => {
-        if (pending.length > 0 || graphDone) {
-          resolve();
-          return;
+    let drained = false;
+    try {
+      while (!graphDone || pending.length > 0) {
+        while (pending.length > 0) {
+          const event = pending.shift()!;
+          // 取消后保留执行、清理和委派的事件，丢弃尚未交付的回答。
+          if (signal?.aborted && (
+            event.event === 'delta' || (event.event === 'step' && event.data.type === 'final')
+          )) continue;
+          yield event;
         }
-        wake = resolve;
-      });
+
+        if (graphDone) break;
+
+        await new Promise<void>((resolve) => {
+          wake = resolve;
+        });
+      }
+      drained = true;
+    } finally {
+      // yield* 被提前关闭时，外层不会执行正常收尾。等已分派的步骤和清理完成再保存。
+      if (!drained) {
+        consumer.abort();
+        await graphTask;
+        this.traceService.finalize(runId, ABORTED_OUTPUT);
+      }
     }
 
     await graphTask;
@@ -467,14 +493,16 @@ export class LangGraphOrchestratorService {
 
     const output = this.resolveGraphOutput(finalState, steps);
 
-    return this.buildRunResult(runId, output, steps);
+    return this.buildRunResult(runId, output, steps, signal);
   }
 
   private buildRunResult(
     runId: string,
     output: string,
     steps: Step[],
+    signal?: AbortSignal,
   ): Omit<RunResult, 'threadId'> {
+    if (signal?.aborted) throw new AgentRunAbortedError(runId);
     const usage = sumStepUsage(steps);
     return {
       runId,
@@ -500,7 +528,7 @@ export class LangGraphOrchestratorService {
   /** 运行出错时收尾：被取消的运行统一抛出 AgentRunAbortedError，并在 Trace 里留下结果。 */
   private handleRunError(runId: string, error: unknown, signal?: AbortSignal): unknown {
     if (error instanceof AgentRunAbortedError || signal?.aborted) {
-      this.traceService.finalize(runId, 'Run aborted.');
+      this.traceService.finalize(runId, ABORTED_OUTPUT);
       return error instanceof AgentRunAbortedError
         ? error
         : new AgentRunAbortedError(runId);
@@ -609,22 +637,22 @@ export class LangGraphOrchestratorService {
     };
   }
 
-  private async persistTurn(
+  private appendTurn(
     threadId: string,
     checkpoint: ThreadCheckpoint | null,
     userContent: string,
     output: string,
-  ): Promise<void> {
+  ): ThreadCheckpoint {
     const baseCheckpoint = checkpoint ?? {
       threadId,
       messages: [],
       updatedAt: Date.now(),
     };
     const updated = this.threadService.appendTurn(baseCheckpoint, userContent, output);
-    await this.checkpointService.save({
+    return {
       ...updated,
       messages: this.threadService.truncate(updated.messages),
-    });
+    };
   }
 
   private buildBlockedResult(
@@ -650,11 +678,11 @@ export class LangGraphOrchestratorService {
   }
 
   private recordStep(steps: Step[], runId: string, step: Step): Step {
-    const now = Date.now();
+    const endedAt = typeof step.endedAt === 'number' ? step.endedAt : Date.now();
     const recorded: Step = {
       ...step,
-      startedAt: typeof step.startedAt === 'number' ? step.startedAt : now,
-      endedAt: now,
+      startedAt: typeof step.startedAt === 'number' ? step.startedAt : endedAt,
+      endedAt,
     };
     steps.push(recorded);
     this.traceService.addStep(runId, recorded);

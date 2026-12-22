@@ -1,5 +1,4 @@
 import { ModuleRef } from '@nestjs/core';
-import { LangGraphOrchestratorService } from '../../runtime/langgraph/langgraph-orchestrator.service';
 import { BuiltinToolFactory } from '../tool.interface';
 
 interface InvokeAgentInput {
@@ -41,6 +40,8 @@ const invokeAgentTool: BuiltinToolFactory = ({ moduleRef }) => ({
     const normalizedInput =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 
+    // 注册表加载内置工具时，编排器的依赖尚未完成初始化。调用时再解析令牌。
+    const { LangGraphOrchestratorService } = await import('../../runtime/langgraph/langgraph-orchestrator.service');
     const orchestrator = moduleRef.get(LangGraphOrchestratorService, { strict: false });
     return orchestrator.invokeDelegatedAgent(agent.trim(), normalizedInput);
   },

@@ -8,6 +8,7 @@ import {
   PlanActionType,
   PlanResult,
 } from '../../contracts';
+import { loadGuardrailRules } from '../../guardrail/internal/load-guardrail-config';
 import { SkillScannerService } from '../../skill/skill-scanner.service';
 import { ToolRegistryService } from '../../tool/tool-registry.service';
 import { resolveLlm } from '../internal/load-llm-config';
@@ -39,11 +40,15 @@ export function usageFromAIMessage(
 
 @Injectable()
 export class LangChainPlannerService {
+  private readonly validateArguments: boolean;
+
   constructor(
     private readonly configService: ConfigService,
     private readonly skillScannerService: SkillScannerService,
     private readonly toolRegistryService: ToolRegistryService,
-  ) {}
+  ) {
+    this.validateArguments = loadGuardrailRules(configService).validateArguments === true;
+  }
 
   async plan(
     messages: LlmMessage[],
@@ -71,7 +76,7 @@ export class LangChainPlannerService {
         context.signal ? { signal: context.signal } : undefined,
       );
       return withUsage(
-        this.toPlanResult(response as AIMessage, context),
+        this.toPlanResult(fromAIMessage(response as AIMessage, this.validateArguments), context),
         usageFromAIMessage(response as AIMessage),
       );
     }
@@ -82,45 +87,23 @@ export class LangChainPlannerService {
       ...(context.signal ? { signal: context.signal } : {}),
     });
     return withUsage(
-      this.toPlanResultFromLlmMessage(response, context),
+      this.toPlanResult(response, context),
       response.usage,
     );
   }
 
-  private toPlanResult(response: AIMessage, context: LangChainPlannerContext): PlanResult {
-    const llmMessage = fromAIMessage(response);
-
-    const fromToolCalls = this.parseToolCalls(response, context);
-    if (fromToolCalls) {
-      const call = response.tool_calls?.[0];
-      return {
-        action: fromToolCalls,
-        response: llmMessage,
-        toolCallId: call?.id ?? crypto.randomUUID(),
-      };
-    }
-
-    const content = typeof response.content === 'string'
-      ? response.content
-      : JSON.stringify(response.content ?? '');
-
-    if (content.trim()) {
-      return {
-        action: { type: 'final', output: content },
-        response: llmMessage,
-      };
-    }
-
-    return {
-      action: { type: 'final', output: content },
-      response: llmMessage,
-    };
-  }
-
-  private toPlanResultFromLlmMessage(
+  private toPlanResult(
     response: LlmMessage,
     context: LangChainPlannerContext,
   ): PlanResult {
+    // 在消息进入图之前补齐 ID，让拒绝步骤与下一轮的助手、工具消息共用它。
+    if (this.validateArguments && response.tool_calls?.some(call => !call.id)) {
+      response = {
+        ...response,
+        tool_calls: response.tool_calls.map(call => call.id ? call : { ...call, id: crypto.randomUUID() }),
+      };
+    }
+
     const fromToolCalls = this.parseLlmToolCalls(response, context);
     if (fromToolCalls) {
       const call = response.tool_calls![0];
@@ -131,33 +114,10 @@ export class LangChainPlannerService {
       };
     }
 
-    if (response.content.trim()) {
-      return {
-        action: { type: 'final', output: response.content },
-        response,
-      };
-    }
-
     return {
       action: { type: 'final', output: response.content },
       response,
     };
-  }
-
-  private parseToolCalls(
-    response: AIMessage,
-    context: LangChainPlannerContext,
-  ): PlanAction | null {
-    if (!response.tool_calls?.length) {
-      return null;
-    }
-
-    const call = response.tool_calls[0];
-    const name = call.name;
-    const args = call.args ?? {};
-    const type = this.resolveActionType(name, context) ?? 'tool';
-
-    return { type, name, args };
   }
 
   private parseLlmToolCalls(
@@ -226,20 +186,31 @@ function toLangChainMessages(messages: LlmMessage[]): BaseMessage[] {
   });
 }
 
-function fromAIMessage(message: AIMessage): LlmMessage {
+function fromAIMessage(message: AIMessage, validateArguments: boolean): LlmMessage {
+  let calls: LlmMessage['tool_calls'] = message.tool_calls?.map(call => ({
+    id: call.id,
+    type: 'function',
+    function: { name: call.name, arguments: JSON.stringify(call.args ?? {}) },
+  }));
+  if (validateArguments && message.invalid_tool_calls?.length) {
+    // LangChain 将解析失败的调用拆出。优先用原始批次保留顺序，由执行节点逐项检查 JSON。
+    const raw = message.additional_kwargs?.tool_calls;
+    calls = raw?.length === (calls?.length ?? 0) + message.invalid_tool_calls.length ? raw : [
+      ...(calls ?? []),
+      ...message.invalid_tool_calls.map(call => ({
+        id: call.id,
+        type: 'function',
+        // 缺少原始批次时仍标记为非法 JSON，不能让解析失败的调用以 {} 执行。
+        function: { name: call.name ?? '', arguments: '' },
+      })),
+    ];
+  }
   return {
     role: 'assistant',
     content: typeof message.content === 'string'
       ? message.content
       : JSON.stringify(message.content ?? ''),
-    tool_calls: message.tool_calls?.map((call) => ({
-      id: call.id,
-      type: 'function',
-      function: {
-        name: call.name,
-        arguments: JSON.stringify(call.args ?? {}),
-      },
-    })),
+    tool_calls: calls,
   };
 }
 

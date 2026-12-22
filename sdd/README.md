@@ -12,5 +12,8 @@
 | Vite | part1-vite/ |
 | Nest | part2-nest/ |
 | Agent | part3-agent/ |
+| Harness | part4-harness/ |
+
+多项目升级验证见 [T07 使用说明](part4-harness/compat.md)。在框架根目录执行 `npm run compat` 可只读查看依赖清单。
 
 真源在本仓库。vibe 和 spec 打架，听这些 Markdown。

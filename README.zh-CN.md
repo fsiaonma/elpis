@@ -9,6 +9,8 @@
 
 **文档：**<https://fsiaonma.github.io/elpis/>。首页有 12 张图，讲整体架构、请求链路、页面渲染和 Agent 运行循环。
 
+**2.2.0** 新增工具调用断言、可选的执行前参数校验和可替换的会话存储。已有项目可查阅[更新日志](./CHANGELOG.md)和[升级指南](./docs/guide/upgrade-2.2.md)，了解本地试装、兼容性检查和回退步骤。
+
 ## 为什么是 Elpis
 
 中后台框架给你表格和表单，Agent 框架给你模型循环。一个两样都要的产品，往往得把两套技术栈、两份配置、两次部署拼在一起。Elpis 把它们放进同一个框架：
@@ -19,7 +21,7 @@
 
 ## 包含什么
 
-![Elpis 整体架构](./docs/assets/architecture.svg)
+![Elpis 整体架构](https://fsiaonma.github.io/elpis/assets/architecture.svg)
 
 | 层 | 你写什么 | Elpis 做什么 |
 |---|---|---|
@@ -61,7 +63,7 @@ jobStart('digest', { input: '总结以下版本说明…', timeoutMs: 60000 })
   .catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
-Elpis 在关闭上下文后返回 `run` 的结果。执行失败、超时或取消时 Promise 会拒绝。可通过 `signal` 传入外部取消信号。超时只计算处理函数的执行时间，耗时操作要接收并响应 `signal`。详见[一次性任务指南](docs/server/job.md)。
+Elpis 在关闭上下文后返回 `run` 的结果。执行失败、超时或取消时 Promise 会拒绝。可通过 `signal` 传入外部取消信号。超时只计算处理函数的执行时间，耗时操作要接收并响应 `signal`。详见[一次性任务指南](https://fsiaonma.github.io/elpis/#server/job.md)。
 
 ### 前端
 
@@ -75,17 +77,19 @@ Elpis 在关闭上下文后返回 `run` 的结果。执行失败、超时或取�
 - **知识库检索：**切片、向量化和向量库（本地文件存储，或 Qdrant）。
 - **多轮与多 Agent：**用 `threadId` 区分对话；一个 Agent 可以通过 `invoke_agent` 委派另一个，有深度限制和环路检测。
 - **看得见过程：**七类步骤（`plan`、`skill`、`tool`、`observe`、`final`、`guardrail`、`delegation`），发生时通过 SSE 推送，并存成 Trace，可按运行 id 查询。框架导出了断言函数，用于回归评测。
+- **反馈纠错**可按 `runId` 关联 Trace，生成脱敏、去重的候选用例。平台提供人工确认记录后，应用可[导出回归用例](https://fsiaonma.github.io/elpis/#ai/trace-eval.md)。
+- **[Sandbox 外部执行](https://fsiaonma.github.io/elpis/#ai/sandbox.md)** 可把单次文档解析委托给应用提供的适配器。Elpis 限制等待时间并请求清理，外部服务负责执行隔离和强制资源限额。
 - **模型：**通过配置接入任何兼容 OpenAI 接口的服务，也可以写自己的 Provider 类。
 
 ## 快速开始
 
-需要 Node.js 22.12 或更高版本（20.19 以上也可以）和 npm。
+使用 Node.js 20.x（至少 20.19.0）或 22.12.0 及以上版本，搭配 npm 9 或更高版本。
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
 npm install @fsiaonma/elpis
-npm install -D typescript @types/node nodemon concurrently
+npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
 ```
 
 服务端入口 `server.js`：
@@ -182,8 +186,8 @@ schemaConfig: {
 - **登录要自己写。** Elpis 只校验请求签名；用户登录态和权限由业务模块实现，文档里有一个可以照着改的 Guard。
 - **schema 页面需要接口。** 配置生成的是页面，不包括服务端；`api` 背后的接口要按固定约定手写。
 - **开发时是两个进程：**Vite 开发服务和 Nest 服务。
-- **内置存储都是文件**（记忆、Trace、向量），默认在 `.elpis/` 下。向量库另外只内置了 Qdrant；需要别的可以按存储接口自己实现。
-- **Guardrail 只检查输入**，按关键词和正则匹配。
+- **默认文件存储**将会话记忆、Trace 和向量写入 `.elpis/`。Server 和 Job 可通过 `ai.store.memory.use` 指定[自定义会话存储](https://fsiaonma.github.io/elpis/#ai/memory.md)。向量存储另支持 Qdrant。
+- **Guardrail** 按关键词和正则检查输入。开启 `ai.guardrail.validateArguments` 后，执行前还会按 `inputSchema` 校验 Skill 和 Tool 参数。业务权限仍由应用检查。
 
 ## 参与开发
 
@@ -199,7 +203,7 @@ npm run docs:build   # 把 docs/**/*.md 打包给文档站
 
 想在业务仓库里试你的改动，在这里执行 `npm link`，在业务仓库执行 `npm link @fsiaonma/elpis`。这时两边必须共用同一份 `@nestjs/*`、`class-validator` 和 `class-transformer`，[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)里有对应的 `paths` 写法。
 
-每个阶段（Vite、Nest、Agent）的设计文档在 [`sdd/`](./sdd/)。
+每个阶段（Vite、Nest、Agent、Harness）的设计文档在 [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd)。
 
 ## 许可证
 

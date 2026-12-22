@@ -1,0 +1,92 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const vm = require('node:vm');
+
+const docs = path.resolve(__dirname, '../../docs');
+const read = file => file === 'changelog.md'
+	? fs.readFileSync(path.join(docs, '../CHANGELOG.md'), 'utf8').replaceAll('](./docs/', '](#')
+	: fs.readFileSync(path.join(docs, file), 'utf8');
+const pages = ['changelog.md', ...fs.readdirSync(docs, { recursive: true })
+	.filter(file => file.endsWith('.md')).map(file => file.split(path.sep).join('/'))].sort();
+
+describe('文档发布产物', () => {
+	it('包、锁文件、更新日志及官网入口版本一致，首页能进入升级指南', () => {
+		const { version } = require('../../package.json');
+		const lock = require('../../package-lock.json');
+		assert.equal(lock.version, version);
+		assert.equal(lock.packages[''].version, version);
+		const window = {};
+		vm.runInNewContext(read('docs.bundle.js'), { window });
+		const heading = read('changelog.md').match(/^## (\d+\.\d+\.\d+) · (.+)$/m);
+		assert.equal(heading[1], version);
+		assert.equal(window.ELPIS_PREVIEW, heading[2] === '待发布');
+		for (const asset of ['docs.bundle.js', 'app.js', 'styles.css']) {
+			assert.ok(read('index.html').includes('./' + asset + '?v=' + version), asset);
+		}
+		const guide = 'guide/upgrade-2.2.md';
+		assert.ok(read('app.js').includes('href="#' + guide + '"'));
+		assert.ok(window.DOCS_BUNDLE['changelog.md'].includes('](#' + guide + ')'));
+		assert.ok(window.DOCS_BUNDLE[guide].includes('@fsiaonma/elpis@2.2.0'));
+	});
+
+	it('官网可先于包版本部署，试装入口能定位到指南内的步骤', () => {
+		const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-docs-'));
+		try {
+			const site = path.join(tmp, 'docs');
+			fs.mkdirSync(site);
+			for (const name of ['build.mjs', 'index.html']) fs.copyFileSync(path.join(docs, name), path.join(site, name));
+			fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ version: '2.1.6' }));
+			fs.writeFileSync(path.join(tmp, 'CHANGELOG.md'), '## 2.2.0 · 待发布\n');
+			execFileSync(process.execPath, [path.join(site, 'build.mjs')]);
+			const window = {};
+			vm.runInNewContext(fs.readFileSync(path.join(site, 'docs.bundle.js'), 'utf8'), { window });
+			assert.equal(window.ELPIS_VERSION, '2.2.0');
+			assert.equal(window.ELPIS_PREVIEW, true);
+			assert.ok(read('guide/upgrade-2.2.md').includes('### 发布前试装'));
+			assert.ok(read('app.js').includes('href="#guide/upgrade-2.2.md#发布前试装"'));
+		} finally {
+			fs.rmSync(tmp, { recursive: true, force: true });
+		}
+	});
+
+	it('JSON 示例均可直接解析', () => {
+		for (const page of pages) {
+			for (const [, json] of read(page).matchAll(/```json\n([\s\S]*?)```/g)) {
+				assert.doesNotThrow(() => JSON.parse(json), page);
+			}
+		}
+	});
+
+	it('HTTP 指南的 SSE 示例可逐条解析，done 与此前的步骤和回答一致', () => {
+		const block = read('ai/api.md').match(/```text\n(event: step[\s\S]*?)```/)[1];
+		const events = block.trim().split('\n\n').map(row => {
+			const [, event, data] = row.match(/^event: (\w+)\ndata: (.+)$/);
+			return { event, data: JSON.parse(data) };
+		});
+		const last = events.pop();
+		assert.equal(last.event, 'done');
+		assert.equal(last.data.success, true);
+		const steps = events.filter(e => e.event === 'step').map(e => e.data);
+		assert.deepEqual(last.data.data.steps, steps);
+		assert.equal(last.data.data.output, events.filter(e => e.event === 'delta').map(e => e.data.content).join(''));
+	});
+
+	it('站点版本、导航、正文及站内 Markdown 链接与源码一致', () => {
+		const window = {};
+		vm.runInNewContext(read('docs.bundle.js'), { window });
+		assert.equal(window.ELPIS_VERSION, require('../../package.json').version);
+		assert.deepEqual(Object.keys(window.DOCS_BUNDLE).sort(), pages);
+		const nav = [...read('app.js').matchAll(/path: '([^']+\.md)'/g)].map(match => match[1]);
+		assert.deepEqual(nav.sort(), pages);
+		for (const page of pages) {
+			const md = read(page);
+			assert.ok(window.DOCS_BUNDLE[page] === md, page + ' 需要重新执行 npm run docs:build');
+			for (const [, target] of md.matchAll(/\]\(#([^)]+\.md)\)/g)) {
+				assert.ok(pages.includes(target), page + ' → ' + target);
+			}
+		}
+	});
+});

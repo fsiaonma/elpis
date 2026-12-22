@@ -1,0 +1,17 @@
+# Elpis 开发约定
+
+Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vite、NestJS、TypeScript 和 LangGraph 的现有分层，业务逻辑、页面、数据和模型选型留在应用侧。
+
+## 架构边界
+
+- 同一主仓库维护十项能力。内核运行职责包括 Agent Runtime、Agent Loop、Tooling（Skill / Tool）、Guardrails 和 Trace 基础记录。MCP、Multi-Agent、Memory、RAG 和 Eval 基础断言按模块组织。独立开关和实现替换是演进目标，先核实模块装配、运行时调用、存储初始化和已有扩展点。
+- 框架产生运行记录，提供基础断言和可组合接口。RepoMap、Context、Eval 平台和 Observe 平台独立维护，跨项目查询、管理、评测报告和分析留在平台。框架的 RAG 检索模块与知识库应用 `elpis-rag` 各自演进。
+- Feedback 优先沿用 `runId` 关联反馈，供 Observe 和 Eval 消费。Sandbox 优先提供可选执行接口，由外部环境负责隔离。没有明确需求时不新增独立 SDK、管理平台或重型默认依赖。
+- 保持包入口、公开类型、已有配置、HTTP 与 SSE 格式、旧 Trace 读写兼容。复用既有编排器、注册表和 Store 接口，保留应用扩展点及鉴权流程。
+
+## 开发流程
+
+1. 遵循 [SDD](sdd/README.md) 的 spec → plan → tasks → implement。处理 Harness 任务先读 [spec](sdd/part4-harness/spec.md)、[plan](sdd/part4-harness/plan.md)、[tasks](sdd/part4-harness/tasks.md) 和相关源码。以仓库内任务板的最新状态为准，一次只执行用户指定的编号。
+2. 先看分支、HEAD 和工作区差异，保留用户改动。先补回归测试，确认问题后再改实现。若已有能力满足需求，补足验证即可。未经明确要求不发布 npm 包、不推送远端、不改动其他仓库。
+3. 测试读取 `dist/`。用 npm 和仓库锁文件准备依赖，先 `npm run build`，再跑相关用例和 `npm test`。改动 TypeScript 后重新构建。注意 `test/controller/project.test.js` 会操作同级 `elpis-demo/dist/modules`，需要保护其他仓库时使用临时副本。
+4. 收尾更新对应任务，记录修改、验证命令、通过、失败与跳过原因、遗留风险。区分基线问题和新增回归，未验证项明确标注。

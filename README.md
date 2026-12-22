@@ -9,6 +9,8 @@ English | [简体中文](./README.zh-CN.md)
 
 **Documentation:** <https://fsiaonma.github.io/elpis/> (in Chinese). The home page has 12 diagrams of the architecture, the request pipeline, page rendering and the agent loop.
 
+**2.2.0** adds precise tool assertions, optional argument validation and pluggable conversation storage. See the [changelog](./CHANGELOG.md) and [upgrade guide](./docs/guide/upgrade-2.2.md) in Chinese for local testing, compatibility checks and rollback.
+
 ## Why Elpis
 
 Admin frameworks give you tables and forms. Agent frameworks give you a model loop. A product that needs both ends up joining two stacks, two configurations and two deployments. Elpis keeps them in one:
@@ -59,7 +61,7 @@ jobStart('digest', { input: 'Summarize the release notes below…', timeoutMs: 6
   .catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
-The promise resolves to the value returned by `run` after cleanup. A thrown error, timeout or cancellation rejects it. Pass an external `AbortSignal` via `signal` to cancel a run. The timeout covers the handler only. Forward the signal to any long-running work, since cancellation is cooperative. See the [Job guide](docs/server/job.md) for the full contract.
+The promise resolves to the value returned by `run` after cleanup. A thrown error, timeout or cancellation rejects it. Pass an external `AbortSignal` via `signal` to cancel a run. The timeout covers the handler only. Forward the signal to any long-running work, since cancellation is cooperative. See the [Job guide](https://fsiaonma.github.io/elpis/#server/job.md) for the full contract.
 
 ### Front end
 
@@ -73,17 +75,19 @@ The promise resolves to the value returned by `run` after cleanup. A thrown erro
 - **Retrieval:** chunking, embedding and a vector store (a local file store, or Qdrant).
 - **Multi-turn and multi-agent:** threads by `threadId`; one agent can delegate to another with `invoke_agent`, with a depth limit and cycle detection.
 - **Seeing what happened:** seven step types (`plan`, `skill`, `tool`, `observe`, `final`, `guardrail`, `delegation`), streamed over SSE as they occur and saved as a trace you can fetch by run id. Assertion helpers are exported for regression evals.
+- **Feedback** links corrections to traces by `runId`. Supply a redaction function to create deduplicated candidates, then export regression cases using human review records from your platform.
+- **External execution** lets a skill delegate document parsing through `runInSandbox`. Elpis bounds the wait and requests cleanup. Your adapter and external service handle isolation and enforce resource limits.
 - **Models:** any OpenAI-compatible service through configuration, or your own provider class.
 
 ## Quick start
 
-Needs Node.js 22.12 or later (20.19+ also works) and npm.
+Use Node.js 20.x from 20.19.0 or Node.js 22.12.0 and later, with npm 9 or later.
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
 npm install @fsiaonma/elpis
-npm install -D typescript @types/node nodemon concurrently
+npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
 ```
 
 The server entry, `server.js`:
@@ -180,8 +184,8 @@ The page calls `GET {api}/list` for the table and `GET`, `POST`, `PUT`, `DELETE 
 - **Sign-in is yours to write.** Elpis checks the request signature; user sessions and permissions belong to your modules. The docs have a guard you can start from.
 - **Schema pages need endpoints.** The configuration produces the page, not the server side; the endpoints behind `api` are written by hand to a fixed convention.
 - **Two processes in development:** the Vite dev server and the Nest server.
-- **Built-in stores are files** (memory, traces, vectors), under `.elpis/` by default. Qdrant is the only other vector store included; the store interfaces are there for your own.
-- **Guardrails check input only**, by keyword and pattern.
+- **File storage is the default** for memory, traces and vectors under `.elpis/`. Set `ai.store.memory.use` to a custom `MemoryStore` class for both servers and jobs. Vectors also support Qdrant.
+- **Guardrails** check input by keyword and pattern. Set `ai.guardrail.validateArguments` to `true` to validate Skill and Tool arguments against their input schemas before execution. Applications still enforce permissions.
 
 ## Development
 
@@ -197,7 +201,7 @@ npm run docs:build   # bundle docs/**/*.md for the documentation site
 
 To try your changes in a business repository, run `npm link` here and `npm link @fsiaonma/elpis` there. Both must then use one copy of `@nestjs/*`, `class-validator` and `class-transformer`; the [quick start guide](https://fsiaonma.github.io/elpis/#guide/quick-start.md) shows the `paths` setting for that.
 
-The design documents for each stage (Vite, Nest, agents) are in [`sdd/`](./sdd/) (in Chinese).
+The design documents for each stage (Vite, Nest, agents and Harness) are in [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd) (in Chinese).
 
 ## License
 

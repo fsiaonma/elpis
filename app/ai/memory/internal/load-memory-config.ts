@@ -1,7 +1,9 @@
 import path from 'path';
 import { ConfigService } from '../../../config/config.service';
+import type { MemoryStore } from '../../store/store.interface';
 
 interface MemoryConfig {
+  use?: new (configService: ConfigService) => MemoryStore;
   path?: string;
   maxTurns?: unknown;
 }
@@ -12,7 +14,7 @@ interface StoreConfig {
 
 const DEFAULT_MAX_TURNS = 20;
 
-function getMemoryConfig(configService: ConfigService): MemoryConfig {
+export function getMemoryConfig(configService: ConfigService): MemoryConfig {
   const ai = configService.get('ai') as { store?: StoreConfig } | undefined;
   return ai?.store?.memory ?? {};
 }

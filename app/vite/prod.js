@@ -11,7 +11,9 @@ module.exports = () => {
 			const result = await build(config);
 			console.log(result);
 		} catch (err) {
-			console.log(err);
+			console.error(err);
+			// 旧项目的 build.js 直接调用 frontendBuild，不会等待 Promise。
+			process.exitCode = 1;
 		}
 	})();
 };

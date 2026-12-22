@@ -1,6 +1,6 @@
 {
   "name": "@fsiaonma/elpis",
-  "version": "2.1.6",
+  "version": "2.2.0",
   "description": "企业级全栈应用框架",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
@@ -9,20 +9,37 @@
     "./nest": "./nest.js",
     "./types/express": "./app/types/express.d.ts"
   },
+  "typesVersions": {
+    "*": {
+      "types/express": ["app/types/express.d.ts"]
+    }
+  },
   "files": [
+    "CHANGELOG.md",
+    "docs/guide/upgrade-2.2.md",
     "dist",
     "index.js",
     "index.d.ts",
     "nest.js",
     "nest.d.ts",
-    "app",
-    "config",
-    "model"
+    "app/**/*.ts",
+    "app/pages",
+    "app/public/static",
+    "app/view",
+    "app/vite",
+    "config/config.default.js",
+    "model/index.js",
+    "!**/.env",
+    "!**/.env.*",
+    "!**/config.local.*",
+    "!**/__tests__/**",
+    "!**/*.{test,spec}.*"
   ],
   "scripts": {
     "build": "nest build",
     "build:watch": "nest build --watch",
-    "prepublishOnly": "npm run build",
+    "prepack": "npm run build",
+    "compat": "node scripts/compat",
     "lint": "eslint --quiet --ext js,vue .",
     "test": "_ENV='local' mocha 'test/**/*.js'",
     "docs:build": "node docs/build.mjs"

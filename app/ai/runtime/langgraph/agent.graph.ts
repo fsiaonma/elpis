@@ -21,7 +21,7 @@ export interface AgentGraphDefinition {
 export interface AgentGraphHooks {
   onPlanStep: (step: Omit<Step, 'type' | 'iteration'> & { type: 'plan'; iteration: number }) => void;
   onExecuteStep: (
-    step: Omit<Step, 'type' | 'iteration'> & { type: 'skill' | 'tool'; iteration: number },
+    step: Omit<Step, 'type' | 'iteration'> & { type: 'skill' | 'tool' | 'guardrail'; iteration: number },
   ) => void;
   onObserveStep: (
     step: Omit<Step, 'type' | 'iteration'> & { type: 'observe'; iteration: number },
@@ -115,17 +115,21 @@ async function planNode(
     };
   }
 
+  const startedAt = Date.now();
   const planResult = await options.planner.plan(state.messages, {
     skillNames: options.skillNames,
     toolNames: options.toolNames,
     model: options.model,
     signal: options.signal,
   });
+  const endedAt = Date.now();
   assertNotAborted(options);
 
   options.hooks.onPlanStep({
     type: 'plan',
     iteration,
+    startedAt,
+    endedAt,
     action: planResult.action,
     planner: 'langchain',
     node: 'plan',
@@ -177,12 +181,7 @@ async function executeNode(
 
   if (toolCalls.length === 1) {
     const call = toolCalls[0]!;
-    const executeResult = await options.executor.execute(call.action, {
-      skillNames: options.skillNames,
-      toolNames: options.toolNames,
-      skillContext: options.skillContext,
-    });
-    recordExecuteStep(options, state.iteration, call.action, executeResult);
+    const executeResult = await executeAndRecord(options, state.iteration, call);
 
     return {
       executeResult,
@@ -191,19 +190,11 @@ async function executeNode(
   }
 
   const executeBatch = await Promise.all(
-    toolCalls.map(async (call) => {
-      const executeResult = await options.executor.execute(call.action, {
-        skillNames: options.skillNames,
-        toolNames: options.toolNames,
-        skillContext: options.skillContext,
-      });
-      recordExecuteStep(options, state.iteration, call.action, executeResult);
-      return {
-        toolCallId: call.toolCallId,
-        action: call.action,
-        executeResult,
-      };
-    }),
+    toolCalls.map(async (call) => ({
+      toolCallId: call.toolCallId,
+      action: call.action,
+      executeResult: await executeAndRecord(options, state.iteration, call),
+    })),
   );
 
   return {
@@ -216,6 +207,8 @@ async function observeNode(
   state: AgentGraphState,
   options: BuildAgentGraphOptions,
 ): Promise<Partial<AgentGraphState>> {
+  // 最后一轮不会再经过 plan；保留已完成的执行记录，取消后不生成迭代上限回答。
+  assertNotAborted(options);
   const batch = state.executeBatch;
   if (batch?.length && state.planResult) {
     const observations = batch.map((item) => observe(item.executeResult));
@@ -313,19 +306,47 @@ async function observeNode(
   };
 }
 
-function recordExecuteStep(
+async function executeAndRecord(
   options: BuildAgentGraphOptions,
   iteration: number,
-  action: PlanAction,
-  executeResult: ExecuteResult,
-): void {
+  call: CollectedToolCall,
+): Promise<ExecuteResult> {
+  const { action } = call;
+  const startedAt = Date.now();
+  const executeResult = await options.executor.execute(action, {
+    skillNames: options.skillNames,
+    toolNames: options.toolNames,
+    skillContext: options.skillContext,
+    invalidArgumentJson: call.invalidArgumentJson,
+  });
+  const endedAt = Date.now();
+
+  if (executeResult.error?.code === 'GUARDRAIL_BLOCKED') {
+    options.hooks.onExecuteStep({
+      type: 'guardrail',
+      node: 'execute',
+      iteration,
+      startedAt,
+      endedAt,
+      actionType: action.type,
+      name: action.name,
+      toolCallId: call.toolCallId,
+      reason: executeResult.error.message,
+      error: executeResult.error,
+    });
+    return executeResult;
+  }
+
+  // 委派由编排器记录独立的 delegation 步骤和子步骤。
   if (action.type === 'tool' && action.name === 'invoke_agent') {
-    return;
+    return executeResult;
   }
 
   options.hooks.onExecuteStep({
     type: action.type as 'skill' | 'tool',
     iteration,
+    startedAt,
+    endedAt,
     name: action.name,
     args: action.args,
     result: executeResult.success ? executeResult.result : undefined,
@@ -335,11 +356,13 @@ function recordExecuteStep(
       : {}),
     node: 'execute',
   });
+  return executeResult;
 }
 
 interface CollectedToolCall {
   toolCallId: string;
   action: PlanAction;
+  invalidArgumentJson?: boolean;
 }
 
 function collectToolCalls(
@@ -350,12 +373,14 @@ function collectToolCalls(
   if (response?.tool_calls?.length) {
     return response.tool_calls.map((call) => {
       const name = call.function.name;
+      const args = parseToolArgs(call.function.arguments);
       return {
         toolCallId: call.id ?? crypto.randomUUID(),
+        invalidArgumentJson: args === undefined,
         action: {
           type: resolveActionType(name, options) ?? 'tool',
           name,
-          args: parseToolArgs(call.function.arguments),
+          args: args === undefined ? {} : args,
         },
       };
     });
@@ -389,9 +414,9 @@ function resolveActionType(
 
 function parseToolArgs(raw: string): unknown {
   try {
-    return JSON.parse(raw || '{}') as unknown;
+    return JSON.parse(raw) as unknown;
   } catch {
-    return {};
+    return undefined;
   }
 }
 

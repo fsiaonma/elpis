@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '../../config/config.service';
-import { resolveMemoryPath } from '../memory/internal/load-memory-config';
+import { getMemoryConfig, resolveMemoryPath } from '../memory/internal/load-memory-config';
 import {
   resolveQdrantCollection,
   resolveQdrantVectorStoreUrl,
@@ -12,7 +12,23 @@ import { FileMemoryStore } from './reference/file-memory.store';
 import { FileTraceStore } from './reference/file-trace.store';
 import { FileVectorStore } from './reference/file-vector.store';
 import { QdrantVectorStore } from './reference/qdrant-vector.store';
-import { MEMORY_STORE, TRACE_STORE, VECTOR_STORE } from './store.interface';
+import { MEMORY_STORE, type MemoryStore, TRACE_STORE, VECTOR_STORE } from './store.interface';
+
+function createMemoryStore(configService: ConfigService): MemoryStore {
+  const { use: Store } = getMemoryConfig(configService);
+  if (Store === undefined) {
+    return new FileMemoryStore(resolveMemoryPath(configService));
+  }
+  if (typeof Store !== 'function') {
+    throw new TypeError('ai.store.memory.use must be a MemoryStore constructor');
+  }
+
+  const store = new Store(configService);
+  if (typeof store.load !== 'function' || typeof store.save !== 'function') {
+    throw new TypeError('ai.store.memory.use must implement load and save');
+  }
+  return store;
+}
 
 @Module({
   providers: [
@@ -26,10 +42,7 @@ import { MEMORY_STORE, TRACE_STORE, VECTOR_STORE } from './store.interface';
     },
     {
       provide: MEMORY_STORE,
-      useFactory: (configService: ConfigService) => {
-        const memoryPath = resolveMemoryPath(configService);
-        return new FileMemoryStore(memoryPath);
-      },
+      useFactory: createMemoryStore,
       inject: [ConfigService],
     },
     {
