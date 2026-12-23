@@ -104,8 +104,7 @@ ul, ol { list-style: none; }
 .hx-brand:hover { text-decoration: none; }
 .hx-brand img { border-radius: 8px; box-shadow: 0 0 16px rgba(56, 189, 248, 0.25); }
 .hx-brand strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-.hx-brand-back { font-size: 12.5px; color: var(--muted); }
-.hx-brand:hover .hx-brand-back { color: var(--sky); }
+.hx-brand:hover strong { color: var(--sky); }
 .hx-top-name {
   padding-left: 14px; border-left: 1px solid var(--border-strong);
   font-size: 13.5px; font-weight: 700; color: var(--text-2);
@@ -458,7 +457,7 @@ ul, ol { list-style: none; }
 @media (max-width: 720px) {
   html { scroll-padding-top: 96px; }
   .hx-top-inner { padding: 8px 16px; gap: 8px 10px; }
-  .hx-top-name, .hx-brand-back { display: none; }
+  .hx-top-name { display: none; }
   .hx-lang { margin-left: auto; order: 2; }
   .hx-badge { order: 3; margin-left: 0; width: 100%; justify-content: center; padding: 3px 10px; font-size: 11.5px; }
   .hx-main { padding: 16px 16px 16px; }

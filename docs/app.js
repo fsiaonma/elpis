@@ -10,9 +10,6 @@
         { path: 'guide/structure.md', label: '项目结构与扫描约定' },
         { path: 'guide/config.md', label: '配置' },
         { path: 'guide/dev-deploy.md', label: '开发与部署' },
-        { path: 'changelog.md', label: '更新日志' },
-        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
-        { path: 'guide/harness-integration.md', label: '五项目联动' },
       ],
     },
     {
@@ -58,6 +55,20 @@
         { path: 'ai/guardrail.md', label: 'Guardrail' },
         { path: 'ai/trace-eval.md', label: 'Trace 与 Eval' },
         { path: 'ai/api.md', label: 'HTTP 与流式接口' },
+      ],
+    },
+    {
+      // harness: 在本组末尾追加静态 Demo 入口（不是 Markdown 页面，不进搜索与上下页）。
+      label: 'Harness 联动', harness: true,
+      items: [
+        { path: 'guide/harness-integration.md', label: '五项目联动' },
+      ],
+    },
+    {
+      label: '版本',
+      items: [
+        { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
       ],
     },
   ];
@@ -210,8 +221,7 @@
           <p>同一个合成项目，从代码依据、工程约定、执行、运行记录到版本对比，逐步查证一次检查为什么失败、修复后有没有证据。无需安装，不是本机运行。</p>
         </div>
         <div class="harness-entry-actions">
-          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">中文体验 →</a>
-          <a class="btn btn-ghost" href="${HARNESS_DEMO}#/en" lang="en">English demo →</a>
+          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">进入演示 →</a>
           ${guide}
         </div>
       </div>`;
@@ -278,6 +288,7 @@
       <div class="nav-group">
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
+        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">合成演示 →</a>` : ''}
       </div>`).join('');
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
@@ -294,11 +305,6 @@
         </button>
       </div>
       <nav class="sidebar-nav">${groups}
-        <div class="nav-group">
-          <div class="nav-group-title"><i></i>Harness 联动</div>
-          <a class="nav-link" href="${HARNESS_DEMO}#/zh">五项目联动 · 合成演示</a>
-          <a class="nav-link" href="${HARNESS_DEMO}#/en" lang="en">Harness Integration · Demo</a>
-        </div>
       </nav>
       <div class="sidebar-foot">
         <a href="${REPO}" target="_blank" rel="noopener">

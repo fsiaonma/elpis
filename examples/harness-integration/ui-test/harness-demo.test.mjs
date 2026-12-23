@@ -537,11 +537,15 @@ test('键盘：方向键在版本/步骤/语言内移动焦点，跳转链接只
 
 /* ---------- 官网入口 ---------- */
 
-test('官网首页与侧栏有中英入口；指南路由未发布时不出现失效链接', () => {
+test('官网首页与侧栏各有一个入口，默认进中文；指南路由未发布时不出现失效链接', () => {
   const site = readFileSync(join(docs, 'app.js'), 'utf8');
   assert.match(site, /const HARNESS_DEMO = 'harness\/index\.html';/);
   assert.equal(count(site, 'href="${HARNESS_DEMO}#/zh"'), 2);
-  assert.equal(count(site, 'href="${HARNESS_DEMO}#/en" lang="en"'), 2);
+  // 英文不单列入口，进入后在页内切换；品牌是唯一的返回官网入口。
+  assert.equal(count(site, '${HARNESS_DEMO}#/en'), 0);
+  const home = page('#/zh/after/conclusion');
+  assert.equal(count(home, `href="${Core.SITE_HOME}"`), 1);
+  assert.ok(home.includes('data-fk="l:en"'));
   assert.ok(site.includes('合成演示 · SYNTHETIC DEMO'));
   assert.ok(site.includes('不是本机运行'));
   assert.ok(site.includes(`const HARNESS_GUIDE = '${Core.GUIDE.route}';`));

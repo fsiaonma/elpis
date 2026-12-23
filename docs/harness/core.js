@@ -859,7 +859,6 @@
           <a class="hx-brand" href="${SITE_HOME}" aria-label="${t.brandBack}">
             <img src="../assets/favicon.svg" alt="" width="28" height="28" />
             <strong>Elpis</strong>
-            <span class="hx-brand-back"><span aria-hidden="true">← </span>${t.brandBack}</span>
           </a>
           <span class="hx-top-name">${t.demoName}</span>
           <span class="hx-badge" role="note" data-synthetic>${t.badge}</span>
@@ -938,7 +937,7 @@
         <li><b>${t.j3[0]}</b><p>${t.j3[1]}</p></li>
       </ul>
       <p class="hx-products"><span>${t.products}</span>${PRODUCT_LINKS.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</p>
-      <p class="hx-foot-note">${t.badge} · ${t.footNote} <a href="${SITE_HOME}">${t.brandBack}</a></p>
+      <p class="hx-foot-note">${t.badge} · ${t.footNote}</p>
     </footer>`;
   }
 
