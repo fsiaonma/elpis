@@ -41,7 +41,7 @@
       brandBack: '返回 Elpis 官网',
       demoName: '五项目联动',
       badge: '合成演示 · 不是本机运行',
-      caveatsLabel: '阅读前提',
+      caveatsLabel: '三点说明',
       caveats: [
         ['合成演示，不是本机运行。', '数据是一份冻结的公开样例，页面不读取你的环境，也不连接任何服务。'],
         ['受控执行不代表实机验证。', '样例里的执行走的是验收与教学用的受控替代层。'],
@@ -50,10 +50,24 @@
       skip: '跳到内容',
       langNav: '语言',
       h1: '上次检查失败，是服务慢，还是检查程序坏了？',
-      lead: '同一个合成项目、同一份测量值、同一个检查任务，依次经过 RepoMap、Context、Sandbox、Observe 和 Eval。先看结论，再逐步点开它的依据。',
+      lead: '用一份固定的演示数据，走一遍五个工具各自查到了什么，最后回答上面这个问题。',
+      storyLabel: '先了解背景',
+      story: (n, th, out) => [
+        ['背景', `一个小服务有一项“延迟检查”：量 ${n} 次响应时间，超过 ${th} ms 才算超标。`],
+        ['出事了', `上次检查没有给出结果，只回了一句“${out}”。`],
+        ['这一页怎么看', '先看结论，再按 7 个步骤看五个工具各自给出的证据。随时可以切换“修复前 / 修复后”对照。'],
+      ],
+      glossTitle: '这一页里的几个词',
+      gloss: [
+        ['合成演示', '数据是专门为演示准备的一份固定样例，页面不会在你的机器上运行任何东西。'],
+        ['Skill', 'Agent 可以调用的一个能力函数。这里指“检查延迟”这个动作。'],
+        ['快照', '某一时刻代码内容的指纹。两次结果对应同一个快照，才能放在一起比较。'],
+        ['批次', 'Observe 整理好、准备交给 Eval 评分的一组运行记录。'],
+        ['受控执行', '用教学与验收专用的替代层来执行，不是真实容器，所以不能当作隔离能力的验证。'],
+      ],
       versionNav: '切换版本',
-      groupMain: '修复前后',
-      groupCounter: '证据不足反例',
+      groupMain: '主线：同一次检查，修复前后对照',
+      groupCounter: '进阶：三种不能算“通过”的情况（可以先跳过）',
       version: {
         before: ['修复前', '检查程序失败'],
         after: ['修复后', '算出结果，仍有超标'],
@@ -63,6 +77,24 @@
       },
       stepNav: '步骤',
       step: { conclusion: '结论', code: '代码依据', rule: '工程约定', run: '执行', observe: '运行记录', review: '人工审核', compare: '版本对比' },
+      stepQ: {
+        conclusion: '到底是哪里出了问题？',
+        code: '检查用到了哪段代码？',
+        rule: '团队怎样定义“超标”？',
+        run: '真的跑一遍，结果如何？',
+        observe: '这次运行留下了什么记录？',
+        review: '这些记录能交给评测吗？',
+        compare: '修复前后差在哪里？',
+      },
+      role: {
+        conclusion: '把后面六步的证据汇总成一句话。',
+        code: 'RepoMap 读代码仓库，找出文件之间谁依赖谁。',
+        rule: 'Context 读仓库里的文档，找出团队写下的约定。',
+        run: 'Sandbox 在隔离环境里真正执行一次任务，并交回一张回执。',
+        observe: 'Observe 把每次运行的过程记下来，事后可以一步步回看。',
+        review: '交给评测之前，由人看一眼要交的内容，确认了才算数。',
+        compare: 'Eval 用同一个标准给两次运行打分，再比较差异。',
+      },
       productOf: { conclusion: '应用', review: '人' },
       tone: { ok: '有证据', bad: '失败', unk: '未知', off: '未提供', pending: '待审核', rejected: '已否决', locked: '未评分', cmp: '不可比', lack: '缺证据' },
       tri: { yes: '是', no: '否', unknown: '未知', none: '未提供', missing: '缺证据' },
@@ -99,8 +131,20 @@
       sMissing: '缺证据不等于没问题，也不会被补成“已调用”。',
       hChanged: (r) => `两次结果绑定的快照不同（${r}），不可比较。`,
       sChanged: '换题目或换数据得到的“提升”不算修复。',
-      claimsTitle: '这个结论由什么支撑',
-      clCode: (f, to, l) => `${code(f)} 依赖 ${code(to)}，引用在第 ${l} 行。`,
+      pairTitle: '同一次检查，修复前后的回答',
+      pairNow: '当前查看',
+      answerLabel: '回答开头的问题',
+      answer: {
+        before: '这次失败只说明检查程序没跑通，还看不出服务是快是慢。切到“修复后”，看修好之后的结果。',
+        after: (x) => `上次失败是检查程序坏了，不是服务变慢。修好之后才看清：服务确实有 ${x} 次超标，这是另一件要处理的事。`,
+      },
+      counterIntro: {
+        unknown: '这是一个反例：假设 Sandbox 交回的回执缺了两项关键信息。',
+        missing: '这是一个反例：假设根本没有观察到这次调用。',
+        changed: '这是一个反例：假设修复前后检查的不是同一份代码。',
+      },
+      claimsTitle: '结论背后的证据，一步一句',
+      clCode: (f, to, l) => `检查入口 ${code(f)} 用到了 ${code(to)}，引用在第 ${l} 行。`,
       clRule: (doc, th) => `${code(doc)} 约定：严格大于 ${th} ms 才算超标，恰好 ${th} ms 不算。`,
       clRunBefore: (s, o, c) => `Skill ${code(s)} 实际执行 ${code(o)}，被判为非法序列（${code(c)}）。`,
       clRunAfter: (s, o, x, n) => `Skill ${code(s)} 实际执行 ${code(o)} 成功：${n} 次里有 ${x} 次超标。`,
@@ -114,11 +158,11 @@
       clSame: '代码依据和工程约定与主场景相同，仍可对照源行。',
       reviewChanged: '你在“人工审核”里改动了演示状态，版本对比随之变化。',
       // 代码 / 约定
-      codeLead: 'RepoMap 在不可变的合成目标上给出一条真实的静态依赖边，并附上声明与引用行。',
+      codeLead: '在这个演示项目里，RepoMap 找到一条依赖关系：检查入口引用了延迟数据的定义。下面是它指出的那一行代码。',
       edge: '依赖边',
       edgeFrom: '引用方',
       edgeTo: '被依赖',
-      ruleLead: 'Context 在同一快照里找到工程约定及其行证据。应用核对约定的语义与受信固定任务一致后，才允许执行。',
+      ruleLead: 'Context 在同一份代码里找到团队写下的约定，并指出它在哪一行。应用先确认约定和检查任务用的是同一个标准，才允许往下执行。',
       ruleCheck: '语义核对',
       ruleCheckRows: (th) => [
         ['约定原文', `严格大于 ${th} ms 才算超标`],
@@ -156,7 +200,7 @@
       emptyBody: { unknown: '“未知”反例只描述执行回执，这一环节没有提供数据。', missing: '“缺证据”反例里没有执行回执，也就没有可展示的内容。', changed: '“不可比”反例只描述版本对比，这一环节没有提供数据。' },
       emptyLink: '去看这个反例发生的步骤',
       // 运行记录
-      observeLead: 'Observe 接收这次实际调用产生的脱敏记录。逐条展开，可以分清它属于哪一类，而不是凭名称猜。',
+      observeLead: 'Observe 收到这次调用的记录，敏感内容已经去掉。逐条展开，可以看清每一条属于哪一类，不用凭名称猜。',
       recKind: { exec: '观察到的执行', cleanup: '资源回收', answer: '回答', evidence: '证据来源' },
       recApp: (s) => `应用调用 Skill ${code(s)}`,
       recOp: (o) => `任务 ${code(o)} 执行`,
@@ -173,7 +217,7 @@
       observeMissingLead: '“缺证据”反例：Observe 里读不到这次调用的判定字段。',
       observeMissingNote: '没有实际调用，就不生成“已调用”的样本。',
       // 审核
-      reviewLead: 'Observe 只生成预览。人读过将要交接的内容、来源和警告并确认之后，Eval 才会评分；可以否决，也可以重开。',
+      reviewLead: 'Observe 先生成一份预览。人看过要交接的内容、来源和警告并确认之后，Eval 才会评分。可以否决，也可以重新打开。下面的按钮可以点，试试否决后会怎样。',
       reviewMemory: '这里的操作只保存在当前页面的内存里，刷新即恢复，不会写入任何地方。',
       batch: (a) => `批次 ${a}`,
       handover: '将要交接的内容',
@@ -215,12 +259,12 @@
       comparable: '可以比较',
       reason: '原因',
       // 页脚
-      journeys: '三条旅程',
-      j1: ['第一次体验', '就是这一页：无需安装、密钥、模型或容器。'],
-      j2: ['本地开发', '按指南在干净环境运行参考入口，停在待审核后由人确认。缺服务时不会自动切换到演示。'],
-      j3: ['维护与排障', '按一次联动的 ID 逐环核对。在“运行记录”里可以看到长 ID 的对照方式。'],
-      guide: '接入指南',
-      guidePending: '接入指南 · 随文档发布',
+      journeys: '看完之后',
+      j1: ['只想看懂', '看这一页就够了：不用安装，也不需要密钥、模型或容器。'],
+      j2: ['想在本机跑一遍', '按说明准备五个仓库，四条命令走完整条链路，中途会停下来等你审核。缺服务时不会自动切换到演示。'],
+      j3: ['想排查问题', '每一环都有自己的 ID，可以顺着 ID 逐环核对。在“运行记录”里可以看到长 ID 的对照方式。'],
+      guide: '图文说明与本地运行',
+      guidePending: '图文说明 · 随文档发布',
       products: '五个产品都可以单独使用',
       footNote: '本页是 Elpis 官网的一部分，只加载同目录的静态文件。',
     },
@@ -230,7 +274,7 @@
       brandBack: 'Back to Elpis',
       demoName: 'Harness Integration',
       badge: 'Synthetic demo · not run on this machine',
-      caveatsLabel: 'Read this first',
+      caveatsLabel: 'Three notes',
       caveats: [
         ['Synthetic demo, not run on this machine.', 'The data is one frozen public sample. This page does not read your environment or contact any service.'],
         ['A controlled run is not a real-machine verification.', 'The sample runs went through the controlled substitute layer used for acceptance and teaching.'],
@@ -239,10 +283,24 @@
       skip: 'Skip to content',
       langNav: 'Language',
       h1: 'Did the last check fail because the service is slow, or because the checker is broken?',
-      lead: 'One synthetic project, one set of measurements and one check task pass through RepoMap, Context, Sandbox, Observe and Eval. Read the conclusion first, then open its evidence step by step.',
+      lead: 'One fixed demo data set, followed through five tools to see what each of them found, and to answer the question above.',
+      storyLabel: 'Background first',
+      story: (n, th, out) => [
+        ['Background', `A small service has a "latency check": it takes ${n} response-time measurements, and anything above ${th} ms is over budget.`],
+        ['What went wrong', `The last check produced no result. It only answered "${out}".`],
+        ['How to read this page', 'Read the conclusion first, then follow the 7 steps to see the evidence each of the five tools provides. You can switch between "Before fix" and "After fix" at any time.'],
+      ],
+      glossTitle: 'A few words used on this page',
+      gloss: [
+        ['Synthetic demo', 'The data is one fixed sample prepared for this demo. The page runs nothing on your machine.'],
+        ['Skill', 'A capability function an agent can call. Here it is the "check latency" action.'],
+        ['Snapshot', 'A fingerprint of the code at one moment. Two results can only be compared when they belong to the same snapshot.'],
+        ['Batch', 'A set of run records that Observe has prepared for Eval to score.'],
+        ['Controlled run', 'Executed through a substitute layer meant for teaching and acceptance, not a real container, so it proves nothing about isolation.'],
+      ],
       versionNav: 'Switch version',
-      groupMain: 'Before and after the fix',
-      groupCounter: 'Insufficient-evidence counterexamples',
+      groupMain: 'Main line: the same check, before and after the fix',
+      groupCounter: 'Advanced: three cases that do not count as "passed" (skip at first)',
       version: {
         before: ['Before fix', 'Checker failed'],
         after: ['After fix', 'Computed, still over budget'],
@@ -252,6 +310,24 @@
       },
       stepNav: 'Steps',
       step: { conclusion: 'Conclusion', code: 'Code evidence', rule: 'Convention', run: 'Execution', observe: 'Run record', review: 'Human review', compare: 'Comparison' },
+      stepQ: {
+        conclusion: 'What actually went wrong?',
+        code: 'Which code does the check use?',
+        rule: 'How does the team define "over budget"?',
+        run: 'Run it for real: what happens?',
+        observe: 'What record did this run leave?',
+        review: 'Can these records go to evaluation?',
+        compare: 'What changed between before and after?',
+      },
+      role: {
+        conclusion: 'Sums up the evidence of the six steps below in one sentence.',
+        code: 'RepoMap reads the repository and finds which file depends on which.',
+        rule: 'Context reads the written material in the repository and finds the conventions the team wrote down.',
+        run: 'Sandbox really executes one task in an isolated environment and hands back a receipt.',
+        observe: 'Observe records how each run went, so it can be replayed step by step later.',
+        review: 'Before anything goes to evaluation, a person looks at what will be handed over and confirms it.',
+        compare: 'Eval scores both runs against the same standard and compares them.',
+      },
       productOf: { conclusion: 'App', review: 'Human' },
       tone: { ok: 'Evidence', bad: 'Failed', unk: 'Unknown', off: 'Not provided', pending: 'Pending', rejected: 'Rejected', locked: 'Not scored', cmp: 'Incomparable', lack: 'Missing' },
       tri: { yes: 'yes', no: 'no', unknown: 'unknown', none: 'not provided', missing: 'no evidence' },
@@ -287,8 +363,20 @@
       sMissing: 'Missing evidence is not a clean result, and it is never filled in as "called".',
       hChanged: (r) => `The two results are bound to different snapshots (${r}), so they cannot be compared.`,
       sChanged: 'An "improvement" obtained by changing the question or the data is not a fix.',
-      claimsTitle: 'What supports this conclusion',
-      clCode: (f, to, l) => `${code(f)} depends on ${code(to)}; the reference is on line ${l}.`,
+      pairTitle: 'The same check, answered before and after the fix',
+      pairNow: 'viewing',
+      answerLabel: 'Answer to the opening question',
+      answer: {
+        before: 'This failure only shows that the checker did not get through. It says nothing yet about how fast the service is. Switch to "After fix" to see the result once it is repaired.',
+        after: (x) => `The last failure was a broken checker, not a slower service. Only after the fix does it become visible that the service really has ${x} measurement over budget, which is a separate thing to deal with.`,
+      },
+      counterIntro: {
+        unknown: 'This is a counterexample: suppose the receipt handed back by Sandbox lacks two key pieces of information.',
+        missing: 'This is a counterexample: suppose the call was never observed at all.',
+        changed: 'This is a counterexample: suppose the two checks did not look at the same code.',
+      },
+      claimsTitle: 'The evidence behind the conclusion, one line per step',
+      clCode: (f, to, l) => `The check entry ${code(f)} uses ${code(to)}; the reference is on line ${l}.`,
       clRule: (doc, th) => `${code(doc)} says: over budget means strictly greater than ${th} ms; exactly ${th} ms is within budget.`,
       clRunBefore: (s, o, c) => `Skill ${code(s)} actually ran ${code(o)}, which rejected the input as an invalid series (${code(c)}).`,
       clRunAfter: (s, o, x, n) => `Skill ${code(s)} actually ran ${code(o)} successfully: ${x} of ${n} is over budget.`,
@@ -301,11 +389,11 @@
       clChanged: (r) => `The two sides are bound to different snapshots (${code(r)}); Eval marks them incomparable.`,
       clSame: 'Code evidence and the convention are the same as in the main scenario and can still be checked against the source.',
       reviewChanged: 'You changed the demo state in "Human review"; the comparison follows it.',
-      codeLead: 'On the immutable synthetic target, RepoMap reports one real static dependency edge with its declaration and reference line.',
+      codeLead: 'In this demo project RepoMap finds one dependency: the check entry refers to the definition of the latency data. Below is the line of code it points to.',
       edge: 'Dependency edge',
       edgeFrom: 'Importer',
       edgeTo: 'Dependency',
-      ruleLead: 'Context finds the engineering convention and its line evidence in the same snapshot. The app runs the task only after checking that the convention means the same as the trusted fixed task.',
+      ruleLead: 'Context finds the convention the team wrote down in the same code, and says which line it is on. The app first confirms that the convention and the check task use the same standard, and only then goes on to execute.',
       ruleCheck: 'Semantic check',
       ruleCheckRows: (th) => [
         ['Convention text', `over budget means strictly greater than ${th} ms`],
@@ -341,7 +429,7 @@
       emptyTitle: 'No data for this step',
       emptyBody: { unknown: 'The "unknown" counterexample only describes the execution receipt. This step has no data.', missing: 'The "missing" counterexample has no execution receipt, so there is nothing to show.', changed: 'The "incomparable" counterexample only describes the comparison. This step has no data.' },
       emptyLink: 'Go to the step where this counterexample happens',
-      observeLead: 'Observe receives the redacted record produced by this actual call. Open each entry to see which kind it is, instead of guessing from names.',
+      observeLead: 'Observe receives the record of this call with sensitive content already removed. Open each entry to see which kind it is, instead of guessing from names.',
       recKind: { exec: 'Observed execution', cleanup: 'Resource cleanup', answer: 'Answer', evidence: 'Evidence source' },
       recApp: (s) => `App calls Skill ${code(s)}`,
       recOp: (o) => `Task ${code(o)} runs`,
@@ -357,7 +445,7 @@
       idLabel: { snapshot: 'Snapshot', repomap: 'RepoMap report', context: 'Context report', run: 'App run', execution: 'Execution', observe: 'Observe source', report: 'Eval report' },
       observeMissingLead: '"Missing" counterexample: the verdict fields of this call cannot be read from Observe.',
       observeMissingNote: 'Without an actual call, no "called" sample is generated.',
-      reviewLead: 'Observe only produces a preview. Eval scores only after a person has read what will be handed over, its source and its warnings, and confirmed. You can reject or reopen.',
+      reviewLead: 'Observe first produces a preview. Eval scores only after a person has read what will be handed over, its source and its warnings, and confirmed. You can reject or reopen. The buttons below work: try rejecting to see what happens.',
       reviewMemory: 'What you do here lives only in this page\'s memory. A refresh restores it; nothing is written anywhere.',
       batch: (a) => `Batch ${a}`,
       handover: 'What will be handed over',
@@ -397,12 +485,12 @@
       cmpChanged: 'Both sides must be bound to the same snapshot. With different snapshots the result can only be marked incomparable, never fixed or regressed.',
       comparable: 'Comparable',
       reason: 'Reason',
-      journeys: 'Three journeys',
-      j1: ['First look', 'This page: no install, key, model or container needed.'],
-      j2: ['Local development', 'Follow the guide to run the reference entry in a clean environment; it stops at pending review until a person confirms. A missing service never falls back to this demo.'],
-      j3: ['Maintenance and troubleshooting', 'Check one integration link by link using its IDs. "Run record" shows how long IDs are cross-checked.'],
-      guide: 'Integration guide',
-      guidePending: 'Integration guide · ships with the docs',
+      journeys: 'After this page',
+      j1: ['Just want to understand it', 'This page is enough: no install, key, model or container needed.'],
+      j2: ['Want to run it locally', 'Prepare the five repositories as described and go through the whole chain in four commands; it stops halfway and waits for your review. A missing service never falls back to this demo.'],
+      j3: ['Want to troubleshoot', 'Every link has its own ID, so you can check them one by one. "Run record" shows how long IDs are cross-checked.'],
+      guide: 'Walkthrough and local run',
+      guidePending: 'Walkthrough · ships with the docs',
       products: 'Each of the five products can be used on its own',
       footNote: 'This page is part of the Elpis site and only loads static files from its own folder.',
     },
@@ -581,10 +669,28 @@
     return list;
   }
 
+  // 修复前后两张小卡：同一次检查两版各回答了什么，点一下切换版本。
+  function pair(c) {
+    const { t, dto, version } = c;
+    const card = (v) => `<a class="hx-pair-card is-${v}${v === version ? ' is-current' : ''}" href="${c.link('conclusion', v)}">
+        <small>${t.version[v][0]}${v === version ? ` · ${t.pairNow}` : ''}</small>
+        <strong lang="zh-CN">“${esc(dto[v].output)}”</strong>
+        <span>${t.version[v][1]}</span>
+      </a>`;
+    return `<div class="hx-pair" role="group" aria-label="${t.pairTitle}" data-pair>
+        ${card('before')}<span class="hx-pair-arrow" aria-hidden="true">→</span>${card('after')}
+      </div>`;
+  }
+
   function panelConclusion(c) {
-    const { t, version, review } = c;
+    const { t, dto, version, review } = c;
     const [h, s] = headline(c);
     const tone = stepTone(version, 'conclusion', review);
+    const main = RUN_VERSIONS.includes(version);
+    const intro = main ? pair(c) : note('info', t.counterIntro[version]);
+    const answer = main
+      ? `<p class="hx-answer" data-answer><b>${t.answerLabel}</b><span>${version === 'after' ? t.answer.after(esc(dto.after.summary.exceededCount)) : t.answer.before}</span></p>`
+      : '';
     const items = claims(c).map(([step, html]) => `<li class="hx-claim" data-claim="${step}">
         <span class="hx-claim-tag">${PRODUCT[step] || t.productOf[step]}</span>
         <p>${html}</p>
@@ -592,11 +698,13 @@
       </li>`).join('');
     const changed = RUN_VERSIONS.includes(version) && !isDefaultReview(review)
       ? note('warn', `${t.reviewChanged} <a href="${c.link('review')}">${t.step.review} →</a>`) : '';
-    return `<div class="hx-verdict is-${tone}" data-verdict="${version}">
+    return `${intro}
+      <div class="hx-verdict is-${tone}" data-verdict="${version}">
         <span class="hx-chip is-${tone}">${t.tone[tone]}</span>
         <p class="hx-verdict-main">${h}</p>
         <p class="hx-verdict-sub">${s}</p>
       </div>
+      ${answer}
       ${changed}
       <h3>${t.claimsTitle}</h3>
       <ol class="hx-claims">${items}</ol>`;
@@ -882,6 +990,7 @@
         return `<li><a href="${formatRoute({ ...route, step: s })}" data-fk="s:${s}"${s === route.step && !route.notFound ? ' aria-current="step"' : ''}>
           <span class="hx-step-no">${i + 1}</span>
           <span class="hx-step-text"><b>${t.step[s]}</b><small>${PRODUCT[s] || t.productOf[s]}</small></span>
+          <span class="hx-step-q">${t.stepQ[s]}</span>
           <span class="hx-step-tone is-${tone}"><span class="hx-dot is-${tone}" aria-hidden="true"></span>${t.tone[tone]}</span>
         </a></li>`;
       }).join('')}</ol>
@@ -915,6 +1024,7 @@
       <header class="hx-panel-head">
         <span class="hx-eyebrow">${i + 1} / ${STEPS.length} · ${PRODUCT[step] || t.productOf[step]}</span>
         <h2 id="panel-h">${t.step[step]}<small>${t.version[version][0]}</small></h2>
+        <p class="hx-role" data-role><b>${t.stepQ[step]}</b><span>${t.role[step]}</span></p>
       </header>
       ${PANELS[step](c)}
       ${chain}
@@ -941,6 +1051,18 @@
     </footer>`;
   }
 
+  function renderStory(t, dto) {
+    const s = dto.after.summary;
+    const items = t.story(esc(s.count), esc(s.thresholdMs), esc(dto.before.output));
+    return `<section class="hx-story" aria-label="${t.storyLabel}" data-story>
+      <ol>${items.map(([title, text], i) => `<li><span class="hx-story-no" aria-hidden="true">${i + 1}</span><div><strong>${title}</strong><p>${text}</p></div></li>`).join('')}</ol>
+      <details class="hx-details hx-gloss">
+        <summary>${t.glossTitle}</summary>
+        <dl class="hx-details-body">${t.gloss.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('')}</dl>
+      </details>
+    </section>`;
+  }
+
   function renderBody(t, route, state) {
     if (state.status === 'loading') {
       return `<div class="hx-state is-loading" role="status" data-state="loading"><span class="hx-spinner" aria-hidden="true"></span><p>${t.loading}</p></div>`;
@@ -953,7 +1075,8 @@
         <button type="button" class="hx-btn is-primary" data-retry data-fk="retry">${t.retry}</button>
       </div>`;
     }
-    return `${renderVersions(t, route)}
+    return `${renderStory(t, state.dto)}
+      ${renderVersions(t, route)}
       <div class="hx-grid">
         ${renderSteps(t, route, state.review)}
         ${renderPanel(t, route, state)}
@@ -969,8 +1092,8 @@
           <h1>${t.h1}</h1>
           <p>${t.lead}</p>
         </section>
-        <ul class="hx-caveats" aria-label="${t.caveatsLabel}" data-caveats>${t.caveats.map(([title, detail]) => `<li><b>${title}</b><span>${detail}</span></li>`).join('')}</ul>
         ${renderBody(t, route, state)}
+        <ul class="hx-caveats" aria-label="${t.caveatsLabel}" data-caveats>${t.caveats.map(([title, detail]) => `<li><b>${title}</b><span>${detail}</span></li>`).join('')}</ul>
       </main>
       ${renderFooter(t)}`;
   }

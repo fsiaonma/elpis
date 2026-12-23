@@ -568,3 +568,54 @@ test('官网首页与侧栏各有一个入口，默认进中文；指南路由�
   const nav = [...site.matchAll(/path: '([^']+\.md)'/g)].map((m) => m[1]);
   assert.equal(nav.includes(Core.GUIDE.route), published);
 });
+
+test('看懂页面的引导：背景三步、每步一句问题与分工、修复前后对照直接回答标题', () => {
+  for (const lang of Core.LANGS) {
+    const t = Core.T[lang];
+    const d = dto();
+    for (const version of Core.VERSIONS) {
+      for (const step of Core.STEPS) {
+        const html = page(`#/${lang}/${version}/${step}`);
+        // 背景说明在版本切换之前，三点说明挪到正文之后，顶栏的合成标记始终在。
+        assert.equal(count(html, 'data-story'), 1);
+        assert.equal(count(html, '<span class="hx-story-no"'), 3);
+        assert.ok(html.indexOf('data-story') < html.indexOf('class="hx-versions"'));
+        assert.ok(html.indexOf('data-caveats') > html.indexOf('id="panel"'));
+        assert.ok(html.indexOf('data-synthetic') < html.indexOf('data-story'));
+        // 每个步骤都说明它在问什么、由谁回答。
+        assert.equal(count(html, 'data-role'), 1);
+        assert.ok(html.includes(`<b>${t.stepQ[step]}</b><span>${t.role[step]}</span>`));
+        for (const s of Core.STEPS) assert.ok(html.includes(`<span class="hx-step-q">${t.stepQ[s]}</span>`));
+      }
+    }
+    // 背景里的数字和失败回答都取自公开数据，不在代码里另写一份。
+    const story = t.story(d.after.summary.count, d.after.summary.thresholdMs, d.before.output);
+    const home = page(`#/${lang}/after/conclusion`);
+    for (const [title, text] of story) assert.ok(home.includes(`<strong>${title}</strong><p>${text}</p>`));
+    assert.equal(t.gloss.length, Core.T.zh.gloss.length);
+
+    // 主线两版：并排给出两次回答，再用一句话回答标题；反例不出现对照，只说明这是假设。
+    for (const version of ['before', 'after']) {
+      const html = page(`#/${lang}/${version}/conclusion`);
+      assert.equal(count(html, 'data-pair'), 1);
+      assert.equal(count(html, 'hx-pair-card is-'), 2);
+      assert.equal(count(html, ' is-current"'), 1);
+      assert.ok(html.includes(`“${d.before.output}”`) && html.includes(`“${d.after.output}”`));
+      assert.equal(count(html, 'data-answer'), 1);
+      assert.ok(html.indexOf('data-pair') < html.indexOf('data-verdict'));
+      assert.ok(html.indexOf('data-verdict') < html.indexOf('data-answer'));
+      assert.ok(html.indexOf('data-answer') < html.indexOf('data-claim'));
+    }
+    assert.ok(page(`#/${lang}/after/conclusion`).includes(t.answer.after(d.after.summary.exceededCount)));
+    assert.ok(page(`#/${lang}/before/conclusion`).includes(t.answer.before));
+    for (const version of ['unknown', 'missing', 'changed']) {
+      const html = page(`#/${lang}/${version}/conclusion`);
+      assert.equal(count(html, 'data-pair') + count(html, 'data-answer'), 0);
+      assert.ok(html.includes(t.counterIntro[version]));
+    }
+    // 对照只出现在结论页。
+    assert.equal(count(page(`#/${lang}/after/run`), 'data-pair'), 0);
+  }
+  assert.match(Core.T.zh.answer.after(1), /检查程序坏了，不是服务变慢/);
+  assert.match(Core.T.en.answer.after(1), /broken checker, not a slower service/);
+});

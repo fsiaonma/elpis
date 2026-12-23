@@ -201,6 +201,10 @@
 .harness-entry strong { display: block; margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--text); }
 .harness-entry strong span { margin-left: 8px; font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); color: var(--muted); }
 .harness-entry p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
+.harness-entry-flow { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.harness-entry-flow li { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-2); }
+.harness-entry-flow li b { font-weight: 700; color: var(--text); }
+.harness-entry-flow li + li::before { content: "→"; margin-right: 3px; color: var(--muted); }
 .harness-entry-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .harness-entry-actions .btn { height: 40px; padding: 0 18px; font-size: 13.5px; }
 .harness-entry-guide { font-size: 13px; font-weight: 600; }
@@ -212,16 +216,23 @@
 
   function renderHarnessEntry() {
     const guide = window.DOCS_BUNDLE?.[HARNESS_GUIDE] != null
-      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">接入指南 →</a>` : '';
+      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">图文说明 →</a>` : '';
     return `
       <div class="harness-entry" id="harness-integration">
         <div class="harness-entry-text">
           <span class="harness-entry-tag"><i></i>合成演示 · SYNTHETIC DEMO</span>
           <strong>五项目联动<span>Harness Integration</span></strong>
-          <p>同一个合成项目，从代码依据、工程约定、执行、运行记录到版本对比，逐步查证一次检查为什么失败、修复后有没有证据。无需安装，不是本机运行。</p>
+          <p>一次检查失败了，是服务慢，还是检查程序坏了？用一个小例子看五个工具怎样各查一段、一环接一环给出证据。打开就能看，不用安装，不是本机运行。</p>
+          <ol class="harness-entry-flow" aria-label="五个项目的分工">
+            <li><b>RepoMap</b>找代码</li>
+            <li><b>Context</b>找约定</li>
+            <li><b>Sandbox</b>跑检查</li>
+            <li><b>Observe</b>留记录</li>
+            <li><b>Eval</b>比前后</li>
+          </ol>
         </div>
         <div class="harness-entry-actions">
-          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">进入演示 →</a>
+          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">打开在线演示 →</a>
           ${guide}
         </div>
       </div>`;
@@ -288,7 +299,7 @@
       <div class="nav-group">
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
-        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">合成演示 →</a>` : ''}
+        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">在线演示（合成数据） →</a>` : ''}
       </div>`).join('');
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
