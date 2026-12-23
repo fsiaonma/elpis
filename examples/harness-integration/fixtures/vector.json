@@ -1,0 +1,20 @@
+{
+  "files": {
+    "CONTRIBUTING.md": "One integer latency in ms per line. Over budget means strictly > 200 ms. Exactly 200 ms is within budget.\n",
+    "src/latency.ts": "export type Latency = number;\n",
+    "src/review.ts": "import type { Latency } from './latency';\nexport type Review = readonly Latency[];\n"
+  },
+  "values": [90, 120, 180, 240, 150, 120],
+  "input": "核对这批请求中严格超过 200 ms 的次数。",
+  "suite": "latency-review",
+  "caseId": "latency-01",
+  "assert": {
+    "stepsCalled": ["review_latency"],
+    "stepsSucceeded": ["review_latency"],
+    "outputContainsAny": ["1 次超过 200 ms"]
+  },
+  "boundaries": [
+    { "values": [0, 199, 200], "exceededCount": 0, "withinBudget": true },
+    { "values": [200, 201], "exceededCount": 1, "withinBudget": false }
+  ]
+}

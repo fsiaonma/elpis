@@ -203,6 +203,14 @@ To try your changes in a business repository, run `npm link` here and `npm link 
 
 The design documents for each stage (Vite, Nest, agents and Harness) are in [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd) (in Chinese).
 
+## Harness integration example
+
+Did the service slow down, or did the checker break? The [reference app](./examples/harness-integration/README.md) runs the same six measurements twice. Fixing the CSV format turns a failed check into a valid result: **one measurement still exceeds 200 ms**.
+
+RepoMap and Context verify the dependency and budget rule before a controlled Sandbox run. Observe records both attempts. After you review and approve both previews, Eval compares them against the same assertions. The five products remain independently usable.
+
+[Interactive demo](https://fsiaonma.github.io/elpis/harness/index.html#/en) (synthetic data, no local execution) · [Local setup](./examples/harness-integration/README.md#prepare) · [Integration guide in Chinese](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+
 ## License
 
 [MIT](./LICENSE)

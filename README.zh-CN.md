@@ -205,6 +205,14 @@ npm run docs:build   # 把 docs/**/*.md 打包给文档站
 
 每个阶段（Vite、Nest、Agent、Harness）的设计文档在 [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd)。
 
+## 五项目联动示例
+
+是服务变慢了，还是检查程序坏了？[参考应用](./examples/harness-integration/README.md) 用同一组 6 次测量跑两遍。修复 CSV 格式后，检查从计算失败变为能给出结果：**仍有 1 次超过 200 ms**。
+
+应用先核对 RepoMap 的代码依赖和 Context 的工程约定，再通过受控 Sandbox 执行检查。Observe 记录两次运行，你逐项审核并批准两份预览后，Eval 按同一组断言比较修复前后。五个产品仍可独立使用。
+
+[交互 Demo](https://fsiaonma.github.io/elpis/harness/index.html#/zh)（合成数据，不在本机执行） · [本地运行](./examples/harness-integration/README.md#简体中文) · [接入指南](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+
 ## 许可证
 
 [MIT](./LICENSE)

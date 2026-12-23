@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "synthetic-demo",
+  "source": {
+    "from": "src/review.ts",
+    "to": "src/latency.ts",
+    "line": 1,
+    "import": "import type { Latency } from './latency';",
+    "document": "CONTRIBUTING.md",
+    "ruleLine": 1,
+    "rule": "One integer latency in ms per line. Over budget means strictly > 200 ms. Exactly 200 ms is within budget."
+  },
+  "values": [90, 120, 180, 240, 150, 120],
+  "skill": "review_latency",
+  "operation": "check_latency_budget",
+  "before": {
+    "alias": "review-before",
+    "status": "failed",
+    "serviceCode": "SANDBOX_INVALID_SERIES",
+    "cleaned": true,
+    "output": "计算失败",
+    "summary": null,
+    "called": true,
+    "succeeded": false,
+    "matched": false
+  },
+  "after": {
+    "alias": "review-after",
+    "status": "succeeded",
+    "serviceCode": null,
+    "cleaned": true,
+    "output": "1 次超过 200 ms",
+    "summary": { "count": 6, "thresholdMs": 200, "exceededCount": 1, "withinBudget": false },
+    "called": true,
+    "succeeded": true,
+    "matched": true
+  },
+  "comparison": { "valid": 1, "fixed": 1, "regression": 0, "incomparable": 0 },
+  "counterexamples": {
+    "unknown": { "cleaned": null, "summary": null },
+    "missing": { "called": null, "succeeded": null, "matched": null, "valid": 0 },
+    "changedRule": { "comparable": false, "reason": "SNAPSHOT" }
+  }
+}

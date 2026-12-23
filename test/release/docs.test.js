@@ -37,7 +37,9 @@ describe('文档发布产物', () => {
 		try {
 			const site = path.join(tmp, 'docs');
 			fs.mkdirSync(site);
-			for (const name of ['build.mjs', 'index.html']) fs.copyFileSync(path.join(docs, name), path.join(site, name));
+			for (const name of ['build.mjs', 'index.html', 'styles.css', 'app.js']) {
+				fs.copyFileSync(path.join(docs, name), path.join(site, name));
+			}
 			fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ version: '2.1.6' }));
 			fs.writeFileSync(path.join(tmp, 'CHANGELOG.md'), '## 2.2.0 · 待发布\n');
 			execFileSync(process.execPath, [path.join(site, 'build.mjs')]);

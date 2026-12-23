@@ -12,6 +12,7 @@
         { path: 'guide/dev-deploy.md', label: '开发与部署' },
         { path: 'changelog.md', label: '更新日志' },
         { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
+        { path: 'guide/harness-integration.md', label: '五项目联动' },
       ],
     },
     {
@@ -157,6 +158,7 @@
     {
       title: 'Elpis Harness 工程体系',
       dot: 'sky',
+      harness: true,
       projects: [
         { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
         { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
@@ -166,6 +168,54 @@
       ],
     },
   ];
+
+  /* ---------- Harness 五项目联动入口 ---------- */
+  // 静态交互 Demo 在 docs/harness/ 下，中英两个入口都是相对地址；指南文档打包后才显示指南链接。
+  const HARNESS_DEMO = 'harness/index.html';
+  const HARNESS_GUIDE = 'guide/harness-integration.md';
+  const HARNESS_ENTRY_CSS = `
+.harness-entry {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin-top: 14px; padding: 14px 16px; border-radius: 14px;
+  background: linear-gradient(120deg, rgba(94, 163, 255, 0.12), rgba(124, 140, 255, 0.08));
+  border: 1px solid var(--border-strong);
+}
+.harness-entry-text { flex: 1 1 320px; min-width: 0; }
+.harness-entry-tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--amber); background: rgba(255, 184, 77, 0.12); border: 1px solid rgba(255, 184, 77, 0.32);
+}
+.harness-entry-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.harness-entry strong { display: block; margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--text); }
+.harness-entry strong span { margin-left: 8px; font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); color: var(--muted); }
+.harness-entry p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
+.harness-entry-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.harness-entry-actions .btn { height: 40px; padding: 0 18px; font-size: 13.5px; }
+.harness-entry-guide { font-size: 13px; font-weight: 600; }
+@media (max-width: 860px) {
+  .harness-entry-actions { width: 100%; }
+  .harness-entry-actions .btn { flex: 1; justify-content: center; }
+}`;
+  document.head.insertAdjacentHTML('beforeend', `<style id="harness-entry-style">${HARNESS_ENTRY_CSS}</style>`);
+
+  function renderHarnessEntry() {
+    const guide = window.DOCS_BUNDLE?.[HARNESS_GUIDE] != null
+      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">接入指南 →</a>` : '';
+    return `
+      <div class="harness-entry" id="harness-integration">
+        <div class="harness-entry-text">
+          <span class="harness-entry-tag"><i></i>合成演示 · SYNTHETIC DEMO</span>
+          <strong>五项目联动<span>Harness Integration</span></strong>
+          <p>同一个合成项目，从代码依据、工程约定、执行、运行记录到版本对比，逐步查证一次检查为什么失败、修复后有没有证据。无需安装，不是本机运行。</p>
+        </div>
+        <div class="harness-entry-actions">
+          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">中文体验 →</a>
+          <a class="btn btn-ghost" href="${HARNESS_DEMO}#/en" lang="en">English demo →</a>
+          ${guide}
+        </div>
+      </div>`;
+  }
 
   const ICONS = {
     server: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
@@ -243,7 +293,13 @@
           <kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd>
         </button>
       </div>
-      <nav class="sidebar-nav">${groups}</nav>
+      <nav class="sidebar-nav">${groups}
+        <div class="nav-group">
+          <div class="nav-group-title"><i></i>Harness 联动</div>
+          <a class="nav-link" href="${HARNESS_DEMO}#/zh">五项目联动 · 合成演示</a>
+          <a class="nav-link" href="${HARNESS_DEMO}#/en" lang="en">Harness Integration · Demo</a>
+        </div>
+      </nav>
       <div class="sidebar-foot">
         <a href="${REPO}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
@@ -524,6 +580,7 @@ serverStart({
                       <span>${p.en}</span>
                     </a>`).join('')}
                 </div>
+                ${g.harness ? renderHarnessEntry() : ''}
               </div>`).join('')}
           </div>
         </section>
