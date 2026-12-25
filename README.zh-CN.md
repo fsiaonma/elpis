@@ -38,7 +38,7 @@
 
 ## 生态
 
-Elpis 是框架本身。围绕它有五个 Harness 工程工具，用来做出可检查的 Agent；还有八个应用，展示它能做出什么。每个项目都有自己的仓库，可以独立运行。
+Elpis 是框架本身。围绕它有五个 Harness 工程工具和八个应用，每个项目都有独立仓库。
 
 **官网：**<https://fsiaonma.github.io/elpis/>
 
@@ -46,32 +46,43 @@ Elpis 是框架本身。围绕它有五个 Harness 工程工具，用来做出�
 
 看懂代码、执行任务、观测过程、评判结果。
 
-| 项目 | 做什么 | 链接 |
-|---|---|---|
-| **RepoMap** 代码仓库地图 | 把仓库变成上手报告，结论引用到具体代码行 | [官网](https://fsiaonma.github.io/elpis-repomap/) · [演示](https://fsiaonma.github.io/elpis-repomap/gallery/) · [GitHub](https://github.com/fsiaonma/elpis-repomap) |
-| **Context** 项目知识档案 | 整理项目的结构、约定和设计原因，每条都有依据 | [官网](https://fsiaonma.github.io/elpis-context/) · [演示](https://fsiaonma.github.io/elpis-context/gallery/) · [GitHub](https://github.com/fsiaonma/elpis-context) |
-| **Sandbox** Agent 执行沙箱 | 在一次性 Linux 容器里执行已登记的任务，资源上限固定 | [官网](https://fsiaonma.github.io/elpis-sandbox/) · [演示](https://fsiaonma.github.io/elpis-sandbox/demo/) · [GitHub](https://github.com/fsiaonma/elpis-sandbox) |
-| **Observe** 链路观测平台 | 存储并可视化 Agent 和 RAG 的 Trace，从计划一直看到最终回答 | [官网](https://fsiaonma.github.io/elpis-observe/) · [演示](https://fsiaonma.github.io/elpis-observe/demo/) · [GitHub](https://github.com/fsiaonma/elpis-observe) |
-| **Eval** AI 评测平台 | 用断言对比 Agent 的多次运行，也能评测 RAG 知识库 | [官网](https://fsiaonma.github.io/elpis-eval/) · [演示](https://fsiaonma.github.io/elpis-eval/demo/) · [GitHub](https://github.com/fsiaonma/elpis-eval) |
+- **RepoMap 代码仓库地图**：<https://github.com/fsiaonma/elpis-repomap> · [官网](https://fsiaonma.github.io/elpis-repomap/) · [演示](https://fsiaonma.github.io/elpis-repomap/gallery/)
+  - 把仓库变成上手报告，结论引用到具体代码行
+- **Context 项目知识档案**：<https://github.com/fsiaonma/elpis-context> · [官网](https://fsiaonma.github.io/elpis-context/) · [演示](https://fsiaonma.github.io/elpis-context/gallery/)
+  - 整理项目的结构、约定和设计原因，每条都有依据
+- **Sandbox Agent 执行沙箱**：<https://github.com/fsiaonma/elpis-sandbox> · [官网](https://fsiaonma.github.io/elpis-sandbox/) · [演示](https://fsiaonma.github.io/elpis-sandbox/demo/)
+  - 在一次性 Linux 容器里执行已登记的任务，资源上限固定
+- **Observe 链路观测平台**：<https://github.com/fsiaonma/elpis-observe> · [官网](https://fsiaonma.github.io/elpis-observe/) · [演示](https://fsiaonma.github.io/elpis-observe/demo/)
+  - 存储并可视化 Agent 和 RAG 的 Trace，从计划看到最终回答
+- **Eval AI 评测平台**：<https://github.com/fsiaonma/elpis-eval> · [官网](https://fsiaonma.github.io/elpis-eval/) · [演示](https://fsiaonma.github.io/elpis-eval/demo/)
+  - 用断言对比 Agent 的多次运行，也能评测 RAG 知识库
 
-**看五个项目怎么一起解决一个 bug：**<a href="https://fsiaonma.github.io/elpis/harness/index.html#/zh">交互演示</a>（合成数据） · [本地运行](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [接入指南](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+**五个项目一起解决一个 bug：**<a href="https://fsiaonma.github.io/elpis/harness/index.html#/zh">交互演示</a> · [本地运行](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [接入指南](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
 
 ### Elpis App
 
-| 应用 | 做什么 | 链接 |
-|---|---|---|
-| **Resume Studio** 智能简历分析 | 从六个维度分析简历，并给匹配的岗位排序。它也是 Elpis 的示例仓库 | [官网](https://fsiaonma.github.io/elpis-demo/) · [演示](https://fsiaonma.github.io/elpis-demo/resume-studio/) · [GitHub](https://github.com/fsiaonma/elpis-demo) |
-| **Elpis RAG** 智能知识问答 | 可自行部署的知识库，回答带引用，支持检索测试 | [官网](https://fsiaonma.github.io/elpis-rag/) · [演示](https://fsiaonma.github.io/elpis-rag/demo/) · [GitHub](https://github.com/fsiaonma/elpis-rag) |
-| **Elpis Lens** 体验之镜 | 让 Agent 像用户一样使用你的网页产品，报告卡点和可复现的 bug | [官网](https://fsiaonma.github.io/elpis-lens/) · [演示](https://fsiaonma.github.io/elpis-lens/demo/) · [GitHub](https://github.com/fsiaonma/elpis-lens) |
-| **AI Radar** AI 资讯雷达 | 追踪 AI 资讯，并随证据变化修正对职业趋势的判断 | [在线站点](https://fsiaonma.github.io/elpis-radar/) · [GitHub](https://github.com/fsiaonma/elpis-radar) |
-| **FitRoom** 小屋沙盘 | 一句话布置房间，家具按真实尺寸摆放 | [官网](https://fsiaonma.github.io/elpis-fitroom/) · [演示](https://fsiaonma.github.io/elpis-fitroom/demo/) · [GitHub](https://github.com/fsiaonma/elpis-fitroom) |
-| **Wayplay** 途演行程规划 | 一句话生成地图上的逐日行程 | [官网](https://fsiaonma.github.io/elpis-wayplay/) · [演示](https://fsiaonma.github.io/elpis-wayplay/demo/) · [GitHub](https://github.com/fsiaonma/elpis-wayplay) |
-| **Careermap** 职途职业沙盘 | 在 2.5D 沙盘上预演职业选择 | [官网](https://fsiaonma.github.io/elpis-careermap/) · [演示](https://fsiaonma.github.io/elpis-careermap/demo/) · [GitHub](https://github.com/fsiaonma/elpis-careermap) |
-| **Playlab** 万物互动实验室 | 把任意原理变成可以动手玩的讲解 | [官网](https://fsiaonma.github.io/elpis-playlab/) · [演示](https://fsiaonma.github.io/elpis-playlab/demo/) · [GitHub](https://github.com/fsiaonma/elpis-playlab) |
+- **Resume Studio 智能简历分析**：<https://github.com/fsiaonma/elpis-demo> · [官网](https://fsiaonma.github.io/elpis-demo/) · [演示](https://fsiaonma.github.io/elpis-demo/resume-studio/)
+  - 从六个维度分析简历，并给匹配的岗位排序。它也是 Elpis 的示例仓库
+- **Elpis RAG 智能知识问答**：<https://github.com/fsiaonma/elpis-rag> · [官网](https://fsiaonma.github.io/elpis-rag/) · [演示](https://fsiaonma.github.io/elpis-rag/demo/)
+  - 可自行部署的知识库，回答带引用，支持检索测试
+- **Elpis Lens 体验之镜**：<https://github.com/fsiaonma/elpis-lens> · [官网](https://fsiaonma.github.io/elpis-lens/) · [演示](https://fsiaonma.github.io/elpis-lens/demo/)
+  - 让 Agent 像用户一样使用你的网页产品，报告卡点和可复现的 bug
+- **AI Radar AI 资讯雷达**：<https://github.com/fsiaonma/elpis-radar> · [在线站点](https://fsiaonma.github.io/elpis-radar/)
+  - 追踪 AI 资讯，并随证据变化修正对职业趋势的判断
+- **FitRoom 小屋沙盘**：<https://github.com/fsiaonma/elpis-fitroom> · [官网](https://fsiaonma.github.io/elpis-fitroom/) · [演示](https://fsiaonma.github.io/elpis-fitroom/demo/)
+  - 一句话布置房间，家具按真实尺寸摆放
+- **Wayplay 途演行程规划**：<https://github.com/fsiaonma/elpis-wayplay> · [官网](https://fsiaonma.github.io/elpis-wayplay/) · [演示](https://fsiaonma.github.io/elpis-wayplay/demo/)
+  - 一句话生成地图上的逐日行程
+- **Careermap 职途职业沙盘**：<https://github.com/fsiaonma/elpis-careermap> · [官网](https://fsiaonma.github.io/elpis-careermap/) · [演示](https://fsiaonma.github.io/elpis-careermap/demo/)
+  - 在 2.5D 沙盘上预演职业选择
+- **Playlab 万物互动实验室**：<https://github.com/fsiaonma/elpis-playlab> · [官网](https://fsiaonma.github.io/elpis-playlab/) · [演示](https://fsiaonma.github.io/elpis-playlab/demo/)
+  - 把任意原理变成可以动手玩的讲解
 
 ## 快速开始
 
-需要 Node.js 20.x（至少 20.19）或 22.12 及以上版本、npm 9 及以上版本，以及一个兼容 OpenAI 接口、支持工具调用的模型的 API Key。不需要数据库。以下命令适用于 macOS 和 Linux。
+- Node.js 20.x（至少 20.19）或 22.12 及以上，npm 9 及以上
+- 一个兼容 OpenAI 接口、支持工具调用的模型的 API Key
+- 不需要数据库。以下命令适用于 macOS 和 Linux
 
 ### 1. 创建项目
 
@@ -190,7 +201,11 @@ curl http://127.0.0.1:8080/api/ai/agent/run \
   -d '{"agent":"assistant","input":"订单 1024 到哪了？"}'
 ```
 
-返回内容里，`data.output` 是回答，`data.steps` 是 Agent 执行的每一步，`data.runId` 可以用来查询这次运行的 Trace。想实时接收这些步骤，改用 `/api/ai/agent/run/stream`，它通过 SSE 推送。
+- `data.output`：回答
+- `data.steps`：Agent 执行的每一步
+- `data.runId`：用来查询这次运行的 Trace
+
+想实时接收这些步骤，改用 `/api/ai/agent/run/stream`，它通过 SSE 推送。
 
 ## 添加一个后台页面
 
@@ -304,31 +319,35 @@ node build.js                              # Vite 开发服务，支持热更新
 npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 ```
 
-编辑、详情和删除的写法相同。全部选项见 [schema-view](https://fsiaonma.github.io/elpis/#frontend/schema-view.md)，监听编译和 npm scripts 见[完整项目搭建](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。
+编辑、详情和删除的写法相同。更多：[schema-view 全部选项](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) · [完整项目搭建](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
 
 ## 核心优势
 
-一个产品既要中后台又要 Agent，通常得拼接两套技术栈、两份配置和两次部署。Elpis 把它们合成一套。
+既要中后台又要 Agent，通常得拼两套技术栈、部署两次。Elpis 把它们合成一套。
 
 | | 自己拼接 | 使用 Elpis |
 |---|---|---|
-| **注册** | 逐个引入并装配模块、页面、Agent 和工具 | 文件放进约定目录，启动时自动加载 |
-| **后台页面** | 每种资源都写一遍表格、搜索栏和表单 | 字段只声明一次，并写明出现在哪里 |
-| **多客户、多业务线** | 复制项目，再分别维护 | project 继承 model，只覆盖不同的部分 |
-| **Agent 与业务逻辑** | 跨服务调用 | 共用进程、配置和 Nest 服务 |
-| **Agent 做了什么** | 从日志里拼凑 | 带类型和耗时的步骤，实时推送并存成 Trace |
-| **更换模型或存储** | 重写接入代码 | 改配置，或提供自己的类 |
+| **注册** | 逐个引入并装配每个模块 | 文件放进约定目录，启动时自动加载 |
+| **后台页面** | 每种资源手写表格和表单 | 字段只声明一次 |
+| **多客户** | 每个客户复制一份项目 | 继承 model，只覆盖差异 |
+| **业务逻辑** | Agent 跨服务调用 | Agent 与 Nest 服务同进程 |
+| **运行过程** | 从日志里拼凑 | 带类型和耗时的步骤，存成 Trace |
+| **更换组件** | 重写接入代码 | 改配置，或提供自己的类 |
 
 ### 包含的能力
 
 | 领域 | 能力 |
 |---|---|
-| **服务端** | 模块扫描、参数校验、请求签名、统一错误格式、项目隔离、分层配置、一次性任务 |
-| **前端** | 配置生成页面、四种菜单类型、model 与 project 继承、五个扩展文件、中英文界面 |
-| **Agent** | Skill、Tool、MCP（stdio 与 HTTP）、RAG、多轮对话、多 Agent 委派、SSE 流式输出 |
-| **安全与质量** | 输入拦截、可选的参数校验、Trace、评测断言、反馈转回归用例、外部沙箱适配接口 |
+| **服务端** | 模块扫描、参数校验、请求签名、项目隔离、分层配置、一次性任务 |
+| **前端** | 配置生成页面、四种菜单、model 与 project 继承、中英文界面 |
+| **Agent** | Skill、Tool、MCP、RAG、多轮对话、多 Agent 委派、SSE 流式输出 |
+| **质量** | 输入拦截、参数校验、Trace、评测断言、沙箱适配接口 |
 
 ## 技术方案
+
+<img src="./docs/assets/architecture-overview.jpg" alt="Elpis 架构总览：领域模型、前后端、Agent Loop、Harness 工程与自动化部署" width="100%" />
+
+<sub>全景图。下面是按仓库、框架、基础设施分层的视图。</sub>
 
 <img src="./docs/assets/architecture.svg" alt="Elpis 整体架构：上层是业务仓库，中间是框架，下层是基础设施" width="100%" />
 
@@ -349,7 +368,7 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 
 1. **Guardrail**：调用模型之前先检查输入。
 2. **Plan**：把提示词、历史和可用工具发给模型。
-3. **Execute**：并行执行模型要求的调用。某个调用失败时，失败信息也会作为结果交回模型。
+3. **Execute**：并行执行模型要求的调用。调用失败时，失败信息也作为结果交回模型。
 4. **Observe**：把结果加入上下文，回到 Plan。
 5. **Final**：模型不再调用工具，或达到 `maxIterations`（默认 5）时结束。
 
@@ -391,7 +410,8 @@ my-app/
 └── build.js         frontendBuild()
 ```
 
-`_ENV`（`local`、`beta` 或 `production`）决定用哪个文件覆盖 `config.default.js`。不要把 `node_modules`、`dist`、`logs`、`.elpis`、`app/public/dist` 和 `config/config.local.js` 提交到 Git。
+- `_ENV`（`local`、`beta` 或 `production`）决定用哪个文件覆盖 `config.default.js`。
+- 不要把 `node_modules`、`dist`、`logs`、`.elpis` 和 `config/config.local.js` 提交到 Git。
 
 ## 运行一次性任务
 
@@ -424,7 +444,7 @@ jobStart('digest', { input: '订单 1024 到哪了？', timeoutMs: 60000 })
 npx tsc && node job.js
 ```
 
-`get` 可以取到任意 Nest Provider。取消需要任务配合，耗时操作要接收并响应 `signal`。详见[一次性任务指南](https://fsiaonma.github.io/elpis/#server/job.md)。
+`get` 可以取到任意 Nest Provider。耗时操作要响应 `signal` 才能被取消。详见[一次性任务指南](https://fsiaonma.github.io/elpis/#server/job.md)。
 
 ## HTTP 接口
 
@@ -436,7 +456,7 @@ npx tsc && node job.js
 | `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | 列出已注册的 Agent 和工具 |
 | `GET /api/project` · `GET /api/project/list` | 读取项目配置 |
 
-路径包含 `/api` 的请求需要签名，页面通过 `$curl` 调用时会自动加上。签名算法、白名单和错误码见[请求链路](https://fsiaonma.github.io/elpis/#server/pipeline.md)。
+路径包含 `/api` 的请求需要签名，页面通过 `$curl` 自动加上。详见[请求链路](https://fsiaonma.github.io/elpis/#server/pipeline.md)。
 
 ## 部署到生产环境
 
@@ -445,7 +465,8 @@ _ENV=production node build.js              # 构建前端
 npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 ```
 
-服务默认监听 `0.0.0.0:8080`，可用 `PORT` 和 `IP` 修改。前端构建失败时会以非零状态退出，CI 可以据此停止部署。
+- 服务默认监听 `0.0.0.0:8080`，可用 `PORT` 和 `IP` 修改。
+- 前端构建失败时以非零状态退出，CI 可以据此停止部署。
 
 **上线前检查：**
 
@@ -471,31 +492,31 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 <details>
 <summary><b>可以只用 Agent，或者只用中后台吗？</b></summary>
 
-可以。不写 Agent、不配模型，它就是中后台框架；不写 `model/`、不构建前端，它就是 Agent 服务。
+可以。不写 Agent，它就是中后台框架；不写 `model/`，它就是 Agent 服务。
 </details>
 
 <details>
 <summary><b>支持哪些模型？</b></summary>
 
-任何兼容 OpenAI 接口的服务，包括 Ollama 这类本地服务。要使用 Skill 和工具，模型必须支持工具调用。其他协议可以自己写 `LlmProvider`。
+任何兼容 OpenAI 接口、支持工具调用的服务，包括 Ollama 这类本地服务。
 </details>
 
 <details>
 <summary><b>schema 页面会生成后端吗？</b></summary>
 
-不会。它只生成界面，并按固定约定请求接口。接口由你写成普通的 Nest Controller。
+不会。它只生成界面，接口由你写成普通的 Nest Controller。
 </details>
 
 <details>
 <summary><b>必须使用 Harness 的几个项目吗？</b></summary>
 
-不必。Trace、断言和沙箱适配接口都在框架里，Harness 项目是在此之上的平台。
+不必。Trace、断言和沙箱适配接口都在框架里，Harness 是在此之上的平台。
 </details>
 
 <details>
 <summary><b>Elpis 会隔离 Agent 执行的代码吗？</b></summary>
 
-框架本身不会。`runInSandbox` 只限制等待时间并请求清理，隔离由适配器背后的服务负责，例如 Elpis Sandbox。
+框架本身不会。隔离由适配器背后的服务负责，例如 Elpis Sandbox。
 </details>
 
 ## 参与贡献
@@ -516,14 +537,14 @@ npm run lint
 3. 修改了 `docs/` 时，运行 `npm run docs:build`。
 4. 提交信息写成 `type: subject`，例如 `fix: keep trace steps on abort`。
 
-各阶段的设计文档在 [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd)。想在自己的项目里试用本地构建，见[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)里的 `npm link` 说明。
+各阶段的设计文档在 [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd)。`npm link` 的用法见[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。
 
 ## 安全
 
-- **请求签名不等于身份认证。** 签名密钥公开在本仓库中，也会下发到浏览器。请用登录和权限保护数据。
-- **Guardrail 只是其中一层。** 它匹配关键词和正则，也可以校验参数。Skill 和工具仍要自己检查调用者的权限。
+- **请求签名不等于身份认证。** 签名密钥是公开的，请用登录和权限保护数据。
+- **Guardrail 只是其中一层。** Skill 和工具仍要自己检查调用者的权限。
 
-发现漏洞时，请开一个 [Issue](https://github.com/fsiaonma/elpis/issues) 索取私下联系方式，不要在里面写漏洞细节。
+发现漏洞时，请开一个 [Issue](https://github.com/fsiaonma/elpis/issues) 索取私下联系方式，不要写漏洞细节。
 
 ## 社区
 
@@ -537,10 +558,10 @@ npm run lint
 
 ## 致谢
 
-Elpis 建立在 [NestJS](https://nestjs.com/)、[Vue](https://vuejs.org/)、[Vite](https://vite.dev/)、[Element Plus](https://element-plus.org/)、[LangGraph](https://github.com/langchain-ai/langgraphjs) 和 [Model Context Protocol](https://modelcontextprotocol.io/) 之上，感谢这些项目的维护者。
+感谢 [NestJS](https://nestjs.com/)、[Vue](https://vuejs.org/)、[Vite](https://vite.dev/)、[Element Plus](https://element-plus.org/)、[LangGraph](https://github.com/langchain-ai/langgraphjs) 和 [Model Context Protocol](https://modelcontextprotocol.io/) 的维护者。
 
 ## 开源协议
 
-本项目采用 [MIT 协议](./LICENSE)。你可以使用、修改和分发 Elpis，包括商业用途，只需保留版权和许可声明。
+本项目采用 [MIT 协议](./LICENSE)，可以商用，需保留版权和许可声明。
 
-Copyright © 2026 哲玄 (fsiaonma)。其他 Elpis 项目的协议各自独立，以对应仓库为准。
+Copyright © 2026 哲玄 (fsiaonma)。其他 Elpis 项目的协议以各自仓库为准。
