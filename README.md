@@ -346,10 +346,6 @@ An admin system plus agents usually means two stacks and two deployments. Elpis 
 
 ## Architecture
 
-<img src="./docs/assets/architecture-overview.jpg" alt="Elpis overview: domain model, front end and server, agent loop, Harness and deployment" width="100%" />
-
-<sub>The whole picture, labelled in Chinese. The layered view below is in English.</sub>
-
 <img src="./docs/assets/architecture.en.svg" alt="Elpis architecture: your repository on top, the framework in the middle, infrastructure below" width="100%" />
 
 ### Technology

@@ -345,10 +345,6 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 
 ## 技术方案
 
-<img src="./docs/assets/architecture-overview.jpg" alt="Elpis 架构总览：领域模型、前后端、Agent Loop、Harness 工程与自动化部署" width="100%" />
-
-<sub>全景图。下面是按仓库、框架、基础设施分层的视图。</sub>
-
 <img src="./docs/assets/architecture.svg" alt="Elpis 整体架构：上层是业务仓库，中间是框架，下层是基础设施" width="100%" />
 
 ### 技术选型
