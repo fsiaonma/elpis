@@ -1,42 +1,402 @@
+<div align="center">
+
+<img src="./docs/assets/favicon.svg" width="80" height="80" alt="Elpis logo" />
+
 # Elpis
 
-**One framework for admin back offices and the AI agents that work in them.** NestJS on the server, Vite + Vue 3 + Element Plus in the browser, and a LangGraph agent runtime in the same process. Your repository holds modules, configuration and agents; Elpis does the starting, scanning, building and running.
+**The full-stack framework for admin systems and the AI agents that work inside them.**
 
-English | [简体中文](./README.zh-CN.md)
+NestJS on the server, Vite + Vue 3 in the browser, and a LangGraph agent runtime in the same process.<br />
+You write modules, configuration and agents. Elpis scans, assembles, builds and runs them.
 
-[![npm](https://img.shields.io/npm/v/@fsiaonma/elpis.svg)](https://www.npmjs.com/package/@fsiaonma/elpis)
-[![license](https://img.shields.io/npm/l/@fsiaonma/elpis.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
+[![npm downloads](https://img.shields.io/npm/dm/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
+[![GitHub stars](https://img.shields.io/github/stars/fsiaonma/elpis?color=ff9a3d)](https://github.com/fsiaonma/elpis)
+[![Docs](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis/pages.yml?branch=main&label=docs)](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-**Documentation:** <https://fsiaonma.github.io/elpis/> (in Chinese). The home page has 12 diagrams of the architecture, the request pipeline, page rendering and the agent loop.
+![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
+![NestJS](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3-4fc08d?logo=vue.js&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-runtime-1c3c3c?logo=langchain&logoColor=white)
 
-**2.2.0** adds precise tool assertions, optional argument validation and pluggable conversation storage. See the [changelog](./CHANGELOG.md) and [upgrade guide](./docs/guide/upgrade-2.2.md) in Chinese for local testing, compatibility checks and rollback.
+**English** · [简体中文](./README.zh-CN.md)
+
+<b><a href="https://fsiaonma.github.io/elpis/">Website & Docs</a></b> ·
+<a href="#quick-start">Quick Start</a> ·
+<a href="#elpis-harness">Elpis Harness</a> ·
+<a href="#elpis-apps">Elpis Apps</a> ·
+<a href="#why-elpis">Why Elpis</a> ·
+<a href="#architecture">Architecture</a> ·
+<a href="./CHANGELOG.md">Changelog</a>
+
+</div>
+
+---
+
+## Ecosystem
+
+Elpis is the framework. Around it are five engineering tools for building agents you can check, and eight applications that show what it can build. Each project has its own repository and runs independently.
+
+**Official website:** <https://fsiaonma.github.io/elpis/> (documentation in Chinese)
+
+### Elpis Harness
+
+Understand the code, run the task, watch the run, judge the result.
+
+| Project | What it does | Links |
+|---|---|---|
+| **RepoMap** | Turns a repository into an onboarding report whose claims cite lines of code | [Website](https://fsiaonma.github.io/elpis-repomap/) · [Demo](https://fsiaonma.github.io/elpis-repomap/gallery/) · [GitHub](https://github.com/fsiaonma/elpis-repomap) |
+| **Context** | Builds an evidence-backed knowledge dossier: structure, rules and design decisions | [Website](https://fsiaonma.github.io/elpis-context/) · [Demo](https://fsiaonma.github.io/elpis-context/gallery/) · [GitHub](https://github.com/fsiaonma/elpis-context) |
+| **Sandbox** | Runs registered agent tasks in disposable Linux containers with fixed limits | [Website](https://fsiaonma.github.io/elpis-sandbox/) · [Demo](https://fsiaonma.github.io/elpis-sandbox/demo/) · [GitHub](https://github.com/fsiaonma/elpis-sandbox) |
+| **Observe** | Stores and visualizes agent and RAG traces, from plan to final answer | [Website](https://fsiaonma.github.io/elpis-observe/) · [Demo](https://fsiaonma.github.io/elpis-observe/demo/) · [GitHub](https://github.com/fsiaonma/elpis-observe) |
+| **Eval** | Compares agent runs against assertions and evaluates RAG knowledge bases | [Website](https://fsiaonma.github.io/elpis-eval/) · [Demo](https://fsiaonma.github.io/elpis-eval/demo/) · [GitHub](https://github.com/fsiaonma/elpis-eval) |
+
+**See all five work on one bug:** <a href="https://fsiaonma.github.io/elpis/harness/index.html#/en">interactive demo</a> (synthetic data) · [run it locally](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [integration guide](https://fsiaonma.github.io/elpis/#guide/harness-integration.md) (Chinese)
+
+### Elpis Apps
+
+| App | What it does | Links |
+|---|---|---|
+| **Resume Studio** | Profiles a résumé on six dimensions and ranks matching jobs. Also the sample repository for Elpis | [Website](https://fsiaonma.github.io/elpis-demo/) · [Demo](https://fsiaonma.github.io/elpis-demo/resume-studio/) · [GitHub](https://github.com/fsiaonma/elpis-demo) |
+| **Elpis RAG** | Self-hosted knowledge base with cited answers and retrieval testing | [Website](https://fsiaonma.github.io/elpis-rag/) · [Demo](https://fsiaonma.github.io/elpis-rag/demo/) · [GitHub](https://github.com/fsiaonma/elpis-rag) |
+| **Elpis Lens** | An agent that uses your web product, then reports friction and reproducible bugs | [Website](https://fsiaonma.github.io/elpis-lens/) · [Demo](https://fsiaonma.github.io/elpis-lens/demo/) · [GitHub](https://github.com/fsiaonma/elpis-lens) |
+| **AI Radar** | Tracks AI news and revises its career insights as evidence changes | [Live site](https://fsiaonma.github.io/elpis-radar/) · [GitHub](https://github.com/fsiaonma/elpis-radar) |
+| **FitRoom** | Furnishes a room from one sentence, at real dimensions | [Website](https://fsiaonma.github.io/elpis-fitroom/) · [Demo](https://fsiaonma.github.io/elpis-fitroom/demo/) · [GitHub](https://github.com/fsiaonma/elpis-fitroom) |
+| **Wayplay** | Turns one sentence into a day-by-day trip on a map | [Website](https://fsiaonma.github.io/elpis-wayplay/) · [Demo](https://fsiaonma.github.io/elpis-wayplay/demo/) · [GitHub](https://github.com/fsiaonma/elpis-wayplay) |
+| **Careermap** | A 2.5D sandbox for rehearsing career decisions | [Website](https://fsiaonma.github.io/elpis-careermap/) · [Demo](https://fsiaonma.github.io/elpis-careermap/demo/) · [GitHub](https://github.com/fsiaonma/elpis-careermap) |
+| **Playlab** | Turns any principle into an interactive explainer | [Website](https://fsiaonma.github.io/elpis-playlab/) · [Demo](https://fsiaonma.github.io/elpis-playlab/demo/) · [GitHub](https://github.com/fsiaonma/elpis-playlab) |
+
+## Quick Start
+
+You need Node.js 20.19+ (20.x) or 22.12+, npm 9+, and an API key for any OpenAI-compatible model that supports tool calling. No database is required. Commands below are for macOS and Linux.
+
+### 1. Create a project
+
+```bash
+mkdir my-app && cd my-app
+npm init -y
+npm install @fsiaonma/elpis
+npm install -D typescript@6 @types/node@22
+```
+
+`tsconfig.json`
+
+```json
+{
+  "compilerOptions": {
+    "rootDir": "app",
+    "outDir": "dist",
+    "target": "ES2021",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["app/**/*.ts"]
+}
+```
+
+### 2. Write a skill and an agent
+
+A skill is a typed function the model can call. `app/skills/order.skill.ts`
+
+```ts
+import type { SkillDefinition } from '@fsiaonma/elpis';
+
+const getOrder: SkillDefinition = {
+  name: 'get_order',
+  description: 'Look up the status of an order by its id',
+  inputSchema: {
+    type: 'object',
+    properties: { id: { type: 'string' } },
+    required: ['id'],
+  },
+  async execute(input) {
+    const { id } = input as { id: string };
+    return { id, status: 'shipped', eta: '2 days' }; // query your own data here
+  },
+};
+
+export default getOrder;
+```
+
+An agent is a prompt plus the names of what it may use. `app/agents/assistant.agent.ts`
+
+```ts
+import type { AgentDefinition } from '@fsiaonma/elpis';
+
+const agent: AgentDefinition = {
+  name: 'assistant',
+  skills: ['get_order'],
+  tools: [],
+  prompt: 'You are a support assistant. Look up real order data before you answer.',
+};
+
+export default agent;
+```
+
+### 3. Configure and start
+
+`config/config.default.js`
+
+```js
+module.exports = {
+  ai: {
+    llm: {
+      default: 'main',
+      models: {
+        main: {
+          provider: 'openai-compatible',
+          baseURL: 'https://api.openai.com/v1', // or any compatible endpoint
+          model: 'gpt-4o-mini',
+          apiKey: process.env.OPENAI_API_KEY,
+        },
+      },
+    },
+  },
+  // Lets curl call this endpoint without a signature. For local trials only.
+  apiSignVerify: { whiteList: ['/api/ai/agent/run'] },
+};
+```
+
+`server.js`
+
+```js
+const { serverStart } = require('@fsiaonma/elpis');
+
+serverStart({
+  name: 'MyApp',
+  locale: 'en',
+  homePage: '/view/dashboard/schema?proj_key=demo&key=product', // built in the next section
+});
+```
+
+```bash
+export OPENAI_API_KEY=your-key
+npx tsc && IP=127.0.0.1 node server.js
+```
+
+### 4. Ask it something
+
+```bash
+curl http://127.0.0.1:8080/api/ai/agent/run \
+  -H 'Content-Type: application/json' \
+  -d '{"agent":"assistant","input":"Where is order 1024?"}'
+```
+
+The response holds the answer in `data.output`, every step the agent took in `data.steps`, and a `data.runId` for fetching the trace later. Use `/api/ai/agent/run/stream` to receive the same steps as server-sent events.
+
+## Add an Admin Page
+
+One configuration file produces the search bar, the table and the form.
+
+<img src="./docs/assets/schema-page.en.png" alt="A product page with search, table and pagination, generated from the configuration below" width="100%" />
+
+<sub>A real page rendered from the code below, right after saving a new product.</sub>
+
+<details>
+<summary><b>Show the code: one model, one project, one Nest module</b></summary>
+
+<br />
+
+Describe the page. `model/shop/model.js`
+
+```js
+const input = { comType: 'input' };
+const number = { comType: 'inputNumber' };
+
+module.exports = {
+  model: 'dashboard',
+  name: 'Shop',
+  menu: [{
+    key: 'product',
+    name: 'Products',
+    menuType: 'module',
+    moduleType: 'schema',
+    schemaConfig: {
+      api: '/api/proj/product',
+      schema: {
+        type: 'object',
+        properties: {
+          id: { type: 'string', label: 'ID', tableOption: { width: 120 } },
+          name: {
+            type: 'string', label: 'Name', maxLength: 40,
+            tableOption: {},         // a table column
+            searchOption: input,     // a search field
+            createFormOption: input, // a form field
+          },
+          price: {
+            type: 'number', label: 'Price', minimum: 0,
+            tableOption: { toFixed: 2 },
+            createFormOption: number,
+          },
+        },
+        required: ['name'],
+      },
+      tableConfig: {
+        headerButtons: [{
+          label: 'New product', type: 'primary',
+          eventKey: 'showComponent', eventOption: { comName: 'createForm' },
+        }],
+      },
+      componentConfig: { createForm: { title: 'New product', saveBtnText: 'Save' } },
+    },
+  }],
+};
+```
+
+Create a project that inherits it. `model/shop/project/demo.js`
+
+```js
+module.exports = { name: 'Demo shop', homePage: '/schema?proj_key=demo&key=product' };
+```
+
+Serve the data. Elpis finds this file by its name. `app/modules/product/product.module.ts`
+
+```ts
+import { Body, Controller, Get, Module, Post, Query } from '@nestjs/common';
+import { BaseController } from '@fsiaonma/elpis/nest';
+
+const products = [
+  { id: '1', name: 'Mechanical keyboard', price: 89 },
+  { id: '2', name: 'USB-C dock', price: 129.5 },
+];
+
+@Controller('api/proj/product')
+export class ProductController extends BaseController {
+  @Get('list')
+  list(@Query('name') name = '') {
+    const rows = products.filter((item) => item.name.includes(name));
+    return this.success(rows, { total: rows.length });
+  }
+
+  @Post()
+  create(@Body() body: { name: string; price: number }) {
+    products.push({ ...body, id: String(products.length + 1) });
+    return this.success();
+  }
+}
+
+@Module({ controllers: [ProductController] })
+export class ProductModule {}
+```
+
+Build the front end. `build.js`
+
+```js
+const { frontendBuild } = require('@fsiaonma/elpis');
+
+frontendBuild(process.env._ENV || 'local');
+```
+
+</details>
+
+Run the two processes in separate terminals, then open <http://127.0.0.1:8080>.
+
+```bash
+node build.js                              # Vite dev server with HMR
+npx tsc && IP=127.0.0.1 node server.js     # Nest server
+```
+
+Edit, detail and delete follow the same pattern. See [schema-view](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) for every option, and the [full project setup](https://fsiaonma.github.io/elpis/#guide/quick-start.md) for watch mode and npm scripts.
 
 ## Why Elpis
 
-Admin frameworks give you tables and forms. Agent frameworks give you a model loop. A product that needs both ends up joining two stacks, two configurations and two deployments. Elpis keeps them in one:
+A product that needs both an admin system and agents usually joins two stacks, two configurations and two deployments. Elpis makes them one.
 
-1. **Nothing to register.** Put a file in the agreed directory with the agreed name and it is loaded at startup: Nest modules, agents, skills, page entries, configuration.
-2. **A page is a piece of configuration.** One `schemaConfig` produces a search bar, a paged table, create and edit forms, a detail panel and delete. A field is declared once and says which of those it appears in.
-3. **Agents run next to your services.** A skill is a function in your repository, so it can call the same services your controllers call. Every run is recorded step by step.
-
-## What is in it
-
-| Layer | What you write | What Elpis does |
+| | Joining separate stacks | With Elpis |
 |---|---|---|
-| Server | Nest modules in `app/modules/` | Scans and mounts them, validates input, checks the request signature, returns errors in one format, reads layered configuration |
-| One-off jobs | `app/jobs/**/*.job.ts` | Runs a named task in a fresh Nest context with your services, agents and skills, then closes it without listening on a port |
-| Front end | `model/` configuration, and pages in `app/pages/` when configuration is not enough | Builds with Vite (dev server with HMR, or a production build), renders menus and schema pages, and leaves five extension points for your own components |
-| Agents | `app/agents/*.agent.ts`, `app/skills/*.skill.ts` | Runs the plan, execute, observe loop; tools, MCP servers, retrieval, threads, delegation to other agents, input guardrails, traces |
+| **Registration** | Import and wire up each module, page, agent and tool | Put the file in the agreed directory. It is found at startup |
+| **Admin pages** | Write a table, search bar and forms for every resource | Declare each field once and say where it appears |
+| **Many clients or business lines** | Copy the project, then maintain the copies | Projects inherit a model and override only what differs |
+| **Agents and business logic** | Call across services | Share a process, configuration and Nest services |
+| **What the agent did** | Piece it together from logs | Typed steps with timing, streamed live and saved as a trace |
+| **Changing model or storage** | Rewrite the integration | Change configuration, or supply your own class |
 
-### Server
+### What's included
 
-- Business modules are found in `dist/modules/**/*.module.js`; there is no list to maintain.
-- A global validation pipe, exception filter, signature guard and project-key interceptor are already in place.
-- Configuration is merged in order: the framework default, your `config.default.js`, then `config.{local|beta|prod}.js` chosen by `_ENV`.
+| Area | Capabilities |
+|---|---|
+| **Server** | Module scanning, validation, request signing, one error format, project isolation, layered configuration, one-off jobs |
+| **Front end** | Schema-driven pages, four menu types, model and project inheritance, five extension files, Chinese and English interface |
+| **Agents** | Skills, tools, MCP over stdio and HTTP, RAG, multi-turn threads, multi-agent delegation, SSE streaming |
+| **Safety and quality** | Input guardrails, optional argument validation, traces, eval assertions, feedback-to-regression cases, external sandbox adapter |
 
-### Run a job from CI or a terminal
+## Architecture
 
-A scheduler such as GitHub Actions can start a script in your project root. Define `app/jobs/digest.job.ts` and compile it to `dist/jobs/digest.job.js` with the rest of your modules.
+<img src="./docs/assets/architecture.en.svg" alt="Elpis architecture: your repository on top, the framework in the middle, infrastructure below" width="100%" />
+
+### Technology
+
+| Layer | Choice | Role |
+|---|---|---|
+| Server | NestJS 12 · Express 5 | Dependency injection, modules, guards, pipes, filters |
+| Front end | Vue 3 · Element Plus · Pinia · Vite 8 | Multi-page build and schema-driven UI |
+| Agent runtime | LangGraph · LangChain Core | The plan, execute, observe state graph |
+| Models | OpenAI-compatible API, or your own `LlmProvider` | Chat and tool calling |
+| Validation | class-validator · Ajv | DTOs, form schemas and tool arguments |
+| Storage | Local files by default. MySQL through Knex and Qdrant are optional | Business data, memory, traces, vectors |
+
+### How an agent runs
+
+<img src="./docs/assets/agent-loop.en.svg" alt="Agent loop: guardrail, plan, execute, observe, final" width="100%" />
+
+1. **Guardrail** checks the input before any model call.
+2. **Plan** sends the prompt, history and available tools to the model.
+3. **Execute** runs the calls the model asked for, in parallel. A failed call goes back to the model as a result.
+4. **Observe** adds the results to the context and returns to plan.
+5. **Final** ends the run when the model stops calling tools or reaches `maxIterations` (5 by default).
+
+Delegation through `invoke_agent` uses the same loop, with cycle detection and a depth limit (2 by default).
+
+### Design decisions
+
+| Decision | Benefit | Cost |
+|---|---|---|
+| Convention over registration | Adding a feature means adding a file | Names and directories must follow the rules |
+| Load compiled `dist/` files | No TypeScript loader in production | A compile step before starting |
+| Run agents inside the Nest process | Direct access to services, one deployment | Agents and APIs share process resources |
+| Store in files by default | Start without a database | Choose shared storage before running several instances |
+| Keep Harness tools separate | A smaller framework, and tools that work alone | More services to run if you want them all |
+
+### What you can replace
+
+| Part | How |
+|---|---|
+| Language model, embedding | `use` in `ai.llm` or `ai.embedding`, with your own provider class |
+| Conversation memory | `ai.store.memory.use`, with a `MemoryStore` class |
+| Vector store | `ai.store.vector`: local file or Qdrant |
+| Tools | `ToolRegistryService.register()` in a Nest service, or an MCP server |
+| Pages and form controls | Files at agreed paths. See the [extension points](https://fsiaonma.github.io/elpis/#frontend/extension.md) |
+
+## Project Structure
+
+```text
+my-app/
+├── app/
+│   ├── modules/     *.module.ts    Nest modules
+│   ├── agents/      *.agent.ts     Agents
+│   ├── skills/      *.skill.ts     Skills
+│   ├── jobs/        *.job.ts       One-off jobs
+│   └── pages/       entry.*.js     Custom pages and extensions
+├── model/           model.js, project/*.js
+├── config/          config.{default,local,beta,prod}.js
+├── server.js        serverStart()
+└── build.js         frontendBuild()
+```
+
+`_ENV` (`local`, `beta` or `production`) selects the file merged over `config.default.js`. Keep `node_modules`, `dist`, `logs`, `.elpis`, `app/public/dist` and `config/config.local.js` out of Git.
+
+## Run a Job
+
+Run an agent from CI, cron or a terminal without opening a port. `app/jobs/digest.job.ts`
 
 ```ts
 import type { JobDefinition } from '@fsiaonma/elpis';
@@ -51,166 +411,139 @@ const digest: JobDefinition = {
 export default digest;
 ```
 
-Call it once from a CommonJS script after configuring the `assistant` agent and its model.
+`job.js`
 
 ```js
 const { jobStart } = require('@fsiaonma/elpis');
 
-jobStart('digest', { input: 'Summarize the release notes below…', timeoutMs: 60000 })
-  .then(result => console.log(result.output))
-  .catch(error => { console.error(error); process.exitCode = 1; });
+jobStart('digest', { input: 'Where is order 1024?', timeoutMs: 60000 })
+  .then((result) => console.log(result.output))
+  .catch((error) => { console.error(error); process.exitCode = 1; });
 ```
-
-The promise resolves to the value returned by `run` after cleanup. A thrown error, timeout or cancellation rejects it. Pass an external `AbortSignal` via `signal` to cancel a run. The timeout covers the handler only. Forward the signal to any long-running work, since cancellation is cooperative. See the [Job guide](https://fsiaonma.github.io/elpis/#server/job.md) for the full contract.
-
-### Front end
-
-- A **model** describes a kind of system (its menus, pages and fields); a **project** inherits a model and overrides or adds to it. One code base serves many projects.
-- A menu item is one of four kinds: `schema` (a page from configuration), `iframe`, `custom` (your own Vue page) or `sider` (a second-level menu).
-- The dashboard ships with Chinese and English interface text; choose with `locale` in `serverStart`.
-
-### Agents
-
-- **Skills and tools:** your own functions, tools registered from a Nest service, and tools from MCP servers over stdio or HTTP.
-- **Retrieval:** chunking, embedding and a vector store (a local file store, or Qdrant).
-- **Multi-turn and multi-agent:** threads by `threadId`; one agent can delegate to another with `invoke_agent`, with a depth limit and cycle detection.
-- **Seeing what happened:** seven step types (`plan`, `skill`, `tool`, `observe`, `final`, `guardrail`, `delegation`), streamed over SSE as they occur and saved as a trace you can fetch by run id. Assertion helpers are exported for regression evals.
-- **Feedback** links corrections to traces by `runId`. Supply a redaction function to create deduplicated candidates, then export regression cases using human review records from your platform.
-- **External execution** lets a skill delegate document parsing through `runInSandbox`. Elpis bounds the wait and requests cleanup. Your adapter and external service handle isolation and enforce resource limits.
-- **Models:** any OpenAI-compatible service through configuration, or your own provider class.
-
-## Quick start
-
-Use Node.js 20.x from 20.19.0 or Node.js 22.12.0 and later, with npm 9 or later.
 
 ```bash
-mkdir my-app && cd my-app
-npm init -y
-npm install @fsiaonma/elpis
-npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
+npx tsc && node job.js
 ```
 
-The server entry, `server.js`:
+`get` returns any Nest provider. Pass `signal` on to long-running work, since cancellation is cooperative. See the [job guide](https://fsiaonma.github.io/elpis/#server/job.md).
 
-```js
-const { serverStart } = require('@fsiaonma/elpis');
+## HTTP API
 
-serverStart({ name: 'MyApp', homePage: '/view/project-list' });
-```
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/ai/agent/run` | Run an agent and return the result |
+| `POST /api/ai/agent/run/stream` | Run an agent and stream `step`, `delta` and `done` events |
+| `GET /api/ai/trace/:runId` | Fetch the full trace of a run |
+| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | List registered agents and tools |
+| `GET /api/project` · `GET /api/project/list` | Read project configuration |
 
-An endpoint, `app/modules/hello/hello.controller.ts` (with a `hello.module.ts` beside it that lists the controller):
+Paths containing `/api` need a request signature. Pages add it through `$curl`. The [request pipeline](https://fsiaonma.github.io/elpis/#server/pipeline.md) guide covers signing, the allowlist and error codes.
 
-```ts
-import { Controller, Get, Query } from '@nestjs/common';
-import { BaseController } from '@fsiaonma/elpis/nest';
-
-@Controller('api/hello')
-export class HelloController extends BaseController {
-  @Get()
-  hello(@Query('name') name = 'Elpis') {
-    return this.success({ text: `Hello, ${name}` });
-  }
-}
-```
-
-An agent, `app/agents/assistant.agent.ts`:
-
-```ts
-import type { AgentDefinition } from '@fsiaonma/elpis';
-
-const agent: AgentDefinition = {
-  name: 'assistant',
-  skills: [],   // names of skills in app/skills/*.skill.ts
-  tools: [],    // names of built-in, registered or MCP tools
-  prompt: 'You are a helpful assistant. Answer briefly.',
-};
-
-export default agent;
-```
-
-Elpis loads compiled files from `dist/`, so the project also needs a `tsconfig.json`, a `build.js` for the front end and a few npm scripts. The [quick start guide](https://fsiaonma.github.io/elpis/#guide/quick-start.md) has all of them to copy. Then, in two terminals:
+## Deploy to Production
 
 ```bash
-npm run build:dev   # front end: Vite dev server on 127.0.0.1:9002
-npm run dev         # server: compiles TypeScript and listens on 8080
+_ENV=production node build.js              # build the front end
+npx tsc && _ENV=production node server.js  # reads config/config.prod.js
 ```
 
-Open <http://localhost:8080/view/project-list>.
+The server listens on `0.0.0.0:8080`. Set `PORT` and `IP` to change that. A failed front-end build exits with a non-zero code, so CI can stop there.
 
-To call a model, add an entry under `ai.llm` in `config/config.local.js` (`baseURL`, `model`, `apiKey`), then:
+**Before you go live:**
 
-```bash
-POST /api/ai/agent/run          { "agent": "assistant", "input": "..." }
-POST /api/ai/agent/run/stream   # the same, as server-sent events: step, delta, done
-```
+- [ ] Add sign-in and permissions. The [auth guide](https://fsiaonma.github.io/elpis/#server/auth.md) has a guard to start from.
+- [ ] Remove the trial entry from `apiSignVerify.whiteList`.
+- [ ] Keep API keys in environment variables.
+- [ ] Move memory and vectors to shared storage if you run more than one instance.
+- [ ] Set guardrail rules and turn on `ai.guardrail.validateArguments`.
 
-Paths containing `/api` require a request signature. Pages send it for you through `$curl`; to call an endpoint by hand, add its path to `apiSignVerify.whiteList`.
+## Documentation
 
-## A page from configuration
+The documentation is in Chinese.
 
-```js
-// model/shop/model.js (excerpt)
-schemaConfig: {
-  api: '/api/proj/product',
-  schema: {
-    type: 'object',
-    properties: {
-      product_name: {
-        type: 'string',
-        label: 'Product name',
-        maxLength: 10,
-        tableOption: { width: 200 },               // a column in the table
-        searchOption: { comType: 'input' },        // a field in the search bar
-        createFormOption: { comType: 'input' },    // a field in the create form
-        editFormOption: { comType: 'input' },      // a field in the edit form
-        detailPanelOption: {},                     // a row in the detail panel
-      },
-    },
-    required: ['product_name'],
-  },
-}
-```
+| Start | Front end | Server | Agents |
+|---|---|---|---|
+| [Quick start](https://fsiaonma.github.io/elpis/#guide/quick-start.md) | [Model and project](https://fsiaonma.github.io/elpis/#frontend/model.md) | [Controllers](https://fsiaonma.github.io/elpis/#server/controller.md) | [Overview](https://fsiaonma.github.io/elpis/#ai/overview.md) |
+| [Structure](https://fsiaonma.github.io/elpis/#guide/structure.md) | [Menus](https://fsiaonma.github.io/elpis/#frontend/menu.md) | [Services](https://fsiaonma.github.io/elpis/#server/service.md) | [MCP](https://fsiaonma.github.io/elpis/#ai/mcp.md) |
+| [Configuration](https://fsiaonma.github.io/elpis/#guide/config.md) | [Schema pages](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) | [Validation](https://fsiaonma.github.io/elpis/#server/dto.md) | [RAG](https://fsiaonma.github.io/elpis/#ai/rag.md) |
+| [Deployment](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md) | [Components](https://fsiaonma.github.io/elpis/#frontend/components.md) | [Built-in APIs](https://fsiaonma.github.io/elpis/#server/builtin-api.md) | [Trace and eval](https://fsiaonma.github.io/elpis/#ai/trace-eval.md) |
 
-The page calls `GET {api}/list` for the table and `GET`, `POST`, `PUT`, `DELETE {api}` for one record; you write those endpoints as an ordinary Nest controller. The full reference is in the docs: [model and project](https://fsiaonma.github.io/elpis/#frontend/model.md), [menus](https://fsiaonma.github.io/elpis/#frontend/menu.md), [schema-view](https://fsiaonma.github.io/elpis/#frontend/schema-view.md).
+Upgrading from 2.1? Read the [changelog](./CHANGELOG.md) and the [2.2 upgrade guide](./docs/guide/upgrade-2.2.md).
 
-## Built with Elpis
+## FAQ
 
-- [elpis-demo](https://github.com/fsiaonma/elpis-demo): a sample business repository with admin pages, agents, skills, retrieval, evals and MCP servers. It needs MySQL.
-- [elpis-repomap](https://github.com/fsiaonma/elpis-repomap): turns a repository into an onboarding report in which every conclusion cites lines of code.
+<details>
+<summary><b>Do I have to use the agents, or the admin UI?</b></summary>
 
-## Limits
+No. Without agent files and a model, Elpis is an admin framework. Without `model/` and a front-end build, it is an agent server.
+</details>
 
-- **The documentation site is in Chinese only.**
-- **Sign-in is yours to write.** Elpis checks the request signature; user sessions and permissions belong to your modules. The docs have a guard you can start from.
-- **Schema pages need endpoints.** The configuration produces the page, not the server side; the endpoints behind `api` are written by hand to a fixed convention.
-- **Two processes in development:** the Vite dev server and the Nest server.
-- **File storage is the default** for memory, traces and vectors under `.elpis/`. Set `ai.store.memory.use` to a custom `MemoryStore` class for both servers and jobs. Vectors also support Qdrant.
-- **Guardrails** check input by keyword and pattern. Set `ai.guardrail.validateArguments` to `true` to validate Skill and Tool arguments against their input schemas before execution. Applications still enforce permissions.
+<details>
+<summary><b>Which models can I use?</b></summary>
 
-## Development
+Any service with an OpenAI-compatible API, including local ones such as Ollama. The model must support tool calling to use skills and tools. For other protocols, write an `LlmProvider`.
+</details>
+
+<details>
+<summary><b>Does a schema page generate the backend too?</b></summary>
+
+No. It generates the interface and expects a fixed set of endpoints, which you write as an ordinary Nest controller.
+</details>
+
+<details>
+<summary><b>Do I need the Harness projects?</b></summary>
+
+No. Tracing, assertions and the sandbox adapter are in the framework. The Harness projects add platforms on top of them.
+</details>
+
+<details>
+<summary><b>Does Elpis isolate code that agents run?</b></summary>
+
+Not by itself. `runInSandbox` limits the wait and requests cleanup. Isolation comes from the service behind your adapter, such as Elpis Sandbox.
+</details>
+
+## Contributing
+
+Issues and pull requests are welcome. For a large change, open an [issue](https://github.com/fsiaonma/elpis/issues) first so the design can be agreed.
 
 ```bash
 git clone https://github.com/fsiaonma/elpis.git
-cd elpis && npm install
-npm run build        # compile the server to dist/
-npm run build:watch  # the same, on change
-npm test             # mocha
+cd elpis
+npm install
+npm run build        # tests read dist/, so build first
+npm test
 npm run lint
-npm run docs:build   # bundle docs/**/*.md for the documentation site
 ```
 
-To try your changes in a business repository, run `npm link` here and `npm link @fsiaonma/elpis` there. Both must then use one copy of `@nestjs/*`, `class-validator` and `class-transformer`; the [quick start guide](https://fsiaonma.github.io/elpis/#guide/quick-start.md) shows the `paths` setting for that.
+1. Create a branch and add a test that covers the change.
+2. Keep public exports, configuration, HTTP and SSE formats backward compatible.
+3. Run `npm run docs:build` if you edited `docs/`.
+4. Write commit messages as `type: subject`, for example `fix: keep trace steps on abort`.
 
-The design documents for each stage (Vite, Nest, agents and Harness) are in [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd) (in Chinese).
+Design documents for each stage are in [`sdd/`](https://github.com/fsiaonma/elpis/tree/main/sdd) (Chinese). To try a local build in your own project, see the `npm link` notes in the [quick start guide](https://fsiaonma.github.io/elpis/#guide/quick-start.md).
 
-## Harness integration example
+## Security
 
-Did the service slow down, or did the checker break? The [reference app](./examples/harness-integration/README.md) runs the same six measurements twice. Fixing the CSV format turns a failed check into a valid result: **one measurement still exceeds 200 ms**.
+- **The request signature is not authentication.** Its key is public in this repository and is sent to the browser. Protect your data with sign-in and permissions.
+- **Guardrails are one layer.** They match keywords and patterns, and can validate arguments. Skills and tools must still check what the caller is allowed to do.
 
-RepoMap and Context verify the dependency and budget rule before a controlled Sandbox run. Observe records both attempts. After you review and approve both previews, Eval compares them against the same assertions. The five products remain independently usable.
+Found a vulnerability? Open an [issue](https://github.com/fsiaonma/elpis/issues) asking for a private contact, and leave the details out of it.
 
-[Interactive demo](https://fsiaonma.github.io/elpis/harness/index.html#/en) (synthetic data, no local execution) · [Local setup](./examples/harness-integration/README.md#prepare) · [Integration guide in Chinese](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+## Community
+
+- **Questions and bugs:** [GitHub Issues](https://github.com/fsiaonma/elpis/issues). Include your Elpis and Node.js versions and steps to reproduce.
+- **Built something with Elpis?** Open a pull request to add it to this page.
+- **Find it useful?** A star helps other people discover the project.
+
+<a href="https://star-history.com/#fsiaonma/elpis&Date">
+  <img src="https://api.star-history.com/svg?repos=fsiaonma/elpis&type=Date" alt="Star history of fsiaonma/elpis" width="600" />
+</a>
+
+## Acknowledgements
+
+Elpis builds on [NestJS](https://nestjs.com/), [Vue](https://vuejs.org/), [Vite](https://vite.dev/), [Element Plus](https://element-plus.org/), [LangGraph](https://github.com/langchain-ai/langgraphjs) and the [Model Context Protocol](https://modelcontextprotocol.io/). Thank you to their maintainers.
 
 ## License
 
-[MIT](./LICENSE)
+Released under the [MIT License](./LICENSE). You may use, modify and distribute Elpis, including commercially, as long as you keep the copyright and license notice.
+
+Copyright © 2026 哲玄 (fsiaonma). Other Elpis projects are licensed separately. Check each repository.
