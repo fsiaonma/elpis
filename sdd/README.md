@@ -17,3 +17,7 @@
 多项目升级验证见 [T07 使用说明](part4-harness/compat.md)。在框架根目录执行 `npm run compat` 可只读查看依赖清单。
 
 真源在本仓库。vibe 和 spec 打架，听这些 Markdown。
+
+## Part 5 · Elpis 3.0
+
+[产品决策](part5-elpis-3/product.md) · [规格](part5-elpis-3/spec.md) · [方案](part5-elpis-3/plan.md) · [任务板](part5-elpis-3/tasks.md) · [后续会话](part5-elpis-3/start.md)
