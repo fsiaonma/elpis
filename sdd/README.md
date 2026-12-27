@@ -21,4 +21,4 @@
 
 ## Part 5 · Elpis 3.0
 
-[产品决策](part5-elpis-3/product.md) · [规格](part5-elpis-3/spec.md) · [方案](part5-elpis-3/plan.md) · [任务板](part5-elpis-3/tasks.md) · [V3-01 复验](part5-elpis-3/v3-01.md) · [V3-02 复验](part5-elpis-3/v3-02.md) · [V3-03 复验](part5-elpis-3/v3-03.md) · [后续会话](part5-elpis-3/start.md)
+[产品决策](part5-elpis-3/product.md) · [规格](part5-elpis-3/spec.md) · [方案](part5-elpis-3/plan.md) · [任务板](part5-elpis-3/tasks.md) · [V3-01 复验](part5-elpis-3/v3-01.md) · [V3-02 复验](part5-elpis-3/v3-02.md) · [V3-03 复验](part5-elpis-3/v3-03.md) · [V3-04 复验](part5-elpis-3/v3-04.md) · [后续会话](part5-elpis-3/start.md)
