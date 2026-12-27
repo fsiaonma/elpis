@@ -125,7 +125,7 @@ describe('本地 npm 归档', function() {
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
 				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition', 'queryCapabilityImpact',
-				'createCapabilitySnapshot',
+				'createCapabilitySnapshot', 'observeCapabilityRun', 'capabilityReviewId', 'compareCapabilityRuns',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);

@@ -21,3 +21,5 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 在已按锁文件安装并运行 `npm run build` 的仓库根目录，从 `node dist/cli.js --help` 开始。先用 `capability list` 按用途找 ID，再用 `capability show <id>` 阅读规则、实现、历史证据与测试引用，用 `capability verify <id>` 检查当前文件。离线状态不能证明实际注册、授权或业务通过。先审查引用和本地 npm 脚本，确认有权在当前环境运行后再单独验证。见 [V3-03 复验](sdd/part5-elpis-3/v3-03.md)。
 
 跨模块维护可直接运行 `node dist/cli.js capability impact "调整项目摘要的首页字段"`。先读 `impact.state`，仅在 `matched` 时使用快照内的直接引用和行号。仍需核实当前装配，改动后独立运行用例。更新已覆盖的材料时，按 [V3-04 复验](sdd/part5-elpis-3/v3-04.md) 重审并重新取证。
+
+排查业务错误时，从有权读取的 Trace 调用 `observeCapabilityRun`，依据实际运行、部署版本和步骤定位。用独立审核的预期分别检查执行、返回数据和回答。审核缺失或版本不可比时保留疑问，不自动批准候选。运行 `npm run verify:project.query` 可复现多返回字段的反例，见 [V3-05 复验](sdd/part5-elpis-3/v3-05.md)。

@@ -111,8 +111,15 @@ export interface ExecuteError {
   message: string;
 }
 
+export interface CapabilityStamp {
+  id: string;
+  implementation: string;
+  revision: string;
+}
+
 export interface ExecuteResult {
   success: boolean;
+  capability?: CapabilityStamp;
   result?: unknown;
   error?: ExecuteError;
   source?: 'builtin' | 'mcp';

@@ -3,6 +3,7 @@ import { ExecuteError, ExecuteResult, PlanAction } from '../contracts';
 import { GuardrailService } from '../guardrail/guardrail.service';
 import { SkillScannerService } from '../skill/skill-scanner.service';
 import { SkillContext } from '../skill/skill.interface';
+import { captureSkillCapability } from '../skill/capability';
 import { ToolRegistryService } from './tool-registry.service';
 
 export interface ExecutorContext {
@@ -94,16 +95,19 @@ export class ExecutorService {
     const blocked = this.rejectInvalidArguments(skill.inputSchema, args, context);
     if (blocked) return blocked;
 
+    const capability = captureSkillCapability(skill, name);
     try {
       const result = await skill.execute(args, { ...context.skillContext });
       return {
         success: true,
         result,
+        ...(capability ? { capability } : {}),
         ...(skill.result ? { resultOptions: skill.result } : {}),
       };
     } catch (error) {
       return {
         success: false,
+        ...(capability ? { capability } : {}),
         error: {
           code: 'SKILL_ERROR',
           message: error instanceof Error ? error.message : 'skill execution failed',

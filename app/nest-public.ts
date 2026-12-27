@@ -24,6 +24,15 @@ export {
   confirmedFeedbackCases,
   createFeedbackCandidates,
 } from './ai/eval/feedback';
+export { type CapabilityAttempt, observeCapabilityRun } from './ai/trace/capability';
+export {
+  type CapabilityRule,
+  type CapabilityReview,
+  type CapabilityCheck,
+  type CapabilityComparison,
+  capabilityReviewId,
+  compareCapabilityRuns,
+} from './ai/eval/capability-regression';
 export * from './ai/contracts';
 export {
   type SandboxAdapter,

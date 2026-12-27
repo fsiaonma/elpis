@@ -523,6 +523,8 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 
 跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。
 
+应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
+
 ## 参与贡献
 
 欢迎提交 Issue 和 Pull Request。改动较大时，请先开 [Issue](https://github.com/fsiaonma/elpis/issues) 商定设计。

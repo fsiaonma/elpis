@@ -8,6 +8,8 @@ import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
   loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
+  observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
+  type CapabilityReview, type SkillDefinition, type TraceRun,
 } from '@fsiaonma/elpis/nest';
 
 declare const request: Request;
@@ -55,6 +57,14 @@ declare const checkpoint: ThreadCheckpoint;
 store.save(checkpoint);
 const candidates = createFeedbackCandidates({ runId: 'id', agentName: 'demo', steps: [] }, [], () => null);
 confirmedFeedbackCases(candidates);
+const binding: SkillDefinition['capability'] = { definition: fromManifest, revision: 'v2' };
+declare const before: TraceRun, after: TraceRun;
+const attempts = observeCapabilityRun(before, binding.definition.id).attempts;
+const rule = { capabilityId: fromManifest.id, skill: 'read-stock', expectedResult: { count: 42 } };
+const reviewId: string = capabilityReviewId(candidates[0], rule);
+declare const reviews: CapabilityReview[];
+const comparison = compareCapabilityRuns({ candidate: candidates[0], reviews, rule, before, after });
+if (comparison.outcome === 'fixed') comparison.after.attempt.revision;
 declare const adapter: SandboxAdapter;
 declare const options: SandboxOptions;
 runInSandbox(adapter, options);

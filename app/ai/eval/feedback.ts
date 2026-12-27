@@ -146,6 +146,21 @@ export function createFeedbackCandidates(
   return [...candidates.values()];
 }
 
+/** 生成审核标识与导出回放用例时使用同一份内容校验。 */
+export function readPendingCandidate(
+  candidate: FeedbackCandidate,
+  acceptId?: (id: string) => boolean,
+): FeedbackCandidate | undefined {
+  if (!candidate || candidate.status !== 'pending') return;
+  const { id } = candidate;
+  if (acceptId && !acceptId(id)) return;
+  const { runId, agentName, sources: origins, example: stored } = candidate;
+  if (!hasText(runId) || !hasText(agentName) || !validSources(origins)) return;
+  const example = readExample(stored);
+  if (!example || id !== candidateId(runId, agentName, example)) return;
+  return { id, runId, agentName, sources: origins, example, status: 'pending' };
+}
+
 /** 只导出有明确人工确认且内容仍匹配的候选，每个 ID 最多一次。 */
 export function confirmedFeedbackCases(
   candidates: readonly FeedbackCandidate[],
@@ -162,14 +177,11 @@ export function confirmedFeedbackCases(
   }
 
   const cases: FeedbackEvalCase[] = [];
+  const approved = (id: string) => confirmed.has(id) && !blocked.has(id);
   for (const candidate of candidates) {
-    if (!candidate || candidate.status !== 'pending') continue;
-    const { id, runId, agentName, sources: origins, example: stored } = candidate;
-    if (!confirmed.has(id) || blocked.has(id)) continue;
-    if (!hasText(runId) || !hasText(agentName)) continue;
-    if (!validSources(origins)) continue;
-    const example = readExample(stored);
-    if (!example || id !== candidateId(runId, agentName, example)) continue;
+    const pending = readPendingCandidate(candidate, approved);
+    if (!pending) continue;
+    const { id, agentName, example } = pending;
     cases.push({
       id,
       agent: agentName,

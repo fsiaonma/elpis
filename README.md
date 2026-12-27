@@ -526,6 +526,8 @@ Opt in with an `elpis.capabilities.json` array of public declarations. Each entr
 
 For change planning, try `elpis capability impact "adjust invoice totals"` or use an exact capability ID. The optional `elpis.impact.json` snapshot adds direct imports, reviewed rules, historical decisions and test locations. A matching snapshot covers only the files it cites. Use `queryCapabilityImpact` with a running application to check actual Agent and Skill registrations.
 
+Opt in on a Skill with `capability: { definition, revision }` to record a public capability ID, implementation reference and deployment revision on execution steps. Use `observeCapabilityRun` on an authorized trace and `compareCapabilityRuns` to check two revisions against the same reviewed expectation. In this checkout, `npm run verify:project.query` reproduces a successful call and a correct answer that conceal an extra field in the returned data.
+
 ## Contributing
 
 Issues and pull requests are welcome. For large changes, please open an [issue](https://github.com/fsiaonma/elpis/issues) first.
