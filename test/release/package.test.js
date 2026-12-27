@@ -99,6 +99,21 @@ describe('本地 npm 归档', function() {
 		assert.deepEqual(excluded.filter(file => fs.existsSync(path.join(installed, file))), []);
 	});
 
+	it('V3-03 归档命令只读取消费端的公开声明，无需初始化应用', () => {
+		const { bin } = JSON.parse(fs.readFileSync(path.join(installed, 'package.json'), 'utf8'));
+		assert.equal(bin?.elpis, 'dist/cli.js');
+		const entry = path.join(installed, bin.elpis);
+		assert.ok(fs.readFileSync(entry, 'utf8').startsWith('#!/usr/bin/env node'));
+		assert.equal(fs.existsSync(path.join(installed, 'elpis.capabilities.json')), false);
+		const cwd = path.join(consumer, 'offline');
+		fs.mkdirSync(cwd);
+		writer(cwd)('elpis.capabilities.json', JSON.stringify([{
+			id: 'book.read', purpose: 'Lookup', contract: 'ISBN', implementation: 'books.ts'
+		}]));
+		const result = execFileSync(process.execPath, [entry, 'capability', 'show', 'book.read'], { cwd });
+		assert.equal(JSON.parse(result).view.id, 'book.read');
+	});
+
 	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
 		execFileSync(process.execPath, ['-e', `
 			const assert = require('node:assert/strict');
@@ -107,7 +122,7 @@ describe('本地 npm 归档', function() {
 			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
-				'bindCapability', 'CapabilityError', 'ProjectService',
+				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);

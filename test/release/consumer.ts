@@ -6,6 +6,7 @@ import {
 } from '@fsiaonma/elpis';
 import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
+  loadCapabilityDefinition,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
 } from '@fsiaonma/elpis/nest';
 
@@ -17,6 +18,8 @@ const declarations: readonly CapabilityDefinition[] = [{
   skills: ['read-stock'],
 }];
 queryCapability('stock.read', declarations);
+const fromManifest: CapabilityDefinition = loadCapabilityDefinition('stock.read');
+const evidence: string | undefined = queryCapability('stock.read', [fromManifest]).evidence;
 declare const app: INestApplicationContext;
 queryCapability('stock.read', declarations, app);
 const projects: ProjectService = app.get(ProjectService);

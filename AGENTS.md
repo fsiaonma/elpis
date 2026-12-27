@@ -15,3 +15,7 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 2. 先看分支、HEAD 和工作区差异，保留用户改动。先补回归测试，确认问题后再改实现。若已有能力满足需求，补足验证即可。未经明确要求不发布 npm 包、不推送远端、不改动其他仓库。
 3. 测试读取 `dist/`。用 npm 和仓库锁文件准备依赖，先 `npm run build`，再跑相关用例和 `npm test`。改动 TypeScript 后重新构建。注意 `test/controller/project.test.js` 会操作同级 `elpis-demo/dist/modules`，需要保护其他仓库时使用临时副本。
 4. 收尾更新对应任务，记录修改、验证命令、通过、失败与跳过原因、遗留风险。区分基线问题和新增回归，未验证项明确标注。
+
+## 接手业务能力
+
+在已按锁文件安装并运行 `npm run build` 的仓库根目录，从 `node dist/cli.js --help` 开始。先用 `capability list` 按用途找 ID，再用 `capability show <id>` 阅读规则、实现、历史证据与测试引用，用 `capability verify <id>` 检查当前文件。离线状态不能证明实际注册、授权或业务通过。先审查引用和本地 npm 脚本，确认有权在当前环境运行后再单独验证。见 [V3-03 复验](sdd/part5-elpis-3/v3-03.md)。

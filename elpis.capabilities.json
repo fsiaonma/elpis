@@ -1,0 +1,13 @@
+[
+  {
+    "id": "project.query",
+    "purpose": "按项目键查询当前用户可见的项目摘要",
+    "contract": "projKey: string → ReturnType<typeof summary>",
+    "implementation": "examples/project-query/app/modules/project-query/project-query.module.ts#ProjectQuery.capability",
+    "entries": ["GET /api/project-summary"],
+    "skills": ["project-query"],
+    "rules": "examples/project-query/README.md",
+    "evidence": "sdd/part5-elpis-3/v3-02.md",
+    "verify": "test/capability/project-query.test.js"
+  }
+]

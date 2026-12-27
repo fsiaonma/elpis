@@ -515,6 +515,12 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 框架本身不会。隔离由适配器背后的服务负责，例如 Elpis Sandbox。
 </details>
 
+## 在 3.0 开发分支查询业务能力
+
+在本仓库构建后从 `node dist/cli.js --help` 开始。安装本分支归档的应用可使用项目内的 `elpis` 命令。在应用根目录运行 `elpis capability list` 按用途找 ID，再用 `elpis capability show <id>` 查询，`elpis capability verify <id>` 核对引用。每条命令输出一个 JSON 对象。
+
+按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
+
 ## 参与贡献
 
 欢迎提交 Issue 和 Pull Request。改动较大时，请先开 [Issue](https://github.com/fsiaonma/elpis/issues) 商定设计。

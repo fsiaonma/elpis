@@ -6,6 +6,8 @@ export interface CapabilityDefinition {
   implementation: string;
   entries?: readonly string[];
   skills?: readonly string[];
+  rules?: string;
+  evidence?: string;
   verify?: string;
 }
 
@@ -38,36 +40,55 @@ function names(values: readonly string[] = []): string[] {
   return [...new Set(Array.from(values, text))];
 }
 
-/** 一次只读取目标声明的公开字段，不缓存跨应用或跨版本的绑定。 */
-export function describeCapability(
-  id: string,
-  definitions: readonly CapabilityDefinition[],
-  bindingFor: (skill: string) => CapabilityBinding,
-): CapabilityView {
-  const seen = new Set<string>();
-  let selected: CapabilityDefinition | undefined;
+function indexDefinitions(definitions: readonly CapabilityDefinition[]) {
+  const index = new Map<string, CapabilityDefinition>();
   for (const definition of definitions) {
     const key = text(definition?.id);
-    if (seen.has(key)) {
+    if (index.has(key)) {
       throw Object.assign(new Error('Duplicate capability ID'), { code: 'DUPLICATE_CAPABILITY_ID' });
     }
-    seen.add(key);
-    if (key === id) selected = definition;
+    index.set(key, definition);
   }
+  return index;
+}
+
+export function listCapabilities(definitions: readonly CapabilityDefinition[]) {
+  return Array.from(indexDefinitions(definitions), ([id, item]) => ({ id, purpose: text(item.purpose) }));
+}
+
+/** 一次只读取目标声明的公开字段，不缓存跨应用或跨版本的绑定。 */
+export function selectCapability(id: string, definitions: readonly CapabilityDefinition[]) {
+  const selected = indexDefinitions(definitions).get(id);
   if (!selected) {
     throw Object.assign(new Error('Capability not found'), { code: 'CAPABILITY_NOT_FOUND' });
   }
 
-  const { purpose, contract, implementation, entries, skills, verify } = selected;
+  const { purpose, contract, implementation, entries, skills, rules, evidence, verify } = selected;
   return {
     id,
-    source: 'application',
     purpose: text(purpose),
     contract: text(contract),
     implementation: text(implementation),
     entries: names(entries),
+    skills: names(skills),
+    ...(rules === undefined ? {} : { rules: text(rules) }),
+    ...(evidence === undefined ? {} : { evidence: text(evidence) }),
     ...(verify === undefined ? {} : { verify: text(verify) }),
-    bindings: names(skills).map(bindingFor),
+  };
+}
+
+export function describeCapability(
+  id: string,
+  definitions: readonly CapabilityDefinition[],
+  bindingFor: (skill: string) => CapabilityBinding = skill => ({
+    skill, agents: null, registration: 'unknown', sources: { agents: null, registration: null },
+  }),
+): CapabilityView {
+  const { skills, ...fields } = selectCapability(id, definitions);
+  return {
+    ...fields,
+    source: 'application',
+    bindings: skills.map(bindingFor),
     gaps: ['authorization', 'execution', 'acceptance'],
   };
 }

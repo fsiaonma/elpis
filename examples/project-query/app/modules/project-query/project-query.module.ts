@@ -1,7 +1,7 @@
 import { Controller, Get, Injectable, Module, Query, Req } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import {
-  BaseController, bindCapability, CapabilityError, ConfigService, ProjectService,
+  BaseController, bindCapability, CapabilityError, ConfigService, loadCapabilityDefinition, ProjectService,
 } from '@fsiaonma/elpis/nest';
 
 interface ProjectPolicy {
@@ -28,15 +28,7 @@ export class ProjectQuery {
 
   constructor(ref: ModuleRef, config: ConfigService) {
     const policy = config.get('projectQuery') as ProjectPolicy | undefined;
-    this.capability = bindCapability({
-      id: 'project.query',
-      purpose: '按项目键查询当前用户可见的项目摘要',
-      contract: 'projKey: string → ReturnType<typeof summary>',
-      implementation: 'app/modules/project-query/project-query.module.ts#ProjectQuery.capability',
-      entries: ['GET /api/project-summary'],
-      skills: ['project-query'],
-      verify: 'test/capability/project-query.test.js',
-    }, {
+    this.capability = bindCapability(loadCapabilityDefinition('project.query'), {
       parse(value) {
         if (typeof value !== 'string' || !value.trim()) throw new TypeError('Invalid key');
         return value;

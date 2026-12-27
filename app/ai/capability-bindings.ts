@@ -18,9 +18,10 @@ export function queryCapability(
   definitions: readonly CapabilityDefinition[],
   context?: Pick<JobContext, 'get'>,
 ): CapabilityView {
+  if (!context) return describeCapability(id, definitions);
   return describeCapability(id, definitions, skill => {
     const agents = read(() => {
-      const scanner = context?.get(AgentScannerService);
+      const scanner = context.get(AgentScannerService);
       if (scanner?.isReady !== true) return null;
       const consumers: string[] = [];
       for (const { name, skills } of scanner.list()) {
@@ -31,7 +32,7 @@ export function queryCapability(
       return consumers;
     });
     const registered = read(() => {
-      const scanner = context?.get(SkillScannerService);
+      const scanner = context.get(SkillScannerService);
       if (scanner?.isReady !== true) return null;
       const entry = scanner.get(skill);
       if (entry === undefined) return false;

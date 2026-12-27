@@ -4,6 +4,9 @@
   "description": "企业级全栈应用框架",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
+  "bin": {
+    "elpis": "dist/cli.js"
+  },
   "exports": {
     ".": "./index.js",
     "./nest": "./nest.js",
@@ -42,6 +45,7 @@
     "compat": "node scripts/compat",
     "lint": "eslint --quiet --ext js,vue .",
     "test": "_ENV='local' mocha 'test/**/*.js'",
+    "verify:project.query": "_ENV=local mocha test/capability/project-query.test.js",
     "docs:build": "node docs/build.mjs"
   },
   "repository": {

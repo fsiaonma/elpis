@@ -518,6 +518,12 @@ No. Tracing, assertions and the sandbox adapter are built in. Harness adds platf
 Not by itself. Isolation comes from the service behind your adapter, such as Elpis Sandbox.
 </details>
 
+## Inspect capabilities in the 3.0 development branch
+
+After building this checkout, start with `node dist/cli.js --help`. In an application with this build installed, use the local `elpis` binary. Run `elpis capability list`, then `elpis capability show <id>` and `elpis capability verify <id>` in the application root. Each command prints one JSON object.
+
+Opt in with an `elpis.capabilities.json` array of public declarations. Each entry has an `id`, `purpose`, `contract` and `implementation`. Add project-relative paths in `rules`, `evidence` and `verify` for the policy, previous results and independent test. Verification checks local files only. Review the suggested `verify:<id>` npm script before running it separately. The CLI never starts the application or grants access to its data.
+
 ## Contributing
 
 Issues and pull requests are welcome. For large changes, please open an [issue](https://github.com/fsiaonma/elpis/issues) first.

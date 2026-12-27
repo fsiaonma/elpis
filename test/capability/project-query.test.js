@@ -46,6 +46,7 @@ describe('V3-02 公开项目查询', function() {
 		dir = path.join(tmp, 'consumer');
 		const source = path.join(root, 'examples/project-query');
 		fs.cpSync(path.join(source, 'app'), path.join(dir, 'app'), { recursive: true });
+		fs.copyFileSync(path.join(root, 'elpis.capabilities.json'), path.join(dir, 'elpis.capabilities.json'));
 		fs.copyFileSync(path.join(source, 'tsconfig.json'), path.join(dir, 'tsconfig.json'));
 		fs.symlinkSync(path.join(root, 'node_modules'), path.join(tmp, 'node_modules'), 'junction');
 		fs.mkdirSync(path.join(dir, 'node_modules/@fsiaonma'), { recursive: true });
