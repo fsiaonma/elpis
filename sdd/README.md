@@ -13,6 +13,7 @@
 | Nest | part2-nest/ |
 | Agent | part3-agent/ |
 | Harness | part4-harness/ |
+| Elpis 3.0 | [part5-elpis-3/](part5-elpis-3/start.md) |
 
 多项目升级验证见 [T07 使用说明](part4-harness/compat.md)。在框架根目录执行 `npm run compat` 可只读查看依赖清单。
 
@@ -20,4 +21,4 @@
 
 ## Part 5 · Elpis 3.0
 
-[产品决策](part5-elpis-3/product.md) · [规格](part5-elpis-3/spec.md) · [方案](part5-elpis-3/plan.md) · [任务板](part5-elpis-3/tasks.md) · [后续会话](part5-elpis-3/start.md)
+[产品决策](part5-elpis-3/product.md) · [规格](part5-elpis-3/spec.md) · [方案](part5-elpis-3/plan.md) · [任务板](part5-elpis-3/tasks.md) · [V3-01 复验](part5-elpis-3/v3-01.md) · [后续会话](part5-elpis-3/start.md)

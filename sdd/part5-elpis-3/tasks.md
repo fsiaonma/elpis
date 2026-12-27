@@ -8,7 +8,7 @@
 
 | 编号 | 状态 | 范围 | 完成证据 |
 | --- | --- | --- | --- |
-| V3-01 | 进行中 | 最小只读能力查询 | 2.2 基线、可回放 JSON、真实绑定与缺失反例、兼容性回归 |
+| V3-01 | [已完成](v3-01.md) | 最小只读能力查询 | 2.2 基线、可回放 JSON、真实绑定与缺失反例、兼容性回归 |
 | V3-02 | 待开始 | 同一能力供传统入口和业务 Agent 使用 | 两条路径复用实现和权限，公开字段一致，拒绝与错误路径可回归 |
 | V3-03 | 待开始 | 面向 AI 的正式查询与验证接口 | 全新会话用 CLI 找到规则、证据和验证方式。按需补 MCP 与 Skills，接口遵循相同权限 |
 | V3-04 | 待开始 | RepoMap 与 Context | 一次跨模块改动可返回受影响关系、历史依据、相关验收用例和不确定项 |
@@ -44,3 +44,31 @@
 - 使用 npm 和仓库锁文件。测试读取 dist，先 npm run build，再跑针对性用例和 npm test。TypeScript 变化后重新构建。检查 test/controller/project.test.js 对同级 elpis-demo/dist/modules 的影响，在隔离副本或独立测试环境运行有写入风险的测试。
 - 每项结束记录分支和提交、改动、命令、通过 / 失败 / 跳过、基线问题及风险。未跑、模拟、实机和生产结果分别写明。任何自动修复不得改低独立验收标准。
 - 仅在 elpis 仓库内实施。不要覆盖用户改动、改同级仓库、提交凭据、推送远端或发布 npm。若尚无目标仓库写权限，先完成可行的只读检查，再报告实际权限缺口。
+
+## V3-01 验收记录 · 2026-12-27
+
+**本地验收通过。** 从 `main@af9d26a` 创建独立工作树和 `v3.0.0`。SDD 起始提交 `2365ba2`，实现与测试 `f50ae7a`。合入范围为本轮 Part 5、SDD 索引增量、查询实现和回归。保留原工作区的 Part 4 记录及未提交状态。版本仍为 2.2.0，未改依赖、配置、鉴权、HTTP、SSE、Trace、同级仓库，未发布或推送。
+
+- [x] [回放基线和七项验收矩阵](v3-01.md)覆盖传统能力、真实注册、改名缺失、未知、重复与未知 ID、敏感字段和零业务执行。旧应用兼容性由原有回归及归档消费端另验。
+- [x] [Core](../../app/capability.ts) 校验 ID 和公开字段。[Nest 适配](../../app/ai/capability-bindings.ts) 分别读取已有扫描器，保留独立的来源和缺口。无新执行入口。
+- [x] 实测 2.2 上新增查询用例 8 项、Job 用例 1 项均失败，缺少查询接口。实现后 9 项通过。追加损坏元数据反例，复现非字符串 Agent 名进入输出。修复后 10 项通过，含多 Agent、同名 Tool、跨 Job 移除 Skill 和初始化前后差异。
+- [x] 记录 [1 条声明的成本、风险与下一项建议](v3-01.md)。V3-02 至 V3-08 均未启动。
+
+### 验证命令与结果
+
+macOS arm64，Node 22.22.0、npm 10.9.4、TypeScript 6.0.3。所有通过数有重叠，全量包含专项。
+
+| 命令 | 结果 |
+| --- | --- |
+| `npm ci --offline --ignore-scripts --no-audit --no-fund`、`npm run build` | 按锁安装，旧版和每次 TypeScript 变更后构建通过 |
+| `_ENV=local ./node_modules/.bin/mocha test/ai/public-api.test.js test/ai/eval.test.js` | 2.2 基线 12 通过 |
+| `_ENV=local ./node_modules/.bin/mocha test/capability/query.test.js test/job/job.test.js -g V3-01` | 10 通过 |
+| `_ENV=local ./node_modules/.bin/mocha 'test/capability/*.test.js' 'test/ai/**/*.js' test/job/job.test.js test/release/package.test.js` | 161 通过，含本地 npm 归档、CommonJS、原生 ESM、TypeScript 包外消费 |
+| 隔离工作树 `npm test` | 基线 206 通过 → 本轮 216 通过，0 失败，0 跳过 |
+| `npm run lint`、`npm run docs:build`、`git diff --check` | 通过，站点 38 页，构建无跟踪差异 |
+
+基线首次全量 199 通过、7 失败。沙箱拒绝 `127.0.0.1` 监听，后续请求缺少服务。允许本机临时端口后同一基线全部通过。两版均保留前端模块类型警告。独立构建 `af9d26a` 比对根入口和 Nest 入口，运行时导出分别从 23 增至 24、20 增至 21，仅增加 `queryCapability`。
+
+**隔离复验**　仅在临时副本运行全量，避免 [控制器测试](../../test/controller/project.test.js) 改名真实 demo 的目录。在独立父目录中放置框架副本 `elpis/`，同级仅创建临时 `elpis-demo/`。后者的 `config/config.default.js`、`config/config.local.js` 都导出空对象，`model/local/model.js` 导出 `{ name: 'Local', desc: '', homePage: '/', menu: [] }`，`model/local/project/demo.js` 导出 `{ name: 'Demo' }`。在框架副本按表中顺序安装、构建和运行测试。查询样例另用独立临时目录，不复用这套控制器数据。
+
+**未验证**　仅验证受信合成应用和框架现有回归。未做真实应用迁移、11 项业务复验、外部模型、真实容器、生产数据库、五平台联调或跨模型对照。模型增强后的收益、Token 与人工节约、独立开发者采纳均未知。
