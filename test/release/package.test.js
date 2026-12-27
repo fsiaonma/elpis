@@ -107,6 +107,7 @@ describe('本地 npm 归档', function() {
 			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
+				'bindCapability', 'CapabilityError', 'ProjectService',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);

@@ -2,10 +2,10 @@ import type {} from '@fsiaonma/elpis/types/express';
 import type { Request } from 'express';
 import type { INestApplicationContext } from '@nestjs/common';
 import {
-  jobStart, queryCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
+  jobStart, queryCapability, bindCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
 } from '@fsiaonma/elpis';
 import {
-  LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases,
+  LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
 } from '@fsiaonma/elpis/nest';
 
@@ -19,6 +19,17 @@ const declarations: readonly CapabilityDefinition[] = [{
 queryCapability('stock.read', declarations);
 declare const app: INestApplicationContext;
 queryCapability('stock.read', declarations, app);
+const projects: ProjectService = app.get(ProjectService);
+const stock = bindCapability(declarations[0], {
+  parse: input => String(input),
+  authorize: (sku, userId: string) => !!userId && !!sku,
+  execute: sku => ({ sku, count: 42 }),
+  present: row => row.count,
+});
+const count: Promise<number> = stock.invoke('sku', 'user');
+// @ts-expect-error A caller must be supplied separately from user input.
+stock.invoke('sku');
+new CapabilityError('CAPABILITY_FORBIDDEN');
 
 const job: JobDefinition = {
   name: 'check',

@@ -51,3 +51,7 @@ export { RagModule } from './ai/rag/rag.module';
 export { RetrieverService } from './ai/rag/retriever.service';
 export type { CapabilityBinding, CapabilityDefinition, CapabilityView } from './capability';
 export { queryCapability } from './ai/capability-bindings';
+export {
+  bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,
+} from './capability-execution';
+export { ProjectService } from './modules/project/project.service';
