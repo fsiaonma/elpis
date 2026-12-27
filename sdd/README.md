@@ -15,6 +15,12 @@
 | Harness | part4-harness/ |
 | Elpis 3.0 | [part5-elpis-3/](part5-elpis-3/start.md) |
 
+## Elpis Harness 通用化专项 · 第四阶段
+
+[新窗口启动词](part4-harness-integration/start.md) · [五项目联动规格](part4-harness-integration/spec.md) · [技术方案](part4-harness-integration/plan.md) · [执行任务板](part4-harness-integration/tasks.md)
+
+本专项目标是让 RepoMap、Context、Sandbox、Observe、Eval 在同一个参考应用中协作。它与框架自身的 `part4-harness/` T01–T07 分开编号，实施状态以专项任务板为准。
+
 多项目升级验证见 [T07 使用说明](part4-harness/compat.md)。在框架根目录执行 `npm run compat` 可只读查看依赖清单。
 
 真源在本仓库。vibe 和 spec 打架，听这些 Markdown。
