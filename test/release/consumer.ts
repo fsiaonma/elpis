@@ -6,7 +6,7 @@ import {
 } from '@fsiaonma/elpis';
 import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
-  loadCapabilityDefinition,
+  loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
 } from '@fsiaonma/elpis/nest';
 
@@ -21,6 +21,10 @@ queryCapability('stock.read', declarations);
 const fromManifest: CapabilityDefinition = loadCapabilityDefinition('stock.read');
 const evidence: string | undefined = queryCapability('stock.read', [fromManifest]).evidence;
 declare const app: INestApplicationContext;
+const reviewed: CapabilityEvidence = { imports: [], knowledge: [] };
+createCapabilitySnapshot(declarations[0], reviewed, () => Buffer.from('source'));
+const impact: CapabilityImpact = queryCapabilityImpact('stock.read', declarations, app);
+if (impact.impact.state === 'matched') impact.impact.imports.map(edge => edge.from);
 queryCapability('stock.read', declarations, app);
 const projects: ProjectService = app.get(ProjectService);
 const stock = bindCapability(declarations[0], {

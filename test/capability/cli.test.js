@@ -40,7 +40,9 @@ describe('V3-03 CLI', function() {
 	it('未接入的目录可以阅读帮助，错误用法退出 2，不能传入自定义路径或执行选项', () => {
 		const help = run(dir, ['--help']);
 		assert.equal(help.manifest, manifest);
-		assert.deepEqual(help.commands, ['capability list', 'capability show <id>', 'capability verify <id>']);
+		assert.deepEqual(help.commands, [
+			'capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>'
+		]);
 		for (const args of [
 			['capability', 'show'], ['capability', 'list', '../config.js'],
 			['capability', 'verify', stock.id, '--run'], ['execute', stock.id]

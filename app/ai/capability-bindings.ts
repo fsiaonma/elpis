@@ -1,4 +1,5 @@
 import { describeCapability, type CapabilityDefinition, type CapabilityView } from '../capability';
+import { inspectImpact, type CapabilityImpact } from '../capability-impact';
 import type { JobContext } from '../job/job';
 import { AgentScannerService } from './agent/agent-scanner.service';
 import { SkillScannerService } from './skill/skill-scanner.service';
@@ -10,6 +11,15 @@ function read<T>(lookup: () => T | null): T | null {
   } catch {
     return null;
   }
+}
+
+/** 显式读取本地影响依据。仅从已提供的当前应用取得 Agent 和 Skill 注册事实。 */
+export function queryCapabilityImpact(
+  task: string,
+  definitions: readonly CapabilityDefinition[],
+  context?: Pick<JobContext, 'get'>,
+): CapabilityImpact {
+  return inspectImpact(task, definitions, (id, items) => queryCapability(id, items, context));
 }
 
 /** 实验性只读查询。可传入现有 Nest 应用或 Job 上下文，不触发扫描、授权或业务调用。 */

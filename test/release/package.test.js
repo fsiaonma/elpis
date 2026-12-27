@@ -112,6 +112,8 @@ describe('本地 npm 归档', function() {
 		}]));
 		const result = execFileSync(process.execPath, [entry, 'capability', 'show', 'book.read'], { cwd });
 		assert.equal(JSON.parse(result).view.id, 'book.read');
+		const impact = execFileSync(process.execPath, [entry, 'capability', 'impact', 'Lookup'], { cwd });
+		assert.equal(JSON.parse(impact).impact.state, 'absent');
 	});
 
 	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
@@ -122,7 +124,8 @@ describe('本地 npm 归档', function() {
 			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
-				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition',
+				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition', 'queryCapabilityImpact',
+				'createCapabilitySnapshot',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);

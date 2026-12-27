@@ -521,6 +521,8 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 
 按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
 
+跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。
+
 ## 参与贡献
 
 欢迎提交 Issue 和 Pull Request。改动较大时，请先开 [Issue](https://github.com/fsiaonma/elpis/issues) 商定设计。

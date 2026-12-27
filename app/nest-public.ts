@@ -50,7 +50,8 @@ export { LangGraphOrchestratorService } from './ai/runtime/langgraph/langgraph-o
 export { RagModule } from './ai/rag/rag.module';
 export { RetrieverService } from './ai/rag/retriever.service';
 export type { CapabilityBinding, CapabilityDefinition, CapabilityView } from './capability';
-export { queryCapability } from './ai/capability-bindings';
+export { queryCapability, queryCapabilityImpact } from './ai/capability-bindings';
+export { createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact } from './capability-impact';
 export { loadCapabilityDefinition } from './capability-manifest';
 export {
   bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,

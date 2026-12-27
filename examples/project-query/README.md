@@ -1,6 +1,6 @@
 # 一份项目摘要供 HTTP 和业务 Agent 查询
 
-[ProjectQuery](app/modules/project-query/project-query.module.ts) 在应用中绑定一次 `project.query`。普通入口和 [Skill](app/skills/project-query.skill.ts) 都调用这份绑定。改动可见字段时，只改 `summary` 或应用配置。每次请求仍单独授权、单独读取，两个用户之间不复用查询结果。
+[ProjectQuery](app/modules/project-query/project-query.ts) 在应用中绑定一次 `project.query`。普通入口和 [Skill](app/skills/project-query.skill.ts) 都调用这份绑定。改动可见字段时，只改 `summary` 或应用配置。每次请求仍单独授权、单独读取，两个用户之间不复用查询结果。
 
 ## 在仓库里先运行
 
@@ -15,7 +15,7 @@ _ENV=local ./node_modules/.bin/mocha 'test/capability/*.test.js' -g V3-02
 
 ## 接入 Elpis 应用
 
-1. 使用本分支构建的包。把 [project-query 模块](app/modules/project-query/project-query.module.ts) 放入应用的 `app/modules/project-query/`，按原有流程编译到 `dist/modules/`。把[公开声明](../../elpis.capabilities.json)中的 `project.query` 合入应用根目录的同名数组文件，更新本地路径，部署时带上该文件。模块在启动时用 `loadCapabilityDefinition` 读取该条声明，依赖服务端已有的 `ProjectService`。如果只提供普通查询，到第 2 步即可，此时可删除声明中的 `skills`。
+1. 使用本分支构建的包。把 [project-query 模块](app/modules/project-query/project-query.module.ts) 和 [服务](app/modules/project-query/project-query.ts) 一起放入应用的 `app/modules/project-query/`，按原有流程编译到 `dist/modules/`。把[公开声明](../../elpis.capabilities.json)中的 `project.query` 合入应用根目录的同名数组文件，更新本地路径，部署时带上该文件。模块在启动时用 `loadCapabilityDefinition` 读取该条声明，依赖服务端已有的 `ProjectService`。如果只提供普通查询，到第 2 步即可，此时可删除声明中的 `skills`。
 2. 继续使用应用的请求签名和登录机制。登录守卫在服务端设置 `request.userId`，应用在配置中提供 `projectQuery.canRead`。每个项目键必须在应用的授权范围内唯一。调用 `GET /api/project-summary?proj_key=demo`，检查返回的 `success` 和 `data`。旧 `GET /api/project` 和列表仍走原逻辑，需单独控制访问。
 3. 如果需要业务 Agent，按相同目录加入 [Skill](app/skills/project-query.skill.ts) 和 [Agent](app/agents/project-assistant.agent.ts)。已有同名实现时先核对调用方，保留一份注册。服务端鉴权完成后再创建本次运行上下文。
 

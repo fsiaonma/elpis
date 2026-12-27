@@ -7,7 +7,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const request = require('supertest');
 const { NestFactory } = require('@nestjs/core');
 const {
-	ProjectService, LangGraphOrchestratorService, queryCapability, stepsCalled, stepsSucceeded
+	ProjectService, LangGraphOrchestratorService, queryCapability, queryCapabilityImpact, stepsCalled, stepsSucceeded
 } = require('@fsiaonma/elpis/nest');
 const { AppModule } = require('../../dist/app.module');
 const { TraceService } = require('../../dist/ai/trace/trace.service');
@@ -152,6 +152,19 @@ describe('V3-02 公开项目查询', function() {
 		}
 	});
 
+	it('V3-04 真实装配只移除 Skill，按名称引用仍在，影响查询无授权、读库或模型调用', async () => {
+		fs.renameSync('dist/skills', 'skills');
+		try {
+			await start();
+			const { view } = queryCapabilityImpact('调整项目摘要的首页字段', [query.capability.definition], app);
+			assert.deepEqual(view.bindings[0].agents, [agent]);
+			assert.equal(view.bindings[0].registration, 'missing');
+			assert.deepEqual([checks, reads, observations], [[], [], []]);
+		} finally {
+			fs.renameSync('skills', 'dist/skills');
+		}
+	});
+
 	for (const includeHomePage of [false, true]) {
 		it('同一处字段规则控制 HTTP、注册的 Skill 和模型回填，首页字段 ' + includeHomePage, async () => {
 			config.projectQuery.includeHomePage = includeHomePage;
@@ -159,6 +172,7 @@ describe('V3-02 公开项目查询', function() {
 			const view = queryCapability('project.query', [query.capability.definition], app);
 			assert.deepEqual(view.bindings[0].agents, [agent]);
 			assert.equal(view.bindings[0].registration, 'registered');
+			assert.deepEqual(queryCapabilityImpact(view.id, [query.capability.definition], app).view, view);
 			assert.ok(view.verify.includes('project-query.test.js'));
 			assert.deepEqual([checks, reads], [[], []]);
 			const target = includeHomePage ? { ...expected, homePage: '/home' } : expected;

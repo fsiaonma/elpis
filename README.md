@@ -524,6 +524,8 @@ After building this checkout, start with `node dist/cli.js --help`. In an applic
 
 Opt in with an `elpis.capabilities.json` array of public declarations. Each entry has an `id`, `purpose`, `contract` and `implementation`. Add project-relative paths in `rules`, `evidence` and `verify` for the policy, previous results and independent test. Verification checks local files only. Review the suggested `verify:<id>` npm script before running it separately. The CLI never starts the application or grants access to its data.
 
+For change planning, try `elpis capability impact "adjust invoice totals"` or use an exact capability ID. The optional `elpis.impact.json` snapshot adds direct imports, reviewed rules, historical decisions and test locations. A matching snapshot covers only the files it cites. Use `queryCapabilityImpact` with a running application to check actual Agent and Skill registrations.
+
 ## Contributing
 
 Issues and pull requests are welcome. For large changes, please open an [issue](https://github.com/fsiaonma/elpis/issues) first.
