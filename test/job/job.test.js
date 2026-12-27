@@ -4,7 +4,7 @@ const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { jobStart, serverStart } = require('../../index');
-const { ConfigService, DatabaseProvider, LangGraphOrchestratorService } = require('../../nest');
+const { ConfigService, DatabaseProvider, LangGraphOrchestratorService, queryCapability } = require('../../nest');
 const { AgentScannerService } = require('../../dist/ai/agent/agent-scanner.service');
 const { SkillScannerService } = require('../../dist/ai/skill/skill-scanner.service');
 
@@ -77,6 +77,50 @@ describe('jobStart 一次性任务', function() {
 		} finally {
 			net.Server.prototype.listen = listen;
 		}
+	});
+
+	it('V3-01 未初始化、缺少上下文和表已查但为空是三种取证条件。查询不自行扫描', () => {
+		const agents = new AgentScannerService();
+		const skills = new SkillScannerService();
+		const context = { get: token => token === AgentScannerService ? agents : skills };
+		const item = {
+			id: 'inventory.read', purpose: '读取库存', contract: 'InventoryResult', implementation: 'Inventory.read',
+			skills: ['lookup']
+		};
+		const lookup = ctx => queryCapability(item.id, [item], ctx).bindings[0];
+		const initial = lookup();
+		assert.deepEqual(initial, {
+			skill: 'lookup', agents: null, registration: 'unknown', sources: { agents: null, registration: null }
+		});
+		assert.deepEqual(lookup(context), initial);
+		skills.onModuleInit();
+		assert.equal(lookup(context).registration, 'missing');
+		assert.equal(lookup(context).agents, null);
+		agents.onModuleInit();
+		assert.deepEqual(lookup(context).agents, []);
+		assert.deepEqual(lookup(), initial);
+	});
+
+	it('V3-01 按当前 Job 装配核对多项绑定，同名 Tool 和无关 Agent 不进入结果', async () => {
+		const item = {
+			id: 'inventory.read', purpose: '读取库存', contract: 'InventoryResult', implementation: 'Inventory.read',
+			skills: ['lookup', 'invoke_agent', 'lookup']
+		};
+		const lookup = () => jobStart('check', { input: ctx => queryCapability(item.id, [item], ctx) });
+		write('dist/agents/a.agent.js', "module.exports = { name: 'a', skills: ['lookup', 'lookup'], tools: [], prompt: 'private' };");
+		write('dist/agents/b.agent.js', "module.exports = { name: 'b', skills: ['lookup'], tools: ['invoke_agent'], prompt: '' };");
+		write('dist/agents/c.agent.js', "module.exports = { name: 'c', skills: ['Lookup'], tools: [], prompt: '' };");
+		const file = write('dist/skills/lookup.skill.js', `module.exports = {
+			name: 'lookup', description: 'private', inputSchema: {}, execute() { throw Error('unexpected'); }
+		};`);
+		const first = await lookup();
+		assert.deepEqual(first.bindings.map(b => [b.skill, b.agents, b.registration]), [
+			['lookup', ['a', 'b'], 'registered'], ['invoke_agent', [], 'missing']
+		]);
+		fs.unlinkSync(file);
+		const second = await lookup();
+		assert.equal(second.bindings[0].registration, 'missing');
+		assert.equal(first.bindings[0].registration, 'registered');
 	});
 
 	it('同一个任务可再次执行，失败时回收实例并原样抛出业务错误', async () => {

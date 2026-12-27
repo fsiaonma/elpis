@@ -38,8 +38,15 @@ function resolvePrompt(agent: AgentDefinition, agentFile: string): string {
 export class AgentScannerService implements OnModuleInit {
   private readonly agents = new Map<string, AgentDefinition>();
 
+  private scanned = false;
+
+  get isReady(): boolean {
+    return this.scanned;
+  }
+
   onModuleInit(): void {
     this.scan();
+    this.scanned = true;
   }
 
   get(name: string): AgentDefinition | undefined {

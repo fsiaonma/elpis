@@ -22,8 +22,15 @@ function isSkillDefinition(value: unknown): value is SkillDefinition {
 export class SkillScannerService implements OnModuleInit {
   private readonly skills = new Map<string, SkillDefinition>();
 
+  private scanned = false;
+
+  get isReady(): boolean {
+    return this.scanned;
+  }
+
   onModuleInit(): void {
     this.scan();
+    this.scanned = true;
   }
 
   get(name: string): SkillDefinition | undefined {
