@@ -11,7 +11,9 @@ import { ConfigService } from './config/config.service';
 import { LoggerProvider } from './extend/logger.provider';
 
 export async function bootstrap(options: BootstrapOptions = {}) {
-  const app = await NestFactory.create(AppModule.register(options));
+  // 传统模式下查询未装配的服务应允许调用者处理缺失，避免 Nest 直接退出进程。
+  const app = await NestFactory.create(AppModule.register(options),
+    options.aiRuntime === false ? { abortOnError: false } : {});
   ElpisModule.configureStatic(app);
   app.useGlobalPipes(createElpisValidationPipe());
   app.useGlobalFilters(

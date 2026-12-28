@@ -6,6 +6,8 @@ Elpis 的核心思想是**约定优于配置**：业务仓库按目录与文件�
 
 ## 自动扫描清单
 
+[启动选项](#guide/config.md) `aiRuntime: false` 会跳过下表中的 Agent 和 Skill 扫描，保留业务模块和 Job 发现。每个上下文独立选择，默认开启 AI。
+
 | 位置（编译后） | 文件规则 | 注册为 | 说明 |
 | --- | --- | --- | --- |
 | `dist/modules/**` | `*.module.js`，导出类名以 `Module` 结尾 | Nest 模块 | 所有业务 Controller / Service 的入口 |

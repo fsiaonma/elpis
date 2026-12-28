@@ -11,7 +11,7 @@ export class AppModule {
   ): DynamicModule {
     return {
       module: AppModule,
-      imports: [ConfigModule.register(options), ElpisModule.register(mode)],
+      imports: [ConfigModule.register(options), ElpisModule.register(mode, options.aiRuntime)],
     };
   }
 }

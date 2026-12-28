@@ -1,3 +1,4 @@
+import { ModuleRef, NestApplicationContext } from '@nestjs/core';
 import {
   describeCapability, type CapabilityBindingOptions, type CapabilityBindingVerification,
   type CapabilityDefinition, type CapabilityView, type RegistrationConflict,
@@ -92,6 +93,12 @@ export function queryCapability(
   options?: CapabilityBindingOptions,
 ): CapabilityView {
   const view = describeCapability(id, definitions);
+  // Nest 的应用代理会把可选扫描器缺席当作异常记录，甚至退出进程。
+  // 用原生 ModuleRef 进行同范围查找，Job 和调用方自定义的 get 仍按原约定读取。
+  if (view.bindings.length && context instanceof NestApplicationContext) {
+    const ref = context.get(ModuleRef);
+    context = { get: token => ref.get(token, { strict: false }) };
+  }
   for (const binding of view.bindings) {
     const { skill } = binding;
     const agents = read(() => consumersOf(context, skill, options !== undefined));

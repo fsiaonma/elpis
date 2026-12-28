@@ -3,7 +3,7 @@ import { bindCapability as bindCore, loadCapabilityDefinition as loadCore, type 
 import type { Request } from 'express';
 import type { INestApplicationContext } from '@nestjs/common';
 import {
-  jobStart, queryCapability, bindCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
+  serverStart, type BootstrapOptions, jobStart, queryCapability, bindCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
 } from '@fsiaonma/elpis';
 import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
@@ -15,6 +15,17 @@ import {
   TraceService, type TraceStore, type TraceStoreOptions, type TraceStatus, type AiAccessResolver,
   type CapabilityReview, type CapabilityExecution, type SkillDefinition, type TraceRun, ToolRegistryService, type ToolDefinition,
 } from '@fsiaonma/elpis/nest';
+
+const traditional: BootstrapOptions = { name: 'legacy', aiRuntime: false };
+serverStart(traditional);
+serverStart({ custom: true, aiRuntime: true });
+declare const legacy: Record<string, unknown>;
+serverStart(legacy);
+jobStart('demo', { bootstrap: traditional });
+// @ts-expect-error The runtime option is a boolean.
+serverStart({ aiRuntime: 'false' });
+// @ts-expect-error Jobs follow the same bootstrap contract.
+jobStart('demo', { bootstrap: { aiRuntime: 0 } });
 
 declare const request: Request;
 const bindLegacy: typeof bindCapability = bindCore;

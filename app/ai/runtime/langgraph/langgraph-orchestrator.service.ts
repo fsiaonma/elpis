@@ -31,7 +31,7 @@ import {
   resolveMaxIterations,
   resolveRecursionLimit,
 } from '../internal/load-runtime-config';
-import { AgentGraphHooks, buildAgentGraph } from './agent.graph';
+import type { AgentGraphHooks } from './agent.graph';
 import { AgentGraphState } from './agent.state';
 
 interface RunContext {
@@ -358,6 +358,7 @@ export class LangGraphOrchestratorService {
     const hooks = this.createHooks(steps, runId, forwardEmit);
     const signal = options.signal ?? delegationContext.getStore()?.streamSignal;
 
+    const { buildAgentGraph } = await import('./agent.graph');
     const graph = buildAgentGraph({
       planner: this.plannerService,
       executor: this.executorService,
@@ -415,6 +416,7 @@ export class LangGraphOrchestratorService {
 
     const hooks = this.createHooks(steps, runId, emit);
 
+    const { buildAgentGraph } = await import('./agent.graph');
     const graph = buildAgentGraph({
       planner: this.plannerService,
       executor: this.executorService,

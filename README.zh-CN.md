@@ -54,6 +54,8 @@ node agent.js
 
 普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。第一版在读取被拒和成功时都说“已完成”。第二版依据工具结果回答，示例会核对两轮实际访问、完整数据和回答。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
 
+V3-13 本地修订包支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
+
 ## 生态
 
 Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@fsiaonma/elpis` 归档即可使用下面的能力。已发布的 2.2 版本不含新增命令。

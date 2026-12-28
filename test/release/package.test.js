@@ -95,6 +95,45 @@ describe('本地 npm 归档', function() {
 		`], { cwd: consumer });
 	});
 
+	it('V3-13 独立进程从公开入口启动传统 Job 和 Server 不加载模型依赖或初始化存储', () => {
+		for (const mode of ['job', 'server']) {
+			const cwd = path.join(consumer, mode);
+			const write = writer(cwd);
+			write('config/config.default.js', 'module.exports = {};');
+			write('config/config.local.js', 'module.exports = {};');
+			write('dist/jobs/probe.job.js', "module.exports = { name: 'probe', run: () => 42 };");
+			const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
+				import assert from 'node:assert/strict';
+				import fs from 'node:fs';
+				import { createRequire } from 'node:module';
+				import { serverStart, jobStart, queryCapability, LangGraphOrchestratorService } from '@fsiaonma/elpis';
+				const require = createRequire(import.meta.url);
+				assert.equal(require('@fsiaonma/elpis/nest').LangGraphOrchestratorService, LangGraphOrchestratorService);
+				const options = { aiRuntime: false };
+				if (process.argv[1] === 'job') {
+					assert.equal(await jobStart('probe', { bootstrap: options }), 42);
+				} else {
+					const app = await serverStart(options);
+					try {
+						const item = { id: 'x', purpose: 'read', implementation: 'read', contract: 'item', skills: ['read'] };
+						assert.equal(queryCapability('x', [item], app).bindings[0].registration, 'unknown');
+					} finally {
+						await app.close();
+					}
+				}
+				assert.equal(fs.existsSync('.elpis'), false);
+				for (const name of Object.keys(require.cache)) {
+					const file = name.split(require('node:path').sep).join('/');
+					assert.ok(!file.includes('/node_modules/@langchain/') && !file.includes('/node_modules/openai/')
+						&& !file.endsWith('/dist/ai/ai.module.js'), file);
+				}
+			`, mode], { cwd, timeout: 15000, encoding: 'utf8', env: { ...process.env, _ENV: 'local', IP: '127.0.0.1', PORT: '0' } });
+			assert.ifError(result.error);
+			assert.equal(result.status, 0, result.stderr);
+			assert.doesNotMatch(result.stdout + result.stderr, /UnknownElementException/);
+		}
+	});
+
 	it('V3-08 只靠归档内公开示例通过传统业务、离线 Agent 和证据重建', () => {
 		const cwd = path.join(consumer, 'stock');
 		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });

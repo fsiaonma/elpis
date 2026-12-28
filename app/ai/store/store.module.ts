@@ -30,7 +30,32 @@ function createMemoryStore(configService: ConfigService): MemoryStore {
   return store;
 }
 
+// 单独使用检索时只初始化向量存储。完整运行时复用同一个 Provider。
 @Module({
+  providers: [
+    {
+      provide: VECTOR_STORE,
+      useFactory: (configService: ConfigService) => {
+        const driver = resolveVectorStoreDriver(configService);
+        if (driver === 'qdrant') {
+          return new QdrantVectorStore(
+            resolveQdrantVectorStoreUrl(configService),
+            resolveQdrantCollection(configService),
+          );
+        }
+
+        const vectorPath = resolveVectorStorePath(configService);
+        return new FileVectorStore(vectorPath);
+      },
+      inject: [ConfigService],
+    },
+  ],
+  exports: [VECTOR_STORE],
+})
+export class VectorStoreModule {}
+
+@Module({
+  imports: [VectorStoreModule],
   providers: [
     {
       provide: TRACE_STORE,
@@ -54,23 +79,7 @@ function createMemoryStore(configService: ConfigService): MemoryStore {
       useFactory: createMemoryStore,
       inject: [ConfigService],
     },
-    {
-      provide: VECTOR_STORE,
-      useFactory: (configService: ConfigService) => {
-        const driver = resolveVectorStoreDriver(configService);
-        if (driver === 'qdrant') {
-          return new QdrantVectorStore(
-            resolveQdrantVectorStoreUrl(configService),
-            resolveQdrantCollection(configService),
-          );
-        }
-
-        const vectorPath = resolveVectorStorePath(configService);
-        return new FileVectorStore(vectorPath);
-      },
-      inject: [ConfigService],
-    },
   ],
-  exports: [TRACE_STORE, MEMORY_STORE, VECTOR_STORE],
+  exports: [TRACE_STORE, MEMORY_STORE, VectorStoreModule],
 })
 export class StoreModule {}

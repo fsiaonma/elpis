@@ -50,7 +50,7 @@ Elpis 按当前工作目录扫描 `dist/jobs/**/*.job.js`，按导出的 `name` 
 
 ## 调用约定
 
-`jobStart<TResult>(name, options?)` 返回 `Promise<TResult>`。每次调用创建一个独立上下文，读取与 Web 应用相同的[分层配置](#guide/config.md)，加载业务模块、Agent、Skill 和工具，跳过内置的页面与项目模块。Job 无需经过 HTTP 接口，调用方负责参数校验、权限、调度、重试和幂等。
+`jobStart<TResult>(name, options?)` 返回 `Promise<TResult>`。每次调用创建一个独立上下文，读取与 Web 应用相同的[分层配置](#guide/config.md)，加载业务模块，默认启用 Agent、Skill 和工具，跳过内置的页面与项目模块。Job 无需经过 HTTP 接口，调用方负责参数校验、权限、调度、重试和幂等。
 
 | 参数 | 说明 |
 | --- | --- |
@@ -60,6 +60,12 @@ Elpis 按当前工作目录扫描 `dist/jobs/**/*.job.js`，按导出的 `name` 
 | `signal` | 外部 `AbortSignal`。提前取消会跳过初始化，启动过程中取消会在上下文就绪后跳过执行。 |
 
 `JobDefinition<TInput, TResult>` 要求 `name` 和 `run(ctx)`。其中 `JobContext<TInput>` 提供名称、输入、合并后的取消信号和 `get(Provider)`。通过类、字符串或符号查找已注册的单例服务，查找范围覆盖整个应用。无需为 Job 再注册一遍业务服务。
+
+## 只运行传统业务
+
+V3-13 本地修订包可在上方 `check` 示例中把 `bootstrap` 改成 `{ name: 'MyApp', aiRuntime: false }`。框架仍扫描业务模块和 Job，保留依赖注入、超时、取消和关闭钩子。任务可以继续使用 `@fsiaonma/elpis/core` 的授权和结果投影。无需创建 AI 存储目录。
+
+把选项放在 `bootstrap` 下，放在 `input` 或 Job 选项顶层不会生效。需要使用内置编排器的任务保留默认配置。多个任务可以在同一进程中分别选择，已经载入的模块仍留在 Node 缓存里。
 
 ## 在任务中调用 Agent
 

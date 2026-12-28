@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import Ajv from 'ajv';
+import type Ajv from 'ajv';
 import { ConfigService } from '../../config/config.service';
 import { GuardrailCheckResult, GuardrailRuleSet } from './guardrail.interface';
 import { loadGuardrailRules } from './internal/load-guardrail-config';
@@ -12,6 +12,7 @@ export class GuardrailService {
   constructor(private readonly configService: ConfigService) {
     this.rules = loadGuardrailRules(configService);
     if (this.rules.validateArguments === true) {
+      const Ajv = require('ajv') as typeof import('ajv');
       this.validator = new Ajv({
         ownProperties: true,
         strictKeywords: true,

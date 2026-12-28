@@ -16,6 +16,25 @@
 
 4. `serverStart(options)` 传入的 `name`、`homePage`（`locale` 只用于前端界面语言，见 [页面入口](#frontend/entry.md)）
 
+## 选择启动哪些模块
+
+V3-13 本地修订包中，只提供业务接口或页面的应用可在启动时关闭内置 AI 运行时。使用根入口导出的 `BootstrapOptions` 描述启动选项。
+
+```js
+const { serverStart } = require('@fsiaonma/elpis');
+
+serverStart({ name: 'Orders', homePage: '/view/orders', aiRuntime: false })
+  .catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+```
+
+- `aiRuntime` 仅作用于这次启动。省略或传 `true` 沿用默认 AI 装配。传字符串 `'false'`、数字或 `null` 会在扫描业务模块前报错。启动时请显式转换并校验环境变量。
+- 框架在创建 Nest 上下文之前读取该选项。放进 `config.default.js`、`config.ai` 或请求体都不能切换模块。一次性任务用 [Job 的 bootstrap 选项](#server/job.md)。
+- 关闭时保留业务模块、页面、项目服务、路由回退和签名校验。内置 AI 控制器、Agent、Skill、工具、MCP 和默认存储不会初始化。对带 Skill 的能力执行 `queryCapability` 时，未装配的注册表对应 `registration: 'unknown'` 和 `agents: null`。
+- 配置文件与业务模块仍会执行。业务显式导入 `RagModule` 会装配检索和向量存储，继续使用 `ai.embedding` 和 `ai.store.vector`。检索不会附带初始化记忆和 Trace。
+
 ## 读取配置
 
 在任何 Provider 中注入 `ConfigService`：
@@ -41,7 +60,7 @@ export class PayService {
 | --- | --- |
 | `get(key)` | 读取配置，支持 `a.b.c` 点路径 |
 | `isLocal()` / `isBeta()` / `isProduction()` | 判断当前 `_ENV` |
-| `getBootstrapOptions()` | 读取 `serverStart` 传入的原始 options |
+| `getBootstrapOptions()` | 读取本次 Server 或 Job 的原始启动选项 |
 
 ## 完整配置参考
 
