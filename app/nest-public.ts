@@ -76,7 +76,8 @@ export type {
   CapabilityDefinition, CapabilityView, RegistrationConflict,
 } from './capability/definition';
 export { queryCapability, queryCapabilityImpact } from './ai/capability-bindings';
-export { createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact } from './capability/impact';
+export { createCapabilitySnapshot, type CapabilityEvidence } from './capability/evidence';
+export type { CapabilityImpact, CapabilityImpactOptions } from './capability/impact';
 export { generateCapabilitySnapshot, type CapabilityAnalysis } from './capability/analysis';
 export { loadCapabilityDefinition } from './capability/manifest';
 export {

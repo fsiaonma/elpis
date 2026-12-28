@@ -2,14 +2,15 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual, TextDecoder } from 'node:util';
 import { type CapabilityDefinition, listCapabilities, selectCapability } from './definition';
 import { checkFile, isRelativeFile } from './files';
-import { createCapabilitySnapshot, manifest, maxBytes, refs } from './impact';
+import { createCapabilitySnapshot, manifest, maxBytes, refs } from './evidence';
 import { readDefinitions } from './manifest';
 import { directImports, parseReferences, sourceFile } from './repomap';
 
 interface Citation {
   category: keyof typeof refs;
   title: string;
-  quote: string;
+  /** 省略时以应用提供的公开标题作为唯一引文。 */
+  quote?: string;
 }
 
 export interface CapabilityAnalysis {
@@ -19,7 +20,7 @@ export interface CapabilityAnalysis {
   knowledge?: readonly Citation[];
 }
 
-type Definition = CapabilityDefinition & { analysis?: CapabilityAnalysis };
+export type AnalysisDefinition = CapabilityDefinition & { analysis?: CapabilityAnalysis };
 const excluded = new Set(['node_modules', 'dist', 'coverage']);
 const ignore = (part: string) => part.startsWith('.') || excluded.has(part.toLowerCase());
 // 仅去掉常用的相对前缀，不折叠可能越界的上级目录。
@@ -40,6 +41,7 @@ function workspace() {
   const parsed = new Map<string, ReturnType<typeof parseReferences>>();
   const folders = new Map<string, string[]>();
   let entries = 0;
+  let ignored = 0;
   let size = 0;
   const decoder = new TextDecoder('utf-8', { fatal: true });
 
@@ -56,7 +58,7 @@ function workspace() {
     return data;
   }
 
-  function scan(dir: string): string[] {
+  function scanDirectory(dir: string): string[] {
     const cached = folders.get(dir);
     if (cached) return cached;
     if (dir !== '.' && (!allowed(dir) || dir.split('/').length > 32 || checkFile(dir, 'directory') !== 'present')) {
@@ -65,10 +67,13 @@ function workspace() {
     const files: string[] = [];
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (++entries > 4096) fail('ANALYSIS_SOURCE_ERROR');
-      if (ignore(entry.name)) continue;
+      if (ignore(entry.name)) {
+        ignored++;
+        continue;
+      }
       const file = dir === '.' ? entry.name : dir + '/' + entry.name;
       if (entry.isSymbolicLink()) fail('ANALYSIS_SOURCE_ERROR');
-      if (entry.isDirectory()) files.push(...scan(file));
+      if (entry.isDirectory()) files.push(...scanDirectory(file));
       else if (entry.isFile() && sourceFile.test(file)) files.push(file);
     }
     folders.set(dir, files);
@@ -84,16 +89,22 @@ function workspace() {
     if (!analysis || !Array.isArray(analysis.sources) || !analysis.sources.length || analysis.sources.length > 32) {
       fail('INVALID_ANALYSIS');
     }
-    const files = new Set(analysis.sources.flatMap(dir => scan(relative(dir.replace(/\/$/, '')))));
+    const sources = [...new Set(analysis.sources.map(dir => relative(dir.replace(/\/$/, ''))))].sort();
+    const files = new Set(sources.flatMap(scanDirectory));
     const target = relative(definition.implementation.split('#', 1)[0]);
     if (!files.has(target)) fail('ANALYSIS_SOURCE_ERROR');
-    const imports = directImports(target, files, references);
+    const { imports, ...referencesFound } = directImports(target, files, references);
+    // 仅与本轮实际文件集合比较。路由等非文件声明不做路径猜测，也不探测范围外的文件。
+    const uncoveredEntries = (definition.entries ?? []).filter(entry => {
+      const file = relative(entry.split('#', 1)[0]);
+      return sourceFile.test(file) && !/^[A-Z]+\s+\//.test(file) && !files.has(file);
+    }).length;
 
     const { knowledge = [] } = analysis;
     if (!Array.isArray(knowledge) || knowledge.length > 128) fail('INVALID_CITATION');
     const notes = knowledge.map((note: Citation) => {
       if (!note) fail('INVALID_CITATION');
-      const { category, title, quote } = note;
+      const { category, title, quote = title } = note;
       if (typeof category !== 'string' || !Object.prototype.hasOwnProperty.call(refs, category)
         || typeof title !== 'string' || !title.trim() || title.length > 120
         || typeof quote !== 'string' || !quote.trim() || /[\r\n]/.test(quote)) fail('INVALID_CITATION');
@@ -104,27 +115,39 @@ function workspace() {
       if (index < 0 || index !== text.lastIndexOf(quote)) fail('INVALID_CITATION');
       return { category, title, line: text.slice(0, index).split('\n').length };
     });
-    return createCapabilitySnapshot(definition, { imports, knowledge: notes }, read);
+    const item = createCapabilitySnapshot(definition, { imports, knowledge: notes }, read);
+    const scan = { sources, files: files.size, imports: imports.length, ignored, uncoveredEntries, ...referencesFound };
+    return { item, scan };
   }
 
   return collect;
 }
 
+// 文件系统和解析器的异常可能包含源码或本地绝对路径。
+export function analysisErrorCode(error: unknown) {
+  const code = (error as NodeJS.ErrnoException)?.code;
+  return code && ['ANALYSIS_NOT_CONFIGURED', 'INVALID_ANALYSIS', 'INVALID_CITATION', 'AMBIGUOUS_IMPORT'].includes(code)
+    ? code : 'ANALYSIS_SOURCE_ERROR';
+}
+
+/** 单项目复核共享解析缓存，按目标查询只读取该项的授权范围。 */
+export function analyzeCapability(definition: AnalysisDefinition, collect = workspace()) {
+  const selected = selectCapability(definition.id, [definition]);
+  try {
+    const analysis = definition.analysis;
+    if (analysis === undefined) fail('ANALYSIS_NOT_CONFIGURED');
+    return collect(selected, analysis);
+  } catch (error) {
+    return fail(analysisErrorCode(error));
+  }
+}
+
 /** 从当前应用的显式分析范围生成完整候选。此接口不写文件。 */
-export function generateCapabilitySnapshot(definitions: readonly Definition[] = readDefinitions()) {
+export function generateCapabilitySnapshot(definitions: readonly AnalysisDefinition[] = readDefinitions()) {
   listCapabilities(definitions);
   const collect = workspace();
-  const items = definitions.filter(item => item.analysis !== undefined).map(item => {
-    const selected = selectCapability(item.id, [item]);
-    try {
-      return collect(selected, item.analysis!);
-    } catch (error) {
-      const code = (error as NodeJS.ErrnoException)?.code;
-      if (code && ['INVALID_ANALYSIS', 'INVALID_CITATION', 'AMBIGUOUS_IMPORT'].includes(code)) fail(code);
-      // 解析器和文件系统的异常可能包含未授权的源码片段或本地绝对路径。
-      return fail('ANALYSIS_SOURCE_ERROR');
-    }
-  });
+  const items = definitions.filter(item => item.analysis !== undefined)
+    .map(item => analyzeCapability(item, collect).item);
   if (!items.length) fail('ANALYSIS_NOT_CONFIGURED');
   const document = { version: 1 as const, items };
   if (Buffer.byteLength(JSON.stringify(document)) > maxBytes) fail('INVALID_ANALYSIS');

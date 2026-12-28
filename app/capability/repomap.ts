@@ -3,7 +3,7 @@ import { posix } from 'node:path';
 export const sourceFile = /\.(?:[cm]?[jt]sx?|vue)$/i;
 
 interface Reference {
-  specifier: string;
+  specifier?: string;
   line: number;
 }
 
@@ -11,17 +11,32 @@ interface Reference {
 interface SyntaxNode {
   type: string;
   loc?: { start: { line: number } };
-  source?: { value?: string };
+  source?: SyntaxNode;
+  value?: string;
+  expressions?: unknown[];
+  quasis?: { value: { cooked?: string } }[];
   moduleReference?: { expression?: { value?: string } };
-  callee?: { type: string; name?: string };
-  arguments?: { type: string; value?: string }[];
+  callee?: SyntaxNode;
+  name?: string;
+  object?: SyntaxNode;
+  property?: SyntaxNode;
+  meta?: SyntaxNode;
+  argument?: SyntaxNode;
+  arguments?: SyntaxNode[];
 }
 
-/** 只在主动生成时加载已随 Vue 安装的 SFC 与脚本解析器。 */
-export function parseReferences(file: string, text: string): Reference[] {
+function literal(node?: SyntaxNode) {
+  if (node?.type === 'StringLiteral') return node.value;
+  if (node?.type === 'TemplateLiteral' && node.expressions?.length === 0) return node.quasis?.[0]?.value.cooked;
+  return undefined;
+}
+
+/** 只在生成或重扫时加载已随 Vue 安装的 SFC 与脚本解析器。 */
+export function parseReferences(file: string, text: string) {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { babelParse, parse, walk } = require('vue/compiler-sfc') as typeof import('vue/compiler-sfc');
   const references: Reference[] = [];
+  let nonRelative = 0;
   function script(content: string, lang: string, firstLine: number) {
     // 只有类型声明文件允许 export const name: T 省略初始值。
     const typescript: ['typescript', { dts: boolean }] = ['typescript', { dts: /\.d\.[cm]?ts$/i.test(file) }];
@@ -36,18 +51,31 @@ export function parseReferences(file: string, text: string): Reference[] {
     });
     walk(ast.program, {
       enter(node: SyntaxNode) {
+        if (!node.loc) return;
+        const line = firstLine + node.loc.start.line - 1;
         let specifier: string | undefined;
         if (['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type)) {
           specifier = node.source?.value;
         } else if (node.type === 'TSImportEqualsDeclaration') {
           specifier = node.moduleReference?.expression?.value;
-        } else if (node.type === 'CallExpression' && node.callee?.type === 'Identifier'
-          && node.callee.name === 'require' && node.arguments?.length === 1 && node.arguments[0].type === 'StringLiteral') {
-          specifier = node.arguments[0].value;
+        } else if (node.type === 'TSImportType' || node.type === 'ImportExpression') {
+          specifier = literal(node.argument ?? node.source);
+          if (!specifier) references.push({ line });
+        } else if (node.type === 'CallExpression' || node.type === 'OptionalCallExpression') {
+          const loader = node.callee;
+          if (loader?.type === 'Import' || (loader?.type === 'Identifier' && loader.name === 'require')) {
+            specifier = literal(node.arguments?.[0]);
+            if (!specifier) references.push({ line });
+          } else if (loader?.type === 'MemberExpression') {
+            // 不展开 Vite glob 或 Webpack context，避免将模式猜成具体的调用方。
+            const { object, property } = loader;
+            if ((object?.meta?.name === 'import' && property?.name === 'glob')
+              || (object?.name === 'require' && property?.name === 'context')) references.push({ line });
+          }
         }
-        if (specifier && /^\.\.?\//.test(specifier) && node.loc) {
-          references.push({ specifier, line: firstLine + node.loc.start.line - 1 });
-        }
+        if (!specifier) return;
+        if (/^\.\.?\//.test(specifier)) references.push({ specifier, line });
+        else nonRelative++;
       },
     });
   }
@@ -64,7 +92,7 @@ export function parseReferences(file: string, text: string): Reference[] {
   } else {
     script(text, posix.extname(file).slice(1), 1);
   }
-  return references;
+  return { references, nonRelative };
 }
 
 // 只在本次已纳入的文件中匹配相对路径。不调用 Node 模块加载器或应用提供的解析器。
@@ -83,19 +111,33 @@ function resolveImport(from: string, specifier: string, files: ReadonlySet<strin
   return direct.length ? direct : candidates(posix.join(base, 'index'));
 }
 
-export function directImports(target: string, files: ReadonlySet<string>, references: (file: string) => Reference[]) {
+export function directImports(target: string, files: ReadonlySet<string>, references: (file: string) => ReturnType<typeof parseReferences>) {
   const imports: { from: string; line: number; claimId: string }[] = [];
+  let dynamic = 0;
+  let nonRelative = 0;
+  let unresolved = 0;
+  const review: { kind: 'dynamic' | 'unresolved'; file: string; line: number }[] = [];
   for (const from of Array.from(files).sort()) {
+    const parsed = references(from);
+    nonRelative += parsed.nonRelative;
     const lines = new Set<number>();
-    for (const { specifier, line } of references(from)) {
-      const candidates = resolveImport(from, specifier, files);
-      if (from === target || !candidates.includes(target)) continue;
-      if (candidates.length > 1) throw Object.assign(new Error('Ambiguous import'), { code: 'AMBIGUOUS_IMPORT' });
+    for (const { specifier, line } of parsed.references) {
+      const candidates = specifier ? resolveImport(from, specifier, files) : [];
+      if (candidates.length > 1 && candidates.includes(target)) {
+        throw Object.assign(new Error('Ambiguous import'), { code: 'AMBIGUOUS_IMPORT' });
+      }
+      if (candidates.length !== 1) {
+        if (specifier) unresolved++;
+        else dynamic++;
+        if (review.length < 16) review.push({ kind: specifier ? 'unresolved' : 'dynamic', file: from, line });
+        continue;
+      }
+      if (from === target || candidates[0] !== target) continue;
       lines.add(line);
     }
     for (const line of Array.from(lines).sort((a, b) => a - b)) {
       imports.push({ from, line, claimId: 'dep-' + (imports.length + 1) });
     }
   }
-  return imports;
+  return { imports, dynamic, nonRelative, unresolved, review };
 }

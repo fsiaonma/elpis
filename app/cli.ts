@@ -20,13 +20,16 @@ function main(args: string[]) {
   if (!args.length || (args.length === 1 && group === '--help')) {
     return output({
       manifest, commands,
+      impact: 'Quick checks recorded files only. Use capability impact <id-or-task> --strict to rescan the selected sources. Review coverage limits even on success.',
       snapshot: 'Set analysis.sources to local source directories. Review the generated JSON before saving elpis.impact.json. Use --check to rescan.',
       verification: 'Checks local files only. Review the suggested npm script before running it separately.',
     });
   }
   const list = action === 'list' && args.length === 2;
   const snapshot = action === 'snapshot' && (args.length === 2 || (args.length === 3 && id === '--check'));
-  const lookup = (action === 'show' || action === 'verify' || action === 'impact') && args.length === 3 && id.trim().length > 0;
+  const strict = action === 'impact' && args.length === 4 && args[3] === '--strict';
+  const lookup = (action === 'show' || action === 'verify' || action === 'impact')
+    && (args.length === 3 || strict) && id.trim().length > 0 && (action !== 'impact' || id !== '--strict');
   if (group !== 'capability' || !(list || lookup || snapshot)) return output({ error: 'USAGE', commands }, 2);
 
   const definitions = readDefinitions();
@@ -38,7 +41,10 @@ function main(args: string[]) {
     return output({ state }, state === 'matched' ? 0 : 3);
   }
 
-  if (action === 'impact') return output(inspectImpact(id, definitions));
+  if (action === 'impact') {
+    const report = inspectImpact(id, definitions, undefined, strict);
+    return output(report, strict && report.impact.state !== 'matched' ? 3 : 0);
+  }
   const view = describeCapability(id, definitions);
   if (action === 'show') return output({ view });
 

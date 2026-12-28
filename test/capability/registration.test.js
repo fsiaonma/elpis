@@ -119,6 +119,11 @@ describe('V3-11 名称注册、声明与执行', function() {
 		assert.deepEqual(check(), { state: 'matched' });
 		const report = queryCapabilityImpact(definition.id, [definition], other, expected);
 		assert.deepEqual(report.view.bindings[0].verification, binding(other).verification);
+		const strict = queryCapabilityImpact(definition.id, [definition], other, { ...expected, strict: true });
+		assert.equal(strict.coverage.rescan, 'not-configured');
+		assert.deepEqual(strict.view.bindings[0].verification, binding(other).verification);
+		const invalid = queryCapabilityImpact(definition.id, [definition], app, { expectedRevision: undefined });
+		assert.deepEqual(invalid.view.bindings[0].verification, { state: 'invalid' });
 		const skill = app.get(SkillScannerService).get(name);
 		for (const expectedRevision of [undefined, '', '../path', 'v1\n']) {
 			assert.deepEqual(binding(app, [definition], { expectedRevision }).verification, { state: 'invalid' });

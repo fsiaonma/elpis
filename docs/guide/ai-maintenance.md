@@ -29,9 +29,27 @@ cat candidate.json
 cp candidate.json elpis.impact.json
 "$CLI" capability snapshot --check
 "$CLI" capability impact stock.read
+"$CLI" capability impact stock.read --strict
 ```
 
-示例的 `analysis.sources` 只含 `src`。可看到 Skill 的直接导入和两条依据。范围外的普通调用、动态依赖和现网部署仍需核对。添加调用方后必须重扫。旧快照变为 `stale` 时不要直接批准。检查声明或来源后重新生成、审核并复验。只有 `matched` 可用于本次已覆盖文件的定位。
+示例的 `analysis.sources` 只含 `src`。可看到 Skill 的直接导入和两条依据。`check.js` 位于根目录，仍须另验。查询不会读取其他目录来猜测遗漏的调用方。V3-14 本地修订包可以在一次查询中重扫选定能力。
+
+| 操作 | 检查内容 | 结果怎样使用 |
+| --- | --- | --- |
+| `impact stock.read` | 比对已记录的声明和文件，`coverage.rescan` 为 `not-run` | 适合快速定位。新增调用方后仍可能显示 `matched` |
+| `impact stock.read --strict` | 重扫目标能力当前声明的来源，验证引文，比较该项 v1 摘要 | 退出 0 且 `impact.state` 为 `matched` 时使用已覆盖的位置。退出 3 时旧位置会被隐藏 |
+| `snapshot --check` | 重建所有选取分析的能力并比对完整文档 | 适合全项目复验。同一个文档保持一致时仍可能有动态目标未核实 |
+
+**先看范围，再用位置。** 比如新增 `src/report.js`，其中直接导入 `./stock`。即使 `coverage.recorded` 仍是 `matched`，严格重扫的 `impact.state` 也应是 `stale`。运行 `capability snapshot` 查看候选，核实新增引用与业务政策后再保存和复验。旧快照不会被这些命令改写。
+
+- `coverage.rescan` 为 `completed` 时，查看 `scan.sources`、`files`、`imports` 和 `ignored`，分别表示当前来源目录、扫描的源码文件数、指向目标文件的直接引用位置数、跳过的隐藏项和依赖或产物目录项数。`elapsedMs` 是本次重扫耗时。v1 没有存储历史目录清单，目录增减需人工比对。
+- `scan.dynamic` 统计无法确定目标的动态加载和已识别的批量导入，`unresolved` 统计范围内无法唯一解析的相对引用，`uncoveredEntries` 统计未在扫描文件中找到的声明源码入口。任一非零都阻止严格通过，尚不能断定这些位置调用了目标。前两类在 `scan.review` 最多列出 16 个本轮文件和行号。检查对应源码，不要自动执行表达式。
+- `scan.nonRelative` 包括包名、内置模块及可能的别名，不猜测它们指向的文件。`coverage.limits` 提醒维护者另查范围外目录、跳过项、间接依赖、未引用内容和运行时装配。路径明确的延迟导入、类型引用仅证明语法依赖。
+- `not-configured` 表示没有分析配置。`failed` 时根据 `coverage.error` 检查来源权限、解析、路径歧义或引用唯一性。缺失或损坏的记录也不能提供位置。命令用法错误退出 2，能力选取或声明读取错误退出 1。
+
+**减少重复声明。** 在 `analysis.knowledge` 中，应用可写 `{ "category": "business_rule", "title": "可用库存" }`，前提是规则文件中这段公开文字仅出现一次且已经审核。需要单独定位时保留 `quote`，无匹配或重复会失败。应用仍负责选择规则、标题、契约、授权和验收标准。行号、引用位置和摘要由框架提取。
+
+程序调用可用 `queryCapabilityImpact('stock.read', definitions, ctx, { strict: true, expectedRevision: 'inventory-v2' })`。无需核实部署版本时省略 `expectedRevision`。传入含 `analysis` 的完整声明，`loadCapabilityDefinition` 的公开投影不含分析配置。严格查询会同步读取和解析本地文件，适合维护脚本与 CI，请避开在线请求路径。
 
 ## 按 SDD 交付
 

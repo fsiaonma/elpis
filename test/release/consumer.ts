@@ -62,6 +62,14 @@ generateCapabilitySnapshot([{ ...fromManifest, analysis }]).items.map(row => row
 createCapabilitySnapshot(declarations[0], reviewed, () => Buffer.from('source'));
 const impact: CapabilityImpact = queryCapabilityImpact('stock.read', declarations, app);
 if (impact.impact.state === 'matched') impact.impact.imports.map(edge => edge.from);
+const strictImpact = queryCapabilityImpact('stock.read', [{ ...fromManifest, analysis }], app, { strict: true });
+const scanned: number | undefined = strictImpact.coverage.scan?.files;
+queryCapabilityImpact('stock.read', declarations, app, { expectedRevision: 'v1', strict: true });
+generateCapabilitySnapshot([{ ...fromManifest, analysis: { sources: ['src'], knowledge: [
+  { category: 'business_rule', title: 'Reviewed heading' }
+] } }]);
+// @ts-expect-error Require a boolean to opt into a source scan.
+queryCapabilityImpact('stock.read', declarations, app, { strict: 'true' });
 queryCapability('stock.read', declarations, app);
 const bindingOptions: CapabilityBindingOptions = { expectedRevision: 'v1' };
 const live: CapabilityBindingVerification | undefined = queryCapability('stock.read', declarations, app, bindingOptions).bindings[0].verification;

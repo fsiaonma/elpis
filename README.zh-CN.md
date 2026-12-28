@@ -68,7 +68,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 - **Eval** 用经审核的同一份标准对照两个版本，分别检查执行、返回数据和回答。
 - **Sandbox** 在 3.0 开发分支内置任务登记、授权取数、容器执行与清理回执。只在显式调用时使用本机 Docker。
 
-在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段"` 查看影响范围。
+在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段" --strict` 重扫该能力的来源。
 
 ### Elpis App
 
@@ -536,7 +536,9 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 
 跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。用独立部署版本作为 `queryCapability` 或 `queryCapabilityImpact` 的第四个参数，如 `{ expectedRevision: 'inventory-v2' }`，可逐个检查 Skill 的能力 ID、实现引用和版本。`matched` 只证明装配元数据一致，执行和授权仍需另验。
 
-要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
+V3-14 本地修订包可用 `elpis capability impact project.query --strict` 一次重扫目标能力。对比 `coverage.recorded` 和 `impact.state`。新增调用方可能使原本一致的记录过期。退出 3 时暂停使用旧位置，检查 `coverage.scan` 和重扫错误。即便通过，别名、间接调用、范围外目录和真实运行仍需另验。见[接手指南](./docs/guide/ai-maintenance.md)。
+
+要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。公开标题本身就是来源中唯一的已审核原文时，可省略 `quote`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
 
 应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。启用[严格业务验收](./docs/guide/ai-maintenance.md)时，`rule.business` 指定目标对象、身份范围和完整回答，`executions` 提供独立的实际访问记录。缺少证据时保留不可判定。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
 

@@ -3,7 +3,8 @@ import {
   describeCapability, type CapabilityBindingOptions, type CapabilityBindingVerification,
   type CapabilityDefinition, type CapabilityView, type RegistrationConflict,
 } from '../capability/definition';
-import { inspectImpact, type CapabilityImpact } from '../capability/impact';
+import { inspectImpact, type CapabilityImpact, type CapabilityImpactOptions } from '../capability/impact';
+import type { AnalysisDefinition } from '../capability/analysis';
 import type { JobContext } from '../job/job';
 import { AgentScannerService } from './agent/agent-scanner.service';
 import { inspectSkillCapability, readCapabilityStamp } from './skill/capability';
@@ -78,11 +79,12 @@ function verifyBinding(
 /** 显式读取本地影响依据。仅从已提供的当前应用取得 Agent 和 Skill 注册事实。 */
 export function queryCapabilityImpact(
   task: string,
-  definitions: readonly CapabilityDefinition[],
+  definitions: readonly AnalysisDefinition[],
   context?: Context,
-  options?: CapabilityBindingOptions,
+  options?: CapabilityImpactOptions,
 ): CapabilityImpact {
-  return inspectImpact(task, definitions, (id, items) => queryCapability(id, items, context, options));
+  const binding = options && 'expectedRevision' in options ? options : undefined;
+  return inspectImpact(task, definitions, (id, items) => queryCapability(id, items, context, binding), options?.strict);
 }
 
 /** 实验性只读查询。可传入现有 Nest 应用或 Job 上下文，不触发扫描、授权或业务调用。 */

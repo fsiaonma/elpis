@@ -21,7 +21,7 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 
 在已按锁文件安装并运行 `npm run build` 的仓库根目录，从 `node dist/cli.js --help` 开始。先用 `capability list` 按用途找 ID，再用 `capability show <id>` 阅读规则、实现、历史证据与测试引用，用 `capability verify <id>` 检查当前文件。离线状态不能证明实际注册、授权或业务通过。先审查引用和本地 npm 脚本，确认有权在当前环境运行后再单独验证。见 [V3-03 复验](sdd/part5-elpis-3/v3-03.md)。
 
-跨模块维护用 `node dist/cli.js capability impact "调整项目摘要的首页字段"`。仅在 `impact.state` 为 `matched` 时使用已覆盖的文件位置。若有 `analysis` 声明，另跑 `node dist/cli.js capability snapshot --check` 检查新增调用方。更新证据时按[单项目取证指南](sdd/part5-elpis-3/v3-05a.md)复核 `capability snapshot` 输出。仍需核实当前装配，改动后独立运行用例。
+跨模块维护用 `node dist/cli.js capability impact "调整项目摘要的首页字段" --strict` 重扫目标能力的声明范围。先看 `coverage` 的重扫状态、来源及缺口，再看 `impact.state`。仅在 `matched` 时使用已覆盖的位置。去掉 `--strict` 只核对已记录文件，无法发现新增调用方。全量复核用 `node dist/cli.js capability snapshot --check`。按[单项目取证指南](sdd/part5-elpis-3/v3-05a.md)复核候选，确认后再更新。仍需核实当前装配，改动后独立运行用例。
 
 核对当前应用时，把完整能力声明和独立的预期部署版本传给 `queryCapability(id, definitions, ctx, { expectedRevision })`。逐项检查 Agent 引用和 `verification`。同名注册仍按原顺序覆盖，冲突先复核来源。`registered` 只说明名称存在，`matched` 仅说明当前绑定元数据一致。见 [V3-11 复验](sdd/part5-elpis-3/v3-11.md)。
 

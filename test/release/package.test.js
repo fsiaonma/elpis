@@ -262,6 +262,13 @@ describe('本地 npm 归档', function() {
 		assert.equal(run('impact', 'read').impact.imports[0].from, 'app/api.ts');
 		write('app/other.ts', "export * from './book';");
 		assert.equal(run('snapshot').items[0].imports.length, 2);
+		assert.equal(run('impact', 'read').coverage.rescan, 'not-run');
+		const stale = spawnSync(process.execPath, [path.join(installed, 'dist/cli.js'),
+			'capability', 'impact', 'read', '--strict'], { cwd, encoding: 'utf8' });
+		assert.equal(stale.status, 3, stale.stdout + stale.stderr);
+		assert.equal(JSON.parse(stale.stdout).impact.state, 'stale');
+		write('elpis.impact.json', JSON.stringify(run('snapshot')));
+		assert.equal(run('impact', 'read', '--strict').coverage.scan.imports, 2);
 	});
 
 	it('V3-06 独立归档可登记并拒绝未授权请求，缺少 Docker 时无宿主回退', () => {

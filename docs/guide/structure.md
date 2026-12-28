@@ -90,7 +90,7 @@ elpis/
 | 核对能力声明、查询条件和公开字段 | `capability/definition.ts`、`capability/manifest.ts` |
 | 检查输入解析、调用者授权、执行与返回字段 | `capability/execution.ts` |
 | 检查引用文件、影响范围和快照状态 | `capability/files.ts`、`capability/impact.ts` |
-| 取证直接导入、定位引文、重新生成快照 | `capability/repomap.ts`、`capability/analysis.ts` |
+| 取证直接导入、定位引文、重新生成快照 | `capability/repomap.ts`、`capability/analysis.ts`、`capability/evidence.ts` |
 | 核对已启动应用中的 Agent 引用和 Skill 注册 | `ai/capability-bindings.ts` |
 
 以上路径相对框架的 `app/`。CLI 直接调用静态查询，生成源码证据时才加载解析器。实际注册情况由 AI 适配器读取现有应用上下文。离线结果不能证明某个 Skill 已注册或用户已获授权。
