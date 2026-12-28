@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const request = require('supertest');
+const { randomUUID } = require('node:crypto');
 const { NestFactory } = require('@nestjs/core');
 const {
 	ProjectService, LangGraphOrchestratorService, queryCapability, queryCapabilityImpact, stepsCalled, stepsSucceeded
@@ -20,7 +21,7 @@ const root = path.resolve(__dirname, '../..');
 
 describe('V3-02 公开项目查询', function() {
 	this.timeout(15000);
-	let tmp, dir, app, runtime, query, http, config, originalCwd;
+	let tmp, dir, app, runtime, query, http, config, originalCwd, instance;
 	const reads = [];
 	const checks = [];
 	const observations = [];
@@ -77,12 +78,16 @@ describe('V3-02 公开项目查询', function() {
 	async function start() {
 		app = await NestFactory.create(AppModule.register(), { abortOnError: false, logger: false });
 		// 隔离测试替代应用现有的登录中间件，身份与业务请求参数分开。
+		const id = randomUUID();
+		instance = id;
 		app.use((req, res, next) => {
+			res.setHeader('X-Elpis-Test-Instance', id);
 			if (req.headers.cookie === 'session=valid') req.userId = 'member';
 			if (req.headers.cookie === 'session=limited') req.userId = 'other';
 			next();
 		});
-		await app.init();
+		// 固定回环地址，先监听再交给 Supertest，避免每个请求分别启停服务。
+		await app.listen(0, '127.0.0.1');
 		http = request(app.getHttpServer());
 		runtime = app.get(LangGraphOrchestratorService);
 		const { ProjectQuery } = require(path.join(dir, 'dist/modules/project-query/project-query.module.js'));
@@ -109,7 +114,7 @@ describe('V3-02 公开项目查询', function() {
 	});
 
 	async function ordinary(key, session = 'valid') {
-		const response = await http.get('/api/project-summary').set('Cookie', 'session=' + session)
+		const response = await http.get('/api/project-summary').expect('X-Elpis-Test-Instance', instance).set('Cookie', 'session=' + session)
 			.query({ proj_key: key, userId: 'member', admin: true }).expect(200);
 		return response.body;
 	}
@@ -232,15 +237,29 @@ describe('V3-02 公开项目查询', function() {
 		assert.equal((await ordinary('demo')).message, 'CAPABILITY_FORBIDDEN');
 		assert.equal((await run('demo')).execution.error.message, 'CAPABILITY_FORBIDDEN');
 		assert.deepEqual(reads, []);
-		const old = await http.get('/api/project?proj_key=demo').expect(200);
+		const old = await http.get('/api/project?proj_key=demo').expect('X-Elpis-Test-Instance', instance).expect(200);
 		assert.deepEqual(old.body.data.menu, [{ key: 'home' }]);
+	});
+
+	it('业务夹具在请求前独占回环监听，同一应用复用并释放端口', async () => {
+		await start();
+		const server = app.getHttpServer();
+		const address = server.address();
+		assert.equal(address?.address, '127.0.0.1');
+		for (let i = 0; i < 2; i++) {
+			assert.deepEqual((await ordinary('demo')).data, expected);
+			assert.deepEqual(server.address(), address);
+		}
+		await app.close();
+		app = null;
+		assert.equal(server.address(), null);
 	});
 
 	it('通用 Agent HTTP 不能通过请求体传入服务端权限', async () => {
 		await start();
 		const response = await http.post('/api/ai/agent/run').send({
 			agent, input: '{"projKey":"demo"}', context: { userId: 'member', queryProject: true }
-		}).expect(201);
+		}).expect('X-Elpis-Test-Instance', instance).expect(201);
 		const step = response.body.data.steps.find(s => s.type === 'skill');
 		assert.equal(step.error.message, 'CAPABILITY_FORBIDDEN');
 		assert.deepEqual(reads, []);

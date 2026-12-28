@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "project.query",
-      "snapshot": "8b7c85096eda2e2c68239d234191b0f6c2824cf166ab271e3430f0cecfa328a8",
+      "snapshot": "afa1f4cfbdf6a43c888d52838d23d4c90a5b094b1370021b4c97ae2ab8c8ad0a",
       "imports": [
         {
           "from": "examples/project-query/app/modules/project-query/project-query.module.ts",
@@ -25,7 +25,7 @@
         {
           "category": "business_scenario",
           "title": "核对两路字段与模型回填",
-          "line": 169
+          "line": 174
         }
       ]
     }
