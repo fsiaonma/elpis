@@ -38,7 +38,7 @@ Traditional services need no model key. Applications can use NestJS, Vite, Vue 3
 
 ## Try Elpis 3.0
 
-**3.0.0-rc.2.18 is a local RC2 revision with database and AI dependency security updates. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+**3.0.0-rc.2.19 is a local RC2 revision with HTTP, SSE and storage reliability fixes. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
 
 Database users should test the jump from Knex 0.19 to 3.3 in a disposable copy. Check typed queries, native promises, transaction rollback and connection cleanup. Applications that import Knex directly must review their own dependencies and lockfile.
 
@@ -46,7 +46,7 @@ In an empty directory, install a reviewed local archive. This example uses synth
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read

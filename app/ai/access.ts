@@ -53,9 +53,13 @@ export async function resolveAccess(config: ConfigService, request: Request): Pr
       const access: AiHttpAccess | null = await resolve(request);
       if (access && typeof access.scope === 'string' && access.scope.trim() &&
         typeof access.authorize === 'function' && typeof access.present === 'function') {
+        // 等待策略期间客户端可能已离开。迟到的许可不能再开启运行或委派。
+        const connected = () => !request.res?.destroyed && !request.res?.writableEnded;
+        const authorize = access.authorize.bind(access);
         return {
           scope: access.scope, context: access.context,
-          authorize: access.authorize.bind(access), present: access.present.bind(access),
+          authorize: async action => connected() && (await authorize(action)) === true && connected(),
+          present: access.present.bind(access),
         };
       }
     } catch {

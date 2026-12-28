@@ -103,7 +103,8 @@ export class TraceService implements OnModuleDestroy {
     return this.status(runId);
   }
 
-  async load(runId: string): Promise<TraceRun | null> {
+  async load(runId: string, signal?: AbortSignal): Promise<TraceRun | null> {
+    signal?.throwIfAborted();
     const active = this.activeRuns.get(runId);
     if (active) return JSON.parse(JSON.stringify(active)) as TraceRun;
     // 最终快照已知失败且已淘汰时，磁盘上可能只有更早的中间文件。
@@ -112,8 +113,13 @@ export class TraceService implements OnModuleDestroy {
     if (this.readers.size >= this.config.maxPending) throw Error('Trace read capacity');
     const controller = new AbortController();
     this.readers.add(controller);
-    const reading = Promise.resolve().then(() => this.traceStore.load(runId, controller.signal))
-      .finally(() => this.readers.delete(controller));
+    const cancel = () => controller.abort(Error('Trace read cancelled'));
+    signal?.addEventListener('abort', cancel, { once: true });
+    // 返回与释放名额分别处理。忽略信号的 Store 在真正结束前仍占用读容量。
+    const reading = Promise.resolve().then(() => {
+      controller.signal.throwIfAborted();
+      return this.traceStore.load(runId, controller.signal);
+    }).finally(() => this.readers.delete(controller));
     const stopped = new Promise<never>((_, reject) => {
       controller.signal.addEventListener('abort', () => reject(controller.signal.reason), { once: true });
     });
@@ -123,6 +129,7 @@ export class TraceService implements OnModuleDestroy {
       return saved?.runId === runId ? saved : null;
     } finally {
       clearTimeout(timer);
+      signal?.removeEventListener('abort', cancel);
     }
   }
 

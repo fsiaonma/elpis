@@ -1,6 +1,6 @@
 {
   "name": "@fsiaonma/elpis",
-  "version": "3.0.0-rc.2.18",
+  "version": "3.0.0-rc.2.19",
   "description": "面向 AI 编程助手的全栈框架，支持传统系统和 AI 应用",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",

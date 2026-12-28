@@ -40,10 +40,10 @@ export class ApiSignGuard implements CanActivate {
     const signature = md5(`${SIGN_KEY}_${st}`).toLowerCase();
 
     if (
-      !sSign ||
-      !st ||
-      signature !== sSign.toLowerCase() ||
-      Date.now() - Number(st) > SIGN_TIMEOUT_MS
+      typeof sSign !== 'string' ||
+      typeof st !== 'string' || !/^\d+$/.test(st) ||
+      Math.abs(Date.now() - Number(st)) > SIGN_TIMEOUT_MS ||
+      signature !== sSign.toLowerCase()
     ) {
       throw new HttpException(
         {

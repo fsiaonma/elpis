@@ -38,13 +38,13 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 
 ## 试用 Elpis 3.0
 
-**3.0.0-rc.2.18 是 RC2 的本地数据库与 AI 依赖安全修订版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
+**3.0.0-rc.2.19 是 RC2 的本地 HTTP、SSE 与持久化可靠性修订版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
 
 在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read

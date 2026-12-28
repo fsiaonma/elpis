@@ -1,6 +1,6 @@
 # 从 2.2.0 升级到 3.0 候选版
 
-**3.0.0-rc.2.18 为本地数据库与 AI 依赖安全修订版，尚未发布。** 以下步骤使用本地归档。只安装 npm 默认版本无法验证本候选包。正式部署前须另行审查版本、依赖和业务回归。保留 2.2.0 的原始应用、配置、清单、锁文件、存储备份和可运行构建。
+**3.0.0-rc.2.19 为本地 HTTP、SSE 与持久化可靠性修订版，尚未发布。** 以下步骤使用本地归档。只安装 npm 默认版本无法验证本候选包。正式部署前须另行审查版本、依赖和业务回归。保留 2.2.0 的原始应用、配置、清单、锁文件、存储备份和可运行构建。
 
 ## 发布前试装
 
@@ -12,14 +12,14 @@ npm run build
 npm test
 mkdir -p outputs
 npm pack --pack-destination outputs
-shasum -a 512 outputs/fsiaonma-elpis-3.0.0-rc.2.18.tgz
+shasum -a 512 outputs/fsiaonma-elpis-3.0.0-rc.2.19.tgz
 ```
 
 先对照提供者的 SHA-512。只在空目录或可丢弃的应用副本试装，路径换成实际文件。先审查归档和示例再执行。
 
 ```sh
 npm init -y
-npm install --save-exact /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz
 node -p "require('./node_modules/@fsiaonma/elpis/package.json').version"
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
@@ -29,7 +29,7 @@ node check.js
 node agent.js
 ```
 
-版本应为 `3.0.0-rc.2.18`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。RC2 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
+版本应为 `3.0.0-rc.2.19`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。RC2 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
 
 V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据，并从受信业务审计提供实际访问记录。应用可继续读取旧 Trace、旧审核和片段断言。仅更换依赖不会自动取得严格验收证据，旧记录也不会被回填。早期开发包共用 RC0 版本号。取得待测文件后先在归档目录运行 `shasum -a 512 -c SHA512SUMS`，并与受信的交付记录核对。
 
@@ -41,6 +41,13 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 2. 用不同身份试同一线程和运行 ID。新范围与 Agent 对应独立会话，原无归属的线程不自动迁入。历史文件供受信服务端核验。自定义 Controller 与 Job 仍需自己核准访问。服务端直接调用编排器原用法可用，也可显式传入 `access`。
 3. 客户端保留 `step`、`delta`、`done` 处理。改用列表名称、步骤摘要和投影后的回答，移除对原始参数、结果、提示词和异常文本的依赖。完整记录只由受信服务端读取，使用公开的 `TraceService.status(runId)` 或 `await traces.flush(runId)` 确认最终写入。核对库存示例 `stock.read trace saved`。
 4. 旧 `ai.store.trace` 路径字符串继续有效。接入替换存储时用 `{ use: MyTraceStore }`，确保幂等保存、保留归属字段、响应取消并自测故障恢复。生产前检查默认每次读写 5 秒、单份快照 16 MiB、读写各 64 项并发是否合适。旧文件及新范围需要分别备份，回退时不要将完整记录暴露给旧公网接口。
+
+### V3-19 连接与存储检查
+
+- 校准服务器和调用端时钟。签名时间使用十进制毫秒，过去和未来允许偏差均为 10 分钟。请核实代理允许转发 `s_t` 和 `s_sign`。签名无法证明用户身份或防止窗口内重复提交。
+- 检查应用 Guard 的拒绝和重定向。直接抛出的 403 会结束为 HTTP 403 与固定业务码 `40301`。需要页面跳转时由应用设置可信 Location。已发送的响应不重写。内置 AI 运行的业务拒绝仍按原协议返回。
+- 从真实客户端分别检查直连和代理。SSE 开始前可能收到普通 JSON，请先核对类型。结束时只认完整的 `done` 和其中的 `success`。缺少终态时先查业务操作和受权的 Trace，避免自动重复写入。检查代理缓冲、断连传递、空闲时限和个性化响应缓存。
+- 模拟会话写入失败及 Trace 写入失败。前者不交付成功回答，后者需另查保存回执。默认文件存储需要在目标目录创建临时文件和改名的权限。自定义存储、跨进程并发、故障恢复由应用另验。
 
 ## V3-13 可选启动方式
 
@@ -67,7 +74,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 | 场景 | 选择 | 运行条件 |
 | --- | --- | --- |
-| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
+| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
 | 传统业务要执行能力 | 作为生产依赖安装，从 `@fsiaonma/elpis/core` 导入 | 只加载声明和授权实现。无模型、Nest 上下文或 Docker 要求 |
 | Web、Job 或业务 Agent | 保留包根入口和 `@fsiaonma/elpis/nest` | 沿用服务端配置和 Guard。接入真实模型才需要相应凭据 |
 | 影响分析、运行复核、受控任务 | 同一安装中按需调用 | RepoMap 和 Context 需要显式声明范围，Observe 和 Eval 需要获准的记录。只有内置 Sandbox 执行需要本机 Docker 与审核镜像 |
@@ -118,7 +125,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 在框架源码根目录有两版所需 npm 缓存时，运行以下命令可离线演练开发依赖省略、实际升级和原锁文件回退。该命令只在临时目录操作，使用合成会话。它不会验证生产数据库或第三方服务。
 
 ```sh
-npm run verify:release -- outputs/fsiaonma-elpis-3.0.0-rc.2.18.tgz
+npm run verify:release -- outputs/fsiaonma-elpis-3.0.0-rc.2.19.tgz
 ```
 
 同目录的 `ai-maintenance.md` 给出换会话维护流程，`benchmark-3.0.md` 说明工程对照范围。

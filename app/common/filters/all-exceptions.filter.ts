@@ -53,13 +53,19 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse();
 
-    if (response.headersSent) {
+    if (response.headersSent || response.writableEnded || response.destroyed) {
       return;
     }
 
     if (exception instanceof HttpException) {
       const status = exception.getStatus();
-      if (status === HttpStatus.FORBIDDEN || status === HttpStatus.FOUND) {
+      // 已发送的重定向由上面的判断保护。Guard 仅抛出异常时仍须结束响应。
+      if (status === HttpStatus.FOUND) {
+        response.status(status).end();
+        return;
+      }
+      if (status === HttpStatus.FORBIDDEN) {
+        response.status(status).json({ success: false, code: 40301, message: 'Access denied' });
         return;
       }
 

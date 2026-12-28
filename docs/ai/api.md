@@ -105,6 +105,12 @@ data: {"success":true,"data":{"runId":"6f1c…","output":"jd 项目是京东电�
 | `delta` | `{ content }` 回答内容 |
 | `done` | `{ success, data: RunResult }`；出错时为 `{ success: false, message, code }` |
 
+### 连接与终态
+
+- 内置 SSE 在取得身份后发送响应头。许可判定仍可能拒绝运行，HTTP 状态或收到第一帧都不能证明操作成功。已授权的计划与执行步骤即时发送。完整回答的 `delta` 及后续最终步骤等到编排器完成会话提交后才发出。会话提交失败返回失败的 `done`，此前的业务动作可能已发生。进程内 `streamRun` 的事件顺序保持不变。
+- 写缓冲区满时等待 `drain`。传输失败时连接可能在任何帧中间断开，不重复发送终态。未收到完整的 `done` 时保留未知状态，先核实业务记录，避免自动重试有副作用的请求。不能从客户端断开推断业务回滚或 Trace 已保存。
+- 用户列表、回答及 Trace 摘要使用 `private, no-store`。SSE 还设置 `no-transform` 和 `X-Accel-Buffering: no`。Nginx 部署需检查是否忽略该头、签名头中的下划线能否转发、断开能否传给上游以及空闲超时。按实际代理链测试，调用方和应用对认证、模型与存储设置独立时限。
+
 ### 前端消费
 
 浏览器 `EventSource` 不支持 POST，使用 `fetch` + `ReadableStream`：
@@ -127,31 +133,46 @@ export async function runAgentStream({ agent, input, threadId, onStep, onDelta, 
     method: 'POST',
     headers: signedHeaders(),
     credentials: 'include',
+    redirect: 'error',
     body: JSON.stringify({ agent, input, threadId }),
     signal,
   });
 
+  // 签名、参数或业务 Guard 可在进入 SSE 前返回普通 JSON。
+  const type = resp.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (type === 'application/json') {
+    const result = await resp.json();
+    if (result?.success === false) return onDone?.(result);
+  }
+  if (!resp.ok || type !== 'text/event-stream' || !resp.body) {
+    throw new Error('Unexpected response (HTTP ' + resp.status + ')');
+  }
   const reader = resp.body.getReader();
   const decoder = new TextDecoder('utf-8');
   let buffer = '';
 
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-
-    let idx;
-    while ((idx = buffer.indexOf('\n\n')) >= 0) {
-      const block = buffer.slice(0, idx);
-      buffer = buffer.slice(idx + 2);
-
-      const event = /^event: (.*)$/m.exec(block)?.[1];
-      const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] ?? 'null');
-
-      if (event === 'step') onStep?.(data);
-      if (event === 'delta') onDelta?.(data.content);
-      if (event === 'done') onDone?.(data);
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error('Stream ended before done');
+      buffer += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buffer.indexOf('\n\n')) >= 0) {
+        const block = buffer.slice(0, idx);
+        buffer = buffer.slice(idx + 2);
+        const event = /^event: (.*)$/m.exec(block)?.[1];
+        const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] ?? 'null');
+        if (event === 'step') onStep?.(data);
+        if (event === 'delta') onDelta?.(data.content);
+        if (event === 'done') {
+          if (typeof data?.success !== 'boolean') throw new Error('Invalid end of stream');
+          return onDone?.(data);
+        }
+      }
     }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
   }
 }
 ```
@@ -174,8 +195,11 @@ const send = (text) => {
     threadId: threadId.value,
     onStep: (s) => steps.value.push(s),
     onDelta: (c) => (answer.value = c),
-    onDone: (res) => { if (res.success) threadId.value = res.data.threadId; },
-  });
+    onDone: (res) => {
+      if (res.success) threadId.value = res.data.threadId;
+      else answer.value = '请求未完成，请核对权限或运行状态';
+    },
+  }).catch(() => { answer.value = '连接中断，请先核实操作结果'; });
 };
 </script>
 ```
