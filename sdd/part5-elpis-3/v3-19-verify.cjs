@@ -278,7 +278,9 @@ async function main() {
 	}
 }
 
-main().then(() => console.log(JSON.stringify({ ...report, stage }))).catch(error => {
+module.exports = { proxy };
+
+if (require.main === module) main().then(() => console.log(JSON.stringify({ ...report, stage }))).catch(error => {
 	const kind = error.message === 'deadline' ? 'deadline' : error.code === 'ERR_ASSERTION' ? 'assertion' : 'runtime';
 	console.error(JSON.stringify({ ...report, stage, kind, pending: [...pending] }));
 	process.exitCode = 1;
