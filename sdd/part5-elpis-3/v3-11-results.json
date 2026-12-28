@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-28",
+  "implementation": "1f9571b73fada6452c6591cfdb9114f8ef39e409",
+  "previousIntegrity": "sha512-WUSLitRXO4F52+HwQheI++4k0W2mwMjuPvl8IXv0d2KErZj4BCaYC33KEDzV/mshZkWf0/LWRloBtDtYvT7hvQ==",
+  "integrity": "sha512-2VX/BFFDSP+0jVJbxaRO6whYFiN7MtbJqYqpkqW74d4LY0gq4Yq/6ueK4oIlJrdl4UQuj1TJQQv/JeIG8I+jBQ==",
+  "node": [
+    "v22.22.0",
+    "v24.24.0"
+  ],
+  "synthetic": true,
+  "transport": "offline ChatOpenAI.completionWithRetry",
+  "expectedRevision": "v1",
+  "rows": [
+    {
+      "mode": "matched",
+      "sameLegacyView": true,
+      "executed": "skill",
+      "before": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v1",
+        "verification": null,
+        "warnings": 0
+      },
+      "after": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v1",
+        "verification": "matched",
+        "warnings": 0
+      }
+    },
+    {
+      "mode": "mismatch",
+      "sameLegacyView": true,
+      "executed": "skill",
+      "before": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v0",
+        "verification": null,
+        "warnings": 0
+      },
+      "after": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v0",
+        "verification": "mismatch",
+        "warnings": 0
+      }
+    },
+    {
+      "mode": "unmarked",
+      "sameLegacyView": true,
+      "executed": "skill",
+      "before": {
+        "tools": [
+          "skill"
+        ],
+        "revision": null,
+        "verification": null,
+        "warnings": 0
+      },
+      "after": {
+        "tools": [
+          "skill"
+        ],
+        "revision": null,
+        "verification": "unmarked",
+        "warnings": 0
+      }
+    },
+    {
+      "mode": "duplicate",
+      "sameLegacyView": true,
+      "executed": "skill",
+      "before": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v1",
+        "verification": null,
+        "warnings": 0
+      },
+      "after": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v1",
+        "verification": "conflict",
+        "warnings": 1
+      }
+    },
+    {
+      "mode": "skill-tool",
+      "sameLegacyView": true,
+      "executed": "skill",
+      "before": {
+        "tools": [
+          "skill",
+          "tool"
+        ],
+        "revision": "v1",
+        "verification": null,
+        "warnings": 0
+      },
+      "after": {
+        "tools": [
+          "skill"
+        ],
+        "revision": "v1",
+        "verification": "conflict",
+        "warnings": 1
+      }
+    }
+  ]
+}
