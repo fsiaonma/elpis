@@ -49,7 +49,13 @@ async function trial(repo, project, tmp, cache, candidate, report) {
 		} catch (error) {
 			row.stage = error.message === 'probe timeout' ? 'probe timeout' : 'business checks';
 			const detail = path.join(work, 'failure.json');
-			if (fs.existsSync(detail)) row.location = read(detail).location;
+			if (fs.existsSync(detail)) {
+				const { location, phase, status, timeout } = read(detail);
+				if (location) row.location = location;
+				if (phase) row.phase = phase;
+				if (Number.isInteger(status)) row.lastHttpStatus = status;
+				if (timeout) row.requestTimeout = true;
+			}
 		} finally {
 			row.ms = Date.now() - start;
 		}

@@ -53,7 +53,7 @@ function prepare(project, group, app, work) {
 	}
 }
 
-async function execute(project, group) {
+async function execute(project, group, progress) {
 	const load = createRequire(path.resolve('probe.cjs'));
 	const api = group === 'nest-vue' ? null : load('@fsiaonma/elpis');
 	const core = ['core', 'harness'].includes(group);
@@ -75,14 +75,17 @@ async function execute(project, group) {
 		result.references = impact.knowledge.length;
 	}
 	const run = project === 'resume' ? require('./resume') : require('./radar');
-	const facts = await run({ api, load, core, harness, cli });
+	const facts = await run({ api, load, core, harness, cli, progress });
 	fs.writeFileSync('result.json', JSON.stringify({ ...result, ...facts }));
 }
 
 if (require.main === module) {
-	execute(...process.argv.slice(2)).catch(error => {
+	const progress = {};
+	execute(process.argv[2], process.argv[3], progress).catch(error => {
 		const frame = error.stack?.match(/\/field\/((?:probe|radar|resume|checks)\.js:\d+):/);
-		if (frame) fs.writeFileSync('failure.json', JSON.stringify({ location: frame[1] }));
+		if (frame) progress.location = frame[1];
+		if (error.timeout) progress.timeout = true;
+		fs.writeFileSync('failure.json', JSON.stringify(progress));
 		process.exitCode = 1;
 	});
 }

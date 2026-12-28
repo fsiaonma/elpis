@@ -51,11 +51,12 @@ async function httpServer(invoke) {
 	class App {}
 	Module({ controllers: [Summary] })(App);
 	const app = await NestFactory.create(App, { logger: false, abortOnError: false });
-	await app.init();
+	// 生命周期覆盖整次对照。Supertest 不再为每个请求启停临时监听。
+	await app.listen(0, '127.0.0.1');
 	return app;
 }
 
-async function exercise({ api, core, subject, call, session }) {
+async function exercise({ api, core, subject, call, session, progress }) {
 	let reads = 0;
 	let enabled = false;
 	const handlers = {
@@ -91,28 +92,44 @@ async function exercise({ api, core, subject, call, session }) {
 		if (!row) throw new NotFoundException();
 		return handlers.present(row);
 	}
+	// 只记录固定阶段名和数字状态。不能把 URL、会话、请求体或异常带入报告。
+	progress.phase = 'listen';
 	const app = await httpServer(invoke);
 	try {
-		const get = key => request(app.getHttpServer()).get('/summary/' + key);
+		const http = request(app.getHttpServer());
+		const get = async (phase, key, member = false) => {
+			progress.phase = phase;
+			delete progress.status;
+			const query = http.get('/summary/' + key).timeout({ response: 5000, deadline: 10000 });
+			if (member) query.set('Cookie', 'session=valid');
+			const response = await query;
+			progress.status = response.status;
+			return response;
+		};
 		const ask = (key, caller) => call(project, { projKey: key, userId: user }, { query: k => invoke(k, caller) });
-		const refused = await get('demo?userId=member');
+		const refused = await get('http-denied', 'demo?userId=member');
+		progress.phase = 'skill-denied';
 		const guest = await ask('demo', 'guest');
 		check.denied({ status: refused.status, success: guest.success, reads });
 		assert.equal(guest.called, true);
-		assert.equal((await get('absent').set('Cookie', 'session=valid')).status, 404);
+		assert.equal((await get('http-missing', 'absent', true)).status, 404);
+		progress.phase = 'skill-missing';
 		assert.equal((await ask('absent', user)).success, false);
 		for (enabled of [false, true]) {
-			const res = await get('demo').set('Cookie', 'session=valid');
+			const res = await get(enabled ? 'http-after' : 'http-before', 'demo', true);
 			assert.equal(res.status, 200);
+			progress.phase = enabled ? 'summary-after' : 'summary-before';
 			const step = await ask('demo', user);
 			assert.ok(step.called && step.success);
 			const page = createSSRApp({ render: () => h('pre', JSON.stringify(res.body)) });
 			const rendered = (await renderToString(page)).slice(5, -6).replaceAll('&quot;', '"');
 			check.summary({ http: res.body, rendered, skill: step.result }, enabled);
 		}
+		progress.phase = 'close';
 	} finally {
 		await app.close();
 	}
+	progress.phase = 'brief';
 	const input = { resumeId: 'sample' };
 	const before = await call(profile, input, {});
 	session.rememberResume('sample', {
@@ -123,7 +140,8 @@ async function exercise({ api, core, subject, call, session }) {
 	return { fields: [4, 5], deniedReads: 0, brief: ['failed', 'succeeded'] };
 }
 
-async function resume({ api, load, core, harness }) {
+async function resume({ api, load, core, harness, progress = {} }) {
+	progress.phase = 'prepare';
 	const session = load('./dist/modules/resume/analysis-session');
 	const brief = load('./dist/skills/read-resume-brief.skill').default;
 	const query = { name: project, execute: (input, ctx) => ctx.context.query(input.projKey) };
@@ -147,7 +165,7 @@ async function resume({ api, load, core, harness }) {
 		const subject = { execute: async ({ projKey }) => projKey !== 'demo' ? undefined : ({
 			key: 'demo', modelKey: 'local', name: 'Demo', desc: 'Public', homePage: '/home', menu: [], private: 'excluded'
 		}) };
-		return exercise({ subject, call, session });
+		return exercise({ subject, call, session, progress });
 	}
 
 	fs.mkdirSync('model/local/project', { recursive: true });
@@ -195,6 +213,7 @@ async function resume({ api, load, core, harness }) {
 		}
 		return { called, success, answer: result.output, ...(success ? { result: step.result } : {}) };
 	}
+	progress.phase = 'unregistered';
 	await job(async ctx => {
 		inspect(ctx, 'missing');
 		const missing = await run(ctx, project, { projKey: 'demo' }, {});
@@ -204,9 +223,10 @@ async function resume({ api, load, core, harness }) {
 	// 用应用已有的业务实现替换分派入口，权限和投影与 HTTP 共用。
 	fs.writeFileSync('dist/skills/project-query.skill.js', 'module.exports = {};');
 	Object.assign(load('./dist/skills/project-query.skill'), query);
+	progress.phase = 'registered';
 	return job(async ctx => {
 		inspect(ctx, 'registered');
-		const data = await exercise({ api, core, subject, session, call: (...args) => run(ctx, ...args) });
+		const data = await exercise({ api, core, subject, session, progress, call: (...args) => run(ctx, ...args) });
 		return { ...data, bindingChecked: core, traceChecked: harness };
 	});
 }

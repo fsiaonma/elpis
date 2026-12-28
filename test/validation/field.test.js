@@ -6,6 +6,25 @@ describe('V3-07 实验的独立判据', () => {
 	let check;
 	before(() => { check = require('../../scripts/field/checks'); });
 
+	it('V3-19 一次业务对照期间复用同一回环监听，结束时释放', async () => {
+		const { httpServer } = require('../../scripts/field/resume');
+		const app = await httpServer((key, caller) => ({ key, caller }));
+		const server = app.getHttpServer();
+		try {
+			const address = server.address();
+			assert.equal(address?.address, '127.0.0.1');
+			const http = require('supertest')(server);
+			for (const who of ['guest', 'member']) {
+				const req = http.get('/summary/demo');
+				if (who === 'member') req.set('Cookie', 'session=valid');
+				const res = await req.timeout(1500);
+				assert.deepEqual(res.body, { key: 'demo', caller: who });
+				assert.deepEqual(server.address(), address);
+			}
+		} finally { await app.close(); }
+		assert.equal(server.listening, false);
+	});
+
 	it('同时检查两个入口和页面，拒绝后零读取', () => {
 		const value = { key: 'demo', modelKey: 'local', name: 'Demo', desc: 'Public' };
 		const good = { http: value, rendered: JSON.stringify(value), skill: value };
