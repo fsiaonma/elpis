@@ -37,6 +37,14 @@ describe('V3-23 单项目交付', () => {
 		}
 	});
 
+	it('开发锁不再使用首轮公告命中的可兼容修订版本', () => {
+		const affected = new Set(['cross-spawn@7.0.6', 'brace-expansion@1.1.18', 'brace-expansion@5.0.9', 'fast-uri@3.1.7']);
+		const packages = require('../../package-lock.json').packages;
+		const hits = Object.entries(packages).filter(([name, item]) =>
+			affected.has((item.name || name.split('/').pop()) + '@' + item.version));
+		assert.deepEqual(hits.map(([name]) => name), []);
+	});
+
 	it('同名同版本的其他字节与缺失的登记均在安装前拒绝', () => {
 		const { checkArchive } = require('../../sdd/part5-elpis-3/v3-23/verify.cjs');
 		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-id-'));
