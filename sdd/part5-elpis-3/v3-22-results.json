@@ -1,0 +1,544 @@
+{
+  "stage": "V3-22",
+  "date": "2026-12-29",
+  "branch": "v3.0.0",
+  "baseline": "8a8866c0b69b9f2e3dcea1b491b06f9b2e17a8c2",
+  "spec": "0405c5c4c92ee86fcd416afa5e30834dca7fdde2",
+  "implementation": "b3c714bb8d2e39e752eadcd6ab73b939b6e31c4b",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0-rc.2.19",
+    "filename": "fsiaonma-elpis-3.0.0-rc.2.19.tgz",
+    "size": 663262,
+    "entryCount": 518,
+    "unpackedSize": 1535005,
+    "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+    "sha512": "796f86d2c32e4adcedb9eb5a686ddf4a6fe04c1123b84cbe23931ca2c1e766412c8e7ca58a9847fa3d7ac6fd0741581a218dae95f8aa64e0cc0baa5233e43dc1"
+  },
+  "localAcceptance": "passed",
+  "remoteVerified": false,
+  "releaseApproved": false,
+  "featureFreeze": true,
+  "apps": {
+    "demo": {
+      "branch": "chore/elpis-3-rc",
+      "base": "673b98fdde2e0bc280afb5d92ae96bd931350649",
+      "commit": "430054e1b4aabdfb55cb76291bf1cd5f7d39a735",
+      "main": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "changed": 20,
+      "preexisting": 43,
+      "unchangedOriginalFiles": 40,
+      "mergedSeparately": [
+        "app/modules/resume/resume.controller.ts",
+        "app/modules/resume/resume.service.ts",
+        "config/config.default.js"
+      ],
+      "originalManifestSha256": "f80840b1dc5a235d84184fe7b176553ae89b3e3e850e551bbe562db0447ff67b",
+      "cleanProductionTreeMatched": true
+    },
+    "sandbox": {
+      "branch": "chore/elpis-3-rc",
+      "base": "1fdcdd7b65f22e851ff254ffbad3e5e946da6021",
+      "commit": "ae34c994a4b286090a71831aad660d127f2713ea",
+      "main": "f9f4520d022b63baf2ebb96d79a0440ff9b39979",
+      "changed": 4,
+      "preexisting": 36,
+      "unchangedOriginalFiles": 36,
+      "mergedSeparately": [],
+      "originalManifestSha256": "d5f88b9fa8c6957f248d78492e33f801adbceb66b0976d891fc2bd55da763b80",
+      "cleanProductionTreeMatched": true
+    }
+  },
+  "audit": {
+    "scope": "two npm locks, public third-party packages only, includes dev and optional records",
+    "officialBulk": {
+      "status": 200,
+      "packageNames": 368,
+      "versions": 472,
+      "responseSha256": "dd1978e593185ef2a039bd289720eba860da4b7a8d8d3d964580667381200468"
+    },
+    "osv": {
+      "sha256": "1e6496c2546e8615e77599a0475ad54863aee6f1aebef675ce2deafff292948b",
+      "records": 234896,
+      "lastModified": "2026-12-28T19:18:36Z"
+    },
+    "locks": {
+      "demo": {
+        "before": {
+          "sha256": "c41ba38f49ea103a950d1e6d0476590801b180d1cc53ff303a78469dd0cb939b",
+          "registryEntries": 399,
+          "production": 364,
+          "hits": 34,
+          "prodHits": 33,
+          "affectedNames": 13,
+          "severity": {
+            "critical": 1,
+            "high": 15,
+            "moderate": 10,
+            "low": 8
+          },
+          "osvAgreement": true
+        },
+        "after": {
+          "sha256": "5909a4d7078284cf43a7406cd679aa91bdfd7d5b6bef3d98bc2ad4b20371c87d",
+          "registryEntries": 401,
+          "production": 366,
+          "hits": 0,
+          "prodHits": 0,
+          "affectedNames": 0,
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "moderate": 0,
+            "low": 0
+          },
+          "osvAgreement": true
+        }
+      },
+      "sandbox": {
+        "before": {
+          "sha256": "c3cb9072d2b24ef78862c5bf162ffc0b40143c1b5be0bf33150678935fc9934e",
+          "registryEntries": 372,
+          "production": 371,
+          "hits": 0,
+          "prodHits": 0,
+          "affectedNames": 0,
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "moderate": 0,
+            "low": 0
+          },
+          "osvAgreement": true
+        },
+        "after": {
+          "sha256": "c3cb9072d2b24ef78862c5bf162ffc0b40143c1b5be0bf33150678935fc9934e",
+          "registryEntries": 372,
+          "production": 371,
+          "hits": 0,
+          "prodHits": 0,
+          "affectedNames": 0,
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "moderate": 0,
+            "low": 0
+          },
+          "osvAgreement": true
+        }
+      }
+    },
+    "demoCorrections": [
+      {
+        "name": "@vue/server-renderer",
+        "from": "3.5.13",
+        "to": [
+          "3.5.48"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-g2v6-rqmx-r4w6"
+        ]
+      },
+      {
+        "name": "brace-expansion",
+        "from": "1.1.11",
+        "to": [
+          "1.1.22"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-3jxr-9vmj-r5cp",
+          "GHSA-6j4f-fj2g-mc7p",
+          "GHSA-f886-m6hf-6m8v",
+          "GHSA-mh99-v99m-4gvg",
+          "GHSA-q2hr-2g5m-vwhr",
+          "GHSA-qhr7-859c-m2p7",
+          "GHSA-rgw5-rvv9-x895",
+          "GHSA-v6h2-p8h4-qcjw"
+        ]
+      },
+      {
+        "name": "dompurify",
+        "from": "3.4.8",
+        "to": [
+          "3.5.1"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-55q2-fjhq-7xh7",
+          "GHSA-6688-9rhm-gjv2",
+          "GHSA-c2j3-45gr-mqc4",
+          "GHSA-c6gr-qvv4-5v3f",
+          "GHSA-cg2g-xh64-v4q7",
+          "GHSA-cmwh-pvxp-8882",
+          "GHSA-hrxw-jjj6-2g2j",
+          "GHSA-mrv2-3pqr-j5jr",
+          "GHSA-qm7q-q8h9-jg8q",
+          "GHSA-vxr8-fq34-vvx9"
+        ]
+      },
+      {
+        "name": "element-plus",
+        "from": "2.9.5",
+        "to": [
+          "2.14.10"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-5m5x-9j46-h678"
+        ]
+      },
+      {
+        "name": "flatted",
+        "from": "3.3.3",
+        "to": [
+          "3.6.1"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-25h7-pfq9-p65f",
+          "GHSA-rf6f-7fwh-wjgh"
+        ]
+      },
+      {
+        "name": "formidable",
+        "from": "2.1.2",
+        "to": [
+          "2.1.5"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-75v8-2h7p-7m2m"
+        ]
+      },
+      {
+        "name": "jws",
+        "from": "3.2.2",
+        "to": [
+          "3.2.3"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-869p-cjfg-cm3x"
+        ]
+      },
+      {
+        "name": "lodash-es",
+        "from": "4.17.21",
+        "to": [
+          "4.18.1"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-r5fr-rjxr-66jc",
+          "GHSA-xxjr-mmjv-4gpg"
+        ]
+      },
+      {
+        "name": "minimatch",
+        "from": "3.1.2",
+        "to": [
+          "3.1.5"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-23c5-xmqv-rm74",
+          "GHSA-3ppc-4f35-3m26",
+          "GHSA-7r86-cg39-jmmj"
+        ]
+      },
+      {
+        "name": "picomatch",
+        "from": "2.3.1",
+        "to": [
+          "2.3.2",
+          "4.0.7"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-3v7f-55p6-f55p",
+          "GHSA-c2c7-rcm5-vvqj"
+        ]
+      },
+      {
+        "name": "semver",
+        "from": "7.7.1",
+        "to": [
+          "7.8.6"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-rfgr-cjwv-66j6"
+        ]
+      },
+      {
+        "name": "shell-quote",
+        "from": "1.9.0",
+        "to": [
+          "1.12.0"
+        ],
+        "dev": true,
+        "advisories": [
+          "GHSA-pqg4-j6r4-53mv"
+        ]
+      },
+      {
+        "name": "uuid",
+        "from": "11.1.0",
+        "to": [
+          "11.1.1"
+        ],
+        "dev": false,
+        "advisories": [
+          "GHSA-w5hq-g745-h8pq"
+        ]
+      }
+    ],
+    "editor": {
+      "sourceEmbedded": "3.4.8",
+      "selectedByVite": "3.5.1",
+      "bundleChecked": true
+    }
+  },
+  "demo": {
+    "originalFailures": 5,
+    "editorTestInitiallyFailed": true,
+    "migrationAndAccessPassed": 11,
+    "templates": 5,
+    "workspaceOnly": {
+      "business": true,
+      "ordinaryPassed": 2,
+      "ordinarySkipped": 2
+    },
+    "privateBeta": [
+      {
+        "node": "v22.22.0",
+        "mode": "work",
+        "mysql": "9.6.0",
+        "accounts": 3,
+        "uploads": 3,
+        "legacyHidden": 1,
+        "objectDenials": 36,
+        "restoredRows": 4,
+        "restoredFiles": 6,
+        "restoreMs": 8,
+        "afterAuthorizedDeletion": 3,
+        "originalUnchanged": true,
+        "openSessions": 0
+      },
+      {
+        "node": "v22.22.0",
+        "mode": "commit",
+        "mysql": "9.6.0",
+        "accounts": 3,
+        "uploads": 3,
+        "legacyHidden": 1,
+        "objectDenials": 36,
+        "restoredRows": 4,
+        "restoredFiles": 6,
+        "restoreMs": 8,
+        "afterAuthorizedDeletion": 3,
+        "originalUnchanged": true,
+        "openSessions": 0
+      }
+    ]
+  },
+  "sandbox": {
+    "ordinaryPassed": 97,
+    "ordinarySkipped": 6,
+    "cleanInstallPassed": 55,
+    "host": "Docker Desktop 27.3.1 rejected as expected",
+    "localGuest": {
+      "lima": "2.3.2",
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "7.0.0-48-generic",
+      "arch": "aarch64",
+      "docker": "29.10.2",
+      "rootless": true,
+      "cgroup": 2,
+      "node": "22.23.5",
+      "guestRemoved": true,
+      "images": {
+        "node": "sha256:a1f81fb2e8277063f141802e9e50bcd8b053ccfaa5307f840f03e9804d3d289d",
+        "parser": "sha256:d474988c6f9893afdb496b4ee78ab707e3f2bf9a82d9aac44f7de76477b8787b",
+        "budget": "sha256:5bd9fd4fc29c7919c5c1821228c9289698d8314598560379b5df65381d6f873d"
+      }
+    },
+    "firstLinux": {
+      "passed": 27,
+      "failed": 2,
+      "reasons": [
+        "missing package.json in test transfer",
+        "memory limit reported as execution failed"
+      ]
+    },
+    "rerunBeforeFix": {
+      "passed": 29,
+      "failed": 0
+    },
+    "memoryFixture": {
+      "original": [
+        10,
+        12
+      ],
+      "notificationsOnly": [
+        9,
+        12
+      ],
+      "boundedSampling": [
+        36,
+        36
+      ],
+      "dockerFlagMissing": 11,
+      "reclaimed": 36
+    },
+    "finalLinux": {
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    "live": {
+      "matchingRuns": 2,
+      "perRun": {
+        "node": "v22.22.0",
+        "counts": {
+          "sandbox-integration": 1,
+          "demo-adapter": 4
+        },
+        "demo": {
+          "mysql": "9.6.0",
+          "stage": "beta",
+          "model": "fixed",
+          "documents": [
+            "parsed",
+            "failed"
+          ],
+          "scopedRuns": 3,
+          "sessionsAfterClose": 0,
+          "traceFiles": 9
+        }
+      },
+      "retainedAfterRestart": {
+        "rows": [
+          {
+            "outcome": "CANCELLED",
+            "cleaned": 1,
+            "n": 1
+          },
+          {
+            "outcome": "SANDBOX_ABORTED",
+            "cleaned": 1,
+            "n": 1
+          },
+          {
+            "outcome": "SANDBOX_EMPTY_TEXT",
+            "cleaned": 1,
+            "n": 2
+          },
+          {
+            "outcome": "SUCCEEDED",
+            "cleaned": 1,
+            "n": 7
+          }
+        ],
+        "inputs": 0,
+        "dir": 0
+      },
+      "cumulative": {
+        "rows": [
+          {
+            "outcome": "CANCELLED",
+            "cleaned": 1,
+            "n": 2
+          },
+          {
+            "outcome": "SANDBOX_ABORTED",
+            "cleaned": 1,
+            "n": 2
+          },
+          {
+            "outcome": "SANDBOX_EMPTY_TEXT",
+            "cleaned": 1,
+            "n": 4
+          },
+          {
+            "outcome": "SUCCEEDED",
+            "cleaned": 1,
+            "n": 14
+          }
+        ],
+        "inputs": 0,
+        "dir": 0
+      },
+      "remainingContainers": 0,
+      "stoppedRestore": {
+        "stopped": true,
+        "restored": 22,
+        "allRowsMatched": true,
+        "integrity": "ok",
+        "inputs": 0,
+        "elapsedMs": 4
+      }
+    }
+  },
+  "compat": {
+    "report": "outputs/compat/2026-12-28T19-40-25-163Z-7FJNFm/report.json",
+    "workingTrees": [
+      {
+        "name": "elpis-demo",
+        "revision": "430054e1b4*",
+        "tests": {
+          "tests": 11,
+          "pass": 11,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "name": "elpis-sandbox",
+        "revision": "ae34c994a4*",
+        "tests": {
+          "tests": 103,
+          "pass": 97,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 6,
+          "todo": 0
+        }
+      }
+    ]
+  },
+  "framework": {
+    "baselinePassed": 396,
+    "releaseRollbackTo220": true,
+    "tests": [
+      {
+        "node": "v22.22.0",
+        "npm": "10.9.4",
+        "projectQuery": 18,
+        "targeted": 121,
+        "full": 396,
+        "auditChecks": 2,
+        "byteIdentical": true
+      },
+      {
+        "node": "v24.24.0",
+        "npm": "10.9.4",
+        "projectQuery": 18,
+        "targeted": 121,
+        "full": 396,
+        "auditChecks": 2,
+        "byteIdentical": true
+      }
+    ]
+  },
+  "open": [
+    "remote identity, gateway, target hosts and recovery not verified",
+    "legacy password handling and existing credentials require deployment review",
+    "uncommitted optional Demo integration and synthetic corpus",
+    "official candidate, final lock and full matrix"
+  ]
+}
