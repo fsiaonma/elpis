@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-28",
+  "implementation": "9aee037be84ae0d85b835bb068a99bf2b193996c",
+  "previousIntegrity": "sha512-hozW7kZatxv04JHw13LZZw8gFX1YrDUdnOGnMK/az41gBo9hCXuKvbidFY54isnYqqCbfb2YFLhZvjHN5GXJIQ==",
+  "integrity": "sha512-ZSJKE23xuN8fC6zvEuxpGfzmA4urd4iGE9lerq9pFGVH3eaPr0knfZ+LfeqNQZQKqJTKYp7l+vIcxMzQq+UksA==",
+  "archive": {
+    "entryCount": 514,
+    "size": 656719,
+    "unpackedSize": 1511066
+  },
+  "synthetic": true,
+  "scenario": "Approved scope src, one capability, one citation. Each CLI timing is a fresh local process. Times in ms, not developer time.",
+  "node24Regression": {
+    "initialFull": {
+      "passed": 352,
+      "failed": 1
+    },
+    "initialAccessRepeats": [
+      "7/7",
+      "7/7",
+      "7/7",
+      "7/7",
+      "6/7"
+    ],
+    "alternatingAccessPassesOutOf10": {
+      "previous": 10,
+      "current": 9
+    },
+    "diagnosticAccessPassesOutOf12": {
+      "previous": 12,
+      "currentTemporaryListener": 12
+    },
+    "serialUnmodifiedFull": [
+      "353/353",
+      "353/353"
+    ],
+    "timeoutCause": "unconfirmed"
+  },
+  "samples": [
+    {
+      "node": "v22.22.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "comparedPrevious": true,
+      "cost": {
+        "titleOnlyBytes": 223,
+        "explicitBytes": 246
+      },
+      "stages": [
+        {
+          "step": "new",
+          "titleOnlyFieldsChanged": 8,
+          "explicitFieldsChanged": 9
+        },
+        {
+          "step": "static-import",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "literal-import-expression",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "line-move",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "policy-body",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "rename-anchor",
+          "titleOnlyFieldsChanged": 1,
+          "explicitFieldsChanged": 2
+        }
+      ],
+      "small": {
+        "files": 2,
+        "timings": {
+          "quick": [
+            38,
+            30,
+            30,
+            30,
+            31
+          ],
+          "strict": [
+            71,
+            72,
+            72,
+            73,
+            73
+          ],
+          "check": [
+            71,
+            75,
+            74,
+            72,
+            71
+          ]
+        },
+        "medianMs": {
+          "quick": 30,
+          "strict": 72,
+          "check": 72
+        }
+      },
+      "large": {
+        "files": 128,
+        "timings": {
+          "quick": [
+            30,
+            30,
+            31,
+            31,
+            30
+          ],
+          "strict": [
+            84,
+            86,
+            82,
+            83,
+            83
+          ],
+          "check": [
+            83,
+            82,
+            85,
+            81,
+            83
+          ]
+        },
+        "medianMs": {
+          "quick": 30,
+          "strict": 83,
+          "check": 83
+        }
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "comparedPrevious": true,
+      "cost": {
+        "titleOnlyBytes": 223,
+        "explicitBytes": 246
+      },
+      "stages": [
+        {
+          "step": "new",
+          "titleOnlyFieldsChanged": 8,
+          "explicitFieldsChanged": 9
+        },
+        {
+          "step": "static-import",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "literal-import-expression",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "line-move",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "policy-body",
+          "titleOnlyFieldsChanged": 0,
+          "explicitFieldsChanged": 0
+        },
+        {
+          "step": "rename-anchor",
+          "titleOnlyFieldsChanged": 1,
+          "explicitFieldsChanged": 2
+        }
+      ],
+      "small": {
+        "files": 2,
+        "timings": {
+          "quick": [
+            36,
+            34,
+            35,
+            33,
+            37
+          ],
+          "strict": [
+            69,
+            74,
+            74,
+            75,
+            78
+          ],
+          "check": [
+            73,
+            74,
+            77,
+            74,
+            74
+          ]
+        },
+        "medianMs": {
+          "quick": 35,
+          "strict": 74,
+          "check": 74
+        }
+      },
+      "large": {
+        "files": 128,
+        "timings": {
+          "quick": [
+            35,
+            34,
+            35,
+            37,
+            37
+          ],
+          "strict": [
+            83,
+            85,
+            83,
+            83,
+            84
+          ],
+          "check": [
+            86,
+            84,
+            82,
+            83,
+            83
+          ]
+        },
+        "medianMs": {
+          "quick": 35,
+          "strict": 83,
+          "check": 83
+        }
+      }
+    }
+  ]
+}
