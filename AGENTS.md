@@ -22,4 +22,6 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 
 跨模块维护用 `node dist/cli.js capability impact "调整项目摘要的首页字段"`。仅在 `impact.state` 为 `matched` 时使用已覆盖的文件位置。若有 `analysis` 声明，另跑 `node dist/cli.js capability snapshot --check` 检查新增调用方。更新证据时按[单项目取证指南](sdd/part5-elpis-3/v3-05a.md)复核 `capability snapshot` 输出。仍需核实当前装配，改动后独立运行用例。
 
+核对当前应用时，把完整能力声明和独立的预期部署版本传给 `queryCapability(id, definitions, ctx, { expectedRevision })`。逐项检查 Agent 引用和 `verification`。同名注册仍按原顺序覆盖，冲突先复核来源。`registered` 只说明名称存在，`matched` 仅说明当前绑定元数据一致。见 [V3-11 复验](sdd/part5-elpis-3/v3-11.md)。
+
 排查业务错误时，从有权读取的 Trace 调用 `observeCapabilityRun`，依据实际运行、部署版本和步骤定位。用独立审核的预期分别检查执行、返回数据和回答。审核缺失或版本不可比时保留疑问，不自动批准候选。需要验证对象和权限时，按[业务验收指南](docs/guide/ai-maintenance.md)使用 `rule.business` 和受信 `executions`。不要从模型参数、待测输出或预期反推取数记录。运行 `npm run verify:project.query` 可复现多返回字段的反例，见 [V3-05 复验](sdd/part5-elpis-3/v3-05.md)。

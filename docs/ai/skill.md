@@ -69,6 +69,10 @@ async execute(input: unknown, ctx: SkillContext) {
 - `export default` 定义对象
 - 在 Agent 的 `skills` 数组中声明后才会对该 Agent 可见
 
+同名 Skill 或 Agent 按原扫描顺序取最后一个，同时告警并给出两份文件的相对位置。请清理旧构建文件和重名定义。同一个 Agent 同时列出同名 Skill 和 Tool 时只向模型提供 Skill，缺少该 Skill 时也不会改调 Tool。不同 Agent 可分别使用这两个名字。
+
+应用可在 Skill 上设置 `capability: { definition, revision }`，再用独立的部署版本[核对注册和绑定](#guide/ai-maintenance.md)。分派时才记录执行标记，旧记录不补写。
+
 ## 错误处理
 
 `execute` 抛出的错误不会中断运行，而是作为失败结果回填给模型，模型可以据此重试或向用户说明。因此**用清晰的错误信息 throw** 是推荐做法。

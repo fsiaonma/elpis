@@ -5,17 +5,17 @@ import { LoadedMcpServer } from './mcp.loader';
 @Injectable()
 export class McpRegistryService {
   registerAll(toolRegistry: ToolRegistryService, loaded: LoadedMcpServer[]): void {
-    for (const entry of loaded) {
+    for (const [serverIndex, entry] of loaded.entries()) {
       const toolNames: string[] = [];
 
-      for (const tool of entry.tools) {
+      for (const [toolIndex, tool] of entry.tools.entries()) {
         if (tool.source !== 'mcp') {
           throw new Error(
             `MCP tool "${tool.name}" must have source "mcp", got "${tool.source ?? 'undefined'}"`,
           );
         }
 
-        toolRegistry.register(tool);
+        toolRegistry.registerMcp(tool, serverIndex, toolIndex);
         toolNames.push(tool.name);
       }
 

@@ -44,6 +44,32 @@ cp candidate.json elpis.impact.json
 
 在样例中单独运行 `node check.js` 和 `node agent.js`。一个检查普通服务，一个在临时 Job 实际装配并读取落盘 Trace。两者共用 `bindCapability` 的解析、授权、执行与投影。输入中的身份字段没有授权效力。本例保留读取次数，真实项目须由服务端提供可信身份并关联独立审计。
 
+## 核对当前应用实际装配
+
+在已初始化的 Nest 应用或 Job 中，用部署清单提供的预期版本检查 Skill。传入本次部署的完整声明集合，才能查出跨能力重名。不要从待查 Skill 取版本当作预期。
+
+```js
+const { queryCapability } = require('@fsiaonma/elpis/nest');
+const view = queryCapability('stock.read', definitions, ctx, { expectedRevision: 'inventory-v2' });
+for (const { skill, agents, registration, verification } of view.bindings) {
+  console.log(skill, agents, registration, verification);
+}
+```
+
+前三个参数的旧调用保持原输出。`registration: registered` 只确认按名称找到 Skill。`agents` 为 `null` 表示未核实，空数组表示本次没有 Agent 声明使用它。加第四个参数后逐项看 `verification.state`。同样的选项可传给 `queryCapabilityImpact`，结果位于 `view.bindings`，与影响快照及离线文件检查分开。
+
+| 状态 | 如何处理 |
+| --- | --- |
+| `unknown` | 无上下文、扫描未就绪或无法可靠读取。检查应用实例与初始化时机 |
+| `missing` | 已查注册表但缺少 Skill。检查部署目录与扫描告警 |
+| `unmarked` | 旧 Skill 未提供 `capability`。不能推断历史归属 |
+| `invalid` | 检查可执行入口、Skill 名称归属、标记格式和预期版本。版本须以字母、数字或下划线开头，后续还允许点和连字符，最长 128 个字符 |
+| `mismatch` | `fields` 指出不符的 `id`、`implementation` 或 `revision`。逐项核对发布清单 |
+| `conflict` | 查看 `conflicts` 中的类别、名称与两处来源。检查重复文件、同一 Agent 的同名 Skill 与 Tool、多个声明占用同一 Skill。重复能力 ID 仍抛出 `DUPLICATE_CAPABILITY_ID`，`positions` 给出从零开始的声明下标 |
+| `matched` | 当前注册的 Skill 声明了该名称，能力 ID、实现引用、版本一致。还需检查目标 Agent 是否引用它，以及实际分派、权限与业务结果 |
+
+例如预期部署为 `inventory-v2`，应用仍加载 `inventory-v1`，名称会显示已注册，严格核验会返回 `mismatch` 和 `['revision']`。查询不调用模型或业务，也无法证明部署标签与实现内容的真实性。原来的授权、执行和验收缺口仍保留。
+
 ## 排查助手说成功但没有结果
 
 1. 用 `queryCapability` 及当前上下文核对 Agent 引用和 Skill 注册。只知道名称不能证明分派成功。

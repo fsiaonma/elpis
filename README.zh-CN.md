@@ -530,7 +530,7 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 
 按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
 
-跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。
+跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。用独立部署版本作为 `queryCapability` 或 `queryCapabilityImpact` 的第四个参数，如 `{ expectedRevision: 'inventory-v2' }`，可逐个检查 Skill 的能力 ID、实现引用和版本。`matched` 只证明装配元数据一致，执行和授权仍需另验。
 
 要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
 

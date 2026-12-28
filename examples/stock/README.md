@@ -9,6 +9,7 @@ node agent.js
 
 第一条命令走普通服务，预期 `stock.read OK`。第二条在两个临时应用用 Job 启动真实的 Agent 调度，无需模型密钥、数据库或 Docker。固定模型在工具参数里声称有权限。每个版本都先验证服务端拒绝后零读取，再以有权身份重试。
 
+- `stock.read binding matched` 表示已核对 Job 所在应用的 Agent 引用、Skill 注册、能力 ID、实现引用和预期部署版本。两个版本都做相同检查，授权和实际执行另验。
 - `stock.read failed -> succeeded` 记录第一版的两次执行。两次回答都说“已完成”。
 - `stock.read answer-mismatch -> passed (fixed)` 比较两个版本中有权读取的运行。第二版依据真实工具结果回答“A1 库存 7”。实际对象和身份范围、完整字段、回答均符合独立预期。
 

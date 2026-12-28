@@ -14,17 +14,24 @@ export function readCapabilityStamp(value: unknown): CapabilityStamp | undefined
   return { id, implementation, revision };
 }
 
-export function captureSkillCapability(skill: SkillDefinition, name: string): CapabilityStamp | undefined {
+export function inspectSkillCapability(skill: SkillDefinition, name: string): CapabilityStamp | 'unmarked' | 'invalid' {
   try {
     const binding = skill.capability;
-    if (!binding || skill.name !== name) return;
+    if (binding === undefined) return 'unmarked';
+    if (!binding || skill.name !== name) return 'invalid';
     const { definition, revision } = binding;
     const { id, implementation, skills } = definition;
     if (Array.isArray(skills) && skills.includes(name)) {
-      return readCapabilityStamp({ id, implementation, revision });
+      return readCapabilityStamp({ id, implementation, revision }) ?? 'invalid';
     }
   } catch {
     // 可选记录配置错误不能阻断旧应用的业务调用。
-    return;
+    return 'invalid';
   }
+  return 'invalid';
+}
+
+export function captureSkillCapability(skill: SkillDefinition, name: string): CapabilityStamp | undefined {
+  const result = inspectSkillCapability(skill, name);
+  return typeof result === 'string' ? undefined : result;
 }

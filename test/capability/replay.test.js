@@ -7,7 +7,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { NestFactory } = require('@nestjs/core');
 const {
 	LangGraphOrchestratorService, capabilityReviewId, compareCapabilityRuns, createFeedbackCandidates,
-	loadCapabilityDefinition, observeCapabilityRun, runAssertions
+	loadCapabilityDefinition, observeCapabilityRun, queryCapability, runAssertions
 } = require('@fsiaonma/elpis/nest');
 const { AppModule } = require('../../dist/app.module');
 const { TraceService } = require('../../dist/ai/trace/trace.service');
@@ -68,6 +68,9 @@ async function replay(revision, includeHomePage) {
 		const runtime = app.get(LangGraphOrchestratorService);
 		const traces = app.get(TraceService);
 		const saved = [];
+		const [binding] = queryCapability(capabilityId, [definition], app, { expectedRevision: revision }).bindings;
+		assert.equal(binding.verification.state, 'matched');
+		assert.deepEqual(binding.agents, [agent]);
 		for (const { key } of cases) {
 			const input = JSON.stringify({ projKey: key });
 			const options = { context: app.get(ProjectQuery).agentContext('member') };

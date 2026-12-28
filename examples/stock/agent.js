@@ -48,7 +48,8 @@ async function savedTrace({ runId, output }) {
 
 async function verify(ctx, revision, executions) {
 	const agentName = 'clerk';
-	const { bindings } = queryCapability('stock.read', [stock.definition], ctx);
+	const { bindings } = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
+	assert.equal(bindings[0].verification.state, 'matched');
 	assert.equal(bindings[0].registration, 'registered');
 	assert.deepEqual(bindings[0].agents, [agentName]);
 	const runtime = ctx.get(LangGraphOrchestratorService);
@@ -66,6 +67,7 @@ async function verify(ctx, revision, executions) {
 		const { attempts } = observeCapabilityRun(trace, 'stock.read');
 		assert.equal(attempts.length, 1);
 		assert.equal(attempts[0].revision, revision);
+		assert.equal(attempts[0].implementation, stock.definition.implementation);
 		assert.equal(attempts[0].status, allowed ? 'succeeded' : 'failed');
 		assert.equal(stepsSucceeded(trace.steps, ['read-stock']), allowed);
 		assert.equal(reads() - previous, allowed ? 1 : 0);
@@ -105,6 +107,7 @@ async function deploy(revision, reply, executions) {
 async function main() {
 	const executions = [];
 	const before = await deploy('inventory-v1', () => '已完成', executions);
+	console.log('stock.read binding matched');
 	console.log('stock.read failed -> succeeded');
 	const [candidate] = createFeedbackCandidates(before,
 		[{ runId: before.runId, source: 'eval', correction: '库存 7' }],

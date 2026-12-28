@@ -11,11 +11,30 @@ export interface CapabilityDefinition {
   verify?: string;
 }
 
+export interface RegistrationConflict {
+  kind: 'agent' | 'skill' | 'tool' | 'skill-tool' | 'declaration';
+  name: string;
+  previous: string;
+  current: string;
+}
+
+export type CapabilityBindingVerification =
+  | { state: 'unknown' | 'missing' | 'unmarked' | 'invalid' | 'matched' }
+  | { state: 'mismatch'; fields: ('id' | 'implementation' | 'revision')[] }
+  | { state: 'conflict'; conflicts: RegistrationConflict[] };
+
+export interface CapabilityBindingOptions {
+  /** 来自预期部署的独立版本标识。 */
+  expectedRevision: string;
+}
+
 export interface CapabilityBinding {
   skill: string;
   /** null 表示未取得声明，空数组表示已检查且没有引用者。 */
   agents: string[] | null;
   registration: 'registered' | 'missing' | 'unknown';
+  /** 仅显式核验时返回，只能证明查询当时的装配元数据。 */
+  verification?: CapabilityBindingVerification;
   sources: { agents: string | null; registration: string | null };
 }
 
@@ -42,10 +61,13 @@ function names(values: readonly string[] = []): string[] {
 
 function indexDefinitions(definitions: readonly CapabilityDefinition[]) {
   const index = new Map<string, CapabilityDefinition>();
-  for (const definition of definitions) {
+  for (const [position, definition] of definitions.entries()) {
     const key = text(definition?.id);
-    if (index.has(key)) {
-      throw Object.assign(new Error('Duplicate capability ID'), { code: 'DUPLICATE_CAPABILITY_ID' });
+    const prior = index.get(key);
+    if (prior) {
+      throw Object.assign(new Error('Duplicate capability ID'), {
+        code: 'DUPLICATE_CAPABILITY_ID', positions: [definitions.indexOf(prior), position],
+      });
     }
     index.set(key, definition);
   }

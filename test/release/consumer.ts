@@ -7,12 +7,12 @@ import {
 } from '@fsiaonma/elpis';
 import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
-  loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact,
+  loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact, type CapabilityBindingVerification, type CapabilityBindingOptions, type RegistrationConflict,
   generateCapabilitySnapshot, type CapabilityAnalysis,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
   createSandbox, type SandboxTask, type SandboxResult, type SandboxReceipt, type SandboxDockerOptions,
   observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
-  type CapabilityReview, type CapabilityExecution, type SkillDefinition, type TraceRun,
+  type CapabilityReview, type CapabilityExecution, type SkillDefinition, type TraceRun, ToolRegistryService, type ToolDefinition,
 } from '@fsiaonma/elpis/nest';
 
 declare const request: Request;
@@ -28,6 +28,9 @@ queryCapability('stock.read', declarations);
 const fromManifest: CapabilityDefinition = loadCapabilityDefinition('stock.read');
 const evidence: string | undefined = queryCapability('stock.read', [fromManifest]).evidence;
 declare const app: INestApplicationContext;
+declare const tools: ToolDefinition[];
+const registry = app.get(ToolRegistryService);
+tools.forEach(registry.register.bind(registry));
 const reviewed: CapabilityEvidence = { imports: [], knowledge: [] };
 const analysis: CapabilityAnalysis = { sources: ['src'], knowledge: [
   { category: 'business_rule', title: 'Stock policy', quote: 'show public stock' },
@@ -37,6 +40,12 @@ createCapabilitySnapshot(declarations[0], reviewed, () => Buffer.from('source'))
 const impact: CapabilityImpact = queryCapabilityImpact('stock.read', declarations, app);
 if (impact.impact.state === 'matched') impact.impact.imports.map(edge => edge.from);
 queryCapability('stock.read', declarations, app);
+const bindingOptions: CapabilityBindingOptions = { expectedRevision: 'v1' };
+const live: CapabilityBindingVerification | undefined = queryCapability('stock.read', declarations, app, bindingOptions).bindings[0].verification;
+if (live?.state === 'conflict') {
+  const diagnostic: RegistrationConflict = live.conflicts[0];
+}
+queryCapabilityImpact('stock.read', declarations, app, bindingOptions).view.bindings.map(item => item.verification?.state);
 const projects: ProjectService = app.get(ProjectService);
 const stock = bindCapability(declarations[0], {
   parse: input => String(input),

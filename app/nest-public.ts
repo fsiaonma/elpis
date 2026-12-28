@@ -69,7 +69,10 @@ export { ToolRegistryService } from './ai/tool/tool-registry.service';
 export { LangGraphOrchestratorService } from './ai/runtime/langgraph/langgraph-orchestrator.service';
 export { RagModule } from './ai/rag/rag.module';
 export { RetrieverService } from './ai/rag/retriever.service';
-export type { CapabilityBinding, CapabilityDefinition, CapabilityView } from './capability/definition';
+export type {
+  CapabilityBinding, CapabilityBindingOptions, CapabilityBindingVerification,
+  CapabilityDefinition, CapabilityView, RegistrationConflict,
+} from './capability/definition';
 export { queryCapability, queryCapabilityImpact } from './ai/capability-bindings';
 export { createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact } from './capability/impact';
 export { generateCapabilitySnapshot, type CapabilityAnalysis } from './capability/analysis';

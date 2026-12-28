@@ -614,6 +614,8 @@ export class LangGraphOrchestratorService {
 
     const skillNames = new Set(agent.skills);
     const toolNames = new Set(agent.tools);
+    // 和分派保持同一优先级。即使声明的 Skill 缺失，也不能悄悄换成 Tool。
+    for (const name of skillNames) toolNames.delete(name);
     const userContent =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 

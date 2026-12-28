@@ -53,6 +53,8 @@ interface ToolResultOptions {
 
 失败结果（`execute` 抛错）不受这项配置影响。
 
+同名 Tool 后注册者生效，包含对 MCP 工具的显式包装。每次覆盖均会告警。用 `toolRegistry.conflict(name)` 查看最近一次的 `previous` 和 `current`，无覆盖时为 `undefined`。来源用从零开始的内置工厂下标 `builtin[0]`、本次加载的服务与工具下标 `mcp[0].tools[0]` 或应用注册次序 `application[0]` 表示。包装器沿用原工具的 `source` 也按实际注册位置记录。不要依赖覆盖顺序选择业务实现。
+
 ## 业务注册工具
 
 当工具需要访问数据库、调用其他 Service 时，在 Nest Provider 里注册。
