@@ -12,7 +12,7 @@ import {
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
   createSandbox, type SandboxTask, type SandboxResult, type SandboxReceipt, type SandboxDockerOptions,
   observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
-  type CapabilityReview, type SkillDefinition, type TraceRun,
+  type CapabilityReview, type CapabilityExecution, type SkillDefinition, type TraceRun,
 } from '@fsiaonma/elpis/nest';
 
 declare const request: Request;
@@ -73,7 +73,18 @@ const rule = { capabilityId: fromManifest.id, skill: 'read-stock', expectedResul
 const reviewId: string = capabilityReviewId(candidates[0], rule);
 declare const reviews: CapabilityReview[];
 const comparison = compareCapabilityRuns({ candidate: candidates[0], reviews, rule, before, after });
-if (comparison.outcome === 'fixed') comparison.after.attempt.revision;
+if (comparison.outcome === 'fixed') {
+  comparison.after.attempt.revision;
+  const legacyVerdict: 'execution-failed' | 'result-mismatch' | 'answer-mismatch' | 'passed' = comparison.after.verdict;
+}
+declare const executions: readonly CapabilityExecution[];
+const business = { target: 'A1', scope: 'member-north', answer: 'A1 库存 42' };
+const strict = compareCapabilityRuns({ candidate: candidates[0], reviews, rule: { ...rule, business }, executions, before, after });
+if (strict.outcome === 'regression') {
+  const checks: boolean[] = [strict.after.targetMatches, strict.after.scopeMatches];
+}
+// @ts-expect-error A strict business expectation must include the reviewed scope.
+capabilityReviewId(candidates[0], { ...rule, business: { target: 'A1', answer: '42' } });
 declare const adapter: SandboxAdapter;
 declare const options: SandboxOptions;
 runInSandbox(adapter, options);

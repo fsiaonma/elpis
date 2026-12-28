@@ -27,8 +27,10 @@ export {
 export { type CapabilityAttempt, observeCapabilityRun } from './ai/trace/capability';
 export {
   type CapabilityRule,
+  type CapabilityExecution,
   type CapabilityReview,
   type CapabilityCheck,
+  type BusinessCapabilityCheck,
   type CapabilityComparison,
   capabilityReviewId,
   compareCapabilityRuns,

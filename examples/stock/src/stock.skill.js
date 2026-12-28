@@ -6,6 +6,6 @@ module.exports = {
 	inputSchema: { type: 'object', properties: { sku: { type: 'string' } }, required: ['sku'] },
 	capability: { definition: stock.definition, revision: 'inventory-v1' },
 	execute(input, ctx) {
-		return stock.invoke(input, ctx.context?.caller);
+		return stock.invoke(input, { ...ctx.context?.caller, runId: ctx.runId });
 	}
 };

@@ -9,6 +9,7 @@
 - RepoMap、Context、Observe、Eval 和 Sandbox 随包提供。声明文件支持 .d.ts、.d.mts 与 .d.cts。Skill 可附带能力与版本信息，旧 Trace 仍可读取。内置 Sandbox 仅在显式执行获准任务时使用本机 Docker，保留旧适配器。
 - 增加无密钥的库存示例、开发依赖模式和升级回退复验。两个应用的工程对照及限制见[基准报告](./docs/guide/benchmark-3.0.md)。
 - V3-09 本地修订升级 Axios、Vite、Nest、Express、mysql2 和 Moment。保留前端 `curl` 旧查询格式。使用 nodemon、echarts 或 node-schedule 的应用需自行声明依赖。原 RC0 与本地修订包使用不同校验值，剩余依赖风险见迁移指南。
+- V3-10 增加[严格业务验收](./docs/guide/ai-maintenance.md)。按独立审核的对象、身份范围、完整结果和回答核对取数记录与 Trace。旧审核和片段断言保持原有行为。
 
 ## 2.2.0 · 2026-12-22
 

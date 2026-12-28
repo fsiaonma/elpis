@@ -52,7 +52,7 @@ node check.js
 node agent.js
 ```
 
-The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. Both answers claim success. The recorded steps show a denied read followed by an authorized one. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
+The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. The first version reports success even when access is denied. The second uses the tool result. The example checks the actual read, public fields and full answer against a reviewed rule. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
 
 ## Ecosystem
 
@@ -537,7 +537,7 @@ For change planning, try `elpis capability impact "adjust invoice totals"` or us
 
 To generate a snapshot, add `"analysis": { "sources": ["src"] }` to each participating declaration. Select directories covering the implementation and its consumers. Optionally add entries such as `{ "category": "business_rule", "title": "Public fields", "quote": "unique text from the rules file" }` to `analysis.knowledge`. Run `elpis capability snapshot`, review the output and save it as `elpis.impact.json`. Use `elpis capability snapshot --check` to rescan for new importers. Both commands leave existing files untouched.
 
-Opt in on a Skill with `capability: { definition, revision }` to record a public capability ID, implementation reference and deployment revision on execution steps. Use `observeCapabilityRun` on an authorized trace and `compareCapabilityRuns` to check two revisions against the same reviewed expectation. In this checkout, `npm run verify:project.query` reproduces a successful call and a correct answer that conceal an extra field in the returned data.
+Opt in on a Skill with `capability: { definition, revision }` to record a public capability ID, implementation reference and deployment revision on execution steps. Use `observeCapabilityRun` on an authorized trace and `compareCapabilityRuns` to check two revisions against the same reviewed expectation. For [strict checks](./docs/guide/ai-maintenance.md), specify the target, caller scope and exact answer in `rule.business`. Supply independent access records as `executions`. Missing records yield `incomparable`. In this checkout, `npm run verify:project.query` reproduces a successful call and a correct answer that conceal an extra field in the returned data.
 
 ## Contributing
 

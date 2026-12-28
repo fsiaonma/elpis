@@ -177,6 +177,12 @@ function buildSuite(candidates, reviews) {
 
 将审核后的 `cases` 合入应用的回归集即可使用下方评测脚本。候选应单独保存，避免被 `casesGlob` 扫描。两个函数都不写文件、不修改 Trace，也不会自动发布用例。
 
+### 按业务标准比较两个部署
+
+要判断实际查了哪个对象、调用者用了哪组权限或回答是否完整正确，请在 `compareCapabilityRuns` 中传入经审核的 `rule.business` 和服务端取数记录 `executions`。执行器的参数记录只说明收到了什么请求。反馈中的 `expectedText` 仍是片段，严格回答另用 `business.answer` 精确核验。见[业务验收用法](../guide/ai-maintenance.md)。
+
+每轮只接受一次可定位的直接 Skill 调用和一条对应的取数记录。按执行失败、身份范围不符、对象不符、完整 JSON 结果不符、回答不符的顺序给出主要判定。成功取得两轮结论后，`BusinessCapabilityCheck` 还保留各项匹配结果。比较器不把访问标记回写到模型、Trace 或报告。审核缺失、记录不全或重复时不要宣称已修复。
+
 ### 运行
 
 框架导出断言函数 `runAssertions`。在业务项目根目录用 `npm install -D glob md5` 安装示例脚本直接使用的依赖，将以下配置合入 `config/config.default.js` 的导出对象，保留已有的 `ai` 字段。

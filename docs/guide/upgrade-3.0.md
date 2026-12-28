@@ -29,7 +29,9 @@ node check.js
 node agent.js
 ```
 
-版本应为 `3.0.0-rc.0`。库存检查输出 `stock.read OK`。Agent 检查输出 `stock.read failed -> succeeded`，两次回答都说完成。检查分别以服务端授权、文件 Trace 和完整结果为准。示例在临时应用里使用固定模型，关闭后清理临时数据。
+版本应为 `3.0.0-rc.0`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。V3-10 修订包还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
+
+V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据，并从受信业务审计提供实际访问记录。应用可继续读取旧 Trace、旧审核和片段断言。仅更换依赖不会自动取得严格验收证据，旧记录也不会被回填。多份本地归档沿用同一版本号，试装前请核对随包校验值。
 
 ## 按需安装
 

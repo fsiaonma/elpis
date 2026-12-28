@@ -52,7 +52,7 @@ node check.js
 node agent.js
 ```
 
-普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。两次回答都说“已完成”，真实执行先被拒绝，后成功返回。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
+普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。第一版在读取被拒和成功时都说“已完成”。第二版依据工具结果回答，示例会核对两轮实际访问、完整数据和回答。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
 
 ## 生态
 
@@ -534,7 +534,7 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 
 要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
 
-应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
+应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。启用[严格业务验收](./docs/guide/ai-maintenance.md)时，`rule.business` 指定目标对象、身份范围和完整回答，`executions` 提供独立的实际访问记录。缺少证据时保留不可判定。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
 
 ## 参与贡献
 

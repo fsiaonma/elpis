@@ -10,8 +10,13 @@ const stock = bindCapability(loadCapabilityDefinition('stock.read'), {
 	authorize(sku, caller) {
 		return caller?.warehouse === 'north' && caller.canRead === true;
 	},
-	execute(sku) {
+	execute(sku, caller) {
 		reads++;
+		// 在授权后的取数位置留证。身份标记只交给服务端，不放进结果。
+		caller.onRead?.({
+			runId: caller.runId, capabilityId: stock.definition.id, target: sku,
+			scope: `${caller.subject}:${caller.warehouse}:read`
+		});
 		if (sku === 'A1') return { sku, available: 7, cost: 42 };
 	},
 	present({ sku, available }) {

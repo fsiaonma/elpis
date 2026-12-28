@@ -113,6 +113,8 @@ describe('本地 npm 归档', function() {
 		assert.equal(agent.status, 0, agent.stderr);
 		assert.doesNotMatch(agent.stdout + agent.stderr, /Failed to save trace/);
 		assert.match(agent.stdout, /stock.read failed -> succeeded/);
+		assert.match(agent.stdout, /stock.read answer-mismatch -> passed \(fixed\)/);
+		assert.doesNotMatch(agent.stdout + agent.stderr, /member-1|simulated-reviewer/);
 		assert.equal(fs.existsSync(path.join(cwd, '.elpis')), false);
 	});
 
