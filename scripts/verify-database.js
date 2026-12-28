@@ -86,7 +86,7 @@ async function exercise(root, socketPath, admin) {
 		ddlDenied: true, sessionsAfterClose: 0 }));
 }
 
-async function main() {
+async function withDatabase(exercise) {
 	const cwd = process.cwd();
 	const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'epdb-')));
 	const socketPath = path.join(root, 'mysql.sock');
@@ -131,7 +131,9 @@ async function main() {
 	}
 }
 
-if (require.main === module) main().catch(error => {
+module.exports = { withDatabase };
+
+if (require.main === module) withDatabase(exercise).catch(error => {
 	console.error(error.code || error.message);
 	process.exitCode = 1;
 });

@@ -1,0 +1,7 @@
+--- a/test/bootstrap.js
++++ b/test/bootstrap.js
+@@ -13,3 +13,3 @@
+   assert.equal(root, path.join(realpathSync('.'), 'node_modules/@fsiaonma/elpis'));
+-  assert.equal(require(path.join(root, 'package.json')).version, '2.2.0');
++  assert.equal(require(path.join(root, 'package.json')).version, '3.0.0-rc.2.19');
+   const { start } = require('../server');
