@@ -22,7 +22,7 @@
 | Core | 业务能力、契约、注册信息、依赖关系与规则引用 | 不依赖模型或整套平台，业务政策由应用拥有 |
 | Application Runtime | NestJS、Vite、Vue、Model / Project、HTTP 与 Job | 延续 2.2，允许现有项目渐进接入 |
 | Agent Runtime | Agent、Skill、Tool、MCP、Memory、RAG、执行约束与 Trace | 业务 Agent 通过受权入口复用能力 |
-| Harness | RepoMap、Context、Sandbox、Observe、Eval | 共享能力标识和证据，按需启用，隔离执行器可独立部署 |
+| Harness | RepoMap、Context、Sandbox、Observe、Eval | 共享能力标识和证据，随主包交付，按需启用 |
 | Interface | 程序接口、CLI、MCP、Skills、可选控制台 | 复用同一查询与授权逻辑。人类通过摘要、告警、审批及证据下钻了解结果 |
 
 主仓库承载统一体验。包的拆分方式、是否迁入每个 Web UI、旧仓库归档时间都推迟到验证之后。首版不要求启动五套服务。
@@ -42,3 +42,7 @@
 ## V3-05A 决策 · Elpis 独立交付
 
 对外只推广 Elpis 一个项目。开发者使用已交付的 Harness 核心能力，只需本仓库或安装 `@fsiaonma/elpis`。从空工作区开始，构建、证据生成、更新、查询、回归和测试都不得依赖其他 Elpis 项目的源码、编译产物、数据、服务或同级目录。继续复用现有框架依赖。旧平台和历史联动演示仅供追溯，不是 3.0 的安装步骤。旧仓库保留原状，归档与发布另行决定。
+
+## V3-06 决策 · 内置受控执行
+
+Sandbox 与其他四项能力采用同一交付边界。登记、授权调用、限额、执行回执和清理确认内置于 Elpis。首个执行环境为本机 Docker 和已审核镜像。普通应用无须启动 Docker，现有自定义适配器继续可用。应用决定谁能对什么数据做什么操作，并保管回执。模型可以建议运行哪个检查，授权依据和清理结论来自实际系统。

@@ -46,6 +46,7 @@
     "lint": "eslint --quiet --ext js,vue .",
     "test": "_ENV='local' mocha 'test/**/*.js'",
     "verify:project.query": "_ENV=local mocha test/capability/project-query.test.js test/capability/replay.test.js",
+    "verify:sandbox": "node scripts/verify-sandbox.js",
     "docs:build": "node docs/build.mjs"
   },
   "repository": {

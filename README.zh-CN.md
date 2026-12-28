@@ -46,7 +46,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 - **Context** 在规则、历史决策和测试中核对引文，为当前维护任务提供可复查的位置。
 - **Observe** 按运行 ID 找到实际分派的 Skill、子运行、版本和错误。
 - **Eval** 用经审核的同一份标准对照两个版本，分别检查执行、返回数据和回答。
-- **Sandbox** 保留可选执行接口。实际隔离能力取决于执行环境。
+- **Sandbox** 在 3.0 开发分支内置任务登记、授权取数、容器执行与清理回执。只在显式调用时使用本机 Docker。
 
 在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段"` 查看影响范围。
 
@@ -332,7 +332,7 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 | **服务端** | 模块扫描、参数校验、请求签名、项目隔离、分层配置、一次性任务 |
 | **前端** | 配置生成页面、四种菜单、model 与 project 继承、中英文界面 |
 | **Agent** | Skill、Tool、MCP、RAG、多轮对话、多 Agent 委派、SSE 流式输出 |
-| **质量** | 输入拦截、参数校验、Trace、评测断言、沙箱适配接口 |
+| **质量** | 输入拦截、参数校验、Trace、评测断言、沙箱任务和适配接口 |
 
 ## 技术方案
 
@@ -503,7 +503,7 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 <details>
 <summary><b>Elpis 会隔离 Agent 执行的代码吗？</b></summary>
 
-框架本身不会。隔离由适配器背后的服务负责，例如 Elpis Sandbox。
+只有通过 `createSandbox` 显式调用的已登记任务才会进入一次性 Linux 容器。服务端固定程序、限额和授权规则。执行需要本机 Docker 和预先审核的本地镜像，无需其他 Elpis 项目。失败时不会改在宿主机运行。已有 `runInSandbox` 适配器仍可使用。
 </details>
 
 ## 在 3.0 开发分支查询业务能力

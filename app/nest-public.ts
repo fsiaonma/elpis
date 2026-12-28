@@ -43,6 +43,15 @@ export {
   SandboxError,
   runInSandbox,
 } from './ai/sandbox/sandbox';
+export {
+  createSandbox,
+  type SandboxTask,
+  type SandboxCall,
+  type SandboxReceipt,
+  type SandboxResult,
+  type SandboxTaskCode,
+} from './ai/sandbox/registry';
+export type { DockerOptions as SandboxDockerOptions } from './ai/sandbox/docker';
 export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun } from './ai/store/store.interface';
 export { type AgentDefinition } from './ai/agent/agent.interface';
 export {

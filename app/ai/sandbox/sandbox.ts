@@ -48,14 +48,14 @@ export class SandboxError extends Error {
   }
 }
 
-function positive(value: number, name: string, max = Number.MAX_SAFE_INTEGER): number {
+export function positive(value: number, name: string, max = Number.MAX_SAFE_INTEGER): number {
   if (!Number.isSafeInteger(value) || value <= 0 || value > max) {
     throw new RangeError(`Invalid sandbox ${name}`);
   }
   return value;
 }
 
-function checkId(value: string, name: string): void {
+export function checkId(value: string, name: string): void {
   if (typeof value !== 'string' || !/^[A-Za-z0-9_-]+$/.test(value)) {
     throw new TypeError(`Invalid sandbox ${name}`);
   }

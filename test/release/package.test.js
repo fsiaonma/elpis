@@ -65,6 +65,7 @@ describe('本地 npm 归档', function() {
 			'index.js', 'index.d.ts', 'nest.js', 'nest.d.ts', 'app/types/express.d.ts',
 			'dist/main.js', 'dist/job/job.js', 'dist/job/job.d.ts', 'dist/nest-public.js', 'dist/nest-public.d.ts',
 			'dist/ai/eval/feedback.js', 'dist/ai/sandbox/sandbox.js', 'dist/ai/memory/internal/thread-turns.js',
+			'dist/ai/sandbox/registry.js', 'dist/ai/sandbox/docker.js',
 			'config/config.default.js', 'model/index.js', 'app/vite/dev.js', 'app/vite/prod.js',
 			'app/pages/dashboard/entry.dashboard.js', 'app/view/entry.tpl', 'app/public/static/logo.png',
 		]) assert.ok(fs.existsSync(path.join(installed, file)), file);
@@ -140,6 +141,27 @@ describe('本地 npm 归档', function() {
 		assert.equal(run('snapshot').items[0].imports.length, 2);
 	});
 
+	it('V3-06 独立归档可登记并拒绝未授权请求，缺少 Docker 时无宿主回退', () => {
+		execFileSync(process.execPath, ['-e', `
+			const assert = require('node:assert/strict');
+			const { createSandbox } = require('@fsiaonma/elpis');
+			const service = createSandbox([{
+				operation: 'check', image: 'sha256:' + 'a'.repeat(64), command: ['/task'],
+				limits: { timeoutMs: 2000, cpuTimeMs: 500, memoryMb: 64, maxInputBytes: 16, maxOutputBytes: 32 },
+				authorize: (ref, user) => user === 'member' ? 'secret' : null,
+			}], { dockerPath: require('node:path').resolve('missing-executable') });
+			const call = { operation: 'check', inputRef: 'ref' };
+			(async () => {
+				const blocked = await service.run(call, 'guest');
+				const unavailable = await service.run(call, 'member');
+				assert.equal(blocked.receipt.code, 'SANDBOX_FORBIDDEN');
+				assert.equal(unavailable.receipt.code, 'SANDBOX_UNAVAILABLE');
+				assert.equal(unavailable.receipt.cleanup, 'not-needed');
+				assert.doesNotMatch(JSON.stringify([blocked, unavailable]), /secret|missing-executable|output/);
+			})().catch(err => { console.error(err); process.exitCode = 1; });
+		`], { cwd: consumer });
+	});
+
 	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
 		execFileSync(process.execPath, ['-e', `
 			const assert = require('node:assert/strict');
@@ -148,6 +170,7 @@ describe('本地 npm 归档', function() {
 			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
+				'runInSandbox', 'createSandbox',
 				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition', 'queryCapabilityImpact',
 				'createCapabilitySnapshot', 'generateCapabilitySnapshot', 'observeCapabilityRun', 'capabilityReviewId', 'compareCapabilityRuns',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
@@ -202,7 +225,7 @@ describe('本地 npm 归档', function() {
 		assert.deepEqual(missing, []);
 	});
 
-	it('快速开始中的 tsconfig 可直接编译示例模块及 README 中的 Agent', () => {
+	it('快速开始中的 tsconfig 可直接编译示例模块、README 中的 Agent 及内置 Sandbox 示例', () => {
 		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
 		const readme = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
 		const write = writer(consumer);
@@ -211,6 +234,8 @@ describe('本地 npm 归档', function() {
 			write(file, code);
 		}
 		assert.ok(fs.existsSync(path.join(consumer, 'app/modules/hello/hello.module.ts')));
+		const sandbox = fs.readFileSync(path.join(root, 'docs/ai/sandbox.md'), 'utf8');
+		write('app/latency.ts', sandbox.split('// app/latency.ts\n')[1].split('```')[0]);
 		write('app/agents/assistant.agent.ts', readme.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
 		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '-p', '.'],
 			{ cwd: consumer, stdio: 'inherit' });

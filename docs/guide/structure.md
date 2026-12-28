@@ -91,6 +91,7 @@ import {
   RetrieverService,
   createFeedbackCandidates,
   confirmedFeedbackCases,
+  createSandbox, // 3.0 开发分支
   runInSandbox,
   SandboxError,
   runAssertions,
@@ -120,6 +121,12 @@ import type {
   SandboxAdapter,
   SandboxRequest,
   SandboxOptions,
+  SandboxTask,
+  SandboxCall,
+  SandboxReceipt,
+  SandboxResult,
+  SandboxTaskCode,
+  SandboxDockerOptions,
   Step,
   AgentStreamEvent,
 } from '@fsiaonma/elpis';

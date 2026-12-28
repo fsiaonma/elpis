@@ -46,7 +46,7 @@ The Elpis 3.0 development branch delivers these capabilities in a single project
 - **Context** checks citations in rules, decisions and tests and returns the lines relevant to a maintenance task.
 - **Observe** identifies the Skill, child run, deployment revision and execution error associated with a run ID.
 - **Eval** checks execution, business results and answers against one reviewed expectation across revisions.
-- **Sandbox** provides an optional execution adapter. Isolation depends on the execution environment.
+- **Sandbox** on the 3.0 development branch includes task registration, input authorization, container execution and cleanup receipts. Only explicit calls use local Docker.
 
 In this checkout, run `npm run build`, then `node dist/cli.js capability snapshot --check` to verify the example. Inspect its dependencies with `node dist/cli.js capability impact project.query`.
 
@@ -333,7 +333,7 @@ An admin system plus agents usually means two stacks and two deployments. Elpis 
 | **Server** | Module scanning, validation, request signing, project isolation, jobs |
 | **Front end** | Schema-driven pages, four menu types, model inheritance, i18n |
 | **Agents** | Skills, tools, MCP, RAG, threads, multi-agent delegation, SSE streaming |
-| **Quality** | Guardrails, argument validation, traces, eval assertions, sandbox adapter |
+| **Quality** | Guardrails, argument validation, traces, eval assertions, sandbox tasks and adapters |
 
 ## Architecture
 
@@ -506,7 +506,7 @@ No. The 3.0 development branch can generate, query and verify local impact recor
 <details>
 <summary><b>Does Elpis isolate code that agents run?</b></summary>
 
-Not by itself. Isolation comes from the service behind your adapter, such as Elpis Sandbox.
+Only registered tasks explicitly invoked through `createSandbox` run in disposable Linux containers. The server chooses the program, limits and authorization policy. Execution requires local Docker and a reviewed local image. No other Elpis project is required. Failures never trigger host execution. Existing `runInSandbox` adapters remain supported.
 </details>
 
 ## Inspect capabilities in the 3.0 development branch

@@ -48,7 +48,7 @@
         { path: 'ai/agent.md', label: 'Agent' },
         { path: 'ai/skill.md', label: 'Skill' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
-        { path: 'ai/sandbox.md', label: 'Sandbox 外部执行' },
+        { path: 'ai/sandbox.md', label: 'Sandbox 受控执行' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
         { path: 'ai/multi-agent.md', label: '多 Agent 协作' },

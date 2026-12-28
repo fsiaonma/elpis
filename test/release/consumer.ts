@@ -9,6 +9,7 @@ import {
   loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact,
   generateCapabilitySnapshot, type CapabilityAnalysis,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
+  createSandbox, type SandboxTask, type SandboxResult, type SandboxReceipt, type SandboxDockerOptions,
   observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
   type CapabilityReview, type SkillDefinition, type TraceRun,
 } from '@fsiaonma/elpis/nest';
@@ -73,3 +74,19 @@ if (comparison.outcome === 'fixed') comparison.after.attempt.revision;
 declare const adapter: SandboxAdapter;
 declare const options: SandboxOptions;
 runInSandbox(adapter, options);
+declare const sandboxTask: SandboxTask<{ id: string }>;
+const docker: SandboxDockerOptions = { socketPath: '/var/run/docker.sock' };
+const sandbox = createSandbox([sandboxTask], docker);
+const invocation = { operation: 'check', inputRef: 'id' };
+const pending: Promise<SandboxResult> = sandbox.run(invocation, { id: 'member' });
+pending.then(result => {
+  const receipt: SandboxReceipt = result.receipt;
+  if (result.ok) return result.output;
+  // @ts-expect-error Failed executions never deliver partial output.
+  result.output;
+  return receipt.code;
+});
+// @ts-expect-error The authenticated caller must be supplied separately.
+sandbox.run(invocation);
+// @ts-expect-error Callers cannot supply executable commands.
+sandbox.run({ ...invocation, command: ['/bin/sh'] }, { id: 'member' });
