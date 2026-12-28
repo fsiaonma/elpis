@@ -4,10 +4,10 @@
 
 # Elpis
 
-**The full-stack framework for admin systems and the AI agents that work inside them.**
+**A full-stack framework for AI coding agents to build and maintain traditional systems and AI applications.**
 
-NestJS on the server, Vite + Vue 3 in the browser, and a LangGraph agent runtime in the same process.<br />
-You write modules, configuration and agents. Elpis scans, assembles, builds and runs them.
+Find business rules, trace callers and check changes against real executions and independent tests.<br />
+Traditional services need no model key. Applications can use NestJS, Vite, Vue 3 and LangGraph agents.
 
 [![npm version](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![npm downloads](https://img.shields.io/npm/dm/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
@@ -35,6 +35,24 @@ You write modules, configuration and agents. Elpis scans, assembles, builds and 
 </div>
 
 ---
+
+## Try Elpis 3.0
+
+**3.0.0-rc.0 is a local release candidate. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+
+In an empty directory, install a reviewed local archive. This example uses synthetic inventory and a fixed model response. No API key, database or Docker is required.
+
+```sh
+npm init -y
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+../node_modules/.bin/elpis capability show stock.read
+node check.js
+node agent.js
+```
+
+The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. Both answers claim success. The recorded steps show a denied read followed by an authorized one. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
 
 ## Ecosystem
 
@@ -72,7 +90,7 @@ In this checkout, run `npm run build`, then `node dist/cli.js capability snapsho
 ## Quick Start
 
 - Node.js 20.19+ (20.x) or 22.12+, and npm 9+
-- An API key for an OpenAI-compatible model that supports tool calling
+- The online agent below uses an API key for an OpenAI-compatible model with tool calling. The CLI, traditional services and the offline example above need no model key.
 - No database. The commands below are for macOS and Linux
 
 ### 1. Create a project

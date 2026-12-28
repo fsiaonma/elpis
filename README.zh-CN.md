@@ -4,10 +4,10 @@
 
 # Elpis
 
-**同时做中后台和 AI Agent 的全栈框架。**
+**面向 AI 编程助手的全栈框架，用于开发和维护传统系统与 AI 应用。**
 
-服务端是 NestJS，前端是 Vite + Vue 3，基于 LangGraph 的 Agent 运行时跑在同一个进程里。<br />
-你写模块、配置和 Agent，扫描、装配、构建和运行交给 Elpis。
+AI 可以查到业务规则、追踪调用方，并用真实执行记录和独立测试验证改动。<br />
+传统业务无需模型密钥。应用可选用 NestJS、Vite、Vue 3 和 LangGraph 业务 Agent。
 
 [![npm 版本](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![npm 下载量](https://img.shields.io/npm/dm/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
@@ -35,6 +35,24 @@
 </div>
 
 ---
+
+## 试用 Elpis 3.0
+
+**3.0.0-rc.0 是本地候选版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
+
+在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
+
+```sh
+npm init -y
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+../node_modules/.bin/elpis capability show stock.read
+node check.js
+node agent.js
+```
+
+普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。两次回答都说“已完成”，真实执行先被拒绝，后成功返回。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
 
 ## 生态
 
@@ -72,7 +90,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 ## 快速开始
 
 - Node.js 20.x（至少 20.19）或 22.12 及以上，npm 9 及以上
-- 一个兼容 OpenAI 接口、支持工具调用的模型的 API Key
+- 下方在线 Agent 教程需要支持工具调用的模型密钥。传统业务、CLI 和上面的离线示例无需密钥
 - 不需要数据库。以下命令适用于 macOS 和 Linux
 
 ### 1. 创建项目

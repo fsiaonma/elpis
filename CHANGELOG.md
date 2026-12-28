@@ -1,5 +1,14 @@
 # Elpis 更新日志
 
+## 3.0.0-rc.0 · 待发布
+
+本地候选版，尚未发布到 npm。从 2.2.0 试装及回退请看 [3.0 迁移指南](./docs/guide/upgrade-3.0.md)。本版继续在一个包里支持传统系统和 AI 应用。
+
+- 用 `@fsiaonma/elpis/core` 读取业务声明、绑定应用的授权和字段投影。原有根入口、Nest 入口及 Express 类型扩展保留。
+- 新增 `elpis capability` 命令。AI 可在启动应用前查声明、核对来源、重建快照并发现新增调用方。真实注册需在应用上下文验证。见 [AI 接手指南](./docs/guide/ai-maintenance.md)。
+- RepoMap、Context、Observe、Eval 和 Sandbox 随包提供。声明文件支持 .d.ts、.d.mts 与 .d.cts。Skill 可附带能力与版本信息，旧 Trace 仍可读取。内置 Sandbox 仅在显式执行获准任务时使用本机 Docker，保留旧适配器。
+- 增加无密钥的库存示例、开发依赖模式和升级回退复验。现有依赖未升级。两个应用的工程对照及限制见[基准报告](./docs/guide/benchmark-3.0.md)。
+
 ## 2.2.0 · 2026-12-22
 
 从 2.1.6 升级时，现有项目可以沿用原配置、包入口、HTTP 和 SSE 协议。建议先在测试环境运行生产构建并验证会话续写，再逐项启用新能力。安装、验收和回退步骤见 [2.2.0 升级指南](./docs/guide/upgrade-2.2.md)。

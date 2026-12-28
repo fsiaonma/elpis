@@ -33,7 +33,7 @@ const mdFiles = await collectMarkdownFiles(docsDir);
 const bundle = {};
 const pkg = JSON.parse(await readFile(join(rootDir, 'package.json'), 'utf8'));
 const changelog = await readFile(join(rootDir, 'CHANGELOG.md'), 'utf8');
-const release = changelog.match(/^## (\d+\.\d+\.\d+) · (.+)$/m);
+const release = changelog.match(/^## (\d+\.\d+\.\d+(?:-rc\.\d+)?) · (.+)$/m);
 if (!release) throw new Error('CHANGELOG.md 缺少版本标题');
 const preview = release[2] === '待发布';
 const version = preview ? release[1] : pkg.version;

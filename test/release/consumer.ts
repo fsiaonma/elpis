@@ -1,4 +1,5 @@
 import type {} from '@fsiaonma/elpis/types/express';
+import { bindCapability as bindCore, loadCapabilityDefinition as loadCore, type CapabilityDefinition as CoreDefinition } from '@fsiaonma/elpis/core';
 import type { Request } from 'express';
 import type { INestApplicationContext } from '@nestjs/common';
 import {
@@ -15,6 +16,8 @@ import {
 } from '@fsiaonma/elpis/nest';
 
 declare const request: Request;
+const bindLegacy: typeof bindCapability = bindCore;
+const coreDefinition: CoreDefinition = loadCore('stock.read');
 const project: string | undefined = request.projKey;
 
 const declarations: readonly CapabilityDefinition[] = [{

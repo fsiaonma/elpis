@@ -25,6 +25,15 @@ describe('本地 npm 归档', function() {
 	let consumer;
 	let installed;
 
+	it('V3-08 发布复验须显式指定归档，拒绝缺失或远端输入', () => {
+		for (const args of [[], ['https://example.invalid/elpis.tgz'], ['package.json']]) {
+			const result = spawnSync(process.execPath, [path.join(root, 'scripts/verify-release.js'), ...args],
+				{ cwd: root, encoding: 'utf8', timeout: 3000 });
+			assert.equal(result.status, 2);
+			assert.match(result.stderr, /verify:release/);
+		}
+	});
+
 	before(() => {
 		temp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-pack-'));
 		const source = path.join(temp, 'source');
@@ -43,9 +52,15 @@ describe('本地 npm 归档', function() {
 			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
 		const write = writer(source);
+		for (const file of ['docs/assets/favicon.svg', 'docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
+			'docs/guide/benchmark-3.0.md', 'examples/stock']) {
+			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
+		}
 		for (const file of [
 			'config/config.local.js', 'app/.env.local', 'app/public/dist/business.js',
 			'.elpis/traces/fixture.json', 'test/fixture.js', 'sdd/fixture.md', 'elpis-codex-handoff.md',
+			'examples/stock/elpis.impact.json', 'examples/stock/.elpis/run.json', 'examples/stock/.env',
+			'examples/stock/src/private.js',
 			...localFiles,
 		]) {
 			write(file, file.endsWith('.ts') ? 'export const fixture = true;' : 'fixture');
@@ -58,6 +73,60 @@ describe('本地 npm 归档', function() {
 
 	after(() => {
 		if (temp) fs.rmSync(temp, { recursive: true, force: true });
+	});
+
+	it('V3-08 轻量入口只加载能力模块，CommonJS、ESM 和旧入口共享实现', () => {
+		execFileSync(process.execPath, ['--input-type=module', '-e', `
+			import assert from 'node:assert/strict';
+			import { createRequire } from 'node:module';
+			import { bindCapability, loadCapabilityDefinition, CapabilityError } from '@fsiaonma/elpis/core';
+			const require = createRequire(import.meta.url);
+			const keys = { bindCapability, loadCapabilityDefinition, CapabilityError };
+			const core = require('@fsiaonma/elpis/core');
+			for (const file of Object.keys(require.cache)) {
+				assert.ok(file.includes('/@fsiaonma/elpis/dist/capability/'), file);
+			}
+			const root = require('@fsiaonma/elpis');
+			for (const [key, value] of Object.entries(keys)) {
+				assert.equal(typeof value, 'function');
+				assert.equal(value, core[key]);
+				assert.equal(value, root[key]);
+			}
+		`], { cwd: consumer });
+	});
+
+	it('V3-08 只靠归档内公开示例通过传统业务、离线 Agent 和证据重建', () => {
+		const cwd = path.join(consumer, 'stock');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const run = (...args) => execFileSync(process.execPath, args, { cwd, encoding: 'utf8', timeout: 20000 });
+		const cli = (...args) => JSON.parse(run(path.join(installed, 'dist/cli.js'), 'capability', ...args));
+		assert.equal(cli('show', 'stock.read').view.bindings[0].registration, 'unknown');
+		assert.equal(cli('verify', 'stock.read').acceptance, 'not-run');
+		fs.writeFileSync(path.join(cwd, 'elpis.impact.json'), JSON.stringify(cli('snapshot')));
+		assert.equal(cli('snapshot', '--check').state, 'matched');
+		const { impact } = cli('impact', 'stock.read');
+		assert.equal(impact.state, 'matched');
+		assert.ok(impact.imports.some(item => item.from === 'src/stock.skill.js'));
+		assert.equal(impact.knowledge.length, 2);
+		assert.match(run('check.js'), /stock.read OK/);
+		const agent = spawnSync(process.execPath, ['agent.js'], { cwd, encoding: 'utf8', timeout: 20000 });
+		assert.equal(agent.status, 0, agent.stderr);
+		assert.doesNotMatch(agent.stdout + agent.stderr, /Failed to save trace/);
+		assert.match(agent.stdout, /stock.read failed -> succeeded/);
+		assert.equal(fs.existsSync(path.join(cwd, '.elpis')), false);
+	});
+
+	it('V3-08 两种语言的入口和试装资料随包交付，不打包工作区或试用数据', () => {
+		for (const file of ['docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
+			'docs/guide/benchmark-3.0.md', 'examples/stock/README.md', 'docs/assets/favicon.svg']) {
+			assert.equal(fs.readFileSync(path.join(installed, file), 'utf8'), fs.readFileSync(path.join(root, file), 'utf8'));
+			for (const name of ['README.md', 'README.zh-CN.md']) {
+				assert.ok(fs.readFileSync(path.join(installed, name), 'utf8').includes('./' + file), file);
+			}
+		}
+		for (const file of ['scripts', 'examples/stock/elpis.impact.json', 'examples/stock/.elpis', 'examples/stock/.env', 'examples/stock/src/private.js']) {
+			assert.ok(!fs.existsSync(path.join(installed, file)), file);
+		}
 	});
 
 	it('无 dist 时也打包完整的入口、声明、框架配置与前端资源', () => {

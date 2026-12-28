@@ -95,6 +95,8 @@ elpis/
 
 ## 公共导出
 
+在 3.0 候选版中，普通业务可从 `@fsiaonma/elpis/core` 导入 `loadCapabilityDefinition`、`bindCapability` 与 `CapabilityError`。该入口只加载能力声明和执行模块。使用真实注册状态或运行记录时再选择完整入口。详见[按需安装](#guide/upgrade-3.0.md)。
+
 根入口提供启动函数，并转出 `@fsiaonma/elpis/nest` 的公开值和类型。已有项目可继续从 `/nest` 导入服务和注入令牌，两处指向同一实现。Express 请求扩展按[控制器指南](#server/controller.md)单独引入。
 
 ```ts

@@ -1,0 +1,73 @@
+# 从 2.2.0 升级到 3.0 候选版
+
+**3.0.0-rc.0 待发布。** 以下步骤使用本地归档。只安装 npm 默认版本无法验证本候选包。正式部署前须另行审查版本、依赖和业务回归。保留 2.2.0 的原始应用、配置、清单、锁文件、存储备份和可运行构建。
+
+## 发布前试装
+
+从维护者取得已核验的归档，或在可信的 Elpis 候选源码根目录使用 npm 和仓库锁文件生成。以下命令适用于 macOS 和 Linux。复验机使用 Node 22.22.0 和 npm 10.9.4。部分开发依赖对该 Node 补丁版本给出警告，在新环境建议使用满足锁定依赖要求的 Node 22.22.3 或更高的 22.x。
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+mkdir -p outputs
+npm pack --pack-destination outputs
+shasum -a 512 outputs/fsiaonma-elpis-3.0.0-rc.0.tgz
+```
+
+先对照提供者的 SHA-512。只在空目录或可丢弃的应用副本试装，路径换成实际文件。先审查归档和示例再执行。
+
+```sh
+npm init -y
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz
+node -p "require('./node_modules/@fsiaonma/elpis/package.json').version"
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+../node_modules/.bin/elpis capability show stock.read
+../node_modules/.bin/elpis capability verify stock.read
+node check.js
+node agent.js
+```
+
+版本应为 `3.0.0-rc.0`。库存检查输出 `stock.read OK`。Agent 检查输出 `stock.read failed -> succeeded`，两次回答都说完成。检查分别以服务端授权、文件 Trace 和完整结果为准。示例在临时应用里使用固定模型，关闭后清理临时数据。
+
+## 按需安装
+
+| 场景 | 选择 | 运行条件 |
+| --- | --- | --- |
+| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
+| 传统业务要执行能力 | 作为生产依赖安装，从 `@fsiaonma/elpis/core` 导入 | 只加载声明和授权实现。无模型、Nest 上下文或 Docker 要求 |
+| Web、Job 或业务 Agent | 保留包根入口和 `@fsiaonma/elpis/nest` | 沿用服务端配置和 Guard。接入真实模型才需要相应凭据 |
+| 影响分析、运行复核、受控任务 | 同一安装中按需调用 | RepoMap 和 Context 需要显式声明范围，Observe 和 Eval 需要获准的记录。只有内置 Sandbox 执行需要本机 Docker 与审核镜像 |
+
+只有一个 npm 包。轻量入口改变加载范围，安装时仍会解析框架的生产依赖。不要把运行时需要的包移到 devDependencies。只要使用了本地 tgz，重新安装时就要保留可解析的归档路径，不能把个人临时路径写入共享部署配置。
+
+## 兼容性清单
+
+先在副本验证原有应用，再为一项业务增量接入能力。可用 `npm ls @fsiaonma/elpis` 排查多个版本或旧链接。
+
+候选版沿用现有依赖。试装中 npm 对 `axios@0.19.2` 给出安全警告，并提示部分依赖已弃用。正式上线前需核查应用实际使用路径、更新方案和前端回归。本地工程验收没有覆盖完整依赖安全审计。
+
+| 检查 | 原有行为和迁移步骤 | 停止条件 |
+| --- | --- | --- |
+| 入口与类型 | 保留根、Nest 和 `/types/express`。先跑应用原有 tsc、前端生产构建、Job 测试 | 导出丢失、类型冲突、模板或资源缺失 |
+| 配置与请求 | 保留配置、签名、登录、权限和 HTTP / SSE 消息。用原客户端复验未登录、拒绝和允许三条路径 | 拒绝时发生业务读取、返回额外字段、事件顺序错误 |
+| 历史数据 | 备份会话与 Trace。用同一线程验证续写，用旧步骤跑原断言。旧记录没有能力标记时保留未知 | 旧数据不可读、出现跨用户结果或缺失历史 |
+| 能力和命令 | 原应用可不放声明。接入时按应用根目录调整实现、规则和测试路径，部署携带声明。先检查是否已存在同名 `elpis` 命令 | 误用其他 CLI、引用过期、运行时绑定缺失或身份来自模型 |
+| 适配器 | 旧 `runInSandbox` 保持可用。启用 `createSandbox` 前审核任务、输入权限、镜像和限额 | 未能确认容器回收时停止新任务，交由运维核查，禁止宿主回退 |
+
+新授权边界仅保护接入同一绑定的路径，旧路由仍需独立验收。独立参考服务端注入的用户身份。只向模型返回明确允许的字段。未经审核不转换旧 Trace 或覆盖既有存储。
+
+## 回退
+
+1. 停止引入新版本流量，处理在途运行并核对容器回执。保留失败记录和可审计的当前数据副本。
+2. 将应用代码、配置、构建输入、`package.json` 与 `package-lock.json` 一起恢复到已验证的 2.2.0 版本。移除对 `/core`、新命令及新导出的依赖。按原流程 `npm ci` 和构建，再切回原有产物。单独换包无法回退依赖新接口的应用。
+3. 复查版本、登录、授权拒绝、正常查询、旧会话续写及 SSE 终态。新字段缺失时保持未知。若应用另做了数据迁移，按业务备份与增量核对方案恢复，避免覆盖升级后的新写入。
+
+在框架源码根目录有两版所需 npm 缓存时，运行以下命令可离线演练开发依赖省略、实际升级和原锁文件回退。该命令只在临时目录操作，使用合成会话。它不会验证生产数据库或第三方服务。
+
+```sh
+npm run verify:release -- outputs/fsiaonma-elpis-3.0.0-rc.0.tgz
+```
+
+同目录的 `ai-maintenance.md` 给出换会话维护流程，`benchmark-3.0.md` 说明工程对照范围。

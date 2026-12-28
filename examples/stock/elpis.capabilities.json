@@ -1,0 +1,31 @@
+[
+  {
+    "id": "stock.read",
+    "purpose": "查询授权仓库的可用库存",
+    "contract": "{ sku } → { sku, available }",
+    "implementation": "src/stock.js#stock",
+    "skills": [
+      "read-stock"
+    ],
+    "rules": "README.md",
+    "evidence": "README.md#decision",
+    "verify": "check.js",
+    "analysis": {
+      "sources": [
+        "src"
+      ],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "输出边界",
+          "quote": "成本只留在服务端"
+        },
+        {
+          "category": "business_scenario",
+          "title": "拒绝后零读取",
+          "quote": "assert.equal(reads(), 0)"
+        }
+      ]
+    }
+  }
+]
