@@ -61,7 +61,10 @@ async function prepare(repo, project, temp, candidate, cache, record) {
 	assert.equal(fs.realpathSync(installed), installed);
 	const actual = read(lock).packages['node_modules/' + target];
 	assert.equal(actual.integrity, candidate ? candidate.integrity : pinned.integrity);
-	assert.equal(read(path.join(installed, 'package.json')).version, actual.version);
+	const installedPackage = read(path.join(installed, 'package.json'));
+	assert.equal(installedPackage.name, target);
+	assert.equal(installedPackage.version, actual.version);
+	if (candidate?.version) assert.equal(actual.version, candidate.version);
 	record.integrity = actual.integrity;
 	record.setupMs = Date.now() - start;
 	for (const script of projects[project].scripts) {

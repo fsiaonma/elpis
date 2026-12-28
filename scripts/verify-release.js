@@ -1,7 +1,7 @@
 // 对明确指定的受信本地归档复验。只在临时消费端安装，要求本机已有 npm 缓存。
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
-const { createHash } = require('node:crypto');
+const { candidateArchive } = require('./compat/candidate-archive');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -9,9 +9,8 @@ const { environment } = require('./compat/verify');
 const { read, target } = require('./compat/projects');
 const { version } = require('../package.json');
 
-function verify(tmp, archive) {
+function verify(tmp, { file: archive, integrity }) {
 	const env = { ...environment(tmp, process.env.npm_config_cache || path.join(os.homedir(), '.npm')), _ENV: 'local' };
-	const integrity = 'sha512-' + createHash('sha512').update(fs.readFileSync(archive)).digest('base64');
 	const run = (cwd, cmd, args) => execFileSync(cmd, args, {
 		cwd, env, timeout: 180000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']
 	});
@@ -28,7 +27,9 @@ function verify(tmp, archive) {
 	function checkInstall(dir, expected) {
 		const item = read(path.join(dir, 'package-lock.json')).packages['node_modules/' + target];
 		assert.equal(fs.realpathSync(installed(dir)), installed(dir));
-		assert.equal(read(path.join(installed(dir), 'package.json')).version, expected);
+		const pkg = read(path.join(installed(dir), 'package.json'));
+		assert.equal(pkg.name, target);
+		assert.equal(pkg.version, expected);
 		assert.equal(item.version, expected);
 		if (expected === version) assert.equal(item.integrity, integrity);
 		return item.integrity;
@@ -100,8 +101,14 @@ function verify(tmp, archive) {
 	fs.writeFileSync(path.join(sample, 'elpis.impact.json'), JSON.stringify(cli('snapshot')));
 	assert.equal(cli('snapshot', '--check').state, 'matched');
 	assert.equal(cli('impact', 'stock.read').impact.state, 'matched');
+	const strict = cli('impact', 'stock.read', '--strict');
+	assert.equal(strict.coverage.rescan, 'completed');
+	assert.equal(strict.impact.state, 'matched');
 	assert.match(node(sample, 'check.js'), /stock.read OK/);
-	assert.match(node(sample, 'agent.js'), /stock.read failed -> succeeded/);
+	const log = node(sample, 'agent.js');
+	for (const evidence of ['binding matched', 'trace saved', 'failed -> succeeded', 'answer-mismatch -> passed (fixed)']) {
+		assert.ok(log.includes('stock.read ' + evidence), evidence);
+	}
 	console.log('Candidate', version, integrity);
 
 	for (const [file, buffer] of saved) write(file, buffer);
@@ -113,13 +120,17 @@ function verify(tmp, archive) {
 }
 
 const [archive, ...extra] = process.argv.slice(2);
-if (extra.length || !archive?.endsWith('.tgz') || !fs.lstatSync(archive, { throwIfNoEntry: false })?.isFile()) {
+let candidate;
+try {
+	if (!extra.length) candidate = candidateArchive(archive);
+} catch (error) { console.error(error.message); }
+if (!candidate) {
 	console.error('npm run verify:release -- <local-candidate.tgz>');
 	process.exitCode = 2;
 } else {
 	const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-release-')));
 	try {
-		verify(tmp, fs.realpathSync(archive));
+		verify(tmp, candidate);
 	} finally {
 		fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
 	}

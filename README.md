@@ -15,7 +15,7 @@ Traditional services need no model key. Applications can use NestJS, Vite, Vue 3
 [![Docs](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis/pages.yml?branch=main&label=docs)](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4fc08d?logo=vue.js&logoColor=white)
@@ -38,13 +38,13 @@ Traditional services need no model key. Applications can use NestJS, Vite, Vue 3
 
 ## Try Elpis 3.0
 
-**3.0.0-rc.0 is a local release candidate. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+**3.0.0-rc.2 is a local release candidate. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
 
 In an empty directory, install a reviewed local archive. This example uses synthetic inventory and a fixed model response. No API key, database or Docker is required.
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -54,7 +54,11 @@ node agent.js
 
 The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. The first version reports success even when access is denied. The second uses the tool result. The example checks the actual read, public fields and full answer against a reviewed rule. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
 
-With the V3-13 local build, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
+With RC2, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
+
+**Before upgrading from 2.2**, configure `ai.access` for non-local AI HTTP requests. Check projected answers, scoped threads and Trace visibility with your actual client. Keep the original lockfile and a tested rollback. Production dependency findings remain open.
+
+In [48 independent one-shot trials](./docs/guide/benchmark-3.0.md) on synthetic maintenance tasks, 16 submissions passed. The trials did not establish that Elpis adds more value as model capability increases.
 
 ## Ecosystem
 
@@ -91,7 +95,7 @@ In this checkout, run `npm run build`, then `node dist/cli.js capability snapsho
 
 ## Quick Start
 
-- Node.js 20.19+ (20.x) or 22.12+, and npm 9+
+- RC2 applications require Node.js 22.12.0 or later and use npm 9+. To build Elpis from the locked source tree, use Node 22.x from 22.22.3 or Node 24.x from 24.15.0.
 - The online agent below uses an API key for an OpenAI-compatible model with tool calling. The CLI, traditional services and the offline example above need no model key.
 - No database. The commands below are for macOS and Linux
 

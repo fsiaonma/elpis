@@ -15,7 +15,7 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 [![文档部署](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis/pages.yml?branch=main&label=docs)](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml)
 [![许可证：MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4fc08d?logo=vue.js&logoColor=white)
@@ -38,13 +38,13 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 
 ## 试用 Elpis 3.0
 
-**3.0.0-rc.0 是本地候选版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
+**3.0.0-rc.2 是本地候选版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
 
 在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.0.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -54,7 +54,11 @@ node agent.js
 
 普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。第一版在读取被拒和成功时都说“已完成”。第二版依据工具结果回答，示例会核对两轮实际访问、完整数据和回答。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
 
-V3-13 本地修订包支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
+RC2 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
+
+**从 2.2 升级前**，请为非本地 AI HTTP 配置 `ai.access`，用真实客户端复核回答投影、线程隔离和 Trace 可见性。保留原锁文件并演练回退。生产依赖风险仍待处理。
+
+[48 次单轮合成维护任务](./docs/guide/benchmark-3.0.md)中有 16 次独立验收通过，尚未证实模型能力提升会扩大 Elpis 的增量价值。
 
 ## 生态
 
@@ -91,7 +95,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 
 ## 快速开始
 
-- Node.js 20.x（至少 20.19）或 22.12 及以上，npm 9 及以上
+- RC2 应用使用 Node.js 22.12.0 及以上、npm 9 及以上。按仓库锁文件构建框架时，建议选用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
 - 下方在线 Agent 教程需要支持工具调用的模型密钥。传统业务、CLI 和上面的离线示例无需密钥
 - 不需要数据库。以下命令适用于 macOS 和 Linux
 

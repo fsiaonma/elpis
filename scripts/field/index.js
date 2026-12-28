@@ -8,6 +8,7 @@ const { read } = require('../compat/projects');
 const { prepare, projects, run } = require('./prepare');
 const probe = require('./probe');
 const { groups, verdict } = require('./checks');
+const { takeArchive } = require('../compat/candidate-archive');
 
 function pack(tmp, cache) {
 	const options = { cwd: path.resolve(__dirname, '../..'), env: environment(tmp, cache),
@@ -56,8 +57,10 @@ async function trial(repo, project, tmp, cache, candidate, report) {
 }
 
 async function main(args) {
+	const archive = takeArchive(args);
+	if (process.exitCode) return;
 	if (args.length !== 2 || args.some(arg => !arg || arg.startsWith('-'))) {
-		console.error('npm run verify:v3-07 -- <Resume Studio Git directory> <AI Radar Git directory>');
+		console.error('npm run verify:v3-07 -- [--archive <local-candidate.tgz>] <Resume Studio Git directory> <AI Radar Git directory>');
 		process.exitCode = 2;
 		return;
 	}
@@ -65,7 +68,7 @@ async function main(args) {
 	const cache = process.env.npm_config_cache || path.join(os.homedir(), '.npm');
 	const report = { node: process.version, platform: process.platform, arch: process.arch, builds: [], rows: [] };
 	try {
-		const candidate = pack(tmp, cache);
+		const candidate = archive || pack(tmp, cache);
 		for (const [index, project] of Object.keys(projects).entries()) {
 			const repo = path.resolve(args[index]);
 			await trial(repo, project, tmp, cache, null, report);
