@@ -328,7 +328,7 @@ describe('本地 npm 归档', function() {
 	for (const [mode, file] of [['commonjs', 'consumer.ts'], ['nodenext', 'consumer.ts'], ['nodenext', 'consumer.mts']]) {
 		it(`TypeScript ${mode} ${file} 可使用旧接口、新类型和 Express 扩展`, () => {
 			const args = [
-				require.resolve('typescript/bin/tsc'), '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck',
+				require.resolve('typescript/bin/tsc'), '--ignoreConfig', '--strict', '--noEmit',
 				'--types', 'node', '--target', 'ES2021', '--module', mode, file,
 			];
 			if (mode === 'commonjs') args.push('--moduleResolution', 'node', '--ignoreDeprecations', '6.0');

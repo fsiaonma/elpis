@@ -73,10 +73,10 @@ module.exports = {
     client: 'mysql2',
     connection: {
       host: 'localhost',
-      port: '3306',
+      port: 3306,
       database: 'my_db',
-      user: 'root',
-      password: 'your-password',
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
     },
     pool: { min: 5, max: 20 },
   },

@@ -109,7 +109,7 @@ frontendBuild(process.env._ENV);
 }
 ```
 
-示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。这里保留 `skipLibCheck`，因为当前版本的 Knex 类型声明在严格检查下会报错，业务代码仍由 TypeScript 检查。
+示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。示例保留 `skipLibCheck` 以兼容旧项目。在 RC2 数据库修订版中，三个公开入口的归档消费测试已开启库声明检查。
 
 `npm link` 联调时追加 `paths`，让 Nest 相关包指向框架那一份：
 

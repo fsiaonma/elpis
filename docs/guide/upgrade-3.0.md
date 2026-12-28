@@ -1,6 +1,6 @@
 # 从 2.2.0 升级到 3.0 候选版
 
-**3.0.0-rc.2 待发布。** 以下步骤使用本地归档。只安装 npm 默认版本无法验证本候选包。正式部署前须另行审查版本、依赖和业务回归。保留 2.2.0 的原始应用、配置、清单、锁文件、存储备份和可运行构建。
+**3.0.0-rc.2.17 为本地数据库安全修订版，尚未发布。** 以下步骤使用本地归档。只安装 npm 默认版本无法验证本候选包。正式部署前须另行审查版本、依赖和业务回归。保留 2.2.0 的原始应用、配置、清单、锁文件、存储备份和可运行构建。
 
 ## 发布前试装
 
@@ -12,14 +12,14 @@ npm run build
 npm test
 mkdir -p outputs
 npm pack --pack-destination outputs
-shasum -a 512 outputs/fsiaonma-elpis-3.0.0-rc.2.tgz
+shasum -a 512 outputs/fsiaonma-elpis-3.0.0-rc.2.17.tgz
 ```
 
 先对照提供者的 SHA-512。只在空目录或可丢弃的应用副本试装，路径换成实际文件。先审查归档和示例再执行。
 
 ```sh
 npm init -y
-npm install --save-exact /path/to/fsiaonma-elpis-3.0.0-rc.2.tgz
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0-rc.2.17.tgz
 node -p "require('./node_modules/@fsiaonma/elpis/package.json').version"
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
@@ -29,9 +29,9 @@ node check.js
 node agent.js
 ```
 
-版本应为 `3.0.0-rc.2`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。RC2 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
+版本应为 `3.0.0-rc.2.17`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。RC2 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
 
-V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据，并从受信业务审计提供实际访问记录。应用可继续读取旧 Trace、旧审核和片段断言。仅更换依赖不会自动取得严格验收证据，旧记录也不会被回填。早期开发包共用 RC0 版本号。拿到 RC2 后先在归档目录运行 `shasum -a 512 -c SHA512SUMS`，并与受信的交付记录核对。
+V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据，并从受信业务审计提供实际访问记录。应用可继续读取旧 Trace、旧审核和片段断言。仅更换依赖不会自动取得严格验收证据，旧记录也不会被回填。早期开发包共用 RC0 版本号。取得待测文件后先在归档目录运行 `shasum -a 512 -c SHA512SUMS`，并与受信的交付记录核对。
 
 ## V3-12 迁移前检查
 
@@ -67,7 +67,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 | 场景 | 选择 | 运行条件 |
 | --- | --- | --- |
-| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0-rc.2.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
+| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0-rc.2.17.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
 | 传统业务要执行能力 | 作为生产依赖安装，从 `@fsiaonma/elpis/core` 导入 | 只加载声明和授权实现。无模型、Nest 上下文或 Docker 要求 |
 | Web、Job 或业务 Agent | 保留包根入口和 `@fsiaonma/elpis/nest` | 沿用服务端配置和 Guard。接入真实模型才需要相应凭据 |
 | 影响分析、运行复核、受控任务 | 同一安装中按需调用 | RepoMap 和 Context 需要显式声明范围，Observe 和 Eval 需要获准的记录。只有内置 Sandbox 执行需要本机 Docker 与审核镜像 |
@@ -82,7 +82,13 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 框架不再间接提供 `nodemon`、`echarts` 和 `node-schedule`。先检查应用脚本及导入，若有使用，请在应用中直接声明所需版本。热重载工具放在开发依赖，业务运行所需的包留在生产依赖。重新生成并审查应用锁文件，在干净副本执行 `npm ci`、应用测试、生产构建和 `npm audit --omit=dev`。
 
-RC2 仍有 Knex 和 LangChain、Zod 等依赖的安全告警。迁移前要核实数据库查询、模型与跟踪接入、输入大小限制以及调用方权限。框架的本地验收不能代替应用安全评估，正式发布仍待风险复核。
+### 数据库迁移
+
+原 RC2 使用 Knex 0.19.5，处于 [GHSA-4jv9-3563-23j3](https://github.com/advisories/GHSA-4jv9-3563-23j3) 的影响范围。本地修订版按仓库锁验证 `knex@3.3.0` 与 `mysql2@3.27.0`。应用的实际安装以自身锁文件为准。升级前保留原始锁、配置、构建和数据备份。在隔离副本执行 `npm ls knex mysql2 --all` 与 `npm audit --omit=dev`，排查应用自行安装的旧版和重复版本。LangChain、Zod 等依赖仍有告警，正式发布仍待复核。
+
+- 继续使用原有 `db` 配置与 `DatabaseProvider.db`，未配置时为 `undefined`。仅使用框架提供的 mysql2 连接无需再安装驱动。应用直接导入的驱动或 Knex 要自行声明。业务 TypeScript 若直接使用旧的 `knex.Config`，请改为 `import type { Knex } from 'knex'` 和 `Knex.Config`。
+- [上游变更记录](https://knexjs.org/changelog.html)列出了跨版本差异。查询使用原生 Promise，依赖 Bluebird 的 `.map()`、`.spread()` 等调用要先等待结果再处理。使用迁移器或支持 `RETURNING` 的数据库时核对对象返回结构。其他驱动、连接池扩展、原始 SQL 和插件须独立测试。
+- 权限、租户、表名与可见列由业务服务端决定。校验输入类型，值通过参数绑定传递。先用同名不同租户的记录核对读取、写入影响行数、事务提交和异常回滚。验证受限账号不能执行未授权操作，服务和 Job 结束后核实连接已关闭。升级框架不会改写应用的查询或自动迁移数据。
 
 | 检查 | 原有行为和迁移步骤 | 停止条件 |
 | --- | --- | --- |
@@ -103,7 +109,7 @@ RC2 仍有 Knex 和 LangChain、Zod 等依赖的安全告警。迁移前要核�
 在框架源码根目录有两版所需 npm 缓存时，运行以下命令可离线演练开发依赖省略、实际升级和原锁文件回退。该命令只在临时目录操作，使用合成会话。它不会验证生产数据库或第三方服务。
 
 ```sh
-npm run verify:release -- outputs/fsiaonma-elpis-3.0.0-rc.2.tgz
+npm run verify:release -- outputs/fsiaonma-elpis-3.0.0-rc.2.17.tgz
 ```
 
 同目录的 `ai-maintenance.md` 给出换会话维护流程，`benchmark-3.0.md` 说明工程对照范围。

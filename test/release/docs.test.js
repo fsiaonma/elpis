@@ -17,7 +17,7 @@ describe('文档发布产物', () => {
 		const { version } = require('../../package.json');
 		const window = {};
 		vm.runInNewContext(read('docs.bundle.js'), { window });
-		assert.match(version, /^3\.\d+\.\d+(?:-rc\.\d+)?$/);
+		assert.match(version, /^3\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?$/);
 		assert.equal(window.ELPIS_VERSION, version);
 		assert.equal(window.ELPIS_PREVIEW, version.includes('-rc.'));
 		const guide = window.DOCS_BUNDLE['guide/upgrade-3.0.md'];
@@ -28,6 +28,15 @@ describe('文档发布产物', () => {
 		assert.ok(read('app.js').includes('href="#guide/upgrade-3.0.md"'));
 		assert.ok(read('app.js').includes('href="#guide/upgrade-3.0.md#发布前试装"'));
 		assert.doesNotMatch(read('app.js'), /github\.io\/elpis-(sandbox|eval|repomap|context|observe)\//);
+	});
+
+	it('V3-17 数据库迁移说明与生产依赖一致，保留旧版的风险边界', () => {
+		const guide = read('guide/upgrade-3.0.md');
+		assert.ok(guide.includes('knex@' + require('knex/package.json').version));
+		for (const term of ['Knex.Config', 'Bluebird', 'mysql2', '事务', 'GHSA-4jv9-3563-23j3']) {
+			assert.ok(guide.includes(term), term);
+		}
+		assert.doesNotMatch(read('guide/quick-start.md'), /当前版本的 Knex 类型声明在严格检查下会报错/);
 	});
 
 	it('V3-08 工程基准逐项引用原报告，选型与模型增益没有被补成通过', () => {
@@ -53,7 +62,7 @@ describe('文档发布产物', () => {
 		assert.equal(lock.packages[''].version, version);
 		const window = {};
 		vm.runInNewContext(read('docs.bundle.js'), { window });
-		const heading = read('changelog.md').match(/^## (\d+\.\d+\.\d+(?:-rc\.\d+)?) · (.+)$/m);
+		const heading = read('changelog.md').match(/^## (\d+\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?) · (.+)$/m);
 		assert.equal(heading[1], version);
 		assert.equal(window.ELPIS_PREVIEW, heading[2] === '待发布');
 		for (const asset of ['docs.bundle.js', 'app.js', 'styles.css']) {

@@ -40,17 +40,17 @@ module.exports = {
     client: 'mysql2',
     connection: {
       host: 'localhost',
-      port: '3306',
+      port: 3306,
       database: 'my_db',
-      user: 'root',
-      password: 'your-password',
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
     },
     pool: { min: 5, max: 20 },
   },
 };
 ```
 
-业务仓库需要安装对应驱动：`npm install mysql2`。
+框架已声明 mysql2。业务直接导入 Knex 或驱动时，在应用中显式声明对应依赖。用最小权限账号并在启动前检查必需的连接配置。数据库修订版从 Knex 0.19 升级至 3.3，详见[迁移清单](#guide/upgrade-3.0.md)。
 
 **2. 引入 ExtendModule**
 
@@ -80,7 +80,9 @@ export class UserService {
   constructor(private readonly databaseProvider: DatabaseProvider) {}
 
   private get db() {
-    return this.databaseProvider.db!; // 未配置 db 时为 undefined
+    const db = this.databaseProvider.db;
+    if (!db) throw new Error('Database is not configured');
+    return db;
   }
 
   async getList({ page, size, nickname }: { page: number; size: number; nickname?: string }) {
@@ -98,7 +100,7 @@ export class UserService {
   }
 
   async create(user: { username: string; nickname?: string }) {
-    await this.db('t_user').insert({ ...user, status: 1 });
+    await this.db('t_user').insert({ username: user.username, nickname: user.nickname, status: 1 });
   }
 
   async remove(userId: string) {

@@ -3,10 +3,10 @@ import { bindCapability as bindCore, loadCapabilityDefinition as loadCore, type 
 import type { Request } from 'express';
 import type { INestApplicationContext } from '@nestjs/common';
 import {
-  serverStart, type BootstrapOptions, jobStart, queryCapability, bindCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
+  DatabaseProvider as RootDatabase, serverStart, type BootstrapOptions, jobStart, queryCapability, bindCapability, type CapabilityDefinition, type JobDefinition, type MemoryStore, type ThreadCheckpoint,
 } from '@fsiaonma/elpis';
 import {
-  LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
+  DatabaseProvider, LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
   loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact, type CapabilityBindingVerification, type CapabilityBindingOptions, type RegistrationConflict,
   generateCapabilitySnapshot, type CapabilityAnalysis,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
@@ -144,3 +144,22 @@ pending.then(result => {
 sandbox.run(invocation);
 // @ts-expect-error Callers cannot supply executable commands.
 sandbox.run({ ...invocation, command: ['/bin/sh'] }, { id: 'member' });
+
+declare const database: DatabaseProvider;
+const shared: RootDatabase = database;
+// @ts-expect-error A deployment can omit its database.
+database.db('stock');
+interface StockRow { id: number; sku: string; available: number }
+async function reserve(provider: RootDatabase) {
+  const db = provider.db;
+  if (!db) return;
+  return db.transaction(async trx => {
+    const row = await trx<StockRow>('stock').where({ id: 1 }).first();
+    if (!row) return;
+    const sku: string = row.sku;
+    // @ts-expect-error Typed results must not lose their property types.
+    const invalid: string = row.available;
+    await trx<StockRow>('stock').where({ id: row.id }).update({ available: row.available - 1 });
+    return sku;
+  });
+}
