@@ -23,12 +23,14 @@ export function parseReferences(file: string, text: string): Reference[] {
   const { babelParse, parse, walk } = require('vue/compiler-sfc') as typeof import('vue/compiler-sfc');
   const references: Reference[] = [];
   function script(content: string, lang: string, firstLine: number) {
+    // 只有类型声明文件允许 export const name: T 省略初始值。
+    const typescript: ['typescript', { dts: boolean }] = ['typescript', { dts: /\.d\.[cm]?ts$/i.test(file) }];
     const ast = babelParse(content, {
       sourceType: 'unambiguous',
       // JSX 与 TypeScript 的尖括号断言不能在普通 .ts 文件中混用。
       plugins: [
         'decorators-legacy',
-        ...(lang.includes('ts') ? ['typescript' as const] : []),
+        ...(lang.includes('ts') ? [typescript] : []),
         ...(lang.endsWith('x') || lang === 'js' ? ['jsx' as const] : []),
       ],
     });

@@ -45,6 +45,20 @@ describe('V3-05A 单项目取证', function() {
 	});
 	afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
+	it('V3-07 声明文件允许无初始值的常量，保留直接引用并拒绝损坏的声明和普通源码', () => {
+		for (const ext of ['ts', 'mts', 'cts']) {
+			write('src/schema.d.' + ext, "export const location: string;\nexport { read } from './stock';");
+		}
+		assert.deepEqual(generate().items[0].imports.map(({ from, line }) => [from, line]), [
+			['src/api.ts', 1], ['src/schema.d.cts', 2], ['src/schema.d.mts', 2], ['src/schema.d.ts', 2]
+		]);
+		write('src/ordinary.mts', 'export const location: string;');
+		assert.equal(generate(1).error, 'ANALYSIS_SOURCE_ERROR');
+		fs.unlinkSync(path.join(dir, 'src/ordinary.mts'));
+		write('src/schema.d.mts', 'export const location: ;');
+		assert.equal(generate(1).error, 'ANALYSIS_SOURCE_ERROR');
+	});
+
 	it('无需任何外部工具，从仓库声明重建原有依赖、三项引用和摘要', () => {
 		const previous = JSON.parse(fs.readFileSync(path.join(root, snapshot)));
 		assert.deepEqual(invoke(root, ['snapshot']), previous);
