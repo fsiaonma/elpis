@@ -10,8 +10,7 @@ const { candidateArchive } = require('../../../scripts/compat/candidate-archive'
 const { run } = require('../../../scripts/field/prepare');
 const { archive } = require('../v3-20-results.json');
 
-async function main() {
-	const repos = process.argv.slice(2);
+async function main(repos, live) {
 	assert.equal(repos.length, 2, 'verify.cjs <trusted demo repo> <trusted sandbox repo>');
 	const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ep21-')));
 	try {
@@ -38,6 +37,7 @@ async function main() {
 				fs.copyFileSync(require.resolve('../../../scripts/verify-database'), path.join(dir, 'verify-database.js'));
 			} else await run(dir, env, 'build', 'npm', ['run', 'build']);
 		}
+		if (live) return await live(tmp, env);
 		const sandbox = path.join(tmp, 'sandbox');
 		try {
 			if (process.platform === 'darwin') env.PATH += ':/Applications/Docker.app/Contents/Resources/bin';
@@ -57,4 +57,5 @@ async function main() {
 	}
 }
 
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+module.exports = { main };
+if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
