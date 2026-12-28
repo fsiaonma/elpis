@@ -26,6 +26,22 @@ describe('V3-06 内置 Sandbox', function() {
 		fs.readFileSync(path.join(dir, 'calls'), 'utf8').trim().split('\n').map(line => JSON.parse(line)) : [];
 	const configure = flags => fs.writeFileSync(path.join(dir, 'mode'), flags.join(' '));
 	const registry = (overrides, opts = {}) => createSandbox([task(overrides)], { dockerPath, ...opts });
+	// 等替身进入指定阶段再取消。未到达时由原任务时限结束，不能提前取消预检。
+	async function cancelDuring(phase) {
+		configure(['hold-' + phase]);
+		const controller = new AbortController();
+		const timer = setInterval(() => {
+			if (!fs.existsSync(path.join(dir, 'ready-' + phase))) return;
+			clearInterval(timer);
+			controller.abort(secret);
+			if (phase === 'create') fs.writeFileSync(path.join(dir, 'release-create'), '');
+		}, 5);
+		try {
+			return await registry().run({ ...request, signal: controller.signal }, 'member');
+		} finally {
+			clearInterval(timer);
+		}
+	}
 	const noLeak = value => assert.doesNotMatch(JSON.stringify(value), /fixture-private|private-reference|--summary|sha256|\/task|caller-secret/);
 
 	beforeEach(() => {
@@ -43,7 +59,8 @@ const mode = flag => flags.includes(flag);
 const record = data => fs.appendFileSync(path.join(__dirname, 'calls'), JSON.stringify(data) + '\\n');
 record(args);
 if (mode('fail-' + cmd)) { console.error('fixture-private'); process.exit(2); }
-if (mode('hang-' + cmd)) { setTimeout(() => {}, 30000); }
+if (mode('hold-' + cmd)) fs.writeFileSync(path.join(__dirname, 'ready-' + cmd), '');
+if (mode('hang-' + cmd) || (cmd === 'start' && mode('hold-start'))) { setTimeout(() => {}, 30000); }
 else if (cmd === 'info') {
  if (!args.at(-1).includes('{{.CPUCfsPeriod}} {{.CPUCfsQuota}}')) process.exit(3);
  console.log(mode('unsupported') ? 'linux false true true true true' : 'linux true true true true true');
@@ -51,8 +68,13 @@ else if (cmd === 'info') {
 }
 else if (cmd === 'create') {
  const id = require('crypto').randomBytes(32).toString('hex');
- if (mode('slow-create')) setTimeout(() => console.log(id), 180);
- else console.log(id);
+ if (mode('hold-create')) {
+  const timer = setInterval(() => {
+   if (!fs.existsSync(path.join(__dirname, 'release-create'))) return;
+   clearInterval(timer);
+   console.log(id);
+  }, 5);
+ } else console.log(id);
 }
 else if (cmd === 'inspect') {
  const state = fs.existsSync(path.join(__dirname, args.at(-1))) ? 'exited' : 'created';
@@ -171,12 +193,7 @@ else if (cmd === 'rm') fs.writeFileSync(path.join(__dirname, 'removed'), args.at
 	});
 
 	it('容器运行中取消只回收本次调用，禁止返回部分输出', async () => {
-		configure(['hang-start']);
-		const controller = new AbortController();
-		const pending = registry().run({ ...request, signal: controller.signal }, 'member');
-		for (let i = 0; i < 300 && !records().some(a => a[0] === 'start'); i++) await delay(5);
-		controller.abort(secret);
-		const result = await pending;
+		const result = await cancelDuring('start');
 		assert.equal(result.receipt.code, 'SANDBOX_ABORTED');
 		assert.equal(result.receipt.cleanup, 'confirmed');
 		assert.equal('output' in result, false);
@@ -220,12 +237,7 @@ else if (cmd === 'rm') fs.writeFileSync(path.join(__dirname, 'removed'), args.at
 		allow(secret);
 		await delay(10);
 		assert.deepEqual(records(), []);
-		configure(['slow-create']);
-		const controller = new AbortController();
-		const pending = registry().run({ ...request, signal: controller.signal }, 'member');
-		for (let i = 0; i < 200 && !records().some(a => a[0] === 'create'); i++) await delay(5);
-		controller.abort(secret);
-		const r = await pending;
+		const r = await cancelDuring('create');
 		assert.equal(r.receipt.code, 'SANDBOX_ABORTED');
 		assert.equal(r.receipt.cleanup, 'confirmed');
 		assert.equal(records().some(a => a[0] === 'start'), false);
