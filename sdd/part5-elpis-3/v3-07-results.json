@@ -1,0 +1,222 @@
+{
+  "node": "v22.22.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "builds": [
+    {
+      "project": "resume",
+      "name": "locked",
+      "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "setupMs": 4231,
+      "build:modules": {
+        "ms": 1451
+      },
+      "build:prod": {
+        "ms": 4039
+      },
+      "templates": 5,
+      "tests": null,
+      "pass": true
+    },
+    {
+      "project": "resume",
+      "name": "candidate",
+      "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "integrity": "sha512-DKhHD+z/0NzePmnyZAq55fI9DhWQN2VF6qwgXfRd3WS+MY0BPxo8aTkCTC5XZ2UOOhF3r3PmVwpF8H2oreRofg==",
+      "setupMs": 3974,
+      "build:modules": {
+        "ms": 1360
+      },
+      "build:prod": {
+        "ms": 4344
+      },
+      "templates": 5,
+      "tests": null,
+      "pass": true
+    },
+    {
+      "project": "radar",
+      "name": "locked",
+      "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+      "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "setupMs": 3611,
+      "build": {
+        "ms": 1690
+      },
+      "test": {
+        "ms": 4334
+      },
+      "tests": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "pass": true
+    },
+    {
+      "project": "radar",
+      "name": "candidate",
+      "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+      "integrity": "sha512-DKhHD+z/0NzePmnyZAq55fI9DhWQN2VF6qwgXfRd3WS+MY0BPxo8aTkCTC5XZ2UOOhF3r3PmVwpF8H2oreRofg==",
+      "setupMs": 3535,
+      "build": {
+        "ms": 1731
+      },
+      "test": {
+        "ms": 4435
+      },
+      "tests": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "project": "resume",
+      "group": "2.2",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": false,
+        "traceChecked": false
+      },
+      "ms": 582
+    },
+    {
+      "project": "resume",
+      "group": "nest-vue",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ]
+      },
+      "ms": 236
+    },
+    {
+      "project": "resume",
+      "group": "core",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 476,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": false
+      },
+      "ms": 567
+    },
+    {
+      "project": "resume",
+      "group": "harness",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 770,
+        "imports": 6,
+        "references": 1,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": true
+      },
+      "ms": 1128
+    },
+    {
+      "project": "radar",
+      "group": "2.2",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 425
+    },
+    {
+      "project": "radar",
+      "group": "nest-vue",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 111
+    },
+    {
+      "project": "radar",
+      "group": "core",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 192,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 418
+    },
+    {
+      "project": "radar",
+      "group": "harness",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 623,
+        "imports": 1,
+        "references": 2,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": true
+      },
+      "ms": 1355
+    }
+  ],
+  "engineering": "passed",
+  "developerChoice": null,
+  "modelGain": null
+}
