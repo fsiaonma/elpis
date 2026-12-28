@@ -3,6 +3,33 @@ import axios from 'axios';
 import { ElMessage } from 'element-plus';
 import { t } from './i18n.js';
 
+// 保留旧版 curl 的查询格式。对象作为单个 JSON 值传递，数组重复使用 key[]。
+function encodeQuery(value) {
+	return encodeURIComponent(value)
+		.replace(/%20/g, '+')
+		.replace(/%(40|3A|24|2C|5B|5D)/g, part => decodeURIComponent(part));
+}
+
+function serializeQuery(query) {
+	if (query instanceof URLSearchParams) return query.toString();
+	const parts = [];
+	for (const [ key, value ] of Object.entries(query)) {
+		if (value === null || value === undefined) continue;
+		const array = Array.isArray(value);
+		const name = encodeQuery(array ? key + '[]' : key);
+		for (const item of array ? value : [ value ]) {
+			let param = item;
+			if (Object.prototype.toString.call(item) === '[object Date]') {
+				param = item.toISOString();
+			} else if (item !== null && typeof item === 'object') {
+				param = JSON.stringify(item);
+			}
+			parts.push(name + '=' + encodeQuery(param));
+		}
+	}
+	return parts.join('&');
+}
+
 /**
  * 前端封装的 curl 方法
  * @params options 请求参数
@@ -31,17 +58,18 @@ const curl = ({
 	}
 
 	// 构造请求参数 (把参数转换为 axios 参数)
-	const ajaxStting = {
+	const request = {
 		url,
 		method,
 		params: query,
+		paramsSerializer: serializeQuery,
 		data,
 		responseType,
 		timeout,
 		headers: dtoHeaders
 	};
 
-	return axios.request(ajaxStting).then((response) => {
+	return axios.request(request).then((response) => {
 		const resData = response.data || {};
 
 		// 后端API返回格式
