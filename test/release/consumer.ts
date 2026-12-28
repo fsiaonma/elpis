@@ -163,3 +163,21 @@ async function reserve(provider: RootDatabase) {
     return sku;
   });
 }
+
+function stockQueries(db: NonNullable<DatabaseProvider['db']>) {
+  // A filter must state the forms it uses. The query builder cannot accept arbitrary arguments.
+  const current = db<StockRow>('stock').select('*');
+  // @ts-expect-error Knex only accepts specific where overloads.
+  const unsafeFilter: { andWhere: (...args: unknown[]) => unknown } = current;
+  const filter = <T extends {
+    andWhere: {
+      (column: string, value: string): T;
+      (column: string, operator: 'like', value: string): T;
+    };
+  }>(q: T) => q.andWhere('tenant', 'north').andWhere('sku', 'like', 'A%');
+  const restrict = (q: { where: (column: string, operator: 'like', value: string) => unknown }) => {
+    q.where('sku', 'like', 'A%');
+  };
+  filter(current).orderBy('id').modify(restrict);
+  filter(db('stock').count<{ count: number | string }>('id as count')).first();
+}
