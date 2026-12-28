@@ -13,6 +13,7 @@ export interface DelegationContext {
   emit?: StepEmitter;
   /** 调用方通过 run / streamRun 传入的上下文，被委派的 Agent 沿用。 */
   callerContext?: Record<string, unknown>;
+  access?: import('../../access').RunAccess;
   /** 取消信号，被委派的 Agent 沿用。 */
   signal?: AbortSignal;
   /** 未显式传入 signal 时，提前关闭流也要停止后续规划，保持 Skill 原有字段。 */

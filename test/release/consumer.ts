@@ -12,6 +12,7 @@ import {
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
   createSandbox, type SandboxTask, type SandboxResult, type SandboxReceipt, type SandboxDockerOptions,
   observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
+  TraceService, type TraceStore, type TraceStoreOptions, type TraceStatus, type AiAccessResolver,
   type CapabilityReview, type CapabilityExecution, type SkillDefinition, type TraceRun, ToolRegistryService, type ToolDefinition,
 } from '@fsiaonma/elpis/nest';
 
@@ -28,6 +29,17 @@ queryCapability('stock.read', declarations);
 const fromManifest: CapabilityDefinition = loadCapabilityDefinition('stock.read');
 const evidence: string | undefined = queryCapability('stock.read', [fromManifest]).evidence;
 declare const app: INestApplicationContext;
+const resolveAccess: AiAccessResolver = async req => req === request ? {
+  scope: 'unit-scope',
+  authorize: action => action.type === 'run' && action.agent === 'stock',
+  present: output => output === 'ok' ? output : 'unknown',
+} : null;
+class ExistingTraceStore implements TraceStore {
+  async save(row: TraceRun) {}
+  async load(id: string) { return null; }
+}
+const traceOptions: TraceStoreOptions = { use: ExistingTraceStore, timeoutMs: 500 };
+const persistence: Promise<TraceStatus | undefined> = app.get(TraceService).flush('run');
 declare const tools: ToolDefinition[];
 const registry = app.get(ToolRegistryService);
 tools.forEach(registry.register.bind(registry));

@@ -111,8 +111,9 @@ describe('本地 npm 归档', function() {
 		assert.match(run('check.js'), /stock.read OK/);
 		const agent = spawnSync(process.execPath, ['agent.js'], { cwd, encoding: 'utf8', timeout: 20000 });
 		assert.equal(agent.status, 0, agent.stderr);
-		assert.doesNotMatch(agent.stdout + agent.stderr, /Failed to save trace/);
+		assert.doesNotMatch(agent.stdout + agent.stderr, /Failed to save trace|Trace write failed/);
 		assert.match(agent.stdout, /stock.read binding matched/);
+		assert.match(agent.stdout, /stock.read trace saved/);
 		assert.match(agent.stdout, /stock.read failed -> succeeded/);
 		assert.match(agent.stdout, /stock.read answer-mismatch -> passed \(fixed\)/);
 		assert.doesNotMatch(agent.stdout + agent.stderr, /member-1|simulated-reviewer/);

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '../../../config/config.service';
+import { AccessDenied, allowed, scopeKey, type RunAccess } from '../../access';
 import { AgentDefinition } from '../../agent/agent.interface';
 import { AgentScannerService } from '../../agent/agent-scanner.service';
 import { GuardrailService } from '../../guardrail/guardrail.service';
@@ -100,18 +101,25 @@ export class LangGraphOrchestratorService {
     private readonly checkpointService: CheckpointService,
   ) {}
 
+  private async authorizeRun(access: RunAccess, agent: string, threadId?: string) {
+    if (!await allowed(access, { type: 'run', agent, threadId })) throw new AccessDenied();
+    return scopeKey(access.scope);
+  }
+
   async run(
     agentName: string,
     input: unknown,
     threadIdOrOptions?: string | RunOptions,
   ): Promise<RunResult> {
     const options = normalizeRunOptions(threadIdOrOptions);
+    const owner = options.access ? await this.authorizeRun(options.access, agentName, options.threadId) : undefined;
     const resolvedThreadId = this.threadService.ensureThread(options.threadId);
+    const storageId = owner ? scopeKey(owner, agentName, resolvedThreadId) : resolvedThreadId;
     const userContent =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 
     const guardrailResult = this.guardrailService.check(userContent);
-    const runId = this.traceService.createRun({ agentName, input });
+    const runId = this.traceService.createRun({ agentName, input, owner });
     const steps: Step[] = [];
 
     if (!guardrailResult.safe) {
@@ -123,10 +131,11 @@ export class LangGraphOrchestratorService {
       );
     }
 
-    const turn = this.turns.open(resolvedThreadId, this.checkpointService);
+    const turn = this.turns.open(storageId, this.checkpointService);
     let result: Omit<RunResult, 'threadId'> | undefined;
     try {
       const context = this.buildContext(agentName, input, await turn.load());
+      if (options.access) await this.restrict(context, options.access);
       result = await runWithDelegationContext(
         {
           runId,
@@ -136,13 +145,14 @@ export class LangGraphOrchestratorService {
           parentSteps: steps,
           iteration: 0,
           callerContext: options.context,
+          access: options.access,
           signal: options.signal,
         },
         () => this.runGraph(runId, context, steps, undefined, options),
       );
       const { output } = result;
       this.traceService.finalize(runId, output);
-      await turn.commit(base => this.appendTurn(resolvedThreadId, base, context.userContent, output));
+      await turn.commit(base => this.appendTurn(storageId, base, context.userContent, output));
     } catch (error) {
       if (result) throw error; // 模型已完成，记忆写入失败不改写 Trace。
       throw this.handleRunError(runId, error, options.signal);
@@ -159,12 +169,14 @@ export class LangGraphOrchestratorService {
     threadIdOrOptions?: string | RunOptions,
   ): AsyncGenerator<AgentStreamEvent> {
     const options = normalizeRunOptions(threadIdOrOptions);
+    const owner = options.access ? await this.authorizeRun(options.access, agentName, options.threadId) : undefined;
     const resolvedThreadId = this.threadService.ensureThread(options.threadId);
+    const storageId = owner ? scopeKey(owner, agentName, resolvedThreadId) : resolvedThreadId;
     const userContent =
       typeof input === 'string' ? input : JSON.stringify(input ?? {});
 
     const guardrailResult = this.guardrailService.check(userContent);
-    const runId = this.traceService.createRun({ agentName, input });
+    const runId = this.traceService.createRun({ agentName, input, owner });
     const steps: Step[] = [];
 
     if (!guardrailResult.safe) {
@@ -179,14 +191,15 @@ export class LangGraphOrchestratorService {
       return;
     }
 
-    const turn = this.turns.open(resolvedThreadId, this.checkpointService);
+    const turn = this.turns.open(storageId, this.checkpointService);
     let result: Omit<RunResult, 'threadId'> | undefined;
     try {
       const context = this.buildContext(agentName, input, await turn.load());
+      if (options.access) await this.restrict(context, options.access);
       result = yield* this.runGraphStream(runId, context, steps, options);
       const { output } = result;
       this.traceService.finalize(runId, output);
-      await turn.commit(base => this.appendTurn(resolvedThreadId, base, context.userContent, output));
+      await turn.commit(base => this.appendTurn(storageId, base, context.userContent, output));
     } catch (error) {
       if (result) throw error;
       throw this.handleRunError(runId, error, options.signal);
@@ -212,6 +225,11 @@ export class LangGraphOrchestratorService {
       };
     }
 
+    if (parent.access && !await allowed(parent.access, {
+      type: 'delegate', agent: targetAgent, parent: parent.agentName,
+    })) {
+      return { ok: false, error: { code: 'GUARDRAIL_BLOCKED', message: 'Access denied' } };
+    }
     const maxDepth = resolveMaxDelegationDepth(this.configService);
     if (parent.depth >= maxDepth) {
       return {
@@ -255,7 +273,9 @@ export class LangGraphOrchestratorService {
       };
     }
 
-    const childRunId = this.traceService.createRun({ agentName: targetAgent, input });
+    const childRunId = this.traceService.createRun({
+      agentName: targetAgent, input, owner: parent.access ? scopeKey(parent.access.scope) : undefined,
+    });
     const startedAt = Date.now();
     const childSteps: Step[] = [];
     const delegationStep: Step = {
@@ -291,6 +311,7 @@ export class LangGraphOrchestratorService {
 
     try {
       const childContext = this.buildContext(targetAgent, input, null);
+      if (parent.access) await this.restrict(childContext, parent.access);
       const childResult = await runWithDelegationContext(
         {
           runId: childRunId,
@@ -301,6 +322,7 @@ export class LangGraphOrchestratorService {
           iteration: 0,
           emit: parent.emit,
           callerContext: parent.callerContext,
+          access: parent.access,
           signal: parent.signal,
           streamSignal: parent.streamSignal,
         },
@@ -453,6 +475,7 @@ export class LangGraphOrchestratorService {
       iteration: 0,
       emit,
       callerContext: options.context,
+      access: options.access,
       signal,
       streamSignal: consumer.signal,
     }, produce);
@@ -481,7 +504,7 @@ export class LangGraphOrchestratorService {
       if (!drained) {
         consumer.abort();
         await graphTask;
-        this.traceService.finalize(runId, ABORTED_OUTPUT);
+        this.traceService.finalize(runId, ABORTED_OUTPUT, 'cancelled');
       }
     }
 
@@ -528,7 +551,7 @@ export class LangGraphOrchestratorService {
   /** 运行出错时收尾：被取消的运行统一抛出 AgentRunAbortedError，并在 Trace 里留下结果。 */
   private handleRunError(runId: string, error: unknown, signal?: AbortSignal): unknown {
     if (error instanceof AgentRunAbortedError || signal?.aborted) {
-      this.traceService.finalize(runId, ABORTED_OUTPUT);
+      this.traceService.finalize(runId, ABORTED_OUTPUT, 'cancelled');
       return error instanceof AgentRunAbortedError
         ? error
         : new AgentRunAbortedError(runId);
@@ -600,6 +623,17 @@ export class LangGraphOrchestratorService {
     }
 
     return candidates[0] ?? MAX_ITER_OUTPUT;
+  }
+
+  // 模型收到的定义与执行器共用本次许可集合。每个子运行重新核准。
+  private async restrict(context: RunContext, access: RunAccess): Promise<void> {
+    const agent = context.agent.name;
+    for (const name of context.skillNames) {
+      if (!await allowed(access, { type: 'skill', agent, name })) context.skillNames.delete(name);
+    }
+    for (const name of context.toolNames) {
+      if (!await allowed(access, { type: 'tool', agent, name })) context.toolNames.delete(name);
+    }
   }
 
   private buildContext(

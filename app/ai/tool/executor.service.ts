@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { safeExecutionError } from '../access';
+import { delegationContext } from '../runtime/delegation/delegation.context';
 import { ExecuteError, ExecuteResult, PlanAction } from '../contracts';
 import { GuardrailService } from '../guardrail/guardrail.service';
 import { SkillScannerService } from '../skill/skill-scanner.service';
@@ -53,6 +55,9 @@ export class ExecutorService {
       return this.executeTool(name, action.args ?? {}, context);
     }
 
+    if (delegationContext.getStore()?.access) {
+      return { success: false, error: { code: 'GUARDRAIL_BLOCKED', message: 'Access denied' } };
+    }
     return {
       success: false,
       error: {
@@ -110,7 +115,9 @@ export class ExecutorService {
         ...(capability ? { capability } : {}),
         error: {
           code: 'SKILL_ERROR',
-          message: error instanceof Error ? error.message : 'skill execution failed',
+          message: delegationContext.getStore()?.access
+            ? safeExecutionError(error, 'skill execution failed')
+            : error instanceof Error ? error.message : 'skill execution failed',
         },
       };
     }
@@ -156,7 +163,9 @@ export class ExecutorService {
         source: tool.source,
         error: {
           code: 'TOOL_ERROR',
-          message: error instanceof Error ? error.message : 'tool execution failed',
+          message: delegationContext.getStore()?.access
+            ? safeExecutionError(error, 'tool execution failed')
+            : error instanceof Error ? error.message : 'tool execution failed',
         },
       };
     }

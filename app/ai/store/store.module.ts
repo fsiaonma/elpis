@@ -35,6 +35,15 @@ function createMemoryStore(configService: ConfigService): MemoryStore {
     {
       provide: TRACE_STORE,
       useFactory: (configService: ConfigService) => {
+        const Store = configService.get('ai.store.trace.use') as import('./store.interface').TraceStoreOptions['use'];
+        if (Store !== undefined) {
+          if (typeof Store !== 'function') throw new TypeError('Invalid TraceStore constructor');
+          const store = new Store(configService);
+          if (typeof store.save !== 'function' || typeof store.load !== 'function') {
+            throw new TypeError('TraceStore must implement load and save');
+          }
+          return store;
+        }
         const tracePath = resolveTraceStorePath(configService);
         return new FileTraceStore(tracePath);
       },

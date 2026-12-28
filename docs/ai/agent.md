@@ -85,5 +85,5 @@ data: { agent: 'resume-analyst', input: { resumeId: 'r_001', jobId: 'j_002' } }
 
 | 接口 | 返回 |
 | --- | --- |
-| `GET /api/ai/agent/list` | 所有 Agent 定义（含解析后的 prompt） |
+| `GET /api/ai/agent/list` | 当前调用者获准查看的 Agent 名称，不返回提示词 |
 | `GET /api/ai/agent/graph` | 运行图节点与边，可用于可视化 |

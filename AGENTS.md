@@ -24,4 +24,6 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 
 核对当前应用时，把完整能力声明和独立的预期部署版本传给 `queryCapability(id, definitions, ctx, { expectedRevision })`。逐项检查 Agent 引用和 `verification`。同名注册仍按原顺序覆盖，冲突先复核来源。`registered` 只说明名称存在，`matched` 仅说明当前绑定元数据一致。见 [V3-11 复验](sdd/part5-elpis-3/v3-11.md)。
 
+内置 AI HTTP 使用应用提供的 `ai.access` 解析受信身份、授权动作和投影回答。签名不能代替用户身份。不要从模型参数推断权限。浏览器收到的步骤和 Trace 为摘要，服务端完整记录另行授权。写入完成以 `TraceService.flush(runId)` 的最终状态为准，见 [V3-12 复验](sdd/part5-elpis-3/v3-12.md)。
+
 排查业务错误时，从有权读取的 Trace 调用 `observeCapabilityRun`，依据实际运行、部署版本和步骤定位。用独立审核的预期分别检查执行、返回数据和回答。审核缺失或版本不可比时保留疑问，不自动批准候选。需要验证对象和权限时，按[业务验收指南](docs/guide/ai-maintenance.md)使用 `rule.business` 和受信 `executions`。不要从模型参数、待测输出或预期反推取数记录。运行 `npm run verify:project.query` 可复现多返回字段的反例，见 [V3-05 复验](sdd/part5-elpis-3/v3-05.md)。

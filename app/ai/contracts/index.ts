@@ -46,6 +46,8 @@ export interface ToolResultOptions {
 
 /** run / streamRun 的可选参数。 */
 export interface RunOptions {
+  /** 仅由服务端传入。未提供时保留原受信进程内调用。 */
+  access?: import('../access').RunAccess;
   threadId?: string;
   /** 调用方上下文，原样传给本次运行中的每个 Skill（含被委派的 Agent）。 */
   context?: Record<string, unknown>;

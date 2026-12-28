@@ -4,9 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { setTimeout: delay } = require('node:timers/promises');
 const {
-	jobStart, queryCapability, LangGraphOrchestratorService, observeCapabilityRun, stepsSucceeded,
+	jobStart, queryCapability, TraceService, LangGraphOrchestratorService, observeCapabilityRun, stepsSucceeded,
 	createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns
 } = require('@fsiaonma/elpis');
 const { stock, reads } = require('./src/stock');
@@ -32,18 +31,14 @@ function modelFor(reply) {
 	};
 }
 
-// 默认文件存储异步写入。等待对应的最终输出，再核验该次运行。
-async function savedTrace({ runId, output }) {
-	const file = path.join('.elpis', 'trace', runId + '.json');
-	const deadline = Date.now() + 3000;
-	while (Date.now() < deadline) {
-		if (fs.existsSync(file)) {
-			const trace = JSON.parse(fs.readFileSync(file, 'utf8'));
-			if (trace.runId === runId && trace.output === output) return trace;
-		}
-		await delay(10);
-	}
-	throw new Error('Missing final trace');
+// 在受信的 Job 内核实最终写入，再按同一运行读取证据。
+async function savedTrace(ctx, { runId, output }) {
+	const traces = ctx.get(TraceService);
+	assert.deepEqual(await traces.flush(runId), { execution: 'completed', persistence: 'saved' });
+	const trace = await traces.load(runId);
+	assert.equal(trace.runId, runId);
+	assert.equal(trace.output, output);
+	return trace;
 }
 
 async function verify(ctx, revision, executions) {
@@ -61,7 +56,7 @@ async function verify(ctx, revision, executions) {
 			onRead: record => executions.push({ ...record, revision })
 		} };
 		const result = await runtime.run(agentName, '查询 A1', { context });
-		const trace = await savedTrace(result);
+		const trace = await savedTrace(ctx, result);
 		assert.equal(trace.agentName, agentName);
 		assert.doesNotMatch(JSON.stringify(trace), /member-1/);
 		const { attempts } = observeCapabilityRun(trace, 'stock.read');
@@ -108,6 +103,7 @@ async function main() {
 	const executions = [];
 	const before = await deploy('inventory-v1', () => '已完成', executions);
 	console.log('stock.read binding matched');
+	console.log('stock.read trace saved');
 	console.log('stock.read failed -> succeeded');
 	const [candidate] = createFeedbackCandidates(before,
 		[{ runId: before.runId, source: 'eval', correction: '库存 7' }],

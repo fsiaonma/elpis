@@ -6,9 +6,12 @@ import {
   HttpStatus,
   Param,
   Post,
+  Req,
   Res,
 } from '@nestjs/common';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
+import { AccessDenied, allowed, publicStep, resolveAccess, scopeKey, type AiHttpAccess } from './access';
+import type { RunResult, Step } from './contracts';
 import { BaseController } from '../common/base/base.controller';
 import { ConfigService } from '../config/config.service';
 import { AgentScannerService } from './agent/agent-scanner.service';
@@ -29,7 +32,7 @@ function normalizeAgentRunBody(body: AgentRunRequestBody): {
   input: unknown;
   threadId?: string;
 } {
-  if (typeof body.agent !== 'string' || body.agent.trim() === '') {
+  if (typeof body?.agent !== 'string' || body.agent.trim() === '') {
     throw new HttpException(
       {
         success: false,
@@ -64,14 +67,32 @@ export class AiController extends BaseController {
     super();
   }
 
+  private async access(req: Request) {
+    try {
+      return await resolveAccess(this.configService, req);
+    } catch {
+      throw new HttpException(this.fail('Access denied', 40301), HttpStatus.OK);
+    }
+  }
+
   @Get('tool/list')
-  listTools() {
-    return this.success(this.toolRegistryService.list());
+  async listTools(@Req() req: Request) {
+    const access = await this.access(req);
+    const names = [];
+    for (const name of this.toolRegistryService.listNames()) {
+      if (await allowed(access, { type: 'tool-info', name })) names.push({ name });
+    }
+    return this.success(names);
   }
 
   @Get('agent/list')
-  listAgents() {
-    return this.success(this.agentScannerService.list());
+  async listAgents(@Req() req: Request) {
+    const access = await this.access(req);
+    const names = [];
+    for (const { name } of this.agentScannerService.list()) {
+      if (await allowed(access, { type: 'agent', agent: name })) names.push({ name });
+    }
+    return this.success(names);
   }
 
   @Get('agent/graph')
@@ -87,81 +108,99 @@ export class AiController extends BaseController {
   }
 
   @Get('trace/:runId')
-  async getTrace(@Param('runId') runId: string) {
-    const run = await this.traceService.load(runId);
-    if (!run) {
-      throw new HttpException(
-        {
-          success: false,
-          code: 40401,
-          message: `trace not found: ${runId}`,
-        },
-        HttpStatus.OK,
-      );
+  async getTrace(@Param('runId') runId: string, @Req() req: Request) {
+    const missing = new HttpException(this.fail('trace not found', 40401), HttpStatus.OK);
+    try {
+      const access = await resolveAccess(this.configService, req);
+      if (!await allowed(access, { type: 'trace', runId })) throw missing;
+      const trace = this.traceService.status(runId);
+      const run = await this.traceService.load(runId);
+      if (!run || run.runId !== runId || run.owner !== scopeKey(access.scope)) throw missing;
+      return this.success({ runId, steps: run.steps.map(step => publicStep(step as Step)) },
+        trace ? { trace } : {});
+    } catch {
+      // 不区分无权限、缺失、归属不符或存储异常。
+      throw missing;
     }
+  }
 
-    return this.success(run);
+  private failure(error: unknown) {
+    if (error instanceof AccessDenied) return this.fail('Access denied', 40301);
+    if (error instanceof Error && error.message.startsWith('agent not found:')) {
+      return this.fail('agent not found', 40401);
+    }
+    return this.fail('agent run failed', 50000);
+  }
+
+  private async present(access: AiHttpAccess, agent: string, output: string) {
+    const answer = await access.present(output, agent);
+    if (typeof answer !== 'string') throw Error('Invalid answer');
+    return answer;
+  }
+
+  private result(run: RunResult, output: string) {
+    const { runId, threadId, steps, usage } = run;
+    return this.success({ runId, threadId, output, steps: steps.map(publicStep), ...(usage ? { usage } : {}) });
   }
 
   @Post('agent/run')
-  async agentRun(@Body() body: AgentRunRequestBody) {
+  async agentRun(@Body() body: AgentRunRequestBody, @Req() req: Request) {
     const { agent, input, threadId } = normalizeAgentRunBody(body);
-
+    const controller = new AbortController();
+    const disconnect = () => controller.abort();
+    req.res?.once('close', disconnect);
     try {
-      const result = await this.langGraphOrchestratorService.run(agent, input, threadId);
-      return this.success(result);
+      const access = await resolveAccess(this.configService, req);
+      if (req.res?.destroyed) return;
+      const run = await this.langGraphOrchestratorService.run(agent, input, {
+        threadId, access, context: access.context, signal: controller.signal,
+      });
+      return this.result(run, await this.present(access, agent, run.output));
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'agent run failed';
-      if (message.startsWith('agent not found:')) {
-        throw new HttpException(
-          {
-            success: false,
-            code: 40401,
-            message,
-          },
-          HttpStatus.OK,
-        );
-      }
-
-      throw new HttpException(
-        {
-          success: false,
-          code: 50000,
-          message,
-        },
-        HttpStatus.OK,
-      );
+      throw new HttpException(this.failure(error), HttpStatus.OK);
+    } finally {
+      req.res?.off('close', disconnect);
     }
   }
 
   @Post('agent/run/stream')
-  async agentRunStream(@Body() body: AgentRunRequestBody, @Res() res: Response) {
+  async agentRunStream(@Body() body: AgentRunRequestBody, @Res() res: Response, @Req() req: Request) {
+    const { agent, input, threadId } = normalizeAgentRunBody(body);
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Connection', 'keep-alive');
-
-    const { agent, input, threadId } = normalizeAgentRunBody(body);
+    const controller = new AbortController();
+    const disconnect = () => controller.abort();
+    res.once('close', disconnect);
+    const send = (event: string, data: unknown) => {
+      if (!res.destroyed) res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+    };
 
     try {
-      for await (const item of this.langGraphOrchestratorService.streamRun(agent, input, threadId)) {
-        if (item.event === 'done') {
-          const payload = this.success(item.data);
-          res.write(`event: done\ndata: ${JSON.stringify(payload)}\n\n`);
-          continue;
+      const access = await resolveAccess(this.configService, req);
+      if (res.destroyed) return;
+      const options = { threadId, access, context: access.context, signal: controller.signal };
+      // 当前协议只发送一条完整回答的 delta。复用同一份已审核回答。
+      let answer: { raw: string; output: string } | undefined;
+      for await (const item of this.langGraphOrchestratorService.streamRun(agent, input, options)) {
+        if (res.destroyed) break;
+        if (item.event === 'step') {
+          send('step', publicStep(item.data));
+        } else if (item.event === 'delta') {
+          const raw = item.data.content;
+          answer = { raw, output: await this.present(access, agent, raw) };
+          send('delta', { content: answer.output });
+        } else {
+          const output = answer?.raw === item.data.output ? answer.output
+            : await this.present(access, agent, item.data.output);
+          send('done', this.result(item.data, output));
         }
-
-        res.write(`event: ${item.event}\ndata: ${JSON.stringify(item.data)}\n\n`);
       }
-
-      res.end();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'agent stream failed';
-      const payload =
-        message.startsWith('agent not found:')
-          ? this.fail(message, 40401)
-          : this.fail(message, 50000);
-      res.write(`event: done\ndata: ${JSON.stringify(payload)}\n\n`);
-      res.end();
+      send('done', this.failure(error));
+    } finally {
+      res.off('close', disconnect);
+      if (!res.destroyed) res.end();
     }
   }
 }

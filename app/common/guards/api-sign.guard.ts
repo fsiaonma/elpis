@@ -22,7 +22,6 @@ export class ApiSignGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest();
     const path = request.path as string;
-    const method = request.method as string;
 
     const whiteList = this.configService.get('apiSignVerify.whiteList') as
       | string[]
@@ -39,7 +38,6 @@ export class ApiSignGuard implements CanActivate {
     const st = request.headers['s_t'] as string | undefined;
 
     const signature = md5(`${SIGN_KEY}_${st}`).toLowerCase();
-    this.loggerProvider.logger.info(`[${method} ${path}] signature: ${signature}`);
 
     if (
       !sSign ||

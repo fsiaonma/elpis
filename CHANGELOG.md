@@ -11,6 +11,7 @@
 - V3-09 本地修订升级 Axios、Vite、Nest、Express、mysql2 和 Moment。保留前端 `curl` 旧查询格式。使用 nodemon、echarts 或 node-schedule 的应用需自行声明依赖。原 RC0 与本地修订包使用不同校验值，剩余依赖风险见迁移指南。
 - V3-10 增加[严格业务验收](./docs/guide/ai-maintenance.md)。按独立审核的对象、身份范围、完整结果和回答核对取数记录与 Trace。旧审核和片段断言保持原有行为。
 - V3-11 增加注册冲突定位。查询可选传入 `{ expectedRevision }` 核实当前 Skill 的能力 ID、实现引用和版本。同一 Agent 同名时按分派优先级仅向模型提供 Skill。保留旧查询形状和同名工具包装用法。
+- V3-12 收紧内置 AI HTTP 访问，非本地需要应用配置 `ai.access`。隔离会话和委派，列表、步骤与 Trace 按权限返回摘要。新增 Trace 写入回执、限时、重试和关闭等待。上线前请看[迁移清单](./docs/guide/upgrade-3.0.md)。
 
 ## 2.2.0 · 2026-12-22
 

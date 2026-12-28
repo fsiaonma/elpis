@@ -54,7 +54,9 @@ export {
   type SandboxTaskCode,
 } from './ai/sandbox/registry';
 export type { DockerOptions as SandboxDockerOptions } from './ai/sandbox/docker';
-export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun } from './ai/store/store.interface';
+export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun, TraceStore, TraceStoreOptions } from './ai/store/store.interface';
+export { TraceService, type TraceStatus } from './ai/trace/trace.service';
+export type { AiAccessResolver, AiAction, AiHttpAccess, RunAccess } from './ai/access';
 export { type AgentDefinition } from './ai/agent/agent.interface';
 export {
   type SkillContext,

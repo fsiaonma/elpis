@@ -1,103 +1,246 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
-import { Step } from '../contracts';
-import { TRACE_STORE, TraceRun, TraceStore } from '../store/store.interface';
+import { Inject, Injectable, Logger, OnModuleDestroy, Optional } from '@nestjs/common';
+import { ConfigService } from '../../config/config.service';
+import type { Step } from '../contracts';
+import { TRACE_STORE, TraceRun, TraceStore, TraceStoreOptions } from '../store/store.interface';
+
+type Failure = 'store' | 'timeout' | 'shutdown' | 'capacity' | 'size' | 'serialization';
+type Execution = 'running' | 'completed' | 'failed' | 'cancelled';
+export interface TraceStatus {
+  execution: Execution;
+  persistence: 'pending' | 'saved' | 'failed';
+  reason?: Failure;
+}
+
+interface Writer {
+  dirty: boolean;
+  task?: Promise<void>;
+  stop?: () => void;
+}
+
+function limits(options: TraceStoreOptions = {}) {
+  function value(key: keyof TraceStoreOptions, fallback: number, min: number, max: number) {
+    const n = options[key] ?? fallback;
+    if (typeof n !== 'number' || !Number.isSafeInteger(n) || n < min || n > max) {
+      throw new TypeError(`Invalid ai.store.trace.${key}`);
+    }
+    return n;
+  }
+  return {
+    timeoutMs: value('timeoutMs', 5000, 1, 300000),
+    shutdownMs: value('shutdownMs', 2000, 1, 300000),
+    retries: value('retries', 1, 0, 3),
+    maxPending: value('maxPending', 64, 1, 4096),
+    maxRetained: value('maxRetained', 32, 0, 1024),
+    maxBytes: value('maxBytes', 16 * 1024 * 1024, 1, 256 * 1024 * 1024),
+  };
+}
 
 @Injectable()
-export class TraceService {
+export class TraceService implements OnModuleDestroy {
   private readonly logger = new Logger(TraceService.name);
   private readonly activeRuns = new Map<string, TraceRun>();
-  private readonly writes = new Map<string, { dirty: boolean; ended: boolean }>();
+  private readonly writes = new Map<string, Writer>();
+  private readonly busy = new Set<string>();
+  private readonly readers = new Set<AbortController>();
+  private readonly states = new Map<string, TraceStatus>();
+  private readonly recent = new Set<string>();
+  private readonly retained = new Map<string, number>();
+  private retainedBytes = 0;
+  private readonly config: ReturnType<typeof limits>;
+  private closing = false;
 
-  constructor(@Inject(TRACE_STORE) private readonly traceStore: TraceStore) {}
+  constructor(
+    @Inject(TRACE_STORE) private readonly traceStore: TraceStore,
+    @Optional() config?: ConfigService,
+  ) {
+    const options = config?.get('ai.store.trace');
+    this.config = limits(options && typeof options === 'object' ? options as TraceStoreOptions : undefined);
+  }
 
-  createRun(meta: { agentName: string; input: unknown }): string {
+  createRun(meta: { agentName: string; input: unknown; owner?: string }): string {
+    if (this.closing) throw new Error('Trace service closed');
     const runId = crypto.randomUUID();
-    const run: TraceRun = {
-      runId,
-      agentName: meta.agentName,
-      input: meta.input,
-      steps: [],
+    this.activeRuns.set(runId, {
+      runId, agentName: meta.agentName, input: meta.input, steps: [],
+      ...(meta.owner ? { owner: meta.owner } : {}),
       createdAt: new Date().toISOString(),
-    };
-
-    this.activeRuns.set(runId, run);
+    });
+    this.states.set(runId, { execution: 'running', persistence: 'pending' });
     return runId;
   }
 
   addStep(runId: string, step: Step): void {
     const run = this.activeRuns.get(runId);
-    if (!run) {
-      return;
-    }
-
+    if (!run || this.states.get(runId)?.execution !== 'running') return;
     run.steps.push(step);
     this.persist(run);
   }
 
-  finalize(runId: string, output: string): void {
-    const run = this.activeRuns.get(runId);
-    if (!run) {
-      return;
-    }
-
-    run.output = output;
-    this.persist(run, true);
+  finalize(runId: string, output: string, execution: 'completed' | 'cancelled' = 'completed'): void {
+    this.end(runId, execution, output);
   }
 
-  /** 运行不会再有新步骤（例如出错中止）：写完后不再占用内存，不改动记录内容。 */
   close(runId: string): void {
-    const run = this.activeRuns.get(runId);
-    if (!run) {
-      return;
-    }
+    this.end(runId, 'failed');
+  }
 
-    this.persist(run, true);
+  private end(runId: string, execution: Execution, output?: string): void {
+    const run = this.activeRuns.get(runId);
+    if (!run || this.states.get(runId)?.execution !== 'running') return;
+    if (output !== undefined) run.output = output;
+    this.states.set(runId, { execution, persistence: 'pending' });
+    this.persist(run);
+  }
+
+  /** 当前进程的写入回执。历史文件、已淘汰的状态均不推断为保存成功。 */
+  status(runId: string): TraceStatus | undefined {
+    const state = this.states.get(runId);
+    return state && { ...state };
+  }
+
+  async flush(runId: string): Promise<TraceStatus | undefined> {
+    await this.writes.get(runId)?.task;
+    return this.status(runId);
   }
 
   async load(runId: string): Promise<TraceRun | null> {
     const active = this.activeRuns.get(runId);
-    if (active) {
-      return active;
+    if (active) return JSON.parse(JSON.stringify(active)) as TraceRun;
+    // 最终快照已知失败且已淘汰时，磁盘上可能只有更早的中间文件。
+    if (this.states.get(runId)?.persistence === 'failed') return null;
+    if (this.closing) throw Error('Trace read shutdown');
+    if (this.readers.size >= this.config.maxPending) throw Error('Trace read capacity');
+    const controller = new AbortController();
+    this.readers.add(controller);
+    const reading = Promise.resolve().then(() => this.traceStore.load(runId, controller.signal))
+      .finally(() => this.readers.delete(controller));
+    const stopped = new Promise<never>((_, reject) => {
+      controller.signal.addEventListener('abort', () => reject(controller.signal.reason), { once: true });
+    });
+    const timer = setTimeout(() => controller.abort(Error('Trace read timeout')), this.config.timeoutMs);
+    try {
+      const saved = await Promise.race([reading, stopped]);
+      return saved?.runId === runId ? saved : null;
+    } finally {
+      clearTimeout(timer);
     }
-
-    return this.traceStore.load(runId);
   }
 
-  /**
-   * 同一次运行的写入排队进行：上一次没写完时只记下「还要再写」，写完后用最新内容补写一次。
-   * 并行的多个步骤因此不会同时写同一个文件，也不会每一步都各写一遍。
-   * ended 为 true 时，最后一次写入完成后把该运行从内存移除，之后从存储读取。
-   */
-  private persist(run: TraceRun, ended = false): void {
-    const { runId } = run;
-    const state = this.writes.get(runId);
-    if (state) {
-      state.dirty = true;
-      state.ended = state.ended || ended;
+  private persist(run: TraceRun): void {
+    const writer = this.writes.get(run.runId);
+    if (writer) {
+      writer.dirty = true;
       return;
     }
+    const current: Writer = { dirty: false };
+    this.writes.set(run.runId, current);
+    current.task = this.drain(run, current);
+  }
 
-    const current = { dirty: false, ended };
-    this.writes.set(runId, current);
-    void (async () => {
-      let saved = false;
-      do {
-        current.dirty = false;
-        try {
-          await this.traceStore.save(run);
-          saved = true;
-        } catch (error) {
-          saved = false;
-          this.logger.error(
-            `Failed to save trace ${runId}: ${error instanceof Error ? error.message : String(error)}`,
-          );
+  // 每次只提交独立快照。写入过程中如有新步骤，下一轮直接取最新版本。
+  private async drain(run: TraceRun, writer: Writer): Promise<void> {
+    const { runId } = run;
+    let reason: Failure | undefined;
+    let snapshot = '';
+    let bytes = 0;
+    do {
+      writer.dirty = false;
+      const terminal = this.states.get(runId)?.execution !== 'running';
+      try {
+        snapshot = JSON.stringify(run);
+        bytes = Buffer.byteLength(snapshot);
+        if (bytes > this.config.maxBytes) {
+          reason = 'size';
+        } else {
+          for (let retry = 0; ; retry++) {
+            reason = await this.write(runId, snapshot, writer);
+            if (reason !== 'store' || !terminal || retry >= this.config.retries) break;
+          }
         }
-      } while (current.dirty);
-      this.writes.delete(runId);
-      // 没写成功就留在内存里，至少本进程内还能查到。
-      if (current.ended && saved) {
-        this.activeRuns.delete(runId);
+      } catch {
+        reason = 'serialization';
       }
-    })();
+    } while (writer.dirty && reason !== 'shutdown');
+    this.writes.delete(runId);
+    const state = this.states.get(runId)!;
+    if (reason) this.logger.error(`Trace write failed: ${runId} (${reason})`);
+    if (state.execution === 'running') {
+      this.states.set(runId, reason ? { execution: 'running', persistence: 'failed', reason }
+        : { execution: 'running', persistence: 'pending' });
+      return;
+    }
+    this.states.set(runId, reason
+      ? { execution: state.execution, persistence: 'failed', reason }
+      : { execution: state.execution, persistence: 'saved' });
+    this.recent.add(runId);
+    this.activeRuns.delete(runId);
+    if (reason && reason !== 'size' && reason !== 'serialization' && !this.closing) {
+      this.activeRuns.set(runId, JSON.parse(snapshot));
+      this.retained.set(runId, bytes);
+      this.retainedBytes += bytes;
+    }
+    // 状态和失败内容分开限额。失败内容总量也不超过一份最大快照。
+    while (this.retained.size > this.config.maxRetained || this.retainedBytes > this.config.maxBytes) {
+      const oldest = this.retained.keys().next().value!;
+      this.evict(oldest);
+    }
+    while (this.recent.size > 1024) {
+      const oldest = this.recent.values().next().value!;
+      this.recent.delete(oldest);
+      this.states.delete(oldest);
+      this.evict(oldest);
+    }
+  }
+
+  private evict(runId: string) {
+    this.retainedBytes -= this.retained.get(runId) ?? 0;
+    this.retained.delete(runId);
+    this.activeRuns.delete(runId);
+  }
+
+  private async write(runId: string, snapshot: string, writer: Writer): Promise<Failure | undefined> {
+    if (this.busy.has(runId)) return 'timeout';
+    if (this.busy.size >= this.config.maxPending) return 'capacity';
+    const controller = new AbortController();
+    this.busy.add(runId);
+    // 适配器可能忽略取消。在它真正结束前不能重用名额或并发写同一运行。
+    const saving = Promise.resolve().then(() => this.traceStore.save(JSON.parse(snapshot), controller.signal))
+      .then(() => undefined, () => 'store' as const)
+      .finally(() => this.busy.delete(runId));
+    let timer: NodeJS.Timeout | undefined;
+    const deadline = new Promise<Failure>(resolve => {
+      const stop = (reason: Failure) => {
+        resolve(reason);
+        controller.abort();
+      };
+      timer = setTimeout(() => stop('timeout'), this.config.timeoutMs);
+      writer.stop = () => stop('shutdown');
+    });
+    try {
+      return await Promise.race([saving, deadline]);
+    } finally {
+      clearTimeout(timer);
+      writer.stop = undefined;
+    }
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    this.closing = true;
+    for (const reader of this.readers) reader.abort(Error('Trace read shutdown'));
+    for (const [id, state] of this.states) {
+      if (state.execution === 'running') this.close(id);
+    }
+    const tasks = Promise.all([...this.writes.values()].map(writer => writer.task));
+    const timer = setTimeout(() => {
+      for (const writer of this.writes.values()) writer.stop?.();
+    }, this.config.shutdownMs);
+    try {
+      await tasks;
+    } finally {
+      clearTimeout(timer);
+      this.retained.clear();
+      this.retainedBytes = 0;
+      this.activeRuns.clear();
+    }
   }
 }

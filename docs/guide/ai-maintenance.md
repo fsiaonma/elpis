@@ -70,6 +70,10 @@ for (const { skill, agents, registration, verification } of view.bindings) {
 
 例如预期部署为 `inventory-v2`，应用仍加载 `inventory-v1`，名称会显示已注册，严格核验会返回 `mismatch` 和 `['revision']`。查询不调用模型或业务，也无法证明部署标签与实现内容的真实性。原来的授权、执行和验收缺口仍保留。
 
+## 确认运行记录
+
+完整步骤由受信服务端读取，浏览器只接收摘要。先独立核实身份和运行归属。在 Job 或 Nest 中获取公开的 `TraceService`，运行结束后检查 `await traces.flush(runId)`，仅 `persistence === 'saved'` 说明本进程已收到最终写入确认。业务结果、执行状态和持久化分别评估。未知状态不回填，跨身份读取或失败后读到内存副本都不能证明保存成功。见[接入和迁移](./upgrade-3.0.md)。
+
 ## 排查助手说成功但没有结果
 
 1. 用 `queryCapability` 及当前上下文核对 Agent 引用和 Skill 注册。只知道名称不能证明分派成功。

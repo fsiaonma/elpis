@@ -200,7 +200,7 @@ serverStart({
 
 ```bash
 export OPENAI_API_KEY=your-key
-npx tsc && IP=127.0.0.1 node server.js
+npx tsc && _ENV=local IP=127.0.0.1 node server.js
 ```
 
 ### 4. Ask it something
@@ -212,8 +212,10 @@ curl http://127.0.0.1:8080/api/ai/agent/run \
 ```
 
 - `data.output`: the answer
-- `data.steps`: every step the agent took
-- `data.runId`: the id for fetching the trace later
+- `data.steps` contains a public summary of the execution
+- `data.runId` identifies the run for server-side review
+
+Use the local single-turn demo only on a trusted machine with public sample data. Outside local mode, [configure ai.access](./docs/guide/upgrade-3.0.md) to resolve authenticated callers, isolate conversations, check permissions and filter answers.
 
 For server-sent events, call `/api/ai/agent/run/stream` instead.
 
@@ -326,7 +328,7 @@ Run the two processes in separate terminals, then open <http://127.0.0.1:8080>.
 
 ```bash
 node build.js                              # Vite dev server with HMR
-npx tsc && IP=127.0.0.1 node server.js     # Nest server
+npx tsc && _ENV=local IP=127.0.0.1 node server.js     # Nest server
 ```
 
 Edit, detail and delete work the same way. More: [schema-view options](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) · [full project setup](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
@@ -458,8 +460,8 @@ npx tsc && node job.js
 |---|---|
 | `POST /api/ai/agent/run` | Run an agent and return the result |
 | `POST /api/ai/agent/run/stream` | Stream `step`, `delta` and `done` events |
-| `GET /api/ai/trace/:runId` | Fetch the full trace of a run |
-| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | List registered agents and tools |
+| `GET /api/ai/trace/:runId` | Read an authorized summary within the caller’s scope |
+| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | List permitted agent and tool names |
 | `GET /api/project` · `GET /api/project/list` | Read project configuration |
 
 `/api` paths need a request signature. Pages add it through `$curl`. See the [request pipeline](https://fsiaonma.github.io/elpis/#server/pipeline.md).

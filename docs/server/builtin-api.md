@@ -32,13 +32,15 @@ dashboard 页面启动时会调用前两个接口生成菜单与项目切换列�
 
 ## AI 接口 `api/ai`
 
+生产环境需通过 [ai.access](#ai/api.md) 接入应用登录与授权。列表只含获准的名称。
+
 | 接口 | 说明 |
 | --- | --- |
 | `GET /api/ai/agent/list` | 已注册的 Agent |
 | `GET /api/ai/tool/list` | 已注册的 Tool（含 MCP） |
 | `GET /api/ai/agent/graph` | Agent 运行图结构 |
 | `GET /api/ai/agent/config` | `{ threadEnabled }` |
-| `GET /api/ai/trace/:runId` | 一次运行的完整 Trace |
+| `GET /api/ai/trace/:runId` | 经授权的当前范围内运行摘要 |
 | `POST /api/ai/agent/run` | 同步运行 Agent |
 | `POST /api/ai/agent/run/stream` | SSE 流式运行 |
 

@@ -132,6 +132,31 @@ describe('T04 Memory Store 替换', function() {
 		return saved[0];
 	}
 
+	for (const start of [server, job]) {
+		it(`V3-12 ${start.name} 自定义 TraceStore 接收写入取消信号，应用关闭前等待最后保存`, async () => {
+			const saved = [];
+			ai.store = { trace: { use: class {
+				async load(id) { return saved.find(row => row.runId === id) ?? null; }
+				async save(row, signal) {
+					await delay(15);
+					assert.equal(signal.aborted, false);
+					saved.push(row);
+				}
+			}, timeoutMs: 500, shutdownMs: 500 } };
+			const result = await start(async ctx => {
+				const runtime = ctx.get(LangGraphOrchestratorService);
+				const options = { access: { scope: 'private-subject', authorize: action => action.type === 'run' } };
+				await assert.rejects(runtime.run('echo', 'never', { access: { scope: 'x', authorize: () => false } }), /Access denied/);
+				return runtime.run('echo', 'ok', options);
+			});
+			assert.equal(saved.at(-1).output, 'ok');
+			assert.equal(saved.at(-1).runId, result.runId);
+			assert.match(saved.at(-1).owner, /^[a-f0-9]{64}$/);
+			assert.doesNotMatch(JSON.stringify(saved), /private-subject|never/);
+			assert.equal(fs.existsSync('.elpis/trace'), false);
+		});
+	}
+
 	it('Server 默认配置仍在文件中保存完整会话，threadEnabled 默认关闭', async () => {
 		await server(async app => {
 			assert.equal(app.get(AiController).agentConfig().data.threadEnabled, false);

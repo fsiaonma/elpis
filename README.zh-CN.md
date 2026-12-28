@@ -199,7 +199,7 @@ serverStart({
 
 ```bash
 export OPENAI_API_KEY=your-key
-npx tsc && IP=127.0.0.1 node server.js
+npx tsc && _ENV=local IP=127.0.0.1 node server.js
 ```
 
 ### 4. 问它一个问题
@@ -211,8 +211,10 @@ curl http://127.0.0.1:8080/api/ai/agent/run \
 ```
 
 - `data.output`：回答
-- `data.steps`：Agent 执行的每一步
-- `data.runId`：用来查询这次运行的 Trace
+- `data.steps` 提供公开的执行摘要
+- `data.runId` 用于服务端核对运行记录
+
+本地单轮演示只适用于受控环境和公开数据。非本地环境请先[配置 ai.access](./docs/guide/upgrade-3.0.md)，由应用提供登录身份、授权、隔离范围和回答投影。
 
 想实时接收这些步骤，改用 `/api/ai/agent/run/stream`，它通过 SSE 推送。
 
@@ -325,7 +327,7 @@ frontendBuild(process.env._ENV || 'local');
 
 ```bash
 node build.js                              # Vite 开发服务，支持热更新
-npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
+npx tsc && _ENV=local IP=127.0.0.1 node server.js     # Nest 服务
 ```
 
 编辑、详情和删除的写法相同。更多：[schema-view 全部选项](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) · [完整项目搭建](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
@@ -457,8 +459,8 @@ npx tsc && node job.js
 |---|---|
 | `POST /api/ai/agent/run` | 运行 Agent 并返回结果 |
 | `POST /api/ai/agent/run/stream` | 运行 Agent，推送 `step`、`delta` 和 `done` 事件 |
-| `GET /api/ai/trace/:runId` | 查询一次运行的完整 Trace |
-| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | 列出已注册的 Agent 和工具 |
+| `GET /api/ai/trace/:runId` | 按归属和权限查询运行摘要 |
+| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | 列出获准查看的 Agent 和工具名称 |
 | `GET /api/project` · `GET /api/project/list` | 读取项目配置 |
 
 路径包含 `/api` 的请求需要签名，页面通过 `$curl` 自动加上。详见[请求链路](https://fsiaonma.github.io/elpis/#server/pipeline.md)。
