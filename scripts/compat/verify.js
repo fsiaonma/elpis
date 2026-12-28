@@ -180,4 +180,4 @@ async function verify(project, candidate, options) {
 	}
 }
 
-module.exports = { verify, verdict, runCommand, diagnostics };
+module.exports = { verify, verdict, runCommand, diagnostics, environment };
