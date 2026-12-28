@@ -1,0 +1,304 @@
+{
+  "stage": "V3-21",
+  "date": "2026-12-29",
+  "branch": "v3.0.0",
+  "baseline": "923917e57589db24a7fc16ecdc26e4d1dbae3732",
+  "spec": "c9a4f48a59da9952de0ce079367b3ad18604d1ea",
+  "implementation": "897e8f0995f9bf459a21070165ff6fbc30eedca0",
+  "engineering": "local migration and isolated beta checks passed with stated exclusions",
+  "releaseApproved": false,
+  "remoteVerified": false,
+  "applicationRegistryAudit": "not run",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0-rc.2.19",
+    "filename": "fsiaonma-elpis-3.0.0-rc.2.19.tgz",
+    "size": 663262,
+    "entryCount": 518,
+    "unpackedSize": 1535005,
+    "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+    "sha512": "796f86d2c32e4adcedb9eb5a686ddf4a6fe04c1123b84cbe23931ca2c1e766412c8e7ca58a9847fa3d7ac6fd0741581a218dae95f8aa64e0cc0baa5233e43dc1"
+  },
+  "tests": {
+    "platform": "darwin-arm64",
+    "npm": "10.9.4",
+    "baseline": 396,
+    "framework": [
+      {
+        "node": "v22.22.0",
+        "cleanExport": false,
+        "projectQuery": 18,
+        "targeted": 121,
+        "full": 396,
+        "archiveByteIdentical": true
+      },
+      {
+        "node": "v24.24.0",
+        "cleanExport": true,
+        "projectQuery": 18,
+        "targeted": 121,
+        "full": 396,
+        "archiveByteIdentical": true
+      }
+    ],
+    "releaseRollbackNode22": "2.2.0 same thread continued",
+    "httpNode22": {
+      "node": "v22.22.0",
+      "paths": [
+        {
+          "name": "direct",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        },
+        {
+          "name": "proxy",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        }
+      ],
+      "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+      "nginx": "nginx/1.29.0",
+      "stage": "complete"
+    }
+  },
+  "firstFailures": [
+    "Demo RC pin, login access and beta Node version",
+    "Demo Knex compile (7 errors)",
+    "Demo SSE login rejection",
+    "Demo stale sibling lock entry",
+    "Sandbox RC pin",
+    "Sandbox unused runtime still mounted",
+    "Sandbox clean test omitted archive",
+    "Docker CLI missing from isolated PATH",
+    "supplemental login probe initially requested Git index from an archive"
+  ],
+  "apps": {
+    "elpis-demo": {
+      "main": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "branch": "chore/elpis-3-rc",
+      "migration": "673b98fdde2e0bc280afb5d92ae96bd931350649",
+      "protected": {
+        "files": 43,
+        "manifestSha256": "5b77e1923076f2bb9a0467c187c0d3e77c97537407333f54dc4818b8c919ad5d",
+        "allOriginalEditsVerified": true,
+        "indexClean": true
+      },
+      "lockSha256": "c41ba38f49ea103a950d1e6d0476590801b180d1cc53ff303a78469dd0cb939b",
+      "oldLockSha256": "ae2cf59e954d9281e53b3b5142197a4c56cea3c0a1c97e6daa513cd422cc645a",
+      "standaloneInstall": true,
+      "cleanExport": true,
+      "productionTreeMatched": true,
+      "oldLockRestore": "2.2.0, build and compat Job passed",
+      "cleanTests": {
+        "passed": 5,
+        "templates": 5,
+        "loginSubset": {
+          "mysql": "9.6.0",
+          "stage": "beta",
+          "model": "fixed",
+          "documents": [],
+          "scopedRuns": 3,
+          "sessionsAfterClose": 0,
+          "traceFiles": 3
+        }
+      },
+      "workspaceOnly": {
+        "adapterAndGraphPassed": 2,
+        "skipped": 2,
+        "businessScript": "pass"
+      }
+    },
+    "elpis-sandbox": {
+      "main": "f9f4520d022b63baf2ebb96d79a0440ff9b39979",
+      "branch": "chore/elpis-3-rc",
+      "migration": "1fdcdd7b65f22e851ff254ffbad3e5e946da6021",
+      "protected": {
+        "files": 36,
+        "manifestSha256": "d5f88b9fa8c6957f248d78492e33f801adbceb66b0976d891fc2bd55da763b80",
+        "allOriginalEditsVerified": true,
+        "indexClean": true
+      },
+      "lockSha256": "c3cb9072d2b24ef78862c5bf162ffc0b40143c1b5be0bf33150678935fc9934e",
+      "oldLockSha256": "e230e81a3c09a8b0ea4a43a234f532acf09cd2fca9de721ade52dc92d95d2340",
+      "standaloneInstall": true,
+      "cleanExport": true,
+      "productionTreeMatched": true,
+      "oldLockRestore": "2.2.0, build and compat Job passed",
+      "cleanTests": {
+        "passed": 96,
+        "skipped": 6,
+        "independentInstallPassed": 55
+      }
+    }
+  },
+  "t07": {
+    "report": "outputs/compat/2026-12-28T18-59-00-631Z-xoJbVC/report.json",
+    "framework": "897e8f0995",
+    "scope": "two working trees only",
+    "results": [
+      {
+        "name": "elpis-demo",
+        "revision": "673b98fdde*",
+        "linked": false,
+        "status": "pass",
+        "tests": {
+          "tests": 5,
+          "pass": 5,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        }
+      },
+      {
+        "name": "elpis-sandbox",
+        "revision": "1fdcdd7b65*",
+        "linked": false,
+        "status": "pass",
+        "tests": {
+          "tests": 102,
+          "pass": 96,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 6,
+          "todo": 0
+        }
+      }
+    ]
+  },
+  "field": {
+    "2.2": {
+      "declarationBytes": 0,
+      "fields": [
+        4,
+        5
+      ],
+      "deniedReads": 0,
+      "brief": [
+        "failed",
+        "succeeded"
+      ],
+      "bindingChecked": false,
+      "traceChecked": false
+    },
+    "nest-vue": {
+      "declarationBytes": 0,
+      "fields": [
+        4,
+        5
+      ],
+      "deniedReads": 0,
+      "brief": [
+        "failed",
+        "succeeded"
+      ]
+    },
+    "core": {
+      "declarationBytes": 476,
+      "fields": [
+        4,
+        5
+      ],
+      "deniedReads": 0,
+      "brief": [
+        "failed",
+        "succeeded"
+      ],
+      "bindingChecked": true,
+      "traceChecked": false
+    },
+    "harness": {
+      "declarationBytes": 770,
+      "imports": 6,
+      "references": 1,
+      "fields": [
+        4,
+        5
+      ],
+      "deniedReads": 0,
+      "brief": [
+        "failed",
+        "succeeded"
+      ],
+      "bindingChecked": true,
+      "traceChecked": true
+    }
+  },
+  "beta": {
+    "scope": "working trees including uncommitted Demo integration and synthetic fixtures",
+    "matchingFinalRuns": 2,
+    "engine": "byte-matched replay of isolated local Docker parser results",
+    "node": "v22.22.0",
+    "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+    "templates": 5,
+    "demo": {
+      "mysql": "9.6.0",
+      "stage": "beta",
+      "model": "fixed",
+      "documents": [
+        "parsed",
+        "failed"
+      ],
+      "scopedRuns": 3,
+      "sessionsAfterClose": 0,
+      "traceFiles": 9
+    },
+    "sandbox": {
+      "image": "sha256:016a7aa7f9041b75dba8c27d3311f76ba3345bb1e82562b19110c53730d6265e",
+      "parserExitCodes": [
+        0,
+        0,
+        0,
+        3,
+        3,
+        4,
+        4
+      ],
+      "replay": [
+        "single-column.pdf",
+        "empty.pdf"
+      ],
+      "tasks": [
+        {
+          "outcome": "SUCCEEDED",
+          "cleaned": 1
+        },
+        {
+          "outcome": "SANDBOX_EMPTY_TEXT",
+          "cleaned": 1
+        }
+      ],
+      "dedicatedLinux": false
+    }
+  },
+  "open": [
+    "Demo optional integration and fixtures not in migration commit",
+    "resume list/detail/status and mutations need business authorization review",
+    "dedicated Linux engine, recovery and restart tests",
+    "application dependency audit",
+    "target IAM, gateway, deployment, backups and reconciliation",
+    "final version and full matrix"
+  ]
+}
