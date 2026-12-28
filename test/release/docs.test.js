@@ -30,6 +30,19 @@ describe('文档发布产物', () => {
 		assert.doesNotMatch(read('app.js'), /github\.io\/elpis-(sandbox|eval|repomap|context|observe)\//);
 	});
 
+	it('V3-18 迁移指南列明 AI 生产锁版本、网关协议与应用复验', () => {
+		const { packages } = require('../../package-lock.json');
+		const guide = read('guide/upgrade-3.0.md');
+		for (const dep of ['@langchain/core', '@langchain/langgraph', '@langchain/openai', 'langsmith', 'openai', 'zod']) {
+			const locked = dep + '@' + packages['node_modules/' + dep].version;
+			assert.ok(guide.includes('`' + locked + '`'), locked);
+		}
+		for (const term of ['openai-compatible', '/chat/completions', '/embeddings']) {
+			assert.ok(guide.includes(term) && read('ai/llm.md').includes(term), term);
+		}
+		assert.ok(guide.includes('npm audit --omit=dev'));
+	});
+
 	it('V3-17 数据库迁移说明与生产依赖一致，保留旧版的风险边界', () => {
 		const guide = read('guide/upgrade-3.0.md');
 		assert.ok(guide.includes('knex@' + require('knex/package.json').version));

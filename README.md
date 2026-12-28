@@ -38,7 +38,7 @@ Traditional services need no model key. Applications can use NestJS, Vite, Vue 3
 
 ## Try Elpis 3.0
 
-**3.0.0-rc.2.17 is a local database security revision of RC2. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+**3.0.0-rc.2.18 is a local RC2 revision with database and AI dependency security updates. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
 
 Database users should test the jump from Knex 0.19 to 3.3 in a disposable copy. Check typed queries, native promises, transaction rollback and connection cleanup. Applications that import Knex directly must review their own dependencies and lockfile.
 
@@ -46,7 +46,7 @@ In an empty directory, install a reviewed local archive. This example uses synth
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.17.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -58,7 +58,7 @@ The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the c
 
 With RC2, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
 
-**Before upgrading from 2.2**, configure `ai.access` for non-local AI HTTP requests. Check projected answers, scoped threads and Trace visibility with your actual client. Keep the original lockfile and a tested rollback. Production dependency findings remain open.
+**Before upgrading from 2.2**, configure `ai.access` for non-local AI HTTP requests. Check projected answers, scoped threads and Trace visibility with your actual client. Keep the original lockfile and a tested rollback. The AI runtime now uses LangChain and LangGraph 1.x and Zod 4. Check your application's own dependency tree and run `npm audit --omit=dev`. Test Chat Completions, tool calls and embeddings against your gateway before rollout.
 
 In [48 independent one-shot trials](./docs/guide/benchmark-3.0.md) on synthetic maintenance tasks, 16 submissions passed. The trials did not establish that Elpis adds more value as model capability increases.
 

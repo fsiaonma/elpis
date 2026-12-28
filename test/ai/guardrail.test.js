@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { ChatOpenAI } = require('@langchain/openai');
+const { localOpenAI, completion } = require('./_local-openai');
 const { guardrailBlocked, stepsCalled, stepsSucceeded } = require('@fsiaonma/elpis/nest');
 const { ExecutorService } = require('../../dist/ai/tool/executor.service');
 const { call, final, createOrchestrator, toolMessages } = require('./_harness');
@@ -225,32 +225,19 @@ describe('T03 规划器与 Guardrail 的参数传递', function() {
 	const malformed = { id: 'bad', type: 'function', function: { name: 'edit', arguments: '{' } };
 	const valid = { id: 'good', type: 'function', function: { name: 'edit', arguments: '{}' } };
 
-	// 仅替换模型传输，保留 LangChain 对原始响应的拆分和下一轮请求序列化。
+	// 保留 SDK 真实传输，覆盖原始批次拆分与下一轮序列化。
 	async function runModel(calls, guardrail = strict, inputSchema = {}) {
-		const requests = [];
-		const seen = [];
-		const { orchestrator, traces } = createOrchestrator({
-			agents: { a: { tools: [ 'edit' ], script: [] } },
-			tools: [ { ...operation('edit', seen, inputSchema), description: 'edit' } ],
-			guardrail,
-			llm: { default: 'local', models: { local: { provider: 'openai-compatible', apiKey: 'offline' } } }
-		});
-		const original = ChatOpenAI.prototype.completionWithRetry;
-		ChatOpenAI.prototype.completionWithRetry = async ({ messages }) => {
-			requests.push(messages);
-			const first = requests.length === 1;
-			const message = first ? { role: 'assistant', content: '', tool_calls: calls } : { role: 'assistant', content: 'ok' };
-			return {
-				id: 'offline', model: 'local', usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
-				choices: [ { index: 0, finish_reason: first ? 'tool_calls' : 'stop', message } ]
-			};
-		};
-		try {
+		return localOpenAI((_, turn) => turn === 1 ? completion('', calls) : completion('ok'), async (llm, http) => {
+			const seen = [];
+			const { orchestrator, traces } = createOrchestrator({
+				agents: { a: { tools: [ 'edit' ], script: [] } },
+				tools: [ { ...operation('edit', seen, inputSchema), description: 'edit' } ],
+				guardrail, llm
+			});
 			const result = await orchestrator.run('a', 'go');
+			const requests = http.map(request => request.body.messages);
 			return { result, seen, requests, steps: traces[result.runId].steps };
-		} finally {
-			ChatOpenAI.prototype.completionWithRetry = original;
-		}
+		});
 	}
 
 	it('只有非法 JSON 时拒绝调用并继续规划，宽松 Schema 也不执行', async () => {

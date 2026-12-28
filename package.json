@@ -1,6 +1,6 @@
 {
   "name": "@fsiaonma/elpis",
-  "version": "3.0.0-rc.2.17",
+  "version": "3.0.0-rc.2.18",
   "description": "面向 AI 编程助手的全栈框架，支持传统系统和 AI 应用",
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
@@ -76,9 +76,9 @@
   "dependencies": {
     "@babel/runtime": "^7.28.3",
     "@element-plus/icons-vue": "^2.3.1",
-    "@langchain/core": "^0.3.80",
-    "@langchain/langgraph": "^0.2.74",
-    "@langchain/openai": "^0.3.17",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "@langchain/openai": "^1.9.1",
     "@nestjs/common": "^12.7.6",
     "@nestjs/core": "^12.7.6",
     "@nestjs/platform-express": "^12.7.6",
@@ -110,7 +110,7 @@
     "vue-json-viewer": "^3.0.4",
     "vue-router": "^4.2.4",
     "vuex": "^4.1.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nestjs/cli": "^12",

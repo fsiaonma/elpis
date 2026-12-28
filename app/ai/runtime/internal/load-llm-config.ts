@@ -52,6 +52,8 @@ function createChatModel(
   return new ChatOpenAI({
     apiKey,
     model: modelConfig.model ?? modelName,
+    // 兼容网关只约定 Chat Completions，不能按模型别名切换到 /responses。
+    useResponsesApi: false,
     configuration: {
       baseURL: modelConfig.baseURL?.replace(/\/$/, ''),
     },

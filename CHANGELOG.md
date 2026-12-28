@@ -1,5 +1,12 @@
 # Elpis 更新日志
 
+## 3.0.0-rc.2.18 · 待发布
+
+RC2 的本地 AI 依赖安全修订版，包含上一版的数据库修订。未发布到 npm。
+
+- 升级 LangChain、LangGraph、OpenAI SDK、LangSmith 与 Zod，移除旧 AI 依赖链引入的 uuid 版本。应用需按自身锁文件重新审计。
+- `openai-compatible` 继续使用 Chat Completions。保留自定义模型与嵌入接口、工具授权、Elpis 文件会话和 Trace 格式。按[升级与回退指南](./docs/guide/upgrade-3.0.md)在隔离副本检验网关协议、类型和历史数据。
+
 ## 3.0.0-rc.2.17 · 待发布
 
 RC2 的本地数据库安全修订版。原归档保留，试装前核对版本和 SHA-512。

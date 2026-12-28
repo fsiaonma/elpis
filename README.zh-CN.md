@@ -38,13 +38,13 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 
 ## 试用 Elpis 3.0
 
-**3.0.0-rc.2.17 是 RC2 的本地数据库安全修订版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
+**3.0.0-rc.2.18 是 RC2 的本地数据库与 AI 依赖安全修订版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
 
 在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.17.tgz
+npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.18.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -58,7 +58,7 @@ node agent.js
 
 RC2 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
 
-**从 2.2 升级前**，请为非本地 AI HTTP 配置 `ai.access`，用真实客户端复核回答投影、线程隔离和 Trace 可见性。保留原锁文件并演练回退。生产依赖风险仍待处理。
+**从 2.2 升级前**，请为非本地 AI HTTP 配置 `ai.access`，用真实客户端复核回答投影、线程隔离和 Trace 可见性。保留原锁文件并演练回退。AI 运行时已升级到 LangChain 与 LangGraph 1.x、Zod 4。用应用自己的锁文件执行 `npm audit --omit=dev`，在实际网关复验 Chat Completions、工具调用与嵌入。
 
 [48 次单轮合成维护任务](./docs/guide/benchmark-3.0.md)中有 16 次独立验收通过，尚未证实模型能力提升会扩大 Elpis 的增量价值。
 
