@@ -1,6 +1,6 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { CapabilityView } from './capability';
+import type { CapabilityView } from './definition';
 
 export function isRelativeFile(file: string) {
   return !/[\\:\x00-\x1f]/.test(file) && file.split('/').every(part => part && part !== '..');

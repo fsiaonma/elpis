@@ -67,6 +67,9 @@ elpis/
 │   ├── extend/              # DatabaseProvider、LoggerProvider
 │   ├── modules/             # 内置 project / view 模块
 │   ├── job/                 # 一次性任务扫描与执行
+│   ├── capability/          # 3.0 业务能力定义、授权执行、引用核对与影响分析
+│   ├── cli.ts               # 3.0 离线查询与快照命令
+│   ├── nest-public.ts       # 后端公开接口与类型
 │   ├── ai/                  # Agent 运行时（llm/agent/skill/tool/mcp/rag/memory/...）
 │   ├── pages/               # 前端通用页面与 widgets
 │   └── vite/                # 前端构建（dev / prod）
@@ -75,6 +78,20 @@ elpis/
 ├── index.js                 # serverStart / jobStart / frontendBuild
 └── nest.js                  # @fsiaonma/elpis/nest 公共导出
 ```
+
+### 3.0 开发分支的能力模块
+
+`app/capability/` 是框架内部目录。业务应用沿用现有 Controller、Service 和 Skill。使用离线命令时，在业务仓库根目录提供 `elpis.capabilities.json`。应用代码通过下方的公开入口导入能力接口。
+
+| 维护任务 | 框架源码位置 |
+| --- | --- |
+| 核对能力声明、查询条件和公开字段 | `capability/definition.ts`、`capability/manifest.ts` |
+| 检查输入解析、调用者授权、执行与返回字段 | `capability/execution.ts` |
+| 检查引用文件、影响范围和快照状态 | `capability/files.ts`、`capability/impact.ts` |
+| 取证直接导入、定位引文、重新生成快照 | `capability/repomap.ts`、`capability/analysis.ts` |
+| 核对已启动应用中的 Agent 引用和 Skill 注册 | `ai/capability-bindings.ts` |
+
+以上路径相对框架的 `app/`。CLI 直接调用静态查询，生成源码证据时才加载解析器。实际注册情况由 AI 适配器读取现有应用上下文。离线结果不能证明某个 Skill 已注册或用户已获授权。
 
 ## 公共导出
 

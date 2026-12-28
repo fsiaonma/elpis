@@ -1,5 +1,5 @@
 import { lstatSync, readFileSync } from 'node:fs';
-import { type CapabilityDefinition, selectCapability } from './capability';
+import { type CapabilityDefinition, selectCapability } from './definition';
 
 export const manifest = 'elpis.capabilities.json';
 

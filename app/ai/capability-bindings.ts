@@ -1,5 +1,5 @@
-import { describeCapability, type CapabilityDefinition, type CapabilityView } from '../capability';
-import { inspectImpact, type CapabilityImpact } from '../capability-impact';
+import { describeCapability, type CapabilityDefinition, type CapabilityView } from '../capability/definition';
+import { inspectImpact, type CapabilityImpact } from '../capability/impact';
 import type { JobContext } from '../job/job';
 import { AgentScannerService } from './agent/agent-scanner.service';
 import { SkillScannerService } from './skill/skill-scanner.service';

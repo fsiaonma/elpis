@@ -1,5 +1,5 @@
 import { ToolResultOptions } from '../contracts';
-import type { CapabilityDefinition } from '../../capability';
+import type { CapabilityDefinition } from '../../capability/definition';
 
 /** Skill 执行时拿到的运行上下文。 */
 export interface SkillContext {

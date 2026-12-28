@@ -71,6 +71,17 @@ describe('本地 npm 归档', function() {
 		]) assert.ok(fs.existsSync(path.join(installed, file)), file);
 	});
 
+	it('V3-06A 归档在 capability 子目录提供源码、运行文件和类型，根目录不残留旧副本', () => {
+		for (const [dir, ext] of [['app', '.ts'], ['dist', '.js'], ['dist', '.d.ts']]) {
+			for (const name of ['definition', 'execution', 'manifest', 'files', 'impact', 'analysis', 'repomap']) {
+				const file = path.join(dir, 'capability', name + ext);
+				assert.ok(fs.existsSync(path.join(installed, file)), file);
+				const old = (name === 'definition' ? 'capability' : 'capability-' + name) + ext;
+				assert.ok(!fs.existsSync(path.join(installed, dir, old)), old);
+			}
+		}
+	});
+
 	it('归档包含对应版本的更新日志和升级指南，双语 README 均可直达', () => {
 		const pkg = JSON.parse(fs.readFileSync(path.join(installed, 'package.json'), 'utf8'));
 		assert.equal(pkg.version, require('../../package.json').version);

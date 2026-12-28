@@ -1,4 +1,4 @@
-import type { CapabilityDefinition } from './capability';
+import type { CapabilityDefinition } from './definition';
 
 type MaybePromise<T> = T | Promise<T>;
 

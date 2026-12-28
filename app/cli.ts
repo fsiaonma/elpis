@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-import { verifyReferences } from './capability-files';
-import { checkCapabilitySnapshot, generateCapabilitySnapshot } from './capability-analysis';
-import { inspectImpact } from './capability-impact';
-import { describeCapability, listCapabilities } from './capability';
-import { manifest, readDefinitions } from './capability-manifest';
+import { verifyReferences } from './capability/files';
+import { checkCapabilitySnapshot, generateCapabilitySnapshot } from './capability/analysis';
+import { inspectImpact } from './capability/impact';
+import { describeCapability, listCapabilities } from './capability/definition';
+import { manifest, readDefinitions } from './capability/manifest';
 
 const commands = [
   'capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>',

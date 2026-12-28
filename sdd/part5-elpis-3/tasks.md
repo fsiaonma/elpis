@@ -114,7 +114,7 @@
 **本地验收通过。** 从 `main@af9d26a` 创建独立工作树和 `v3.0.0`。SDD 起始提交 `2365ba2`，实现与测试 `f50ae7a`。合入范围为本轮 Part 5、SDD 索引增量、查询实现和回归。保留原工作区的 Part 4 记录及未提交状态。版本仍为 2.2.0，未改依赖、配置、鉴权、HTTP、SSE、Trace、同级仓库，未发布或推送。
 
 - [x] [回放基线和七项验收矩阵](v3-01.md)覆盖传统能力、真实注册、改名缺失、未知、重复与未知 ID、敏感字段和零业务执行。旧应用兼容性由原有回归及归档消费端另验。
-- [x] [Core](../../app/capability.ts) 校验 ID 和公开字段。[Nest 适配](../../app/ai/capability-bindings.ts) 分别读取已有扫描器，保留独立的来源和缺口。无新执行入口。
+- [x] [Core](../../app/capability/definition.ts) 校验 ID 和公开字段。[Nest 适配](../../app/ai/capability-bindings.ts) 分别读取已有扫描器，保留独立的来源和缺口。无新执行入口。
 - [x] 实测 2.2 上新增查询用例 8 项、Job 用例 1 项均失败，缺少查询接口。实现后 9 项通过。追加损坏元数据反例，复现非字符串 Agent 名进入输出。修复后 10 项通过，含多 Agent、同名 Tool、跨 Job 移除 Skill 和初始化前后差异。
 - [x] 记录 [1 条声明的成本、风险与下一项建议](v3-01.md)。V3-02 至 V3-08 均未启动。
 
@@ -190,7 +190,7 @@ macOS arm64，Node 22.22.0、npm 10.9.4、TypeScript 6.0.3。下列通过数有�
 
 ## V3-04 验收记录 · 2026-12-27
 
-**本地验收通过。** `v3.0.0` 基线 `3fd42f9`，规格、计划与施工单 `53721ea`，实现、复验指引和测试 `39fc934`。[维护与复现](v3-04.md) · [实现](../../app/capability-impact.ts) · [测试](../../test/capability/impact.test.js)。保留 2.2.0 和锁文件，未增加依赖，未合并、推送、发布或修改其他仓库。V3-05 待开始。
+**本地验收通过。** `v3.0.0` 基线 `3fd42f9`，规格、计划与施工单 `53721ea`，实现、复验指引和测试 `39fc934`。[维护与复现](v3-04.md) · [实现](../../app/capability/impact.ts) · [测试](../../test/capability/impact.test.js)。保留 2.2.0 和锁文件，未增加依赖，未合并、推送、发布或修改其他仓库。V3-05 待开始。
 
 **交付**　`capability impact` 按公开用途或精确 ID 查询。`queryCapabilityImpact` 可叠加已有 Nest 上下文的注册信息。`createCapabilitySnapshot` 为已审查的数据生成可复验记录。将项目查询服务从模块文件中分离，保持原导出、HTTP、Skill 与授权行为。分离后更新旧指引的源码链接，保留各轮历史结论。
 
@@ -245,7 +245,7 @@ macOS arm64，Node 22.22.0、npm 10.9.4、TypeScript 6.0.3。各项统计互有�
 
 ## V3-05A 验收记录 · 2026-12-28
 
-**单项目本地验收通过。** 从 `v3.0.0@833108d` 开始，产品决策与 SDD `8df122e`，实现、使用指南与测试 `b09f1d0`。[单项目取证](v3-05a.md) · [源码分析](../../app/capability-repomap.ts) · [引用与快照](../../app/capability-analysis.ts) · [回归用例](../../test/capability/standalone.test.js)。未修改包版本、依赖、锁文件或原有影响快照。未改其他仓库，未合并、推送或发布。
+**单项目本地验收通过。** 从 `v3.0.0@833108d` 开始，产品决策与 SDD `8df122e`，实现、使用指南与测试 `b09f1d0`。[单项目取证](v3-05a.md) · [源码分析](../../app/capability/repomap.ts) · [引用与快照](../../app/capability/analysis.ts) · [回归用例](../../test/capability/standalone.test.js)。未修改包版本、依赖、锁文件或原有影响快照。未改其他仓库，未合并、推送或发布。
 
 **交付**　`capability snapshot` 与 `generateCapabilitySnapshot` 可从空白应用提取直接引用、校验知识引文并生成 v1 记录。`capability snapshot --check` 重新扫描目标范围，覆盖新增调用者。日常 `impact` 保留原有快速校验方式。示例脚本去掉两个外部工程路径，生成结果与原快照逐字节相同。控制器测试改用两个临时模型、三个项目和嵌套菜单，不再依赖或改名同级项目的模块目录。原有联动演示标注为 2.2 历史资料。
 

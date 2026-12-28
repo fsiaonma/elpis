@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { loadCapabilityDefinition, queryCapability } = require('@fsiaonma/elpis/nest');
 
 const root = path.resolve(__dirname, '../..');
@@ -36,6 +36,16 @@ describe('V3-03 CLI', function() {
 
 	beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-cli-')); });
 	afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+	it('V3-06A 只复制 CLI 与能力目录即可离线查询，不需要 Nest、Agent 或源码解析器', () => {
+		write([stock]);
+		fs.copyFileSync(path.join(root, 'dist/cli.js'), path.join(dir, 'cli.js'));
+		fs.cpSync(path.join(root, 'dist/capability'), path.join(dir, 'capability'), { recursive: true });
+		const offline = (...args) => JSON.parse(execFileSync(process.execPath,
+			['--no-global-search-paths', 'cli.js', 'capability', ...args], { cwd: dir, env: {} }));
+		assert.deepEqual(offline('show', stock.id), show());
+		assert.deepEqual(offline('impact', stock.id).impact, { state: 'absent' });
+	});
 
 	it('未接入的目录可以阅读帮助，错误用法退出 2，不能传入自定义路径或执行选项', () => {
 		const help = run(dir, ['--help']);

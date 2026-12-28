@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync } from 'node:fs';
-import { describeCapability, listCapabilities, type CapabilityDefinition, type CapabilityView } from './capability';
-import { checkFile, isRelativeFile, verifyReferences } from './capability-files';
+import { describeCapability, listCapabilities, type CapabilityDefinition, type CapabilityView } from './definition';
+import { checkFile, isRelativeFile, verifyReferences } from './files';
 
 export const manifest = 'elpis.impact.json';
 export const maxBytes = 1024 * 1024;

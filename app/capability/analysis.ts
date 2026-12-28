@@ -1,10 +1,10 @@
 import { lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { isDeepStrictEqual, TextDecoder } from 'node:util';
-import { type CapabilityDefinition, listCapabilities, selectCapability } from './capability';
-import { checkFile, isRelativeFile } from './capability-files';
-import { createCapabilitySnapshot, manifest, maxBytes, refs } from './capability-impact';
-import { readDefinitions } from './capability-manifest';
-import { directImports, parseReferences, sourceFile } from './capability-repomap';
+import { type CapabilityDefinition, listCapabilities, selectCapability } from './definition';
+import { checkFile, isRelativeFile } from './files';
+import { createCapabilitySnapshot, manifest, maxBytes, refs } from './impact';
+import { readDefinitions } from './manifest';
+import { directImports, parseReferences, sourceFile } from './repomap';
 
 interface Citation {
   category: keyof typeof refs;
