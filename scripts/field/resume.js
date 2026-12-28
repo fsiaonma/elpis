@@ -211,4 +211,4 @@ async function resume({ api, load, core, harness }) {
 	});
 }
 
-module.exports = resume;
+module.exports = Object.assign(resume, { Planner, httpServer });

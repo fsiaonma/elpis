@@ -17,6 +17,10 @@ function denied({ status, success, reads }) {
 
 function brief(before, after) {
 	assert.deepEqual(before, { called: true, success: false, answer: '完成' });
+	briefResult(after);
+}
+
+function briefResult(after) {
 	assert.deepEqual(after, { called: true, success: true, answer: '完成', result: {
 		name: 'Sample', degree: 'BS', companies: ['Example'], skills: ['TS'], evidence: ['Example work']
 	} });
@@ -38,4 +42,4 @@ function verdict(rows) {
 	return { engineering: complete ? 'passed' : 'incomplete', developerChoice: null, modelGain: null };
 }
 
-module.exports = { summary, denied, brief, ranking, groups, verdict };
+module.exports = { summary, denied, brief, briefResult, ranking, groups, verdict };

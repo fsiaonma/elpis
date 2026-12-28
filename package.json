@@ -60,6 +60,7 @@
     "verify:project.query": "_ENV=local mocha test/capability/project-query.test.js test/capability/replay.test.js",
     "verify:sandbox": "node scripts/verify-sandbox.js",
     "verify:v3-07": "node scripts/field/index.js",
+    "verify:v3-15": "node scripts/study",
     "verify:release": "node scripts/verify-release.js",
     "docs:build": "node docs/build.mjs"
   },

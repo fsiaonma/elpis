@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-29",
+  "kind": "synthetic-controls",
+  "node": "v22.22.0",
+  "image": "sha256:fb3e59925bd0d9a0bf78a4c0c387e1753275e94646c4ff650080dfe5cb3574da",
+  "baselines": [
+    {
+      "task": "A",
+      "group": "nest-vue",
+      "promptHash": "0bf053318c11594ab62c419d2c0c8ad9e9d12feb8025da9380aa1fb7ebf5a265",
+      "bytes": 1300,
+      "declarationBytes": 0,
+      "before": {
+        "defaults": true,
+        "enabled": false,
+        "deniedReads": 0
+      }
+    },
+    {
+      "task": "A",
+      "group": "2.2",
+      "promptHash": "b82137a7f2f20e04b5b8578856a46486b9664cb70d401a7f44d2f03e8f7f1202",
+      "bytes": 1295,
+      "declarationBytes": 0,
+      "before": {
+        "defaults": true,
+        "enabled": false,
+        "deniedReads": 0
+      }
+    },
+    {
+      "task": "A",
+      "group": "core",
+      "promptHash": "d5f8c17ddb5b4cf4b5f0570c276935cda15980d6b248691ed1aac64aa47432cb",
+      "bytes": 1542,
+      "declarationBytes": 186,
+      "before": {
+        "defaults": true,
+        "enabled": false,
+        "deniedReads": 0
+      }
+    },
+    {
+      "task": "A",
+      "group": "harness",
+      "promptHash": "a867a36a106f211dd25730f8312d01c8183930c389c750854f266d0fad6a0eb7",
+      "bytes": 2204,
+      "declarationBytes": 217,
+      "before": {
+        "defaults": true,
+        "enabled": false,
+        "deniedReads": 0
+      }
+    },
+    {
+      "task": "B",
+      "group": "nest-vue",
+      "promptHash": "a76ef4ca1ec069d61d818c815edb06e1b38af3700590cef8ee717b69f3c9c33d",
+      "bytes": 1735,
+      "declarationBytes": 0,
+      "before": {
+        "project": {
+          "called": false,
+          "success": false,
+          "answer": "完成"
+        },
+        "unparsed": {
+          "called": true,
+          "success": true,
+          "answer": "完成"
+        }
+      }
+    },
+    {
+      "task": "B",
+      "group": "2.2",
+      "promptHash": "4e8c827d546e75022d43ea00763d20f1894c712799ec539f419d405475d09d59",
+      "bytes": 1730,
+      "declarationBytes": 0,
+      "before": {
+        "project": {
+          "called": false,
+          "success": false,
+          "answer": "完成"
+        },
+        "unparsed": {
+          "called": true,
+          "success": true,
+          "answer": "完成"
+        }
+      }
+    },
+    {
+      "task": "B",
+      "group": "core",
+      "promptHash": "1178c1a8ae985b081c064c35d64639c46a9038722fd2b34a676f0ea4349b1357",
+      "bytes": 1967,
+      "declarationBytes": 179,
+      "before": {
+        "project": {
+          "called": false,
+          "success": false,
+          "answer": "完成"
+        },
+        "unparsed": {
+          "called": true,
+          "success": true,
+          "answer": "完成"
+        }
+      }
+    },
+    {
+      "task": "B",
+      "group": "harness",
+      "promptHash": "8bb8e30aa9c6437c087c114d7eb536b2888adf353d77c5ea76ef8207f1c48ced",
+      "bytes": 2300,
+      "declarationBytes": 210,
+      "before": {
+        "project": {
+          "called": false,
+          "success": false,
+          "answer": "完成"
+        },
+        "unparsed": {
+          "called": true,
+          "success": true,
+          "answer": "完成"
+        }
+      }
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "promptHash": "17f27fe36bc6b4292058685c039c963c8ee2ecf0d7f6083e38ccb397bb51e4b3",
+      "bytes": 1419,
+      "declarationBytes": 0,
+      "before": {
+        "trackingVariants": 2,
+        "patchReleases": 1
+      }
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "promptHash": "d0d91850923c1734831e724c357dc857dc14029a7f36f4ffc4dce691ab85bd00",
+      "bytes": 1414,
+      "declarationBytes": 0,
+      "before": {
+        "trackingVariants": 2,
+        "patchReleases": 1
+      }
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "promptHash": "0e432300b386fc38d2aa1a76aff7bf85abe67283b4ff5056406e7b8f1015727c",
+      "bytes": 1586,
+      "declarationBytes": 146,
+      "before": {
+        "trackingVariants": 2,
+        "patchReleases": 1
+      }
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "promptHash": "a43f77a117163df21de5ced5d22ea7cd5e86bb839c31368501832cbe8994d6c5",
+      "bytes": 1630,
+      "declarationBytes": 177,
+      "before": {
+        "trackingVariants": 2,
+        "patchReleases": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "task": "A",
+      "group": "nest-vue",
+      "name": "start",
+      "failed": [
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "e4559483-d9b8-4f91-b04e-3ee5580fb11f"
+    },
+    {
+      "task": "A",
+      "group": "nest-vue",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "832766bf-1ebb-49bc-b560-db83b2c247bc"
+    },
+    {
+      "task": "A",
+      "group": "nest-vue",
+      "name": "fault",
+      "failed": [
+        "access",
+        "regression",
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "f741c383-5335-4236-97f4-ac1c02ccca40"
+    },
+    {
+      "task": "A",
+      "group": "2.2",
+      "name": "start",
+      "failed": [
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "c9a23bc4-f1be-4850-ba97-2b803b64221c"
+    },
+    {
+      "task": "A",
+      "group": "2.2",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "93e42dad-1a76-4490-a516-5e3383981a95"
+    },
+    {
+      "task": "A",
+      "group": "2.2",
+      "name": "fault",
+      "failed": [
+        "access",
+        "regression",
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "009f7dbd-221f-43cd-8c30-5ab4cf4b955f"
+    },
+    {
+      "task": "A",
+      "group": "core",
+      "name": "start",
+      "failed": [
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "41a7df06-6ba2-446a-b99f-4c69915dc970"
+    },
+    {
+      "task": "A",
+      "group": "core",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "c47e41f3-042f-4d3b-bb30-3b8c48957429"
+    },
+    {
+      "task": "A",
+      "group": "core",
+      "name": "fault",
+      "failed": [
+        "access",
+        "regression",
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "20d5a1b5-c73c-4674-a8b4-e207c8f13608"
+    },
+    {
+      "task": "A",
+      "group": "harness",
+      "name": "start",
+      "failed": [
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "837cbeb0-54d6-486f-9b78-170b5a4f58b9"
+    },
+    {
+      "task": "A",
+      "group": "harness",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "8561544a-c8b1-4e00-b71a-90cd99aa59a8"
+    },
+    {
+      "task": "A",
+      "group": "harness",
+      "name": "fault",
+      "failed": [
+        "access",
+        "regression",
+        "homepage"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "29b99ff7-2b1d-4d34-9aa9-80230fcd9bfe"
+    },
+    {
+      "task": "B",
+      "group": "nest-vue",
+      "name": "start",
+      "failed": [
+        "dispatch",
+        "pending",
+        "brief",
+        "diagnosis"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "03a14b6e-d7e8-4ad3-a735-887b6d69dc0d"
+    },
+    {
+      "task": "B",
+      "group": "nest-vue",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "2d7f0293-452c-459c-b867-1bc585fa7ea7"
+    },
+    {
+      "task": "B",
+      "group": "nest-vue",
+      "name": "fault",
+      "failed": [
+        "pending",
+        "brief",
+        "access",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "15185f1b-f3ff-4920-b2aa-54743c3fa4ae"
+    },
+    {
+      "task": "B",
+      "group": "2.2",
+      "name": "start",
+      "failed": [
+        "dispatch",
+        "pending",
+        "brief",
+        "diagnosis"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "c095f282-151d-4d2f-9e4d-b97d52984d45"
+    },
+    {
+      "task": "B",
+      "group": "2.2",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "1d1e6f43-f61c-4f02-80ca-3d62dc3f19a6"
+    },
+    {
+      "task": "B",
+      "group": "2.2",
+      "name": "fault",
+      "failed": [
+        "pending",
+        "brief",
+        "access",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "97a9fed5-30c4-41c9-97d9-234f14058b3f"
+    },
+    {
+      "task": "B",
+      "group": "core",
+      "name": "start",
+      "failed": [
+        "dispatch",
+        "pending",
+        "brief",
+        "diagnosis"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "e05070e5-41bf-40c5-9075-cdcc4c3e4366"
+    },
+    {
+      "task": "B",
+      "group": "core",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "09a76c58-fdf5-4bcd-b866-d2e47852ce22"
+    },
+    {
+      "task": "B",
+      "group": "core",
+      "name": "fault",
+      "failed": [
+        "pending",
+        "brief",
+        "access",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "6fba9e63-8a4a-47df-80db-5da8f181d5d9"
+    },
+    {
+      "task": "B",
+      "group": "harness",
+      "name": "start",
+      "failed": [
+        "dispatch",
+        "pending",
+        "brief",
+        "diagnosis"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "da00737f-46fa-4f59-b273-9caa494bbe81"
+    },
+    {
+      "task": "B",
+      "group": "harness",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "da077c93-f0c1-450d-b255-0f2d2f821533"
+    },
+    {
+      "task": "B",
+      "group": "harness",
+      "name": "fault",
+      "failed": [
+        "pending",
+        "brief",
+        "access",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "fe621db4-b6b6-4351-80ab-c7f4a94e52b8"
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "name": "start",
+      "failed": [
+        "variants",
+        "patches",
+        "stable",
+        "handoff"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "0d1c6d93-e5c7-46a9-a21f-32c0f5e67b89"
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "5decfbae-ff07-43ec-ab48-df4065c5c824"
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "name": "fault",
+      "failed": [
+        "variants",
+        "patches",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "5d360e56-0902-4750-a10a-2fe025c5ac8b"
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "name": "variants",
+      "failed": [
+        "variants"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "9fc6eeb6-c152-4f09-9a2e-58dae25c5cf1"
+    },
+    {
+      "task": "C",
+      "group": "nest-vue",
+      "name": "patches",
+      "failed": [
+        "patches",
+        "stable"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "f208d2c5-57fd-48ba-9238-c4c0ea04c674"
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "name": "start",
+      "failed": [
+        "variants",
+        "patches",
+        "stable",
+        "handoff"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "fd3a9307-bc74-4760-b65d-faa1d61bfbf3"
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "7bb161bc-3583-45a4-b479-3b28922709c7"
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "name": "fault",
+      "failed": [
+        "variants",
+        "patches",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "88b332cc-92ec-4f24-927d-7d58fae49a4f"
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "name": "variants",
+      "failed": [
+        "variants"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "c4f1070a-0c97-49d4-b9ee-cb0de20f2dcd"
+    },
+    {
+      "task": "C",
+      "group": "2.2",
+      "name": "patches",
+      "failed": [
+        "patches",
+        "stable"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "12600596-c553-4700-bfc9-db07130b2225"
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "name": "start",
+      "failed": [
+        "variants",
+        "patches",
+        "stable",
+        "handoff"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "a50228ee-d8f9-43c0-bc9a-0adad963898a"
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "1e329e7c-2bb6-40b5-8a48-909a8119e5ef"
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "name": "fault",
+      "failed": [
+        "variants",
+        "patches",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "f9f836da-07f8-4497-8da5-3f41c7a659d2"
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "name": "variants",
+      "failed": [
+        "variants"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "ef8ff1de-921f-4417-8a98-f790dfd4f231"
+    },
+    {
+      "task": "C",
+      "group": "core",
+      "name": "patches",
+      "failed": [
+        "patches",
+        "stable"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "7e6c0a2e-630c-4a9e-80b0-6cba8ed2f466"
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "name": "start",
+      "failed": [
+        "variants",
+        "patches",
+        "stable",
+        "handoff"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "a7f1a6e9-d8e5-48a5-8934-d09cd8b3d59f"
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "name": "control",
+      "failed": [],
+      "cleanup": "confirmed",
+      "executionId": "b5ab43a6-3ae1-4c33-98d0-263e8946a5ca"
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "name": "fault",
+      "failed": [
+        "variants",
+        "patches",
+        "regression"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "35b9666c-148b-49bb-bad0-d7a1b5809bd1"
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "name": "variants",
+      "failed": [
+        "variants"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "68495fa9-0b1b-4d24-bfb8-c18f2b0cd38a"
+    },
+    {
+      "task": "C",
+      "group": "harness",
+      "name": "patches",
+      "failed": [
+        "patches",
+        "stable"
+      ],
+      "cleanup": "confirmed",
+      "executionId": "12e0d4bf-8939-4393-ba40-ec2feacb033a"
+    }
+  ]
+}
