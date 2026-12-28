@@ -120,8 +120,8 @@
       mark: '<rect x="17" y="12" width="26" height="36" rx="5" fill="#fff"/><circle cx="25.5" cy="22" r="3.6" fill="#6a55ea"/><path d="M32.5 20.5h6M32.5 24.5h4M22 31.5h16M22 37h10" stroke="#6a55ea" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="45" r="9" fill="#ffc94d"/><path d="m38.8 45.2 3 3 5.4-6" fill="none" stroke="#3b2aa8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
     },
     'ai-radar': {
-      from: '#ff7d9c', to: '#c81e5b', glow: 'rgba(255,125,156,0.34)',
-      mark: '<circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="32" cy="32" r="10" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.6"/><path d="M32 32 44.7 19.3A18 18 0 0 1 50 32Z" fill="#fff" opacity="0.45"/><path d="M32 32 44.7 19.3" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#fff"/><circle cx="23" cy="39" r="3" fill="#ffe27a"/>',
+      from: '#1b1f24', to: '#13161a', glow: 'rgba(9,174,120,0.32)', border: true,
+      mark: '<g transform="translate(10 10) scale(1.1)"><path d="M22 3A17 17 0 1 0 37 17M21 10a10 10 0 1 0 9 9M20 20 34 6" fill="none" stroke="#09ae78" stroke-linecap="round" stroke-width="4"/><circle cx="20" cy="20" r="3.8" fill="#09ae78"/><circle cx="34" cy="6" r="3.7" fill="#09ae78"/></g>',
     },
     'elpis-fitroom': {
       from: '#ff9f6b', to: '#e85d4c', glow: 'rgba(255,159,107,0.34)',
