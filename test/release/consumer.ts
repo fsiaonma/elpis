@@ -7,6 +7,7 @@ import {
 import {
   LangGraphOrchestratorService, createFeedbackCandidates, confirmedFeedbackCases, ProjectService, CapabilityError,
   loadCapabilityDefinition, queryCapabilityImpact, createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact,
+  generateCapabilitySnapshot, type CapabilityAnalysis,
   runAssertions, runInSandbox, type SandboxAdapter, type SandboxOptions,
   observeCapabilityRun, capabilityReviewId, compareCapabilityRuns,
   type CapabilityReview, type SkillDefinition, type TraceRun,
@@ -24,6 +25,10 @@ const fromManifest: CapabilityDefinition = loadCapabilityDefinition('stock.read'
 const evidence: string | undefined = queryCapability('stock.read', [fromManifest]).evidence;
 declare const app: INestApplicationContext;
 const reviewed: CapabilityEvidence = { imports: [], knowledge: [] };
+const analysis: CapabilityAnalysis = { sources: ['src'], knowledge: [
+  { category: 'business_rule', title: 'Stock policy', quote: 'show public stock' },
+] };
+generateCapabilitySnapshot([{ ...fromManifest, analysis }]).items.map(row => row.snapshot);
 createCapabilitySnapshot(declarations[0], reviewed, () => Buffer.from('source'));
 const impact: CapabilityImpact = queryCapabilityImpact('stock.read', declarations, app);
 if (impact.impact.state === 'matched') impact.impact.imports.map(edge => edge.from);

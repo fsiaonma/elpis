@@ -5,7 +5,7 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 ## 架构边界
 
 - 同一主仓库维护十项能力。内核运行职责包括 Agent Runtime、Agent Loop、Tooling（Skill / Tool）、Guardrails 和 Trace 基础记录。MCP、Multi-Agent、Memory、RAG 和 Eval 基础断言按模块组织。独立开关和实现替换是演进目标，先核实模块装配、运行时调用、存储初始化和已有扩展点。
-- 框架产生运行记录，提供基础断言和可组合接口。RepoMap、Context、Eval 平台和 Observe 平台独立维护，跨项目查询、管理、评测报告和分析留在平台。框架的 RAG 检索模块与知识库应用 `elpis-rag` 各自演进。
+- 3.0 以 Elpis 一个项目交付。RepoMap、Context、Observe、Eval 的核心工作流须在主仓库和独立安装中可用，不加载其他 Elpis 项目的源码、构建产物或服务。旧平台和 2.2 联动演示只作历史参考。框架的 RAG 检索模块与知识库应用 `elpis-rag` 各自演进。
 - Feedback 优先沿用 `runId` 关联反馈，供 Observe 和 Eval 消费。Sandbox 优先提供可选执行接口，由外部环境负责隔离。没有明确需求时不新增独立 SDK、管理平台或重型默认依赖。
 - 保持包入口、公开类型、已有配置、HTTP 与 SSE 格式、旧 Trace 读写兼容。复用既有编排器、注册表和 Store 接口，保留应用扩展点及鉴权流程。
 
@@ -13,13 +13,13 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 
 1. 遵循 [SDD](sdd/README.md) 的 spec → plan → tasks → implement。处理 Harness 任务先读 [spec](sdd/part4-harness/spec.md)、[plan](sdd/part4-harness/plan.md)、[tasks](sdd/part4-harness/tasks.md) 和相关源码。以仓库内任务板的最新状态为准，一次只执行用户指定的编号。
 2. 先看分支、HEAD 和工作区差异，保留用户改动。先补回归测试，确认问题后再改实现。若已有能力满足需求，补足验证即可。未经明确要求不发布 npm 包、不推送远端、不改动其他仓库。
-3. 测试读取 `dist/`。用 npm 和仓库锁文件准备依赖，先 `npm run build`，再跑相关用例和 `npm test`。改动 TypeScript 后重新构建。注意 `test/controller/project.test.js` 会操作同级 `elpis-demo/dist/modules`，需要保护其他仓库时使用临时副本。
+3. 测试读取 `dist/`。用 npm 和仓库锁文件准备依赖，先 `npm run build`，再跑相关用例和 `npm test`。改动 TypeScript 后重新构建。V3-05A 起控制器测试自建临时应用。复验旧提交时仍须使用隔离副本，避免旧测试操作同级 `elpis-demo/dist/modules`。
 4. 收尾更新对应任务，记录修改、验证命令、通过、失败与跳过原因、遗留风险。区分基线问题和新增回归，未验证项明确标注。
 
 ## 接手业务能力
 
 在已按锁文件安装并运行 `npm run build` 的仓库根目录，从 `node dist/cli.js --help` 开始。先用 `capability list` 按用途找 ID，再用 `capability show <id>` 阅读规则、实现、历史证据与测试引用，用 `capability verify <id>` 检查当前文件。离线状态不能证明实际注册、授权或业务通过。先审查引用和本地 npm 脚本，确认有权在当前环境运行后再单独验证。见 [V3-03 复验](sdd/part5-elpis-3/v3-03.md)。
 
-跨模块维护可直接运行 `node dist/cli.js capability impact "调整项目摘要的首页字段"`。先读 `impact.state`，仅在 `matched` 时使用快照内的直接引用和行号。仍需核实当前装配，改动后独立运行用例。更新已覆盖的材料时，按 [V3-04 复验](sdd/part5-elpis-3/v3-04.md) 重审并重新取证。
+跨模块维护用 `node dist/cli.js capability impact "调整项目摘要的首页字段"`。仅在 `impact.state` 为 `matched` 时使用已覆盖的文件位置。若有 `analysis` 声明，另跑 `node dist/cli.js capability snapshot --check` 检查新增调用方。更新证据时按[单项目取证指南](sdd/part5-elpis-3/v3-05a.md)复核 `capability snapshot` 输出。仍需核实当前装配，改动后独立运行用例。
 
 排查业务错误时，从有权读取的 Trace 调用 `observeCapabilityRun`，依据实际运行、部署版本和步骤定位。用独立审核的预期分别检查执行、返回数据和回答。审核缺失或版本不可比时保留疑问，不自动批准候选。运行 `npm run verify:project.query` 可复现多返回字段的反例，见 [V3-05 复验](sdd/part5-elpis-3/v3-05.md)。

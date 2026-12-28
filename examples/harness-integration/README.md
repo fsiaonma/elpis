@@ -1,5 +1,9 @@
 # Harness integration example
 
+> **2.2 historical example.** The 3.0 development branch supports [local analysis in Elpis](../../sdd/part5-elpis-3/v3-05a.md) without these sibling projects.
+>
+> **2.2 历史联动示例。** 3.0 开发分支请使用[单项目取证流程](../../sdd/part5-elpis-3/v3-05a.md)，无需下文的同级项目。
+
 English | [简体中文](#简体中文)
 
 This reference app walks one synthetic latency project through RepoMap, Context, a controlled Sandbox run, Observe, human review and Eval. It does not add a sixth platform, and it does not make the five products required dependencies of the Elpis runtime.

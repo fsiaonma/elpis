@@ -7,7 +7,7 @@ export function isRelativeFile(file: string) {
 }
 
 // 只检查文件。逐段检查，连同指向项目内的符号链接也不跟随。
-export function checkFile(reference?: string) {
+export function checkFile(reference?: string, kind: 'file' | 'directory' = 'file') {
   if (reference === undefined) return 'undeclared';
   const file = reference.split('#', 1)[0];
   if (!isRelativeFile(file)) return 'unsafe';
@@ -19,7 +19,7 @@ export function checkFile(reference?: string) {
       path = join(path, parts[i]);
       const entry = lstatSync(path);
       if (entry.isSymbolicLink()) return 'unsafe';
-      const matches = i === parts.length - 1 ? entry.isFile() : entry.isDirectory();
+      const matches = i === parts.length - 1 && kind === 'file' ? entry.isFile() : entry.isDirectory();
       if (!matches) return 'missing';
     }
   } catch (error) {

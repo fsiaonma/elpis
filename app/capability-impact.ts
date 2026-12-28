@@ -3,9 +3,9 @@ import { lstatSync, readFileSync } from 'node:fs';
 import { describeCapability, listCapabilities, type CapabilityDefinition, type CapabilityView } from './capability';
 import { checkFile, isRelativeFile, verifyReferences } from './capability-files';
 
-const manifest = 'elpis.impact.json';
-const maxBytes = 1024 * 1024;
-const refs = { business_rule: 'rules', decision: 'evidence', business_scenario: 'verify' } as const;
+export const manifest = 'elpis.impact.json';
+export const maxBytes = 1024 * 1024;
+export const refs = { business_rule: 'rules', decision: 'evidence', business_scenario: 'verify' } as const;
 
 interface ImportSite {
   from: string;

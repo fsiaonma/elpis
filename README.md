@@ -38,26 +38,17 @@ You write modules, configuration and agents. Elpis scans, assembles, builds and 
 
 ## Ecosystem
 
-Elpis is the framework. Around it are five Harness tools and eight apps, each in its own repository.
-
-**Official website:** <https://fsiaonma.github.io/elpis/> (documentation in Chinese)
+The Elpis 3.0 development branch delivers these capabilities in a single project. Install the `@fsiaonma/elpis` archive built from this branch to try them. The published 2.2 release predates the new commands.
 
 ### Elpis Harness
 
-Understand the code, run the task, watch the run, judge the result.
+- **RepoMap** locates direct imports of a capability in the source directories you select.
+- **Context** checks citations in rules, decisions and tests and returns the lines relevant to a maintenance task.
+- **Observe** identifies the Skill, child run, deployment revision and execution error associated with a run ID.
+- **Eval** checks execution, business results and answers against one reviewed expectation across revisions.
+- **Sandbox** provides an optional execution adapter. Isolation depends on the execution environment.
 
-- **RepoMap**: <https://github.com/fsiaonma/elpis-repomap> · [Website](https://fsiaonma.github.io/elpis-repomap/) · [Demo](https://fsiaonma.github.io/elpis-repomap/gallery/)
-  - Turns a repository into an onboarding report whose claims cite lines of code
-- **Context**: <https://github.com/fsiaonma/elpis-context> · [Website](https://fsiaonma.github.io/elpis-context/) · [Demo](https://fsiaonma.github.io/elpis-context/gallery/)
-  - Builds an evidence-backed dossier of structure, rules and design decisions
-- **Sandbox**: <https://github.com/fsiaonma/elpis-sandbox> · [Website](https://fsiaonma.github.io/elpis-sandbox/) · [Demo](https://fsiaonma.github.io/elpis-sandbox/demo/)
-  - Runs registered agent tasks in disposable Linux containers with fixed limits
-- **Observe**: <https://github.com/fsiaonma/elpis-observe> · [Website](https://fsiaonma.github.io/elpis-observe/) · [Demo](https://fsiaonma.github.io/elpis-observe/demo/)
-  - Stores and visualizes agent and RAG traces, from plan to final answer
-- **Eval**: <https://github.com/fsiaonma/elpis-eval> · [Website](https://fsiaonma.github.io/elpis-eval/) · [Demo](https://fsiaonma.github.io/elpis-eval/demo/)
-  - Compares agent runs against assertions and evaluates RAG knowledge bases
-
-**All five on one bug:** <a href="https://fsiaonma.github.io/elpis/harness/index.html#/en">interactive demo</a> · [run it locally](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [integration guide](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+In this checkout, run `npm run build`, then `node dist/cli.js capability snapshot --check` to verify the example. Inspect its dependencies with `node dist/cli.js capability impact project.query`.
 
 ### Elpis Apps
 
@@ -379,7 +370,7 @@ Delegation through `invoke_agent` uses the same loop, with cycle detection and a
 | Load compiled `dist/` | No TypeScript loader in production | A compile step |
 | Agents inside the Nest process | Direct access to services | Shared process resources |
 | File storage by default | No database to start | Swap it before scaling out |
-| Separate Harness tools | A smaller framework | More services to run |
+| Opt-in Harness features in the 3.0 project | Local analysis and verification in ordinary apps | Applications select source directories and review citations |
 
 ### What you can replace
 
@@ -509,7 +500,7 @@ No. It generates the interface. You write the endpoints as an ordinary Nest cont
 <details>
 <summary><b>Do I need the Harness projects?</b></summary>
 
-No. Tracing, assertions and the sandbox adapter are built in. Harness adds platforms on top.
+No. The 3.0 development branch can generate, query and verify local impact records and compare reviewed runs in your application.
 </details>
 
 <details>
@@ -525,6 +516,8 @@ After building this checkout, start with `node dist/cli.js --help`. In an applic
 Opt in with an `elpis.capabilities.json` array of public declarations. Each entry has an `id`, `purpose`, `contract` and `implementation`. Add project-relative paths in `rules`, `evidence` and `verify` for the policy, previous results and independent test. Verification checks local files only. Review the suggested `verify:<id>` npm script before running it separately. The CLI never starts the application or grants access to its data.
 
 For change planning, try `elpis capability impact "adjust invoice totals"` or use an exact capability ID. The optional `elpis.impact.json` snapshot adds direct imports, reviewed rules, historical decisions and test locations. A matching snapshot covers only the files it cites. Use `queryCapabilityImpact` with a running application to check actual Agent and Skill registrations.
+
+To generate a snapshot, add `"analysis": { "sources": ["src"] }` to each participating declaration. Select directories covering the implementation and its consumers. Optionally add entries such as `{ "category": "business_rule", "title": "Public fields", "quote": "unique text from the rules file" }` to `analysis.knowledge`. Run `elpis capability snapshot`, review the output and save it as `elpis.impact.json`. Use `elpis capability snapshot --check` to rescan for new importers. Both commands leave existing files untouched.
 
 Opt in on a Skill with `capability: { definition, revision }` to record a public capability ID, implementation reference and deployment revision on execution steps. Use `observeCapabilityRun` on an authorized trace and `compareCapabilityRuns` to check two revisions against the same reviewed expectation. In this checkout, `npm run verify:project.query` reproduces a successful call and a correct answer that conceal an extra field in the returned data.
 

@@ -41,7 +41,8 @@ describe('V3-03 CLI', function() {
 		const help = run(dir, ['--help']);
 		assert.equal(help.manifest, manifest);
 		assert.deepEqual(help.commands, [
-			'capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>'
+			'capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>',
+			'capability snapshot [--check]'
 		]);
 		for (const args of [
 			['capability', 'show'], ['capability', 'list', '../config.js'],

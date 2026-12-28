@@ -8,6 +8,26 @@
     "skills": ["project-query"],
     "rules": "examples/project-query/README.md",
     "evidence": "sdd/part5-elpis-3/v3-02.md",
-    "verify": "test/capability/project-query.test.js"
+    "verify": "test/capability/project-query.test.js",
+    "analysis": {
+      "sources": ["examples/project-query/app"],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "项目摘要的首页字段只在显式开启时返回",
+          "quote": "`includeHomePage: true` 另允许 `homePage`"
+        },
+        {
+          "category": "decision",
+          "title": "保留旧菜单，摘要策略不覆盖旧路由",
+          "quote": "保留 `menu`，新策略不会自动保护旧路由"
+        },
+        {
+          "category": "business_scenario",
+          "title": "核对两路字段与模型回填",
+          "quote": "同一处字段规则控制 HTTP、注册的 Skill 和模型回填"
+        }
+      ]
+    }
   }
 ]

@@ -38,26 +38,17 @@
 
 ## 生态
 
-Elpis 是框架本身。围绕它有五个 Harness 工程工具和八个应用，每个项目都有独立仓库。
-
-**官网：**<https://fsiaonma.github.io/elpis/>
+Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@fsiaonma/elpis` 归档即可使用下面的能力。已发布的 2.2 版本不含新增命令。
 
 ### Elpis Harness
 
-看懂代码、执行任务、观测过程、评判结果。
+- **RepoMap** 从应用指定的源码目录找出哪些文件直接引入一项能力，定位到源行。
+- **Context** 在规则、历史决策和测试中核对引文，为当前维护任务提供可复查的位置。
+- **Observe** 按运行 ID 找到实际分派的 Skill、子运行、版本和错误。
+- **Eval** 用经审核的同一份标准对照两个版本，分别检查执行、返回数据和回答。
+- **Sandbox** 保留可选执行接口。实际隔离能力取决于执行环境。
 
-- **RepoMap 代码仓库地图**：<https://github.com/fsiaonma/elpis-repomap> · [官网](https://fsiaonma.github.io/elpis-repomap/) · [演示](https://fsiaonma.github.io/elpis-repomap/gallery/)
-  - 把仓库变成上手报告，结论引用到具体代码行
-- **Context 项目知识档案**：<https://github.com/fsiaonma/elpis-context> · [官网](https://fsiaonma.github.io/elpis-context/) · [演示](https://fsiaonma.github.io/elpis-context/gallery/)
-  - 整理项目的结构、约定和设计原因，每条都有依据
-- **Sandbox Agent 执行沙箱**：<https://github.com/fsiaonma/elpis-sandbox> · [官网](https://fsiaonma.github.io/elpis-sandbox/) · [演示](https://fsiaonma.github.io/elpis-sandbox/demo/)
-  - 在一次性 Linux 容器里执行已登记的任务，资源上限固定
-- **Observe 链路观测平台**：<https://github.com/fsiaonma/elpis-observe> · [官网](https://fsiaonma.github.io/elpis-observe/) · [演示](https://fsiaonma.github.io/elpis-observe/demo/)
-  - 存储并可视化 Agent 和 RAG 的 Trace，从计划看到最终回答
-- **Eval AI 评测平台**：<https://github.com/fsiaonma/elpis-eval> · [官网](https://fsiaonma.github.io/elpis-eval/) · [演示](https://fsiaonma.github.io/elpis-eval/demo/)
-  - 用断言对比 Agent 的多次运行，也能评测 RAG 知识库
-
-**五个项目一起解决一个 bug：**<a href="https://fsiaonma.github.io/elpis/harness/index.html#/zh">交互演示</a> · [本地运行](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [接入指南](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段"` 查看影响范围。
 
 ### Elpis App
 
@@ -378,7 +369,7 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 | 加载编译后的 `dist/` | 生产环境不需要 TypeScript 加载器 | 启动前要先编译 |
 | Agent 跑在 Nest 进程内 | 直接使用业务服务，只部署一次 | Agent 和接口共享进程资源 |
 | 默认用文件存储 | 没有数据库也能启动 | 部署多个实例前要换成共享存储 |
-| Harness 工具独立维护 | 框架更小，工具也能单独使用 | 全部启用时要多运行几个服务 |
+| 3.0 的 Harness 能力在主项目按需启用 | 普通应用也能离线分析和复核 | 应用需指定源码范围并审核知识依据 |
 
 ### 可以替换的部分
 
@@ -506,7 +497,7 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 <details>
 <summary><b>必须使用 Harness 的几个项目吗？</b></summary>
 
-不必。Trace、断言和沙箱适配接口都在框架里，Harness 是在此之上的平台。
+不必。3.0 开发分支可独立生成、查询与复核影响记录，也可在应用内完成运行定位和回归对照。
 </details>
 
 <details>
@@ -522,6 +513,8 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
 
 跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。
+
+要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
 
 应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
 

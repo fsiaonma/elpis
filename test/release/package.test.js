@@ -116,6 +116,30 @@ describe('本地 npm 归档', function() {
 		assert.equal(JSON.parse(impact).impact.state, 'absent');
 	});
 
+	it('V3-05A 归档在普通应用内独立生成、查验并更新影响记录', () => {
+		const cwd = path.join(consumer, 'independent');
+		const write = writer(cwd);
+		write('elpis.capabilities.json', JSON.stringify([{
+			id: 'read', purpose: 'Lookup', contract: 'string', implementation: 'app/book.ts', rules: 'rules.md',
+			analysis: { sources: ['app'], knowledge: [{ title: 'Review', category: 'business_rule', quote: 'fixture-secret' }] }
+		}]));
+		write('rules.md', 'review fixture-secret');
+		write('app/book.ts', "throw Error('fixture-secret');");
+		write('app/api.ts', "import './book';");
+		const run = (...args) => JSON.parse(execFileSync(process.execPath,
+			[path.join(installed, 'dist/cli.js'), 'capability', ...args], { cwd }));
+		const generated = run('snapshot');
+		assert.doesNotMatch(JSON.stringify(generated), /fixture-secret/);
+		const api = execFileSync(process.execPath, ['-e',
+			"console.log(JSON.stringify(require('@fsiaonma/elpis').generateCapabilitySnapshot()))"], { cwd });
+		assert.deepEqual(JSON.parse(api), generated);
+		write('elpis.impact.json', JSON.stringify(generated));
+		assert.equal(run('snapshot', '--check').state, 'matched');
+		assert.equal(run('impact', 'read').impact.imports[0].from, 'app/api.ts');
+		write('app/other.ts', "export * from './book';");
+		assert.equal(run('snapshot').items[0].imports.length, 2);
+	});
+
 	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
 		execFileSync(process.execPath, ['-e', `
 			const assert = require('node:assert/strict');
@@ -125,7 +149,7 @@ describe('本地 npm 归档', function() {
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
 				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition', 'queryCapabilityImpact',
-				'createCapabilitySnapshot', 'observeCapabilityRun', 'capabilityReviewId', 'compareCapabilityRuns',
+				'createCapabilitySnapshot', 'generateCapabilitySnapshot', 'observeCapabilityRun', 'capabilityReviewId', 'compareCapabilityRuns',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);

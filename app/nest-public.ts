@@ -61,6 +61,7 @@ export { RetrieverService } from './ai/rag/retriever.service';
 export type { CapabilityBinding, CapabilityDefinition, CapabilityView } from './capability';
 export { queryCapability, queryCapabilityImpact } from './ai/capability-bindings';
 export { createCapabilitySnapshot, type CapabilityEvidence, type CapabilityImpact } from './capability-impact';
+export { generateCapabilitySnapshot, type CapabilityAnalysis } from './capability-analysis';
 export { loadCapabilityDefinition } from './capability-manifest';
 export {
   bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,

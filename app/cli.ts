@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 import { verifyReferences } from './capability-files';
+import { checkCapabilitySnapshot, generateCapabilitySnapshot } from './capability-analysis';
 import { inspectImpact } from './capability-impact';
 import { describeCapability, listCapabilities } from './capability';
 import { manifest, readDefinitions } from './capability-manifest';
 
-const commands = ['capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>'];
+const commands = [
+  'capability list', 'capability show <id>', 'capability verify <id>', 'capability impact <id-or-task>',
+  'capability snapshot [--check]',
+];
 
 function output(data: object, code = 0) {
   process.stdout.write(JSON.stringify({ version: 1, ...data }) + '\n');
@@ -14,14 +18,25 @@ function output(data: object, code = 0) {
 function main(args: string[]) {
   const [group, action, id] = args;
   if (!args.length || (args.length === 1 && group === '--help')) {
-    return output({ manifest, commands, verification: 'Checks local files only. Review the suggested npm script before running it separately.' });
+    return output({
+      manifest, commands,
+      snapshot: 'Set analysis.sources to local source directories. Review the generated JSON before saving elpis.impact.json. Use --check to rescan.',
+      verification: 'Checks local files only. Review the suggested npm script before running it separately.',
+    });
   }
   const list = action === 'list' && args.length === 2;
+  const snapshot = action === 'snapshot' && (args.length === 2 || (args.length === 3 && id === '--check'));
   const lookup = (action === 'show' || action === 'verify' || action === 'impact') && args.length === 3 && id.trim().length > 0;
-  if (group !== 'capability' || !(list || lookup)) return output({ error: 'USAGE', commands }, 2);
+  if (group !== 'capability' || !(list || lookup || snapshot)) return output({ error: 'USAGE', commands }, 2);
 
   const definitions = readDefinitions();
   if (list) return output({ capabilities: listCapabilities(definitions) });
+  if (snapshot) {
+    const candidate = generateCapabilitySnapshot(definitions);
+    if (id !== '--check') return output(candidate);
+    const state = checkCapabilitySnapshot(candidate);
+    return output({ state }, state === 'matched' ? 0 : 3);
+  }
 
   if (action === 'impact') return output(inspectImpact(id, definitions));
   const view = describeCapability(id, definitions);
@@ -37,6 +52,7 @@ try {
 } catch (error) {
   const code = (error as NodeJS.ErrnoException).code;
   const known = ['MANIFEST_NOT_FOUND', 'INVALID_MANIFEST', 'INVALID_CAPABILITY',
-    'DUPLICATE_CAPABILITY_ID', 'CAPABILITY_NOT_FOUND', 'AMBIGUOUS_CAPABILITY'];
+    'DUPLICATE_CAPABILITY_ID', 'CAPABILITY_NOT_FOUND', 'AMBIGUOUS_CAPABILITY',
+    'ANALYSIS_NOT_CONFIGURED', 'INVALID_ANALYSIS', 'ANALYSIS_SOURCE_ERROR', 'AMBIGUOUS_IMPORT', 'INVALID_CITATION'];
   output({ error: code && known.includes(code) ? code : 'CLI_ERROR' }, 1);
 }
