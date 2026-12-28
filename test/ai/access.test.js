@@ -96,7 +96,8 @@ describe('V3-12 受信身份、运行数据与 Trace', function() {
 			if (['one', 'two', 'invalid', 'throw', 'broken', 'unsafe'].includes(who)) req.callerId = who;
 			next();
 		});
-		await app.init();
+		// 同一用例的 HTTP、SSE 和断连请求共用监听，避免逐请求启停临时服务。
+		await app.listen(0, '127.0.0.1');
 		for (const name of ['lookup', 'hidden']) app.get(ToolRegistryService).register({
 			name, description: 'private-description', inputSchema: { type: 'object' },
 			async execute() { calls.push(['tool']); throw Error('private-tool'); }
@@ -174,9 +175,13 @@ describe('V3-12 受信身份、运行数据与 Trace', function() {
 		assert.equal(reads, 0);
 	});
 
-it('同名外部线程在用户及 Agent 间隔离，自己的会话仍可跨普通和流式续写', async () => {
+	it('同名外部线程在用户及 Agent 间隔离，自己的会话仍可跨普通和流式续写', async () => {
 		const first = { agent: 'root', input: 'private-first', threadId: 'same/thread' };
-		assert.equal((await post(first)).body.data.threadId, first.threadId);
+		const response = await post(first);
+		assert.equal(response.body.success, true, 'HTTP ' + response.status + ', code ' + response.body.code);
+		assert.equal(response.body.data.threadId, first.threadId);
+		const address = app.getHttpServer().address();
+		assert.equal(address?.address, '127.0.0.1');
 		const next = { ...first, input: 'again' };
 		await post(next, 'two');
 		assert.doesNotMatch(JSON.stringify(plans.at(-2)), /private-first/);
@@ -184,6 +189,7 @@ it('同名外部线程在用户及 Agent 间隔离，自己的会话仍可跨普
 		assert.doesNotMatch(JSON.stringify(plans.at(-2)), /private-first/);
 		const stream = await post(next, 'one', true);
 		assert.equal(events(stream).at(-1).data.data.threadId, first.threadId);
+		assert.deepEqual(app.getHttpServer().address(), address);
 		assert.match(JSON.stringify(plans.at(-2)), /private-first/);
 		assert.equal(fs.readdirSync('.elpis/memory').length, 3);
 	});
@@ -216,7 +222,6 @@ it('同名外部线程在用户及 Agent 间隔离，自己的会话仍可跨普
 
 	for (const stream of [false, true]) {
 		it(`客户端断开 ${stream ? 'SSE' : 'HTTP'} 时取消对应运行并保存，记忆不追加回答`, async () => {
-			await app.listen(0, '127.0.0.1');
 			const pending = post({ agent: 'root', input: 'wait' }, 'one', stream);
 			pending.end(() => {});
 			for (let n = 0; n < 200 && !plans.length; n++) await delay(5);
