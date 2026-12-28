@@ -36,7 +36,14 @@ const changelog = await readFile(join(rootDir, 'CHANGELOG.md'), 'utf8');
 const release = changelog.match(/^## (\d+\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?) · (.+)$/m);
 if (!release) throw new Error('CHANGELOG.md 缺少版本标题');
 const preview = release[2] === '待发布';
-const version = preview ? release[1] : pkg.version;
+if (!preview) {
+  const date = new Date(release[2]);
+  if (release[1] !== pkg.version || !/^\d{4}-\d{2}-\d{2}$/.test(release[2]) ||
+      !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== release[2]) {
+    throw new Error('CHANGELOG.md 需标为待发布或填写与包版本对应的实际发布日期');
+  }
+}
+const version = release[1];
 bundle['changelog.md'] = changelog.replaceAll('](./docs/', '](#');
 
 for (const file of mdFiles) {

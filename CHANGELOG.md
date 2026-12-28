@@ -1,5 +1,14 @@
 # Elpis 更新日志
 
+## 3.0.0 · 待发布
+
+Elpis 3.0 面向 AI 编程助手开发和维护传统系统与 AI 应用。归档中的状态记录打包时点。实际发布须核对 npm 版本和完整性。
+
+- 一个包内提供 RepoMap、Context、Observe、Eval 与 Sandbox。独立 Harness 项目停止维护。内置 Sandbox 显式执行时使用本机 Docker，不允许宿主回退。
+- 普通服务和 Job 可通过 `aiRuntime: false` 关闭内置 AI。应用可从 `@fsiaonma/elpis/core` 复用业务能力。CLI 支持定位、影响分析和证据复核。
+- **从 2.2 升级**请准备 Node.js 22.12.0 或更高版本。核对 Knex 3、LangChain 和 LangGraph 1、Zod 4 的类型、驱动、网关和应用锁。非本地 AI HTTP 需配置 `ai.access`，核验线程与 Trace 归属、返回字段、SSE 终态和存储结果。
+- 按[升级与回退指南](./docs/guide/upgrade-3.0.md)在隔离副本验证授权、业务行为、备份和回退。以下各 RC 条目保留原始验收背景。
+
 ## 3.0.0-rc.2.19 · 待发布
 
 本地 RC2 可靠性修订，包含 V3-17、V3-18 的依赖修订。未发布到 npm。

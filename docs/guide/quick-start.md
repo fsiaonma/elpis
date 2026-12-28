@@ -2,9 +2,9 @@
 
 本页从零搭一个业务仓库，编译并启动一个接口。文末提供页面与 Agent 接入指南。
 
-> 试用 3.0 请先按[本地候选包指南](#guide/upgrade-3.0.md)安装。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
+> 3.0 发布前请先按[归档试装指南](#guide/upgrade-3.0.md)安装。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
 
-> RC2 应用使用 Node.js 22.12.0 及以上，搭配 npm 9 或更高版本。构建框架源码建议用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。不用数据库可以不配 `db`。
+> 3.0 应用使用 Node.js 22.12.0 及以上，搭配 npm 9 或更高版本。构建框架源码建议用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。不用数据库可以不配 `db`。
 
 ## 1. 安装框架
 
@@ -109,7 +109,7 @@ frontendBuild(process.env._ENV);
 }
 ```
 
-示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。示例保留 `skipLibCheck` 以兼容旧项目。在 RC2 数据库修订版中，三个公开入口的归档消费测试已开启库声明检查。
+示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。示例保留 `skipLibCheck` 以兼容旧项目。在 3.0 中，三个公开入口的归档消费测试已开启库声明检查。
 
 `npm link` 联调时追加 `paths`，让 Nest 相关包指向框架那一份：
 

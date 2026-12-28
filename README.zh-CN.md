@@ -38,13 +38,13 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 
 ## 试用 Elpis 3.0
 
-**3.0.0-rc.2.19 是 RC2 的本地 HTTP、SSE 与持久化可靠性修订版，尚未发布到 npm。** 已发布的 2.2.0 可继续使用下方的常规快速开始。试用新能力请先阅读[升级与回退](./docs/guide/upgrade-3.0.md)。
+**Elpis 3.0.0** 在一个包内提供业务规则查询、执行记录和回归验证。发布到 npm 前，请使用下方已核验的本地归档。常规安装命令获取 npm 当前已发布版本。升级前阅读[迁移与回退](./docs/guide/upgrade-3.0.md)。
 
 在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -56,7 +56,7 @@ node agent.js
 
 使用数据库的项目请先在副本验证 Knex 0.19 到 3.3 的迁移，复查查询类型、原生 Promise、事务回滚和连接释放。应用直接导入 Knex 时还要核对自己的依赖及锁文件。
 
-RC2 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
+Elpis 3.0 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
 
 **从 2.2 升级前**，请为非本地 AI HTTP 配置 `ai.access`，用真实客户端复核回答投影、线程隔离和 Trace 可见性。保留原锁文件并演练回退。AI 运行时已升级到 LangChain 与 LangGraph 1.x、Zod 4。用应用自己的锁文件执行 `npm audit --omit=dev`，在实际网关复验 Chat Completions、工具调用与嵌入。
 
@@ -64,7 +64,7 @@ RC2 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`�
 
 ## 生态
 
-Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@fsiaonma/elpis` 归档即可使用下面的能力。已发布的 2.2 版本不含新增命令。
+Elpis 3.0 在 `@fsiaonma/elpis` 中交付以下五项能力。独立 Harness 项目停止维护，保留历史记录。使用框架无需同级仓库或外部 Harness 服务。
 
 ### Elpis Harness
 
@@ -72,7 +72,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 - **Context** 在规则、历史决策和测试中核对引文，为当前维护任务提供可复查的位置。
 - **Observe** 按运行 ID 找到实际分派的 Skill、子运行、版本和错误。
 - **Eval** 用经审核的同一份标准对照两个版本，分别检查执行、返回数据和回答。
-- **Sandbox** 在 3.0 开发分支内置任务登记、授权取数、容器执行与清理回执。只在显式调用时使用本机 Docker。
+- **Sandbox** 内置任务登记、授权取数、容器执行与清理回执。只在显式调用时使用本机 Docker。
 
 在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段" --strict` 重扫该能力的来源。
 
@@ -97,7 +97,7 @@ Elpis 3.0 开发分支以一个项目交付。应用只需安装本分支的 `@f
 
 ## 快速开始
 
-- RC2 应用使用 Node.js 22.12.0 及以上、npm 9 及以上。按仓库锁文件构建框架时，建议选用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
+- Elpis 3.0 应用使用 Node.js 22.12.0 及以上、npm 9 及以上。按仓库锁文件构建框架时，建议选用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
 - 下方在线 Agent 教程需要支持工具调用的模型密钥。传统业务、CLI 和上面的离线示例无需密钥
 - 不需要数据库。以下命令适用于 macOS 和 Linux
 
@@ -525,7 +525,7 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 <details>
 <summary><b>必须使用 Harness 的几个项目吗？</b></summary>
 
-不必。3.0 开发分支可独立生成、查询与复核影响记录，也可在应用内完成运行定位和回归对照。
+不必。Elpis 3.0可独立生成、查询与复核影响记录，也可在应用内完成运行定位和回归对照。
 </details>
 
 <details>
@@ -534,9 +534,9 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 只有通过 `createSandbox` 显式调用的已登记任务才会进入一次性 Linux 容器。服务端固定程序、限额和授权规则。执行需要本机 Docker 和预先审核的本地镜像，无需其他 Elpis 项目。失败时不会改在宿主机运行。已有 `runInSandbox` 适配器仍可使用。
 </details>
 
-## 在 3.0 开发分支查询业务能力
+## 在 Elpis 3.0查询业务能力
 
-在本仓库构建后从 `node dist/cli.js --help` 开始。安装本分支归档的应用可使用项目内的 `elpis` 命令。在应用根目录运行 `elpis capability list` 按用途找 ID，再用 `elpis capability show <id>` 查询，`elpis capability verify <id>` 核对引用。每条命令输出一个 JSON 对象。
+在本仓库构建后从 `node dist/cli.js --help` 开始。安装此版本归档的应用可使用项目内的 `elpis` 命令。在应用根目录运行 `elpis capability list` 按用途找 ID，再用 `elpis capability show <id>` 查询，`elpis capability verify <id>` 核对引用。每条命令输出一个 JSON 对象。
 
 按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
 

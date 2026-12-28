@@ -1,0 +1,87 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync, spawnSync } = require('node:child_process');
+const { createHash } = require('node:crypto');
+const pkg = require('../../package.json');
+const root = path.resolve(__dirname, '../..');
+
+describe('V3-23 单项目交付', () => {
+	it('3.0 正式版本在两种语言和迁移入口使用同一归档，独立项目只留历史说明', () => {
+		assert.match(pkg.version, /^3\.\d+\.\d+$/);
+		for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/upgrade-3.0.md']) {
+			const text = fs.readFileSync(path.join(root, file), 'utf8');
+			assert.ok(text.includes('fsiaonma-elpis-' + pkg.version + '.tgz'), file);
+			assert.doesNotMatch(text, /3\.0\.0-rc\.|3\.0 development branch|3\.0 开发分支/);
+			for (const item of ['RepoMap', 'Context', 'Observe', 'Eval', 'Sandbox']) assert.ok(text.includes(item), item);
+		}
+	});
+
+	it('生产依赖不引入本地路径、相邻 Harness 包或别名', () => {
+		const historical = /(?:^|\/)elpis-(?:harness|repomap|context|observe|eval|sandbox)(?:@|$)/;
+		const lock = require('../../package-lock.json').packages;
+		for (const [name, data] of Object.entries(lock)) {
+			if (data.dev) continue;
+			if (name) {
+				assert.ok(!data.link && !/^(?:file:|link:|[./])/.test(data.resolved || ''), name);
+				assert.doesNotMatch(name, historical);
+				assert.doesNotMatch(data.name || '', historical);
+			}
+			for (const deps of [data.dependencies, data.optionalDependencies, data.peerDependencies]) {
+				for (const [key, spec] of Object.entries(deps || {})) {
+					assert.doesNotMatch(key, historical);
+					assert.doesNotMatch(spec.replace(/^npm:/, ''), historical);
+				}
+			}
+		}
+	});
+
+	it('同名同版本的其他字节与缺失的登记均在安装前拒绝', () => {
+		const { checkArchive } = require('../../sdd/part5-elpis-3/v3-23/verify.cjs');
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-id-'));
+		try {
+			const file = path.join(dir, 'local.tgz');
+			const manifest = { name: pkg.name, version: pkg.version };
+			fs.mkdirSync(path.join(dir, 'package'));
+			const pack = () => execFileSync('tar', ['-czf', file, '-C', dir, 'package']);
+			fs.writeFileSync(path.join(dir, 'package/package.json'), JSON.stringify(manifest));
+			pack();
+			const integrity = 'sha512-' + createHash('sha512').update(fs.readFileSync(file)).digest('base64');
+			const pin = { ...manifest, integrity };
+			assert.equal(checkArchive(file, pin).integrity, integrity);
+			for (const bad of [undefined, {}, manifest, { ...pin, version: '2.2.0' }, { ...pin, name: 'other' }]) {
+				assert.throws(() => checkArchive(file, bad));
+			}
+			fs.writeFileSync(path.join(dir, 'package/extra.js'), 'throw Error()');
+			pack();
+			assert.throws(() => checkArchive(file, pin), /integrity/);
+		} finally { fs.rmSync(dir, { recursive: true, force: true }); }
+	});
+
+	it('正式版本号可处于待发布状态，未知状态与版本错配不能误报已发布', () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-site-'));
+		try {
+			const site = path.join(dir, 'docs');
+			fs.mkdirSync(site);
+			for (const file of ['app.js', 'build.mjs', 'index.html', 'styles.css']) {
+				fs.copyFileSync(path.join(root, 'docs', file), path.join(site, file));
+			}
+			fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ version: '3.0.0' }));
+			const build = heading => {
+				fs.writeFileSync(path.join(dir, 'CHANGELOG.md'), '## ' + heading + '\n');
+				return spawnSync(process.execPath, [path.join(site, 'build.mjs')], { encoding: 'utf8' });
+			};
+			const output = () => fs.readFileSync(path.join(site, 'docs.bundle.js'), 'utf8');
+			assert.equal(build('3.0.0 · 待发布').status, 0);
+			const pending = output();
+			assert.match(pending, /ELPIS_PREVIEW = true/);
+			for (const heading of ['3.0.0 · 未确认', '2.2.0 · 2026-12-22', '3.0.0 · 2026-02-31']) {
+				assert.notEqual(build(heading).status, 0, heading);
+				assert.equal(output(), pending);
+			}
+			assert.equal(build('3.0.0 · 2026-12-29').status, 0);
+			assert.match(output(), /ELPIS_PREVIEW = false/);
+		} finally { fs.rmSync(dir, { recursive: true, force: true }); }
+	});
+});

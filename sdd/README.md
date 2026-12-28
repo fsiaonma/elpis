@@ -15,7 +15,7 @@
 | Harness | part4-harness/ |
 | Elpis 3.0 | [part5-elpis-3/](part5-elpis-3/start.md) |
 
-多项目升级验证见 [T07 使用说明](part4-harness/compat.md)。在框架根目录执行 `npm run compat` 可只读查看依赖清单。
+Elpis 3.0 按[单项目交付决策](part5-elpis-3/product.md)验收。原[多项目升级验证](part4-harness/compat.md)保留为历史工具，不作为框架发布前置步骤。独立 Harness 项目已停止维护。
 
 真源在本仓库。vibe 和 spec 打架，听这些 Markdown。
 

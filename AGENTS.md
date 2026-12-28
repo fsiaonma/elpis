@@ -5,7 +5,7 @@ Elpis（`@fsiaonma/elpis`）是面向 AI 应用的全栈工程框架。保持 Vi
 ## 架构边界
 
 - 同一主仓库维护十项能力。内核运行职责包括 Agent Runtime、Agent Loop、Tooling（Skill / Tool）、Guardrails 和 Trace 基础记录。MCP、Multi-Agent、Memory、RAG 和 Eval 基础断言按模块组织。独立开关和实现替换是演进目标，先核实模块装配、运行时调用、存储初始化和已有扩展点。
-- 3.0 以 Elpis 一个项目交付。RepoMap、Context、Observe、Eval、Sandbox 的核心工作流须在主仓库和独立安装中可用，不加载其他 Elpis 项目的源码、构建产物或服务。旧平台和 2.2 联动演示只作历史参考。框架的 RAG 检索模块与知识库应用 `elpis-rag` 各自演进。
+- 3.0 以 Elpis 一个项目交付。RepoMap、Context、Observe、Eval、Sandbox 的核心工作流须在主仓库和独立安装中可用，不加载其他 Elpis 项目的源码、构建产物或服务。独立 Harness 项目已停止维护，旧平台和 2.2 联动演示只作历史参考。框架发布只在主仓库和空应用核验，不要求同级项目换锁、部署或兼容矩阵。Demo 的业务上线另行决定。按 [V3-23 规格](sdd/part5-elpis-3/spec.md#v3-23--单项目正式版本验收) 复核正式归档、运行与回退。框架的 RAG 检索模块与知识库应用 `elpis-rag` 各自演进。
 - Feedback 优先沿用 `runId` 关联反馈，供 Observe 和 Eval 消费。Sandbox 在服务端用 `createSandbox` 登记受控任务，按调用者授权取数。内置执行仅在显式调用时使用本机 Docker，禁止宿主回退。保留 `runInSandbox` 适配器。实机验收与普通测试分开，见 [V3-06 复验](sdd/part5-elpis-3/v3-06.md)。没有明确需求时不新增独立 SDK、管理平台或重型默认依赖。
 - 内置 AI 运行时默认开启。传统应用可用 `serverStart({ aiRuntime: false })` 或 Job 的 `bootstrap.aiRuntime: false`。保持上下文独立，关闭后不扫描 Agent、Skill 或初始化闲置存储。修改公开入口时用独立进程核对加载范围。
 - 保持包入口、公开类型、已有配置、HTTP 与 SSE 格式、旧 Trace 读写兼容。复用既有编排器、注册表和 Store 接口，保留应用扩展点及鉴权流程。

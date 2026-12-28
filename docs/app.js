@@ -547,7 +547,7 @@ serverStart({
               <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用，查得到规则，追得到调用，改完能复验。</p>
               <div class="hero-actions">
                 ${window.ELPIS_PREVIEW && !legacyGuide
-                  ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试用候选版 →</a>'
+                  ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>'
                   : '<a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>'}
                 <a class="btn btn-orange" href="#guide/ai-maintenance.md">AI 接手指南</a>
                 <a class="btn btn-ghost" href="${REPO}" target="_blank" rel="noopener">GitHub</a>
@@ -744,8 +744,8 @@ serverStart({
             <div class="spot-card step-card reveal">
               <span class="step-num">1</span>
               <h3>安装框架</h3>
-              <p>以下安装 npm 正式版。试用 3.0 请按候选包指南操作。</p>
-              <pre>npm install @fsiaonma/elpis<button class="copy-btn" type="button" data-copy="npm install @fsiaonma/elpis">复制</button></pre>
+              <p>以下命令安装 npm 稳定版。${window.ELPIS_PREVIEW && !legacyGuide ? '请按升级指南试装 3.0。' : ''}</p>
+              <pre>${installCommand}<button class="copy-btn" type="button" data-copy="${installCommand}">复制</button></pre>
             </div>
             <div class="spot-card step-card reveal">
               <span class="step-num">2</span>

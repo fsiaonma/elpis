@@ -38,7 +38,7 @@ Traditional services need no model key. Applications can use NestJS, Vite, Vue 3
 
 ## Try Elpis 3.0
 
-**3.0.0-rc.2.19 is a local RC2 revision with HTTP, SSE and storage reliability fixes. It has not been published to npm.** The regular quick start below also works with 2.2.0. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+**Elpis 3.0.0** brings business rules, execution records and regression checks into one package. Before npm publication, use the verified archive below. The default npm install follows the published version. See [migration and rollback](./docs/guide/upgrade-3.0.md).
 
 Database users should test the jump from Knex 0.19 to 3.3 in a disposable copy. Check typed queries, native promises, transaction rollback and connection cleanup. Applications that import Knex directly must review their own dependencies and lockfile.
 
@@ -46,7 +46,7 @@ In an empty directory, install a reviewed local archive. This example uses synth
 
 ```sh
 npm init -y
-npm install /path/to/fsiaonma-elpis-3.0.0-rc.2.19.tgz
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
@@ -56,7 +56,7 @@ node agent.js
 
 The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. The first version reports success even when access is denied. The second uses the tool result. The example checks the actual read, public fields and full answer against a reviewed rule. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
 
-With RC2, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
+With Elpis 3.0, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
 
 **Before upgrading from 2.2**, configure `ai.access` for non-local AI HTTP requests. Check projected answers, scoped threads and Trace visibility with your actual client. Keep the original lockfile and a tested rollback. The AI runtime now uses LangChain and LangGraph 1.x and Zod 4. Check your application's own dependency tree and run `npm audit --omit=dev`. Test Chat Completions, tool calls and embeddings against your gateway before rollout.
 
@@ -64,7 +64,7 @@ In [48 independent one-shot trials](./docs/guide/benchmark-3.0.md) on synthetic 
 
 ## Ecosystem
 
-The Elpis 3.0 development branch delivers these capabilities in a single project. Install the `@fsiaonma/elpis` archive built from this branch to try them. The published 2.2 release predates the new commands.
+Elpis 3.0 ships all five Harness capabilities in `@fsiaonma/elpis`. The separate Harness projects are retained for historical reference and no longer maintained. No sibling checkout or external Harness service is required.
 
 ### Elpis Harness
 
@@ -72,7 +72,7 @@ The Elpis 3.0 development branch delivers these capabilities in a single project
 - **Context** checks citations in rules, decisions and tests and returns the lines relevant to a maintenance task.
 - **Observe** identifies the Skill, child run, deployment revision and execution error associated with a run ID.
 - **Eval** checks execution, business results and answers against one reviewed expectation across revisions.
-- **Sandbox** on the 3.0 development branch includes task registration, input authorization, container execution and cleanup receipts. Only explicit calls use local Docker.
+- **Sandbox** includes task registration, input authorization, container execution and cleanup receipts. Only explicit calls use local Docker.
 
 In this checkout, run `npm run build`, then `node dist/cli.js capability snapshot --check` to verify the example. Rescan the selected source directories with `node dist/cli.js capability impact project.query --strict`.
 
@@ -97,7 +97,7 @@ In this checkout, run `npm run build`, then `node dist/cli.js capability snapsho
 
 ## Quick Start
 
-- RC2 applications require Node.js 22.12.0 or later and use npm 9+. To build Elpis from the locked source tree, use Node 22.x from 22.22.3 or Node 24.x from 24.15.0.
+- Elpis 3.0 applications require Node.js 22.12.0 or later and use npm 9+. To build Elpis from the locked source tree, use Node 22.x from 22.22.3 or Node 24.x from 24.15.0.
 - The online agent below uses an API key for an OpenAI-compatible model with tool calling. The CLI, traditional services and the offline example above need no model key.
 - No database. The commands below are for macOS and Linux
 
@@ -528,7 +528,7 @@ No. It generates the interface. You write the endpoints as an ordinary Nest cont
 <details>
 <summary><b>Do I need the Harness projects?</b></summary>
 
-No. The 3.0 development branch can generate, query and verify local impact records and compare reviewed runs in your application.
+No. Elpis 3.0 can generate, query and verify local impact records and compare reviewed runs in your application.
 </details>
 
 <details>
@@ -537,7 +537,7 @@ No. The 3.0 development branch can generate, query and verify local impact recor
 Only registered tasks explicitly invoked through `createSandbox` run in disposable Linux containers. The server chooses the program, limits and authorization policy. Execution requires local Docker and a reviewed local image. No other Elpis project is required. Failures never trigger host execution. Existing `runInSandbox` adapters remain supported.
 </details>
 
-## Inspect capabilities in the 3.0 development branch
+## Inspect capabilities in Elpis 3.0
 
 After building this checkout, start with `node dist/cli.js --help`. In an application with this build installed, use the local `elpis` binary. Run `elpis capability list`, then `elpis capability show <id>` and `elpis capability verify <id>` in the application root. Each command prints one JSON object.
 

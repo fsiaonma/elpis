@@ -19,7 +19,7 @@ describe('文档发布产物', () => {
 		vm.runInNewContext(read('docs.bundle.js'), { window });
 		assert.match(version, /^3\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?$/);
 		assert.equal(window.ELPIS_VERSION, version);
-		assert.equal(window.ELPIS_PREVIEW, version.includes('-rc.'));
+		if (version.includes('-rc.')) assert.equal(window.ELPIS_PREVIEW, true);
 		const guide = window.DOCS_BUNDLE['guide/upgrade-3.0.md'];
 		assert.ok(guide.includes('fsiaonma-elpis-' + version + '.tgz'));
 		for (const section of ['发布前试装', '兼容性清单', '回退']) assert.ok(guide.includes('## ' + section));

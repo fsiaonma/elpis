@@ -4,7 +4,7 @@ Elpis 是面向 AI 编程助手的全栈框架，支持开发和维护传统系�
 
 业务仓库只需要按约定写 Nest 模块、页面、`model` 配置、Agent / Skill，框架负责启动、扫描、构建与运行。
 
-- [3.0 候选版试装、兼容与回退](#guide/upgrade-3.0.md)
+- [3.0 试装、兼容与回退](#guide/upgrade-3.0.md)
 - [AI 接手一项业务](#guide/ai-maintenance.md)
 - [工程基准与适用范围](#guide/benchmark-3.0.md)
 - [快速开始](#guide/quick-start.md)

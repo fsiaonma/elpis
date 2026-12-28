@@ -112,11 +112,15 @@ function drill(tmp, candidate) {
 		legacyHttpCode: 40401, retainedTraces: retained.length, rollback, forward };
 }
 
-const candidate = candidateArchive(process.argv[2]);
-assert.equal(candidate.integrity, previous.archive.integrity);
-const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ep20-')));
-try {
-	console.log(JSON.stringify(drill(tmp, candidate)));
-} finally {
-	fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
+module.exports = { drill };
+
+if (require.main === module) {
+	const candidate = candidateArchive(process.argv[2]);
+	assert.equal(candidate.integrity, previous.archive.integrity);
+	const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ep20-')));
+	try {
+		console.log(JSON.stringify(drill(tmp, candidate)));
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
+	}
 }
