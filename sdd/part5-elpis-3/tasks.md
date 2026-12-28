@@ -13,7 +13,7 @@
 | V3-03 | [已完成](v3-03.md) | 面向 AI 的正式查询与验证接口 | 全新会话用 CLI 找到规则、证据和验证方式。按需补 MCP 与 Skills，接口遵循相同权限 |
 | V3-04 | [已完成](v3-04.md) | RepoMap 与 Context | 一次跨模块改动可返回受影响关系、历史依据、相关验收用例和不确定项 |
 | V3-05 | [已完成](v3-05.md) | Observe 与 Eval | 复现真实失败、审核候选用例，修复前后按同一标准核验，保留失败反例 |
-| V3-05A | 进行中 | 单项目独立交付 | 本仓库和独立安装均可从零生成 RepoMap 与 Context 证据，无需外部 Elpis 项目 |
+| V3-05A | [已完成](v3-05a.md) | 单项目独立交付 | 本仓库和独立安装均可从零生成 RepoMap 与 Context 证据，无需外部 Elpis 项目 |
 | V3-06 | 待开始 | Sandbox 与受控调用 | 登记任务、输入授权、资源限制、回执和清理可验证，真实隔离单列验收 |
 | V3-07 | 待开始 | 真实项目及独立开发者验证 | 先用 Resume Studio，再选 AI Radar 或 Lens，保留传统应用对照，输出可复现实验和自主选型记录 |
 | V3-08 | 待开始 | 发布准备 | 迁移指南、兼容性清单、按需安装、公开示例、基准报告和回退路径。发布及旧仓库归档另行决定 |
@@ -80,13 +80,13 @@
 
 依据 [spec](spec.md) 和 [plan](plan.md)，只补齐 V3-05A。
 
-- [ ] 在无同级项目的副本复现跳过项和生成命令缺口。
-- [ ] 内置直接依赖提取、知识引文校验、快照生成和重建复核，验证旧数据与错误路径。
-- [ ] 验证只安装 Elpis 的消费端、全量测试及包外接口，更新产品入口和复验记录。
+- [x] 在无同级项目的副本复现跳过项和生成命令缺口。
+- [x] 内置直接依赖提取、知识引文校验、快照生成和重建复核，验证旧数据与错误路径。
+- [x] 验证只安装 Elpis 的消费端、全量测试及包外接口，更新产品入口和复验记录。
 
 ## 工程验收与保护
 
-- 使用 npm 和仓库锁文件。测试读取 dist，先 npm run build，再跑针对性用例和 npm test。TypeScript 变化后重新构建。检查 test/controller/project.test.js 对同级 elpis-demo/dist/modules 的影响，在隔离副本或独立测试环境运行有写入风险的测试。
+- 使用 npm 和仓库锁文件。测试读取 dist，先 npm run build，再跑针对性用例和 npm test。TypeScript 变化后重新构建。V3-05A 起控制器测试自建临时应用。复验此前提交时仍使用隔离副本，防止旧测试改动同级 elpis-demo/dist/modules。
 - 每项结束记录分支和提交、改动、命令、通过 / 失败 / 跳过、基线问题及风险。未跑、模拟、实机和生产结果分别写明。任何自动修复不得改低独立验收标准。
 - 仅在 elpis 仓库内实施。不要覆盖用户改动、改同级仓库、提交凭据、推送远端或发布 npm。若尚无目标仓库写权限，先完成可行的只读检查，再报告实际权限缺口。
 
@@ -223,3 +223,27 @@ macOS arm64，Node 22.22.0、npm 10.9.4、TypeScript 6.0.3。各项统计互有�
 **平台对照**　通过 `git archive` 只读提取 Observe@53907fc 和 Eval@a968e5d，各自在临时目录按锁离线安装，执行 Observe 的 `server` 构建和 Eval 的 `npm run build:modules`。将上述四份合成记录交给真实 `classifyExecution`，四次均为 `succeeded`，另核实执行抛错、缺失注册及拦截分类。仅按 v1 允许字段投影后，`batchSchema` 和 `evaluateAgent` 对四次的调用、成功和回答均判通过。额外绑定字段被严格格式拒绝。应用端保留结构化结果检查，不向平台透传原始 Trace。
 
 **成本与限制**　每个接入 Skill 复用已有声明，另由部署端提供公开版本。每个回归例需要独立业务预期和审核决定。框架提供模型从源码中无法确定的实际调用归属与验收结果。版本真实性、审核身份、授权和两轮环境一致性由应用保证。仅覆盖单轮文本、唯一直接调用和完整 JSON 结果。使用合成数据、固定模型传输和模拟审核。未试生产故障、真实人工审批、外部模型收益、平台服务或数据库端到端。
+
+## V3-05A 验收记录 · 2026-12-28
+
+**单项目本地验收通过。** 从 `v3.0.0@833108d` 开始，产品决策与 SDD `8df122e`，实现、使用指南与测试 `b09f1d0`。[单项目取证](v3-05a.md) · [源码分析](../../app/capability-repomap.ts) · [引用与快照](../../app/capability-analysis.ts) · [回归用例](../../test/capability/standalone.test.js)。未修改包版本、依赖、锁文件或原有影响快照。未改其他仓库，未合并、推送或发布。
+
+**交付**　`capability snapshot` 与 `generateCapabilitySnapshot` 可从空白应用提取直接引用、校验知识引文并生成 v1 记录。`capability snapshot --check` 重新扫描目标范围，覆盖新增调用者。日常 `impact` 保留原有快速校验方式。示例脚本去掉两个外部工程路径，生成结果与原快照逐字节相同。控制器测试改用两个临时模型、三个项目和嵌套菜单，不再依赖或改名同级项目的模块目录。原有联动演示标注为 2.2 历史资料。
+
+**失败与修正**　无同级工程的旧提交上，8 个控制器用例全组跳过。新取证测试首次 6 项失败，旧 CLI 返回用法错误。实现中修复 TypeScript 引文类别索引类型。前 6 项转绿后，新增用例暴露 `./src/`、相对实现引用与资料路径不能一致匹配的问题。统一处理相对前缀和目录末尾斜线后，7 项均通过。上级目录、歧义、损坏和符号链接反例仍按预期拒绝。
+
+### 验证结果
+
+macOS arm64，Node 22.22.0、npm 10.9.4、TypeScript 6.0.3。统计互有覆盖。旧提交和最终副本均保留既有构建依赖 Node 版本、弃用与前端模块类型警告。
+
+| 命令 | 结果 |
+| --- | --- |
+| 分别 `git archive` 导出 `833108d`、`b09f1d0`，执行 `npm ci --offline --ignore-scripts --no-audit --no-fund`、`npm run build`、`npm test` | 两轮均只有 Elpis 一个工程。基线 256 通过、8 跳过。最终 272 通过、0 失败、0 跳过。工作区全量同样 272 通过 |
+| `_ENV=local ./node_modules/.bin/mocha test/controller/project.test.js 'test/capability/*.test.js' test/release/package.test.js` | 77 通过，含 CLI、程序入口、真实 HTTP、独立归档、CommonJS、ESM、TypeScript 及旧接口 |
+| `node dist/cli.js capability snapshot --check`、`node scripts/project-query-impact.js \| cmp - elpis.impact.json`、`npm run verify:project.query` | 复核 matched，原快照字节一致，业务验证 18 通过 |
+| 从干净副本 `npm pack --offline`，空项目 `npm install --offline --omit=dev --ignore-scripts --no-audit --no-fund ./fsiaonma-elpis-2.2.0.tgz` | `npm ls --depth=0` 只有一个直接依赖。确认非符号链接，消费端锁文件不含其他 Elpis 工程。真实 bin、根入口和 Nest 入口均可工作 |
+| `npm run lint`、`npm run docs:build`、`git diff --check` | 通过，站点 38 页，无生成文件差异 |
+
+**独立消费端实验**　在隔离安装中创建库存查询应用。新增 Vue 调用方后从 `matched` 变为 `stale`，重建后从一条变为两条引用并恢复 `matched`。删除规则引文后拒绝生成，返回 `INVALID_CITATION`。用合成运行记录验证 Observe 能定位版本，Eval 从未审的 `not-reviewed` 到模拟审核后的 `fixed`。无需联网加载其他项目或启动平台。
+
+**成本和限制**　每个选择取证的能力需要指定源码目录。需要知识位置时另提供公开标题、类别和唯一原文。示例将既有 3 条定位条件移到原声明，无新增清单。工具只分析限定范围内受支持的直接语法引用，不能证明间接依赖、别名、动态装配、生产授权或业务通过。未迁移旧平台管理界面，未实测 Windows、真实用户评审或生产部署。V3-06 仍为后续阶段。
