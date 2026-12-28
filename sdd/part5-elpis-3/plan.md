@@ -234,3 +234,11 @@ V3-08 基线 `v3.0.0@d94c96a`。后续任务各自开工时重新核对 HEAD、�
 ### V3-17 实测补充 · 旧查询过滤器
 
 固定双应用和本地应用快照分别触发 Resume Studio 构建失败。Knex 的 `Where` 重载不能满足应用声明的任意 `unknown[]` 参数。保留两个原始结果，避免污染固定任务的统计。用隔离复验脚本先确认原始 7 条诊断，仅在临时副本收窄两处类型，删除临时编译产物后重建，核对同一服务的 JS 字节，再按原独立判据执行缺失的三组。禁止改原应用、改旧评测、全局合并 Knex 类型或放宽参数检查。将安全迁移写入站点 Service 指南并纳入归档类型测试，保持已测二进制不变。
+
+### V3-18 · 统一迁移 AI 依赖
+
+基线 `v3.0.0@13d6b6c`。原 Core / Graph / OpenAI 适配器依赖旧 LangSmith、Zod 3 和多份 uuid。框架实际使用 [LangGraph](../../app/ai/runtime/langgraph/agent.graph.ts) 的 StateGraph / Annotation 及 updates，历史由 [CheckpointService](../../app/ai/memory/checkpoint.service.ts) 调用应用 MemoryStore 维护。避免引入第二套检查点。[模型规划](../../app/ai/runtime/langchain/langchain-planner.service.ts)与[向量嵌入](../../app/ai/rag/internal/load-embedding-config.ts)延迟加载 SDK，保持传统入口的边界。
+
+1. 固定两个基线审计与旧版正常用例。先把依赖 SDK 内部方法的桩替换成本机回环传输。验证真实请求、消息回填、校验拒绝与用量，补依赖树、模型和嵌入测试，记录旧结果。
+2. 依据 npm 稳定版与对等范围一起迁移 `@langchain/core`、`@langchain/langgraph`、`@langchain/openai` 与 Zod，检查锁差异和生产安装，逐项处理类型及运行差异。只在原适配点修正行为。保留严格消费测试和旧默认值。测试进程使用合成配置，关闭远端跟踪。
+3. 用两版安装包在独立进程交替读写同一份合成历史，验证委派、检查点、Trace 与回退。固定双应用和 V3-17 类型补验分开记录。按锁构建双环境，核对归档、文档、授权、流式与未启用 AI 的加载范围。线上模型、外部跟踪及真实应用生产迁移不在本轮执行。
