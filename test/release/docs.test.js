@@ -377,3 +377,15 @@ it('DX-12 助手接入指南提供非脚本入口、只读命令和需授权动�
 	}
 	assert.ok(page.includes('node_modules/@fsiaonma/elpis/docs/guide/ai-maintenance.md'));
 });
+
+it('DX-19 两种语言首屏能直接选择体验、接入或创建，演示结果一致', () => {
+	const files = ['../README.md', '../README.zh-CN.md'].map(read);
+	for (const body of files) {
+		const intro = body.split('```sh')[0];
+		for (const path of ['./examples/stock/README.md', '#guide/adopt.md', '#guide/assistant.md', '#guide/crud.md', '#guide/first-agent.md']) {
+			assert.ok(intro.includes(path), path);
+		}
+		assert.ok(intro.includes('aiRuntime: false'));
+		assert.match(body, /stock\.read OK\nstock\.read binding matched\nstock\.read trace saved\nstock\.read failed -> succeeded\nstock\.read answer-mismatch -> passed \(fixed\)/);
+	}
+});

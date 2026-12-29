@@ -14,19 +14,13 @@
 
 </div>
 
-**An agent says “Done.” Did it read the right inventory, for the right user, and give the right answer?**
+Give your coding assistant the rules and callers behind a change. Check what the application actually read and what the user heard. You can run a web app with the agent runtime disabled, or share authorization and field selection between an endpoint and an agent.
 
-Elpis connects a business operation such as `stock.read` to its rules, callers, implementation and tests. A coding assistant can inspect those links before changing code. Your web service and agent can share one permission check. After the change, you can verify the actual read and the final answer separately.
-
-## What changed in 3.0?
-
-Elpis 2.2 could already run agents, record traces and check tool calls. **3.0 gives coding assistants a way to investigate a change across the codebase and verify its business outcome.** The maintenance workflow ships in the same npm package.
-
-| When | What you can do |
+| Goal | First step |
 | --- | --- |
-| Before editing | Find the decision behind a field restriction with [Context](https://fsiaonma.github.io/elpis/#guide/context.md). Rescan the declared source directories for new callers with [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md). |
-| When executing | Share authorization and output fields through [Core](https://fsiaonma.github.io/elpis/#guide/core.md). For a task that requires isolation, register it with [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md). |
-| After a change | Use [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) to identify the Skill and deployed revision that ran. Use [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) to check the actual object, access scope, returned fields and answer. |
+| Try it without an API key | [Run the inventory example](./examples/stock/README.md) and catch a wrong answer after a successful lookup. |
+| Maintain an existing system | [Describe one operation](https://fsiaonma.github.io/elpis/#guide/adopt.md) and give your [coding assistant](https://fsiaonma.github.io/elpis/#guide/assistant.md) a checklist. Keep your current framework. |
+| Create an app | Build a [CRUD list](https://fsiaonma.github.io/elpis/#guide/crud.md) with `aiRuntime: false` or [run an offline agent](https://fsiaonma.github.io/elpis/#guide/first-agent.md) that calls a real Skill. |
 
 ## Try it without a model key
 
@@ -43,6 +37,16 @@ node check.js
 node agent.js
 ```
 
+Look for these lines in the terminal.
+
+```text
+stock.read OK
+stock.read binding matched
+stock.read trace saved
+stock.read failed -> succeeded
+stock.read answer-mismatch -> passed (fixed)
+```
+
 | Output | What the example verifies |
 | --- | --- |
 | `stock.read OK` | Unauthorized requests cause zero reads. An authorized read returns the SKU and quantity, keeping cost private. |
@@ -50,6 +54,16 @@ node agent.js
 | `stock.read answer-mismatch -> passed (fixed)` | Both versions could read A1. Only the fix reported the expected quantity of 7. |
 
 `failed -> succeeded` compares two permission levels. `answer-mismatch -> passed` compares two implementations with the same permission. Both run on Elpis 3.0.0. The CLI checks file references. The scripts exercise the behavior.
+
+## What changed in 3.0?
+
+Elpis 2.2 could already run agents, record traces and check tool calls. **3.0 gives coding assistants a way to investigate a change across the codebase and verify its business outcome.** The maintenance workflow ships in the same npm package.
+
+| When | What you can do |
+| --- | --- |
+| Before editing | Find the decision behind a field restriction with [Context](https://fsiaonma.github.io/elpis/#guide/context.md). Rescan the declared source directories for new callers with [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md). |
+| When executing | Share authorization and output fields through [Core](https://fsiaonma.github.io/elpis/#guide/core.md). For a task that requires isolation, register it with [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md). |
+| After a change | Use [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) to identify the Skill and deployed revision that ran. Use [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) to check the actual object, access scope, returned fields and answer. |
 
 ## Let a coding assistant investigate the next change
 
