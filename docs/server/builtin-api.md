@@ -18,7 +18,7 @@
 | `env` | `_ENV` |
 | `options` | `serverStart(options)` 的 JSON |
 
-模板不存在（例如访问了一个没有入口的 page）时会 302 到配置的 `homePage`。如果没有配置 `homePage`，或者缺失的正是 `homePage` 所在页面的模板（通常是前端还没有构建），则返回一个状态码为 500 的说明页，提示先构建前端。
+模板不存在（例如访问了一个没有入口的 page）时会 302 到配置的 `homePage`。如果没有配置 `homePage`，或者缺失的正是 `homePage` 所在页面的模板（通常是前端还没有构建），则返回一个状态码为 500 的说明页，提示先构建前端。可按[快速开始的启动步骤](#guide/quick-start.md#7-启动)核对页面入口和模板。
 
 ## 项目接口 `api/project`
 
@@ -32,7 +32,7 @@ dashboard 页面启动时会调用前两个接口生成菜单与项目切换列�
 
 ## AI 接口 `api/ai`
 
-生产环境需通过 [ai.access](#ai/api.md) 接入应用登录与授权。列表只含获准的名称。
+设置 [`aiRuntime: false`](#guide/config.md) 后不装配内置 AI 路由。生产环境需通过 [ai.access](#ai/api.md) 接入应用登录与授权。列表只含获准的名称。
 
 | 接口 | 说明 |
 | --- | --- |

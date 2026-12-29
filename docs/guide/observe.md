@@ -4,6 +4,20 @@
 
 [运行库存示例](#guide/ai-maintenance.md)中的 `node agent.js` 会自动完成这些检查。下面的服务端片段对应[示例的 verify 和 savedTrace 函数](https://github.com/fsiaonma/elpis/blob/main/examples/stock/agent.js)，需要已授权的 Job 或 Nest 上下文。
 
+## 用户报告异常时，先还原发生了什么
+
+Observe 按运行标识定位实际分派。静态引用不能说明当时跑的版本。如果只有浏览器摘要，先向有权限的服务端操作者索取脱敏结论。不要把完整 Trace 发给编程助手。
+
+## 交给编程助手
+
+```text
+仅在授权范围内按 runId 复核一次库存查询。分开报告持久化、执行版本、实际读取次数和字段范围。列出缺失证据，不输出身份或原始记录，不重放生产请求。
+```
+
+在库存副本执行 `node agent.js`，看到 `trace saved` 后核对 `failed -> succeeded`。两个步骤结果不同，回答却相同，留给 [Eval](#guide/eval.md) 判断。
+
+[查字段与排错](#guide/maintenance-reference.md#observe)
+
 ## 第一步 · 检查当前部署
 
 ```js

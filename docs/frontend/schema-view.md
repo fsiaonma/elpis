@@ -2,7 +2,7 @@
 
 <img src="assets/schema-flow.svg" alt="schemaConfig 到页面" />
 
-`moduleType: 'schema'` 的菜单由 `schema-view` 渲染。只写一份 `schemaConfig`，就能得到「搜索栏 + 分页表格 + 新增 / 编辑 / 详情抽屉 + 删除」的完整管理页。
+`moduleType: 'schema'` 的菜单由 `schema-view` 渲染。`schemaConfig` 描述搜索栏、分页表格和增删改查控件。应用还要提供接口、校验参数并检查权限。可先[切换表格字段](#guide/examples.md#schema-demo-body)观察配置效果。
 
 ## 结构
 
@@ -178,7 +178,7 @@ product_name: {
 URL query 中与搜索字段同名的参数会成为搜索栏默认值：
 
 ```text
-/view/dashboard/schema?proj_key=jd&key=product&product_name=Elpis
+/view/dashboard/schema?proj_key=main&key=product&product_name=Elpis
 ```
 
 ## 运行流程

@@ -1,6 +1,6 @@
 # schema-form
 
-配置化表单，使用 [Ajv](https://ajv.js.org/) 按 JSON Schema 校验。schema-view 的新增 / 编辑抽屉就是它，分别由 `createFormOption`、`editFormOption` 驱动。
+配置化表单，使用 [Ajv](https://ajv.js.org/) 按 JSON Schema 校验。提交后仍需[服务端校验](#server/dto.md)。[schema-view](#frontend/schema-view.md) 的新增和编辑抽屉使用这个表单，分别由 `createFormOption`、`editFormOption` 驱动。
 
 ## 内置控件
 

@@ -1,20 +1,33 @@
 # Elpis 3.0
 
-面向 AI 编程助手的全栈框架，用于开发和维护传统系统与 AI 应用。2.2 已支持运行 Agent、跟踪步骤和基础断言。3.0 让编程助手查到业务依据、扫描调用方，并验证实际执行、取数和回答。
+Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。
 
-[3.0 新能力](#guide/whats-new.md) · [运行库存示例](#guide/ai-maintenance.md) · [从 2.2 升级](#guide/upgrade-3.0.md) · [更新日志](#changelog.md)
+[快速开始](#guide/quick-start.md) · [如何与 AI 协作](#guide/collaboration.md) · [框架架构与运行流程](#index.md#fig-architecture) · [GitHub](https://github.com/fsiaonma/elpis)
+
+## 从哪里开始
+
+| 你的目标 | 第一步 |
+| --- | --- |
+| 维护已有项目 | 用 [Capability](#guide/capability.md) 描述一项业务，查它的规则和调用方。需要共享执行逻辑时再接入 [Core](#guide/core.md)。 |
+| 新建全栈应用 | 按[快速开始](#guide/quick-start.md)从空目录安装 `@fsiaonma/elpis`，用浏览器提交名字，核对接口和页面都显示 `Hello, Mina`。 |
+| 给应用增加 Agent | 先看[应用内 Agent](#ai/overview.md)，确认可调用的 Skill、调用者的权限和允许返回的内容。 |
 
 ## 用 AI 维护一项业务
 
-| 你要弄清的问题 | 使用指南 |
-| --- | --- |
-| 库存为什么不能返回成本？ | [Context · 规则和依据](#guide/context.md) |
-| 新报表是否也调用这个接口？ | [RepoMap · 调用影响](#guide/repomap.md) |
-| 普通服务和 Agent 如何使用同一份权限规则？ | [Core · 共享授权](#guide/core.md) |
-| 怎么执行登记过的受限任务？ | [Sandbox · 受控执行](#ai/sandbox.md) |
-| 助手说完成，究竟执行了哪一步？ | [Observe · 运行核查](#guide/observe.md) |
-| 工具成功但回答错误，怎样测出来？ | [Eval · 业务回归](#guide/eval.md) |
+根据手头的问题选择工具。应用内 Agent 按需启用，传统系统也能让编程助手查找依据。
+
+- [Context](#guide/context.md) · 这条业务规则写在哪里？
+- [RepoMap](#guide/repomap.md) · 哪些调用方可能受影响？
+- [Sandbox](#ai/sandbox.md) · 怎样隔离执行已登记的任务？
+- [Observe](#guide/observe.md) · 这次请求实际执行了什么？
+- [Eval](#guide/eval.md) · 执行结果和回答符合预期吗？
+
+## 验证第一个页面
+
+在空目录运行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis@3.0.0`，再按[快速开始](#guide/quick-start.md)安装开发工具并补齐页面和接口。在两个终端分别执行 `npm run build:dev` 和 `npm run dev`。打开 `http://127.0.0.1:8080/`，确认页面显示 `Hello, Elpis`，再改名核对响应。
 
 ## 构建应用
 
-[创建全栈应用](#guide/quick-start.md) · [仓库结构](#guide/structure.md) · [Controller 与 Service](#server/controller.md) · [前端页面](#frontend/schema-view.md) · [应用内 Agent](#ai/overview.md) · [工程基准与适用范围](#guide/benchmark-3.0.md)
+[项目结构](#guide/structure.md) · [服务端接口](#server/controller.md) · [前端页面](#frontend/entry.md) · [无密钥实践](#guide/ai-maintenance.md)
+
+[3.0 新能力](#guide/whats-new.md) · [从 2.2 升级](#guide/upgrade-3.0.md) · [更新日志](#changelog.md)

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elpis · Full-stack development with coding assistants</title>
+<meta name="description" content="Build a NestJS and Vue application, run an offline agent or check changes to an existing service with Elpis.">
+<link rel="icon" href="../assets/favicon.svg">
+<style>{{style}}</style>
+</head>
+<body>
+<header><a class="brand" href="#index.md"><img src="../assets/favicon.svg" width="32" height="32" alt="">Elpis <small>v{{version}}</small></a>
+<a href="../index.html" lang="zh-CN" id="language">简体中文</a><a href="https://github.com/fsiaonma/elpis">GitHub ↗</a></header>
+<div class="layout">
+<aside>
+<label for="search">Search the guide</label>
+<input id="search" type="search" placeholder="Try “permission” or “445”" aria-controls="chapters" autocomplete="off">
+<p role="status" id="status"></p>
+<nav id="chapters" aria-label="Chapters">{{nav}}</nav>
+</aside>
+<main>
+<article id="index.md" data-title="Overview">
+<p class="eyebrow">Developer guide</p>
+<h1>Build an app. Check what it actually did.</h1>
+<p>Elpis connects TypeScript, NestJS, Vite and Vue. A coding assistant can inspect business rules and callers before editing your project. An optional agent inside your app can invoke the same authorized operations.</p>
+<div class="paths">
+<a href="#guide/quick-start.md"><b>Build a web app →</b>A signed request, then a CRUD list.</a>
+<a href="#guide/adopt.md"><b>Keep your stack →</b>Trace a change across an existing project.</a>
+<a href="#guide/first-agent.md"><b>Run an agent →</b>Use a local model and a real Skill.</a>
+</div>
+<h2>See a wrong answer get fixed</h2>
+<p>Start with Node.js 22.12+, npm 9+ and a new directory on macOS, Linux or WSL. No API key, database or Docker is needed for this example.</p>
+{{guide/ai-maintenance:0:sh}}
+<p>Expect <code>stock.read OK</code>. The first agent says “done” after both a denied and a permitted request. In the two authorized runs, only the repaired agent gives the quantity. Look for <code>answer-mismatch → passed (fixed)</code>.</p>
+<p>Keep each exercise in a separate folder. The examples use synthetic data. The controls and expected replies in the shared code are in Chinese. Each exercise explains them in English. The <a href="../index.html">full Chinese reference</a> includes additional APIs and advanced configuration.</p>
+</article>
+<article id="guide/quick-start.md" data-title="Quick start · Web app">
+<h1>Serve a signed greeting</h1>
+<p>Use Node.js 22.12+, npm 9+ and a POSIX shell. Start in a directory without a <code>my-app</code> folder. Keep ports 8080 and 9002 free. The commands create the application and empty config files.</p>
+{{guide/quick-start:0:bash}}
+<h2>Set up the project</h2>
+<p>All paths are relative to my-app. Leave the built-in agent runtime off. The home route must match the page entry.</p>
+<h3>server.js</h3>{{guide/quick-start:2:js}}
+<h3>build.js</h3>{{guide/quick-start:3:js}}
+<h3>tsconfig.json</h3>{{guide/quick-start:4:json}}
+<h3>package.json</h3><p>Merge only the scripts key. Keep dependencies and devDependencies.</p>{{guide/quick-start:5:json}}
+<h2>Connect a controller and a page</h2>
+<h3>app/modules/hello/hello.module.ts</h3>{{guide/quick-start:6:ts}}
+<h3>app/modules/hello/hello.controller.ts</h3>{{guide/quick-start:7:ts}}
+<h3>app/pages/project-list/entry.project-list.js</h3>{{guide/quick-start:8:js}}
+<h3>app/pages/project-list/project-list.vue</h3>{{guide/quick-start:9:vue}}
+<h2>Verify a success and a refusal</h2>
+<p>Keep the first terminal open after Vite listens on port 9002.</p>{{guide/quick-start:10:bash}}
+<p>In a second terminal in my-app, compile the server and start Nest.</p>{{guide/quick-start:11:bash}}
+<p>Open <a href="http://127.0.0.1:8080/">the local app</a>. Expect <code>Hello, Elpis</code> at /view/project-list. Type Mina and click 打招呼 (Greet). Check that <code>GET /api/hello?name=Mina</code> returns <code>data.text</code> equal to <code>Hello, Mina</code> and the page matches.</p>
+<p>Open the API URL directly. HTTP 200 with business code 445 means the signature is missing. Retry through the page. Stop both terminals with Ctrl+C. Continue to the <a href="#guide/crud.md">list exercise</a>.</p>
+</article>
+<article id="guide/crud.md" data-title="Create a CRUD list">
+<h1>Turn the greeting into a list</h1>
+<p>Make a disposable copy of the <a href="#guide/quick-start.md">quick start</a>. Stop both servers and replace only these files. Leave <code>aiRuntime: false</code>. The server uses a shared in-memory map. Refreshing keeps records, restarting clears them. Add real authentication, object permissions and durable storage before deployment.</p>
+<h3>app/modules/hello/hello.controller.ts</h3>{{guide/crud:1:ts}}
+<h3>app/pages/project-list/project-list.vue</h3>{{guide/crud:2:vue}}
+<h2>Test the production build</h2>
+{{guide/crud:3:sh}}
+<p>Open port 8080 and inspect the network panel. Submit spaces with 新增 (Add). Expect code 442 and no new item. Create “Books”, refresh, choose 修改 (Edit), change the title to “Desk” and press 保存 (Save). PUT should keep the same ID. Click 删除 (Delete) and refresh. GET should return an empty list. Stop the process with Ctrl+C.</p>
+</article>
+<article id="guide/first-agent.md" data-title="First offline agent">
+<h1>Build an offline inventory agent</h1>
+<p>Create a separate directory. The fixed model sends a real tool call. The service decides whether the user can read inventory. Keep your application runtime enabled. No model key is required.</p>
+{{guide/first-agent:1:sh}}
+<p>Work in clerk. The original check should print <code>stock.read OK</code>. Keep src/stock.js and src/stock.skill.js intact. This exercise writes CommonJS files directly to the scan locations. In a TypeScript app, maintain source files under app and compile them instead.</p>
+<h3>dist/agents/clerk.agent.js</h3>{{guide/first-agent:2:js}}
+<h3>dist/skills/stock.skill.js</h3>{{guide/first-agent:3:js}}
+<h3>dist/jobs/check.job.js</h3>{{guide/first-agent:4:js}}
+<h3>config/config.default.js</h3>{{guide/first-agent:5:js}}
+<h3>config/config.local.js</h3>{{guide/first-agent:6:js}}
+<h3>run.js</h3>{{guide/first-agent:7:js}}
+<p>Run <code>node run.js</code>. The model claims permission even when access is denied. Check the actual read count and the complete result before judging the reply.</p>
+{{guide/first-agent:8:text}}
+<p>The first run reads nothing. The second reads once but says only “done”. The last one reports 7 units of A1. For a missing Skill check the folder, suffix and registered name. Never bypass authorization to fix a failing test.</p>
+</article>
+<article id="guide/adopt.md" data-title="Adopt in an existing app">
+<h1>Find the callers of a price lookup</h1>
+<p>Keep your current framework and tests. For a reproducible exercise, use a fresh directory, run <code>npm init -y</code> and <code>mkdir src legacy</code>, then create four files.</p>
+<h3>src/price.js</h3>{{guide/adopt:1:js}}
+<h3>src/cart.js</h3>{{guide/adopt:2:js}}
+<h3>legacy/outside.js</h3>{{guide/adopt:3:js}}
+<h3>verify.js</h3>{{guide/adopt:4:js}}
+<p>Run <code>node verify.js</code> first. Expect <code>price OK</code>. Install with <code>npm install -D --save-exact @fsiaonma/elpis@3.0.0</code>. The approved unit is cents. Merge the declaration into an existing array only after checking the ID.</p>
+<h3>rules.md</h3>{{guide/adopt:5:md}}
+<h3>elpis.capabilities.json</h3>{{guide/adopt:6:json}}
+{{guide/adopt:7:sh}}
+<p>The last command exits 3. No historical evidence was supplied. Keep that gap visible. Run <code>./node_modules/.bin/elpis capability snapshot &gt; candidate.json</code>. Check that only src/cart.js is listed and copy the candidate to elpis.impact.json in the fresh exercise. Add another caller.</p>
+<h3>src/report.js</h3>{{guide/adopt:8:js}}
+{{guide/adopt:9:sh}}
+<p>The quick check still matches the old files. The strict rescan reports stale and exits 3. Review the new candidate and run the original tests.</p>
+{{guide/adopt:10:sh}}
+<p>After confirming both callers under src, copy next.json to elpis.impact.json. The snapshot matches but strict impact is still unavailable. One declared entry is outside the scanned folders. Change analysis.sources to <code>["src", "legacy"]</code>, generate a fresh candidate and check all three callers before saving. Rerun strict impact and expect matched. To remove the tool, undo only the new files and development dependency and rerun the original tests.</p>
+</article>
+<article id="guide/assistant.md" data-title="Coding assistant · AGENTS.md">
+<h1>Give a coding assistant a bounded task</h1>
+<p>Start a new session at the application root. Merge these rules into your existing project instructions. If your tool does not read AGENTS.md, attach it to the session. Change the ID and test to match your project.</p>
+<pre><code>Read the local manifest, rule and test files before proposing edits.
+Run ./node_modules/.bin/elpis --help, then capability list,
+capability show price.read, capability verify price.read and
+capability impact price.read --strict with that same executable.
+Check coverage first. List unknowns and cite the files you inspected.
+Ask before executing application code, installing, publishing,
+reading private traces or accepting new baselines.
+Do not turn a model response into a business requirement.</code></pre>
+<p>Try a read-only request first. “Which callers would break if the price changed from cents to dollars? List unverified assumptions and a test plan.” Check the actual files. Then name the paths the assistant may edit, the approved commands and a separate expected result.</p>
+<p>For a new app, ask for a signed greeting with a refusal test. For an agent, require the rejected request to produce zero reads. For the offline source, use node_modules/@fsiaonma/elpis/docs/guide/ai-maintenance.md (Chinese).</p>
+</article>
+<article id="guide/capability.md" data-title="Capability · Business operations">
+<h1>Describe one business operation</h1>
+<p>A capability links a stable ID to an operation, its callers and its acceptance criteria. One ID can cover a page and an agent. Separate inventory reads from writes because they have different permissions.</p>
+<p>The manifest is a JSON array in elpis.capabilities.json, read from the working directory. A minimal entry looks like this.</p>
+{{guide/capability-reference:0:json}}
+<p>Listing checks IDs and purposes. Showing one entry also requires a contract and an implementation reference. Verification checks four file paths, ignoring symbols after #. Missing rules, evidence or verify references produce exit 3. Declaring an operation neither registers a Skill nor grants access.</p>
+</article>
+<article id="guide/core.md" data-title="Core · Authorization">
+<h1>Share permission and field checks</h1>
+<p>In a fresh stock example, run this refusal check. The server provides no identity. Forged tool arguments must result in <code>CAPABILITY_FORBIDDEN 0</code>.</p>
+{{guide/core:0:sh}}
+<p>Bind parsing, authorization, execution and field projection once. The second argument to invoke comes from a trusted session. Return only approved fields. Use this shortened example in a separate file.</p>
+{{guide/core:1:js}}
+<p>Save the following as check-core.cjs alongside the original service. Run <code>node check-core.cjs</code> and expect zero reads for the refusals, then two successful reads.</p>
+{{guide/core:2:js}}
+<p>A controller passes a verified identity to the service. A Skill gets a request-scoped function or caller from the server. The application’s ai.access policy controls agent actions and the final HTTP answer separately.</p>
+</article>
+<article id="guide/context.md" data-title="Context · Evidence">
+<h1>Locate the original rule</h1>
+<p>Use the <a href="#index.md">inventory example</a> in stock/. Before editing, ask the coding assistant to identify the rule that keeps cost private and the test that proves a refusal performs no reads.</p>
+{{guide/context:1:sh}}
+<p>Check rules, evidence, implementation and verify. A file can be present while acceptance remains not-run. Read the code before separately running <code>node check.js</code>. If the rule conflicts with the test, confirm the requirement with its owner.</p>
+</article>
+<article id="guide/repomap.md" data-title="RepoMap · Impact">
+<h1>Check for new callers</h1>
+<p>In a fresh stock/ directory, ask the assistant to list covered folders and missed callers before proposing a new baseline. Use the following commands in order. Review each candidate before copying it.</p>
+{{guide/repomap:1:sh}}
+<p>Expect src/stock.skill.js. The root check.js is outside the scan.</p>
+{{guide/repomap:2:sh}}
+<p>Add a caller only in this disposable copy.</p>
+{{guide/repomap:3:sh}}
+<p>Strict impact should be stale, exit 3. The quick check can still match. Inspect both imports, including src/report.js, before accepting the new snapshot.</p>
+{{guide/repomap:4:sh}}
+{{guide/repomap:5:sh}}
+<p>Expect matched. Review coverage limits for dynamic references and aliases.</p>
+</article>
+<article id="ai/sandbox.md" data-title="Sandbox · Constrained tasks">
+<h1>Reject unapproved inputs</h1>
+<p>Ask your assistant to identify which server-side check authorizes an input and how cleanup is verified. After installing Elpis, save this file as deny.cjs. Run <code>node deny.cjs</code> and expect SANDBOX_FORBIDDEN before Docker starts.</p>
+{{ai/sandbox:1:js}}
+<p>Actual execution requires a trusted local image, Docker and a registered task. Never accept a model-supplied command or fall back to the host. Withhold output if cleanup is unconfirmed.</p>
+</article>
+<article id="guide/observe.md" data-title="Observe · Execution traces">
+<h1>Trace what actually ran</h1>
+<p>Run <code>node agent.js</code> in stock/. Look for binding matched and trace saved. Ask the assistant to separate execution status from persistence. Only an authorized operator may read full records.</p>
+<p>In the running Nest application, supply the complete definitions and an independently obtained expected revision. The example has one definition.</p>
+{{guide/observe:1:js}}
+<p>Confirm that the clerk agent references read-stock. A matching revision alone cannot show a successful read. Flush in the originating context and inspect attempts by runId, path and revision.</p>
+{{guide/observe:2:js}}
+<p>Match the actual data access record to the run. Missing markers or an SSE completion event cannot prove persistence or zero reads.</p>
+</article>
+<article id="guide/eval.md" data-title="Eval · Regression checks">
+<h1>Check access, results and answers separately</h1>
+<p>Ask the assistant to compare two authorized runs against a rule approved before testing. Use <code>node agent.js</code> in stock/. The first line compares permissions. Only the second compares two versions at the same privilege level.</p>
+{{guide/eval:1:text}}
+<p>The rule below checks the exact object, scope, fields and answer. Extra cost fields fail even if the answer is correct.</p>
+{{guide/eval:2:js}}
+<p>Supply the reviewed candidate, two real traces and server-side access evidence to the comparison.</p>
+{{guide/eval:3:js}}
+<p>Stop on not-reviewed or incomparable. Check target, scope, result and answer mismatches independently. Only a failing case that now passes is fixed.</p>
+</article>
+<article id="guide/ai-maintenance.md" data-title="Troubleshooting · 445, 500, CLI">
+<h1>Troubleshooting</h1>
+<h2>Home page returns 500</h2>
+<p>Verify the file name entry.project-list.js and the homePage route. Restart the Vite terminal after adding files. Confirm app/public/dist/entry.project-list.tpl exists.</p>
+<h2>Blank page or missing endpoint</h2>
+<p>Keep the asset server on port 9002, browse port 8080 and check dist/modules/hello/hello.module.js. Start both terminals in the same app directory.</p>
+<h2>Request refused with code 445</h2>
+<p>Use the page’s $curl client, check the clock and verify the presence of s_t and s_sign without sharing values. Never disable the signature check. A signature cannot establish a user identity.</p>
+<h2>CLI exit codes</h2>
+<p>1 indicates a declaration, reference lookup or analysis error. Check the working directory, unique ID and fields. 2 indicates command syntax. 3 means incomplete references, mismatched snapshots or an incomplete strict scan. Check the JSON for the precise reason. Audit the candidate before accepting it. Exit 0 on a file check does not mean business acceptance.</p>
+<h2>Agent says “done” but gives no result</h2>
+<p>Use the run identifier to check the deployed version, execution and saved trace. Review actual reads and projected fields against a separately approved answer. Keep unknowns explicit when evidence is missing.</p>
+</article>
+</main>
+</div>
+<script>{{script}}</script>
+</body>
+</html>

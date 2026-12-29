@@ -68,9 +68,9 @@ export default {
   name: 'project-assistant',
   cases: [
     {
-      id: 'query-jd',
+      id: 'query-main',
       agent: 'project-assistant',
-      input: '查询 jd 项目配置',
+      input: '查询 main 项目配置',
       assert: { stepsSucceeded: ['project-query'], outputNotEmpty: true },
     },
     {
@@ -90,8 +90,8 @@ export default {
       id: 'thread-follow-up',
       agent: 'project-assistant',
       turns: [
-        { input: '查询 jd 项目配置' },
-        { input: '刚才查的是哪个项目？', assert: { outputContainsAny: ['jd'] } },
+        { input: '查询 main 项目配置' },
+        { input: '刚才查的是哪个项目？', assert: { outputContainsAny: ['main'] } },
       ],
     },
   ],
@@ -273,4 +273,4 @@ npm run build:modules && node scripts/eval.js
 
 首次运行会自动创建报告目录。请求失败、未执行任何断言或存在失败断言时，脚本以非零状态退出。报告只包含本次执行的断言结果，未执行断言时写入空数组。
 
-> 如果业务启用了登录 Guard，评测脚本需要先调用登录接口拿到 cookie，或把 `/api/ai/*` 加入登录白名单（仅限内网环境）。
+> 启用登录 Guard 时，请按应用的登录流程获取测试身份，并在请求中携带对应凭据。签名不能代替登录。保留登录检查和 [AI 接口授权](#ai/api.md#接入受信身份)。

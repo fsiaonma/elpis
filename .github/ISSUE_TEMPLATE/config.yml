@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security reports · 私下报告安全问题
+    url: https://github.com/fsiaonma/elpis/blob/main/SECURITY.md
+    about: Keep security details private. 请勿公开漏洞细节。

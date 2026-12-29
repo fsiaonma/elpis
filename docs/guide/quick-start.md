@@ -1,82 +1,69 @@
 # 快速开始
 
-本页从零搭一个业务仓库，编译并启动一个接口。已有系统想先试 3.0 的维护流程，可从[业务规则](#guide/context.md)和[调用影响](#guide/repomap.md)开始。只运行传统业务时可在下方 `serverStart` 选项中加上 `aiRuntime: false`，详见 [Core 与启动方式](#guide/core.md)。
+从空目录做一个会打招呼的页面。打开首页会看到 **Hello, Elpis**。把名字改成 `Mina`，点击「打招呼」，页面会显示接口返回的 **Hello, Mina**。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。
 
-> [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 已在 npm 发布。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
-
-> 3.0 应用使用 Node.js 22.12.0 及以上，搭配 npm 9 或更高版本。构建框架源码建议用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。不用数据库可以不配 `db`。
+也可以把本页交给编程助手。按[创建传统应用的两轮对话](#guide/collaboration.md#创建传统应用)，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。
 
 ## 1. 安装框架
 
-以下命令固定安装 3.0.0。从 2.2 升级前请先阅读[兼容与回退指南](#guide/upgrade-3.0.md)。
+准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 和开发工具，无需下载框架仓库。
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
 npm install --save-exact @fsiaonma/elpis@3.0.0
-npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
+npm install -D typescript@6 @types/node@22 @types/express@5 nodemon
+mkdir -p app/modules/hello app/pages/project-list config
+touch config/config.default.js config/config.local.js config/config.prod.js
 ```
-
-本地联调框架源码时，可以用 `npm link`：
-
-```bash
-# 在 elpis 框架目录
-npm install && npm run build && npm link
-
-# 在业务仓库
-npm link @fsiaonma/elpis
-```
-
-> 使用 `npm link` 时，业务仓库与框架必须共用同一份 `@nestjs/*`、`class-validator`、`class-transformer`，否则装饰器元数据不互通。参考下方 `tsconfig.json` 的 `paths` 写法。
 
 ## 2. 最小目录
+
+接下来的路径都相对于 `my-app/`。上一步已建好空配置文件，沿用框架默认配置。接下来写 7 个文件，再更新 npm 已生成的 `package.json`。不用手写生成目录 `dist/` 或 `app/public/dist/`。
 
 ```text
 my-app/
 ├── app/
-│   ├── modules/            # Nest 业务模块（*.module.ts）
-│   │   └── hello/
-│   ├── pages/              # 前端页面（entry.*.js）
-│   ├── jobs/               # 一次性任务（*.job.ts，可选）
-│   ├── agents/             # Agent 定义（*.agent.ts）
-│   ├── skills/             # Skill 定义（*.skill.ts）
-│   └── prompts/            # Prompt（*.prompt.ts）
-├── config/
-│   ├── config.default.js
-│   └── config.local.js
-├── model/                  # 中后台 schema 配置
-├── server.js               # 服务端入口
-├── build.js                # 前端构建入口
+│   ├── modules/hello/
+│   │   ├── hello.module.ts
+│   │   └── hello.controller.ts
+│   └── pages/project-list/
+│       ├── entry.project-list.js
+│       └── project-list.vue
+├── config/                 # 已创建，先留空
+├── server.js
+├── build.js
 ├── tsconfig.json
 └── package.json
 ```
 
 ## 3. 入口文件
 
-`server.js`：
+`server.js`
 
 ```js
 const { serverStart } = require('@fsiaonma/elpis');
 
 serverStart({
   name: 'MyApp',
-  icon: '/static/logo.png',
   homePage: '/view/project-list',
+  aiRuntime: false,
 });
 ```
 
-`build.js`：
+这里关闭应用内的 AI 运行时。编程助手仍可开发这个项目。`homePage` 指向第 6 步创建的页面。
+
+`build.js`
 
 ```js
 const { frontendBuild } = require('@fsiaonma/elpis');
 
-// local：启动 Vite dev server（HMR）；production：生产构建
 frontendBuild(process.env._ENV);
 ```
 
 ## 4. TypeScript 配置
 
-框架只加载编译后的 `dist/**`，所以业务 TS 需要先编译。`rootDir` 设为 `app`，产物就会落在 `dist/modules`、`dist/agents` 等框架约定位置。
+`tsconfig.json` 将 `app/modules` 下的 TypeScript 编译到框架会扫描的 `dist/modules`。页面交给 Vite 构建。
 
 ```json
 {
@@ -96,49 +83,23 @@ frontendBuild(process.env._ENV);
     "types": ["node"]
   },
   "include": [
-    "app/modules/**/*.ts",
-    "app/jobs/**/*.ts",
-    "app/skills/**/*.ts",
-    "app/agents/**/*.ts",
-    "app/prompts/**/*.ts",
-    "app/llm-providers/**/*.ts",
-    "app/eval/**/*.ts",
-    "app/rag/**/*.ts",
+    "app/**/*.ts",
     "node_modules/@fsiaonma/elpis/app/types/express.d.ts"
   ]
 }
 ```
 
-示例使用 TypeScript 6。旧项目使用 TypeScript 5 时沿用原配置，省略 `ignoreDeprecations: "6.0"`。示例保留 `skipLibCheck` 以兼容旧项目。在 3.0 中，三个公开入口的归档消费测试已开启库声明检查。
-
-`npm link` 联调时追加 `paths`，让 Nest 相关包指向框架那一份：
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@nestjs/common": ["../elpis/node_modules/@nestjs/common"],
-      "@nestjs/core": ["../elpis/node_modules/@nestjs/core"],
-      "@nestjs/platform-express": ["../elpis/node_modules/@nestjs/platform-express"],
-      "class-validator": ["../elpis/node_modules/class-validator"],
-      "class-transformer": ["../elpis/node_modules/class-transformer"]
-    }
-  }
-}
-```
-
 ## 5. scripts
+
+将下面的 `scripts` 合并到 `package.json` 顶层。只替换原有的 `scripts` 字段，保留 `dependencies`、`devDependencies` 和其他字段。
 
 ```json
 {
   "scripts": {
     "build:modules": "tsc -p tsconfig.json",
-    "build:modules:watch": "tsc -w -p tsconfig.json",
-    "dev": "npm run build:modules && concurrently -n tsc,server \"npm run build:modules:watch\" \"_ENV='local' nodemon --watch dist/modules --delay 1 ./server.js\"",
+    "dev": "_ENV=local nodemon --watch app --ext ts --exec 'npm run build:modules && node' server.js",
     "build:dev": "_ENV='local' node ./build.js",
     "build:prod": "_ENV='production' node ./build.js",
-    "beta": "_ENV='beta' PORT=8081 node ./server.js",
     "prod": "npm run build:modules && _ENV='production' node ./server.js"
   }
 }
@@ -146,7 +107,7 @@ frontendBuild(process.env._ENV);
 
 ## 6. 写第一个接口
 
-`app/modules/hello/hello.module.ts`：
+`app/modules/hello/hello.module.ts`
 
 ```ts
 import { Module } from '@nestjs/common';
@@ -156,7 +117,7 @@ import { HelloController } from './hello.controller';
 export class HelloModule {}
 ```
 
-`app/modules/hello/hello.controller.ts`：
+`app/modules/hello/hello.controller.ts`
 
 ```ts
 import { Controller, Get, Query } from '@nestjs/common';
@@ -171,22 +132,110 @@ export class HelloController extends BaseController {
 }
 ```
 
-> 所有包含 `/api` 的路径默认要求签名，浏览器里通过 `$curl` 调用会自动带上。直接用 curl 调试时，把路径加进 `apiSignVerify.whiteList`，见 [请求链路](#server/pipeline.md)。
+### 创建第一个页面
+
+`/view/project-list` 由文件名 `entry.project-list.js` 决定。框架内置 `dashboard`，这个首页需要应用自己提供。下面两个文件都要在启动 Vite 前保存。
+
+`app/pages/project-list/entry.project-list.js`
+
+```js
+import boot from '$elpisBoot';
+import ProjectList from './project-list.vue';
+
+boot(ProjectList);
+```
+
+`app/pages/project-list/project-list.vue`
+
+```vue
+<script setup>
+import { onMounted, ref } from 'vue';
+import $curl from '$elpisCurl';
+
+const name = ref('Elpis');
+const message = ref('');
+const busy = ref(false);
+
+async function greet() {
+  if (busy.value) return;
+  busy.value = true;
+  message.value = '正在请求…';
+  try {
+    const result = await $curl({
+      method: 'get',
+      url: '/api/hello',
+      query: { name: name.value },
+    });
+    message.value = result.success
+      ? result.data.text
+      : `请求失败（${result.code ?? '网络错误'}），请重试`;
+  } finally {
+    busy.value = false;
+  }
+}
+
+onMounted(greet);
+</script>
+
+<template>
+  <main>
+    <code>GET /api/hello</code>
+    <h1 aria-live="polite">{{ message }}</h1>
+    <form @submit.prevent="greet">
+      <label>名字 <input v-model.trim="name" :disabled="busy" required /></label>
+      <button :disabled="busy || !name">打招呼</button>
+    </form>
+  </main>
+</template>
+
+<style scoped>
+main { max-width: 26rem; margin: 12vh auto; padding: 1.5rem; font-family: system-ui, sans-serif; }
+code { color: #60a5fa; }
+h1 { margin: .6rem 0 1.5rem; overflow-wrap: anywhere; }
+form { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+input, button { font: inherit; padding: .6rem; border: 1px solid #94a3b8; border-radius: .5rem; }
+button { color: white; background: #2454cf; border-color: #2454cf; cursor: pointer; }
+</style>
+```
+
+[`$curl`](#frontend/curl.md) 自动添加签名。页面用 `result.success` 判断请求是否成功，问候来自 `result.data.text`。
 
 ## 7. 启动
 
-```bash
-# 终端 1：前端构建（开发模式 watch）
-npm run build:dev
+在 `my-app/` 打开两个终端。先确认 8080 和 9002 端口可用。
 
-# 终端 2：编译 TS 并启动服务
+**终端 1** 启动 Vite。等看到 `http://127.0.0.1:9002` 后保持运行。这个端口提供开发资源。
+
+```bash
+npm run build:dev
+```
+
+**终端 2** 编译模块并启动服务。等服务开始监听 8080。
+
+```bash
 npm run dev
 ```
 
-访问 `http://localhost:8080/view/project-list`，或者访问任意已经声明的 `model` 页面。
+### 验证结果
+
+1. 打开 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。浏览器跳转到 `/view/project-list`，显示 **Hello, Elpis**。
+2. 在开发者工具中打开「网络」，将名字改成 `Mina`，点击「打招呼」。找到 `GET /api/hello?name=Mina`，确认响应中 `success` 为 `true`、`data.text` 为 `Hello, Mina`，与页面一致。
+3. 在新标签页直接打开 `http://127.0.0.1:8080/api/hello?name=Mina`。这个请求没有签名，预期 HTTP 200，正文中 `success` 为 `false`、`code` 为 `445`。回到页面再提交即可正常访问。保留签名校验，不要将此接口加入白名单。
+
+结束时在两个终端分别按 `Ctrl+C`。
+
+### 如果没看到问候
+
+| 现象 | 先检查什么 |
+| --- | --- |
+| 首页返回 500，提示找不到模板 | 核对入口文件名和 `homePage`。新增入口后重启终端 1，确认生成 `app/public/dist/entry.project-list.tpl`。 |
+| 页面空白或资源请求失败 | 终端 1 必须保持运行。确认 9002 端口未被占用，浏览器访问的是 8080。 |
+| 点击按钮仍然显示 445 | 检查页面是否使用 `$curl`、请求是否携带 `s_t` 与 `s_sign`、本机时钟是否正确。无需把签名值贴到日志或对话里。 |
+| 找不到接口 | 检查终端 2 是否编译成功，`dist/modules/hello/hello.module.js` 是否存在，确认两个终端都在 `my-app/`。 |
 
 ## 下一步
 
-- 想知道哪些目录会被自动扫描：[项目结构](#guide/structure.md)
-- 写一个带增删改查的管理页：[schema-view](#frontend/schema-view.md)
-- 接入大模型与 Agent：[AI 总览](#ai/overview.md)
+- 了解[项目结构](#guide/structure.md)、[页面入口](#frontend/entry.md)或用 [schema-view](#frontend/schema-view.md) 创建管理页。
+- 接入[应用内 Agent](#ai/overview.md) 时，移除 `aiRuntime: false` 并重启服务。已有系统可先看[业务规则](#guide/context.md)与[调用影响](#guide/repomap.md)。
+- [开发与部署](#guide/dev-deploy.md)说明生产构建和本地联调。只有构建框架源码时才建议使用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
+- 从 2.2 迁移先读[升级与回退](#guide/upgrade-3.0.md)。只想体验免密钥示例可从[实践指南](#guide/ai-maintenance.md)开始。

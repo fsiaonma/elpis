@@ -1,0 +1,61 @@
+name: Verify Elpis
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build, tests, docs and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - run: npm run lint
+      - name: Check generated documentation
+        run: |
+          npm run docs:build
+          node --check docs/app.js
+          git diff --exit-code -- docs
+      - name: Compare package with source
+        run: |
+          archive=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          npm run verify:content -- "$RUNNER_TEMP/$archive"
+
+  quick-start:
+    name: Install published package and exercise Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: google-chrome --version
+      - run: npm run verify:quick-start
+      - name: Require the specific missing template failure
+        run: |
+          log=$(mktemp "$RUNNER_TEMP/elpis-negative.XXXXXX")
+          trap 'rm -f "$log"' EXIT
+          status=0
+          npm run verify:quick-start -- --missing-page >"$log" 2>&1 || status=$?
+          cat "$log"
+          test "$status" -eq 1
+          grep -Fx '/view/project-list HTTP 500 缺少 entry.project-list.tpl' "$log"
+          grep -E '^已清理临时目录 [0-9]+\.[0-9]+s$' "$log"

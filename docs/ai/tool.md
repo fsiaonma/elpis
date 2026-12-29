@@ -139,7 +139,7 @@ const agent: AgentDefinition = {
 onApplicationBootstrap() {
   const registry = this.moduleRef.get(ToolRegistryService, { strict: false });
 
-  const original = registry.get('parse_resume');
+  const original = registry.get('parse_document');
   if (!original) return;
 
   registry.register({
@@ -153,8 +153,8 @@ onApplicationBootstrap() {
 }
 ```
 
-> MCP 工具在 MCP 模块初始化（`onModuleInit`）时注册，`onApplicationBootstrap` 晚于它执行，因此这里一定能取到。
+> MCP 工具在 MCP 模块初始化（`onModuleInit`）时注册，`onApplicationBootstrap` 晚于它执行，只有连接成功、工具已注册时才能取到。
 
 ## 查看工具
 
-`GET /api/ai/tool/list` 返回 `[{ name, description, inputSchema, source }]`。
+`GET /api/ai/tool/list` 只返回当前调用者获准查看的工具名称。

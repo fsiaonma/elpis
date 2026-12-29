@@ -2,7 +2,7 @@
 
 <img src="assets/architecture.svg" alt="Elpis 整体架构" />
 
-Elpis 的核心思想是**约定优于配置**：业务仓库按目录与文件名约定放代码，框架启动时自动扫描注册，不需要写任何注册代码。
+先看[应用目录](#guide/structure.md#业务仓库推荐结构)，维护框架源码时再看[框架目录](#guide/structure.md#框架仓库结构)。模块、页面和 Agent 有各自的发现规则，业务能力的[执行绑定](#guide/core.md)需要应用显式提供。
 
 ## 自动扫描清单
 
@@ -53,9 +53,12 @@ my-app/
 │   └── eval/
 ├── config/
 ├── model/
+├── elpis.capabilities.json      # 可选，应用公开的业务能力声明
 ├── server.js
 └── build.js
 ```
+
+使用 [Capability 声明](#guide/capability-reference.md)时，从含有该文件的目录运行 CLI 或加载声明。它不会随模块扫描自动生效。
 
 ## 框架仓库结构
 

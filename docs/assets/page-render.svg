@@ -32,7 +32,7 @@
   </g>
   <g text-anchor="middle" fill="#fff">
     <text x="140" y="138" font-size="16" font-weight="700">浏览器</text>
-    <text x="140" y="162" font-size="11" fill="#cbd5e1" font-family="Menlo,Consolas,monospace">/view/dashboard?proj_key=jd</text>
+    <text x="140" y="162" font-size="11" fill="#cbd5e1" font-family="Menlo,Consolas,monospace">/view/dashboard?proj_key=main</text>
     <text x="425" y="138" font-size="16" font-weight="700">ViewController</text>
     <text x="425" y="162" font-size="11.5" opacity=".92">nunjucks 渲染 entry.dashboard.tpl</text>
     <text x="735" y="138" font-size="16" font-weight="700">boot()</text>
@@ -80,7 +80,7 @@
     <text x="902" y="350">/view/dashboard/sider</text>
   </g>
   <g font-size="12" fill="#5d7c99">
-    <text x="80" y="372" fill="#9a6a45">schemaConfig 生成完整 CRUD</text>
+    <text x="80" y="372" fill="#9a6a45">schemaConfig 生成页面</text>
     <text x="354" y="372">iframeConfig.path 内嵌外部页面</text>
     <text x="628" y="372">router.js 注册的业务 Vue 页面</text>
     <text x="902" y="372">siderConfig.menu 二级菜单，可嵌套</text>

@@ -14,19 +14,13 @@
 
 </div>
 
-**助手说“已完成”。它有权查这个仓库吗？查的是哪件商品？最后答对了吗？**
+让编程助手在改代码前找到业务规则和调用方，改完后检查实际读取的数据和最终回答。传统应用可以关闭内置 Agent。需要 Agent 时，让它和 Web 接口共用同一份授权与字段规则。
 
-Elpis 将“查询库存”这样的业务登记为 `stock.read`，关联规则、调用方、实现和测试。改代码前，编程助手可以沿这些引用了解业务。运行时，普通服务和 Agent 可以共用一套权限规则。改动后，你可以分别核对实际取数和最终回答。
-
-## 3.0 新增了什么？
-
-Elpis 2.2 已能运行 Agent、记录 Trace 和检查工具调用。**3.0 让编程助手从一项业务出发，查清改动影响，再验证改动后的业务结果。** 所需能力随一个 npm 包交付。
-
-| 什么时候用 | 能做什么 |
+| 你要做什么 | 从这里开始 |
 | --- | --- |
-| 改动前 | 用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 找到禁止返回成本的依据，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 重扫声明范围，发现新加的报表调用方。 |
-| 执行时 | 通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 复用授权和字段筛选。需要隔离运行的任务可以登记到 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。 |
-| 改动后 | 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 追到实际运行的 Skill 和部署版本，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 核对读取对象、权限范围、返回字段和回答。 |
+| 无密钥体验 | [运行库存示例](./examples/stock/README.md)，亲眼看一次“调用成功，回答却错了”的修复 |
+| 接手已有系统 | [登记一个业务操作](https://fsiaonma.github.io/elpis/#guide/adopt.md)，给[编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md)一份可核对的说明。无需迁移框架 |
+| 创建应用 | 用 `aiRuntime: false` 做[可增删改查的清单](https://fsiaonma.github.io/elpis/#guide/crud.md)，或让[离线 Agent](https://fsiaonma.github.io/elpis/#guide/first-agent.md)实际调用 Skill |
 
 ## 不用模型密钥，先跑一次库存验收
 
@@ -43,6 +37,16 @@ node check.js
 node agent.js
 ```
 
+终端中的关键输出如下。
+
+```text
+stock.read OK
+stock.read binding matched
+stock.read trace saved
+stock.read failed -> succeeded
+stock.read answer-mismatch -> passed (fixed)
+```
+
 | 关键输出 | 验证了什么 |
 | --- | --- |
 | `stock.read OK` | 拒绝访问时读取次数为零。授权后只返回商品编号和数量，成本留在服务端。 |
@@ -50,6 +54,16 @@ node agent.js
 | `stock.read answer-mismatch -> passed (fixed)` | 两个版本都查到了 A1，只有修复版正确回答了库存数量 7。 |
 
 `failed -> succeeded` 比较两种权限，`answer-mismatch -> passed` 比较相同权限下的两版实现。两者都运行在 Elpis 3.0.0 上。CLI 核对文件引用，脚本验证业务行为。
+
+## 3.0 新增了什么？
+
+Elpis 2.2 已能运行 Agent、记录 Trace 和检查工具调用。**3.0 让编程助手从一项业务出发，查清改动影响，再验证改动后的业务结果。** 所需能力随一个 npm 包交付。
+
+| 什么时候用 | 能做什么 |
+| --- | --- |
+| 改动前 | 用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 找到禁止返回成本的依据，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 重扫声明范围，发现新加的报表调用方。 |
+| 执行时 | 通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 复用授权和字段筛选。需要隔离运行的任务可以登记到 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。 |
+| 改动后 | 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 追到实际运行的 Skill 和部署版本，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 核对读取对象、权限范围、返回字段和回答。 |
 
 ## 把下一次改动交给编程助手
 
@@ -132,3 +146,5 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 - **评估是否采用**时，参考[工程基准与适用范围](./docs/guide/benchmark-3.0.md)。现有实验尚未证实更强的模型能带来更大的收益。
 - **参与框架开发**时，建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。依次执行 `npm ci`、`npm run build`、`npm test`。参阅[仓库结构](https://fsiaonma.github.io/elpis/#guide/structure.md)和[开发记录](https://github.com/fsiaonma/elpis/tree/main/sdd)。
 - **维护更早的版本**可查阅 [2.2 升级指南](./docs/guide/upgrade-2.2.md)。
+
+[参与贡献](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [私下报告安全问题](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)

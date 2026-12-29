@@ -55,7 +55,7 @@
   <g font-size="15" font-weight="700" fill="#1e5fc4">
     <text x="244" y="135">合并配置</text>
     <text x="440" y="135">装配模块</text>
-    <text x="636" y="135" fill="#c2410c">AI 初始化</text>
+    <text x="636" y="135" fill="#c2410c">AI 初始化（可选）</text>
     <text x="832" y="135">全局中间层</text>
     <text x="1028" y="135" fill="#15805a">对外服务</text>
   </g>
@@ -66,7 +66,7 @@
     <text x="212" y="228" fill="#5d7c99">按 _ENV 逐层深合并</text>
 
     <text x="408" y="168">Extend · Project · View</text>
-    <text x="408" y="188">AiModule · Agent 运行时</text>
+    <text x="408" y="188">aiRuntime: false 跳过 AI</text>
     <text x="408" y="208">扫描 dist/modules/**</text>
     <text x="408" y="228" fill="#5d7c99">*.module.js → Nest 模块</text>
 
@@ -154,6 +154,6 @@
   </g>
 
   <rect x="40" y="474" width="1120" height="42" rx="12" fill="#fff"/>
-  <text x="60" y="500" font-size="12.5" fill="#24456e"><tspan font-weight="700" fill="#1e5fc4">开发</tspan><tspan dx="12">npm run build:dev（Vite HMR）+ npm run dev（tsc -w + nodemon）</tspan></text>
+  <text x="60" y="500" font-size="12.5" fill="#24456e"><tspan font-weight="700" fill="#1e5fc4">开发</tspan><tspan dx="12">npm run build:dev（Vite HMR）+ npm run dev（nodemon → tsc）</tspan></text>
   <text x="640" y="500" font-size="12.5" fill="#24456e"><tspan font-weight="700" fill="#15805a">生产</tspan><tspan dx="12">npm run build:prod → npm run prod（_ENV=production）</tspan></text>
 </svg>

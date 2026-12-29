@@ -14,7 +14,7 @@
     <filter id="sh"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#3b82f0" flood-opacity="0.15"/></filter>
   </defs>
   <rect width="1200" height="520" rx="24" fill="url(#bg)"/>
-  <text x="40" y="48" font-size="20" font-weight="700" fill="#1e5fc4">一份 schemaConfig → 一个完整的增删改查页面</text>
+  <text x="40" y="48" font-size="20" font-weight="700" fill="#1e5fc4">schemaConfig 描述页面，业务接口由应用提供</text>
 
   <g filter="url(#sh)">
     <rect x="40" y="76" width="380" height="410" rx="16" fill="#14284a"/>
@@ -23,9 +23,9 @@
   <text x="130" y="103" font-size="12" fill="#8fb4e8">model/business/model.js</text>
   <g font-family="Menlo,Consolas,monospace" font-size="13" fill="#d8e8ff">
     <text x="60" y="140"><tspan fill="#ff9a62">schemaConfig</tspan>: {</text>
-    <text x="76" y="164"><tspan fill="#7fd1ff">api</tspan>: <tspan fill="#a5e075">'/api/proj/product'</tspan>,</text>
+    <text x="76" y="164"><tspan fill="#7fd1ff">api</tspan>: <tspan fill="#a5e075">'/api/proj/record'</tspan>,</text>
     <text x="76" y="188"><tspan fill="#7fd1ff">schema</tspan>: { properties: {</text>
-    <text x="92" y="212">product_name: {</text>
+    <text x="92" y="212">record_name: {</text>
     <text x="108" y="236"><tspan fill="#ffd166">tableOption</tspan>: {...},</text>
     <text x="108" y="260"><tspan fill="#ffd166">searchOption</tspan>: {...},</text>
     <text x="108" y="284"><tspan fill="#ffd166">createFormOption</tspan>: {...},</text>
@@ -46,9 +46,9 @@
   </g>
   <rect x="496" y="76" width="420" height="40" rx="16" fill="url(#hd)"/>
   <rect x="496" y="100" width="420" height="16" fill="url(#hd)"/>
-  <text x="516" y="102" font-size="13" fill="#fff" font-weight="600">商品管理</text>
+  <text x="516" y="102" font-size="13" fill="#fff" font-weight="600">记录管理</text>
   <rect x="516" y="132" width="380" height="54" rx="10" fill="#f3f8ff" stroke="#d6e7ff"/>
-  <text x="530" y="164" font-size="12" fill="#5d7c99">商品名</text>
+  <text x="530" y="164" font-size="12" fill="#5d7c99">记录名</text>
   <rect x="572" y="148" width="100" height="24" rx="5" fill="#fff" stroke="#cfe0f7"/>
   <text x="684" y="164" font-size="12" fill="#5d7c99">日期</text>
   <rect x="712" y="148" width="100" height="24" rx="5" fill="#fff" stroke="#cfe0f7"/>
@@ -58,17 +58,17 @@
   <text x="552" y="214" font-size="12" fill="#fff" text-anchor="middle">+ 新增</text>
   <rect x="516" y="232" width="380" height="30" fill="#eef5ff"/>
   <g font-size="12" fill="#24456e">
-    <text x="530" y="252">ID</text><text x="590" y="252">商品名</text><text x="700" y="252">价格</text><text x="800" y="252">操作</text>
+    <text x="530" y="252">ID</text><text x="590" y="252">记录名</text><text x="700" y="252">状态</text><text x="800" y="252">操作</text>
   </g>
   <g font-size="12" fill="#5d7c99">
     <line x1="516" y1="292" x2="896" y2="292" stroke="#eef2f7"/>
-    <text x="530" y="282">1</text><text x="590" y="282">《深入 Elpis》</text><text x="700" y="282">39.00</text>
+    <text x="530" y="282">1</text><text x="590" y="282">记录 A</text><text x="700" y="282">已启用</text>
     <text x="800" y="282" fill="#3b82f0">详情 修改 删除</text>
     <line x1="516" y1="322" x2="896" y2="322" stroke="#eef2f7"/>
-    <text x="530" y="312">2</text><text x="590" y="312">《Agent 实战》</text><text x="700" y="312">59.00</text>
+    <text x="530" y="312">2</text><text x="590" y="312">记录 B</text><text x="700" y="312">已停用</text>
     <text x="800" y="312" fill="#3b82f0">详情 修改 删除</text>
     <line x1="516" y1="352" x2="896" y2="352" stroke="#eef2f7"/>
-    <text x="530" y="342">3</text><text x="590" y="342">《Vue3 进阶》</text><text x="700" y="342">49.00</text>
+    <text x="530" y="342">3</text><text x="590" y="342">记录 C</text><text x="700" y="342">已启用</text>
     <text x="800" y="342" fill="#3b82f0">详情 修改 删除</text>
   </g>
   <g font-size="12" fill="#5d7c99" text-anchor="middle">
@@ -78,7 +78,7 @@
     <text x="860" y="386">共 3 条</text>
   </g>
   <rect x="760" y="404" width="136" height="70" rx="10" fill="#fff" stroke="#d6e7ff"/>
-  <text x="774" y="426" font-size="12" fill="#1e5fc4" font-weight="600">新增商品</text>
+  <text x="774" y="426" font-size="12" fill="#1e5fc4" font-weight="600">新增记录</text>
   <rect x="774" y="436" width="108" height="14" rx="4" fill="#f3f8ff"/>
   <rect x="834" y="456" width="48" height="12" rx="4" fill="#68a5fc"/>
   <text x="516" y="440" font-size="11.5" fill="#5d7c99">搜索栏 ← searchOption</text>

@@ -51,6 +51,11 @@ describe('本地 npm 归档', function() {
 		]) {
 			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
+		for (const file of ['scripts/release-content.js', 'scripts/compat/candidate-archive.js',
+			'sdd/part6-dx/github.json', 'sdd/part6-dx/release-3.0.0.md', 'docs/index.html',
+			'docs/guide/quick-start.md', 'docs/en/index.html']) {
+			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file));
+		}
 		const write = writer(source);
 		for (const file of ['docs/assets/favicon.svg', 'docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
 			'docs/guide/benchmark-3.0.md', 'examples/stock']) {
@@ -157,6 +162,99 @@ describe('本地 npm 归档', function() {
 		assert.match(agent.stdout, /stock.read answer-mismatch -> passed \(fixed\)/);
 		assert.doesNotMatch(agent.stdout + agent.stderr, /member-1|simulated-reviewer/);
 		assert.equal(fs.existsSync(path.join(cwd, '.elpis')), false);
+	});
+
+	it('DX-22 打包前和归档内分别拦截版本、待发布与示例差异', () => {
+		const check = require('../../scripts/release-content');
+		const source = path.join(temp, 'source');
+		const archive = path.join(source, fs.readdirSync(source).find(f => f.endsWith('.tgz')));
+		check(source, archive);
+		assert.match(require('../../package.json').scripts.prepack, /release-content/);
+		for (const [file, change] of [
+			['CHANGELOG.md', s => s.replace(/## [^\n]+/, '## 3.0.0 · 待发布')],
+			['README.md', s => s.replace('@fsiaonma/elpis@3.0.0', '@fsiaonma/elpis@2.2.0')],
+			['examples/stock/README.md', s => '候选包\n' + s],
+			['docs/guide/quick-start.md', s => s.replaceAll('@3.0.0', '@2.2.0')],
+		]) {
+			const location = path.join(source, file);
+			const original = fs.readFileSync(location, 'utf8');
+			try {
+				fs.writeFileSync(location, change(original));
+				assert.throws(() => check(source), e => e.message.includes(file));
+			} finally {
+				fs.writeFileSync(location, original);
+			}
+		}
+		const copy = path.join(source, 'examples/stock/check.js');
+		fs.appendFileSync(copy, '\n// drift\n');
+		assert.throws(() => check(source, archive), /examples\/stock\/check\.js/);
+	});
+
+	it('DX-04 普通服务能先独立通过，增加两个文件后再由 Agent 复用', () => {
+		const cwd = path.join(consumer, 'service');
+		fs.mkdirSync(path.join(cwd, 'src'), { recursive: true });
+		const copy = file => fs.copyFileSync(path.join(installed, 'examples/stock', file),
+			path.join(cwd, file), fs.constants.COPYFILE_EXCL);
+		const run = file => execFileSync(process.execPath, [file], { cwd, encoding: 'utf8', timeout: 20000 });
+		const base = ['README.md', 'check.js', 'elpis.capabilities.json', 'src/stock.js'];
+		base.forEach(copy);
+		assert.match(run('check.js'), /stock\.read OK/);
+		const additions = ['src/stock.skill.js', 'agent.js'];
+		const guide = fs.readFileSync(path.join(installed, 'docs/guide/ai-maintenance.md'), 'utf8');
+		const section = guide.split('## 从普通服务接入 Agent\n')[1]?.split('\n## ')[0];
+		assert.ok(section, '需要从普通服务开始的分步接入说明');
+		const blocks = [...section.matchAll(/```sh\n([\s\S]*?)```/g)].map(match => match[1]);
+		assert.equal(blocks.length, 2);
+		for (const file of base) assert.ok(blocks[0].includes(file), file);
+		for (const file of additions) {
+			assert.ok(!blocks[0].includes(file) && blocks[1].includes(file), file);
+			copy(file);
+		}
+		assert.match(run('check.js'), /stock\.read OK/);
+		assert.match(run('agent.js'), /stock\.read answer-mismatch -> passed \(fixed\)/);
+		for (const file of base) {
+			assert.deepEqual(fs.readFileSync(path.join(cwd, file)), fs.readFileSync(path.join(installed, 'examples/stock', file)));
+		}
+	});
+
+	it('DX-05 对照文档最小声明与随包完整声明，文件核对永远不代跑业务', () => {
+		const cwd = path.join(consumer, 'declarations');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const manifest = path.join(cwd, 'elpis.capabilities.json');
+		const [full] = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+		const reference = fs.readFileSync(path.join(root, 'docs/guide/capability-reference.md'), 'utf8');
+		const minimal = JSON.parse(reference.match(/```json\n([\s\S]*?)```/)[1]);
+		const { id, purpose, contract, implementation } = full;
+		assert.deepEqual(minimal, [{ id, purpose, contract, implementation }]);
+		function cli(args, status) {
+			const result = spawnSync(process.execPath, [path.join(installed, 'dist/cli.js'), 'capability', ...args],
+				{ cwd, encoding: 'utf8', timeout: 5000 });
+			assert.equal(result.status, status, result.stdout + result.stderr);
+			return JSON.parse(result.stdout || result.stderr);
+		}
+		const complete = cli(['verify', id], 0);
+		assert.equal(complete.acceptance, 'not-run');
+		assert.deepEqual(complete.checks, { implementation: 'present', rules: 'present', evidence: 'present', verify: 'present' });
+		fs.writeFileSync(manifest, JSON.stringify(minimal));
+		assert.equal(cli(['show', id], 0).view.contract, contract);
+		const partial = cli(['verify', id], 3);
+		assert.equal(partial.error, 'INCOMPLETE_REFERENCES');
+		assert.equal(partial.acceptance, 'not-run');
+		assert.deepEqual(partial.checks, { implementation: 'present', rules: 'undeclared', evidence: 'undeclared', verify: 'undeclared' });
+		fs.writeFileSync(manifest, JSON.stringify([{ id, purpose }]));
+		assert.deepEqual(cli(['list'], 0).capabilities, [{ id, purpose }]);
+		assert.equal(cli(['show', id], 1).error, 'INVALID_CAPABILITY');
+	});
+
+	it('DX-05 在独立消费端运行 Core 指南的拒绝和双入口断言', () => {
+		const cwd = path.join(consumer, 'shared-core');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/core.md'), 'utf8');
+		const check = guide.match(/```js\n(\/\/ check-core\.cjs\n[\s\S]*?)```/);
+		assert.ok(check, '需要可执行的双入口用例');
+		writer(cwd)('check-core.cjs', check[1]);
+		const output = execFileSync(process.execPath, ['check-core.cjs'], { cwd, encoding: 'utf8', timeout: 5000 });
+		assert.match(output, /stock\.read OK.*0.*2/);
 	});
 
 	it('V3-08 两种语言的入口和试装资料随包交付，不打包工作区或试用数据', () => {
@@ -348,14 +446,15 @@ describe('本地 npm 归档', function() {
 				const base = require('../../package.json').homepage;
 				if (url.startsWith(base)) {
 					const file = url.slice(base.length).replace(/^#/, '');
-					if (file && !fs.existsSync(path.join(root, 'docs', file))) missing.push(file);
+					const target = file.endsWith('/') ? file + 'index.html' : file;
+					if (target && !fs.statSync(path.join(root, 'docs', target), { throwIfNoEntry: false })?.isFile()) missing.push(file);
 				} else if (!url.startsWith('https://') && !fs.existsSync(path.join(installed, url))) missing.push(url);
 			}
 		}
 		assert.deepEqual(missing, []);
 	});
 
-	it('快速开始中的 tsconfig 可直接编译示例模块、README 中的 Agent 及内置 Sandbox 示例', () => {
+	it('快速开始中的 tsconfig 可直接编译示例模块、Agent、Skill 及内置 Sandbox 示例', () => {
 		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
 		const readme = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
 		const write = writer(consumer);
@@ -366,9 +465,35 @@ describe('本地 npm 归档', function() {
 		assert.ok(fs.existsSync(path.join(consumer, 'app/modules/hello/hello.module.ts')));
 		const sandbox = fs.readFileSync(path.join(root, 'docs/ai/sandbox.md'), 'utf8');
 		write('app/latency.ts', sandbox.split('// app/latency.ts\n')[1].split('```')[0]);
+		const skill = fs.readFileSync(path.join(root, 'docs/ai/skill.md'), 'utf8');
+		const skillFile = 'app/skills/project-query.skill.ts';
+		const example = skill.split('// ' + skillFile + '\n')[1].split('```')[0];
+		assert.equal(example.trim(), fs.readFileSync(path.join(root, 'examples/project-query', skillFile), 'utf8').trim());
+		write(skillFile, example);
 		write('app/agents/assistant.agent.ts', readme.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
 		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '-p', '.'],
 			{ cwd: consumer, stdio: 'inherit' });
+	});
+
+	it('快速开始中的首页入口能生成对应模板，页面通过 $curl 调用示例接口', () => {
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
+		const dir = path.join(consumer, 'quick-start');
+		const write = writer(dir);
+		const files = new Map([...guide.matchAll(/^`([\w./-]+)`[^\n]*\n\n```(?:js|vue)\n([\s\S]*?)```/gm)]
+			.map(([, name, code]) => [name, code]));
+		assert.match(files.get('server.js'), /homePage:\s*['"]\/view\/project-list['"]/);
+		for (const file of ['build.js', 'app/pages/project-list/entry.project-list.js', 'app/pages/project-list/project-list.vue']) {
+			assert.ok(files.has(file), '快速开始缺少 ' + file);
+			write(file, files.get(file));
+		}
+		const page = files.get('app/pages/project-list/project-list.vue');
+		assert.match(page, /import \$curl from ['"]\$elpisCurl['"]/);
+		assert.match(page, /\$curl\(\{[^}]*url:\s*['"]\/api\/hello['"]/);
+		execFileSync(process.execPath, ['build.js'], {
+			cwd: dir, env: { ...process.env, _ENV: 'production' }, timeout: 45000,
+		});
+		const tpl = fs.readFileSync(path.join(dir, 'app/public/dist/entry.project-list.tpl'), 'utf8');
+		assert.match(tpl, /<script type="module" src="\/dist\/prod\/[^"]+\.js"/);
 	});
 
 	it('README 的 Job 和 Agent 使用文档中的 MockProvider 即可离线运行', () => {

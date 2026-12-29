@@ -73,7 +73,7 @@ list(@Query() dto: GetProductListDto) {}
 }
 ```
 
-错误信息格式与前端 `schema-form` 的 Ajv 风格保持一致，便于前后端统一提示。
+错误信息格式与前端 [schema-form](#frontend/schema-form.md) 的 Ajv 风格保持一致，便于前后端统一提示。
 
 ## 嵌套对象
 

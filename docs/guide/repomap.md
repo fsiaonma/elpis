@@ -2,9 +2,23 @@
 
 你想调整库存接口。上次存下来的调用关系里只有一个 Skill，但同事昨天加了一份报表。原来记录的文件都没改，旧清单还能直接用吗？
 
+## 改字段前，先确认旧清单是否还管用
+
+[Context](#guide/context.md) 能解释字段用途。RepoMap 再用声明中的源码范围检查静态引用，适合在修改契约、移动文件或审查合并前运行。不需要启动业务服务。
+
+## 交给编程助手
+
+```text
+先只读检查 stock.read 的声明范围与快照。使用严格重扫，报告 coverage 的 sources、缺口和 impact.state。列出需人工追踪的入口。若快照过期，只给候选差异，不替换基线。
+```
+
+重扫完成且结果匹配后才引用已覆盖的位置。没有快照时先生成候选，复核后再保存。
+
+[查字段与排错](#guide/maintenance-reference.md#repomap)
+
 ## 建立一份可核对的基线
 
-在[刚复制的库存示例](#guide/ai-maintenance.md#从库存例子开始)里执行。已按[3.0 新能力](#guide/whats-new.md)建立快照的读者可直接跳到下一节。
+在[刚复制的库存示例](#guide/ai-maintenance.md#从库存例子开始)里执行。已按[实践指南](#guide/ai-maintenance.md#变更前查影响)建立快照的读者可直接跳到下一节。
 
 ```sh
 ../node_modules/.bin/elpis capability snapshot > candidate.json
@@ -23,7 +37,7 @@ cp candidate.json elpis.impact.json
 
 ## 增加一个原记录里没有的调用方
 
-下面只在样例的 `src` 下创建一个文件，若已有同名文件会拒绝覆盖。无需执行新增文件。
+下面只在样例的 `src` 下创建一个文件，若已有同名文件会拒绝覆盖。无需执行新增文件。练习[让编程助手分析已有变更](#guide/collaboration.md#分析已有变更)时，先执行第一行就停下，保留旧快照，把后两条命令交给助手核对。
 
 ```sh
 node -e "require('node:fs').writeFileSync('src/report.js',\"const { stock } = require('./stock');\n\",{flag:'wx'})"

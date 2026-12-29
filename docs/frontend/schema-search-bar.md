@@ -1,6 +1,6 @@
 # schema-search-bar
 
-配置化搜索栏。在 schema-view 中由字段的 `searchOption` 驱动，搜索结果作为 `apiParmas` 传给表格。
+配置化搜索栏。在 [schema-view](#frontend/schema-view.md) 中由字段的 `searchOption` 驱动，搜索结果作为 `apiParmas` 传给表格。
 
 ## 内置控件
 

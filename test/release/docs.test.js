@@ -32,11 +32,17 @@ describe('文档发布产物', () => {
 		}
 	});
 
-	it('3.0 升级说明与两份 README 都提供可复跑的影响分析和回答纠错路径', () => {
+	it('3.0 升级说明将影响分析和纠错实验引向实践，双语 README 保留复验路径', () => {
+		const changes = read('guide/whats-new.md');
+		for (const id of ['从库存例子开始', '变更前查影响', 'stock-question']) {
+			assert.ok(changes.includes('#guide/ai-maintenance.md#' + id));
+		}
 		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/whats-new.md']) {
-			const md = read(file);
-			for (const text of ['2.2', 'stock.read', 'capability impact stock.read --strict', 'answer-mismatch', 'aiRuntime']) {
-				assert.ok(md.includes(text), file + ' → ' + text);
+			for (const text of ['2.2', 'aiRuntime']) assert.ok(read(file).includes(text), file + ' → ' + text);
+		}
+		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/ai-maintenance.md']) {
+			for (const text of ['stock.read', 'capability impact stock.read --strict', 'answer-mismatch']) {
+				assert.ok(read(file).includes(text), file + ' → ' + text);
 			}
 		}
 	});
@@ -101,7 +107,7 @@ describe('文档发布产物', () => {
 
 	it('V3-08 工程基准逐项引用原报告，选型与模型增益没有被补成通过', () => {
 		const report = require('../../sdd/part5-elpis-3/v3-07-results.json');
-		const page = read('guide/benchmark-3.0.md');
+		const page = read('../sdd/part6-dx/dx-03-benchmark.md');
 		assert.equal(report.engineering, 'passed');
 		assert.strictEqual(report.developerChoice, null);
 		assert.strictEqual(report.modelGain, null);
@@ -207,4 +213,215 @@ describe('文档发布产物', () => {
 			}
 		}
 	});
+});
+
+// 直接执行站点的导航配置和阅读顺序，避免在用例里另写一份过滤规则。
+function siteNavigation() {
+	const source = read('app.js').match(/const DOC_SECTIONS = [\s\S]+?(?=const DIAGRAMS = )/)[0];
+	return vm.runInNewContext(source + '({ DOC_SECTIONS, READING_ORDER, ANCHORS, HOME_TARGETS })');
+}
+
+describe('DX-03 官网阅读路径', () => {
+	it('八个栏目按用途排列，业务声明与执行绑定独立于五项维护工具', () => {
+		const { DOC_SECTIONS: nav } = siteNavigation();
+		assert.deepEqual(Array.from(nav, s => s.label), [
+			'开始使用', '业务能力', 'AI 开发与维护', '传统应用开发', 'AI 应用开发', '实践教程', '参考手册', '版本与社区'
+		]);
+		const paths = index => Array.from(nav[index].items, i => i.path);
+		assert.deepEqual(paths(1), ['guide/capability.md', 'guide/core.md']);
+		assert.deepEqual(paths(2), ['guide/context.md', 'guide/repomap.md', 'ai/sandbox.md', 'guide/observe.md', 'guide/eval.md']);
+		assert.ok(paths(0).includes('guide/collaboration.md'));
+		assert.ok(paths(5).includes('guide/ai-maintenance.md'));
+		for (const file of ['ai/api.md', 'ai/llm.md', 'guide/config.md', 'server/builtin-api.md', 'frontend/schema-form.md']) {
+			assert.ok(paths(6).includes(file), file);
+		}
+	});
+
+	it('两份首页都能选择三种任务、协作与架构，业务回放退出首页', () => {
+		const home = read('app.js').split('function renderHome()')[1].split('/* ---------- Markdown Docs')[0];
+		for (const text of [home, read('index.md')]) {
+			for (const file of ['guide/quick-start.md', 'guide/collaboration.md', 'guide/capability.md', 'ai/overview.md', 'index.md#fig-architecture']) {
+				assert.ok(text.includes('#' + file), file);
+			}
+			assert.doesNotMatch(text, /stock\.read|库存|renderStock|schema-demo-body|agent-demo-body|APPLICATIONS|benchmark-3\.0/);
+		}
+		for (const value of ['npm run build:dev', 'npm run dev', 'http://127.0.0.1:8080/']) {
+			assert.ok(home.includes('data-copy="' + value + '"'), value);
+		}
+	});
+
+	it('三份历史资料可定位，默认路径不展示实验项目和旧联动命令', () => {
+		const { READING_ORDER: order } = siteNavigation();
+		const archived = ['guide/benchmark-3.0.md', 'guide/harness-integration.md', 'guide/upgrade-2.2.md'];
+		assert.deepEqual(Array.from(order, i => i.path).sort(), pages.filter(file => !archived.includes(file)));
+		const report = read('guide/benchmark-3.0.md');
+		for (const file of ['v3-07.md', 'v3-07-results.json', 'v3-15.md', 'v3-15-results.json']) assert.ok(report.includes(file));
+		assert.doesNotMatch(report + read('app.js') + read('guide/harness-integration.md'), /Resume Studio|AI Radar|verify:v3-07|elpis-demo\/|git clone/);
+		assert.match(read('guide/harness-integration.md'), /harness\/index.html#\/zh/);
+	});
+
+	it('承接 DX-02 确认的历史标题，候选版旧入口提供当时的发布记录', () => {
+		const site = read('app.js');
+		const { ANCHORS: aliases, HOME_TARGETS: home } = siteNavigation();
+		const rows = [...read('../sdd/part6-dx/dx-02-checks.md').matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/gm)];
+		assert.equal(rows.length, 14);
+		for (const [, file, id, target] of rows) {
+			assert.equal(aliases[file][id], target, file + '#' + id);
+		}
+		assert.equal(aliases['ai/overview.md']['五分钟跑通'], '运行前的准备');
+		assert.equal(aliases['frontend/model.md'].projectjdjs, 'projectmainjs');
+		for (const id of ['stock-question', 'stock-evidence', 'schema-demo-body', 'agent-demo-body', 'replay-trace']) {
+			const page = id.startsWith('stock-') ? 'guide/ai-maintenance.md' : 'guide/examples.md';
+			assert.equal(home[id], page + '#' + id);
+			assert.ok((read(page) + site).includes('id="' + id + '"'), id);
+		}
+		assert.match(site, /blob\/v3\.0\.0\/CHANGELOG\.md/);
+	});
+});
+
+describe('DX-04 编程助手协作', () => {
+	const guide = read('guide/collaboration.md');
+	const paths = [
+		['创建传统应用', 'guide/quick-start.md', ['aiRuntime: false', 'Mina', '签名', '445']],
+		['分析已有变更', 'guide/repomap.md', ['--strict', 'stale', 'src/report.js', 'check.js']],
+		['给应用增加 Agent', 'guide/ai-maintenance.md#从普通服务接入-agent',
+			['read-stock', '零读取', 'answer-mismatch', 'A1 库存 7']]
+	];
+
+	for (const [title, target, evidence] of paths) {
+		it(title + '的提问和确认分开复制，能找到练习和判断依据', () => {
+			const section = guide.split('### ' + title + '\n')[1]?.split(/\n##+ /)[0];
+			assert.ok(section, title);
+			const turns = [...section.matchAll(/^```text\n([\s\S]*?)\n```$/gm)];
+			assert.equal(turns.length, 2);
+			assert.match(turns[0][1], /只读/);
+			assert.match(turns[0][1], /等我确认/);
+			assert.match(turns[1][1], /确认/);
+			assert.ok(section.includes('](#' + target + ')'), target);
+			for (const text of evidence) assert.ok(section.includes(text), text);
+		});
+	}
+
+	it('保留原入口，协作页的练习能反查对应对话', () => {
+		for (const title of ['先选一个任务', '第一次对话']) assert.ok(guide.includes('## ' + title + '\n'));
+		for (const [title, target] of paths) {
+			const link = '#guide/collaboration.md#' + title.toLowerCase().replaceAll(' ', '-');
+			assert.ok(guide.includes(link), link);
+			assert.ok(read(target.split('#')[0]).includes(link), link);
+		}
+	});
+});
+
+describe('DX-05 业务能力', () => {
+	it('从业务问题到核验命令、共享执行和验收，细节可以在参考手册单独查找', () => {
+		const reference = 'guide/capability-reference.md';
+		const nav = siteNavigation().DOC_SECTIONS;
+		assert.ok(nav.find(section => section.label === '参考手册').items.some(item => item.path === reference));
+		const guide = read('guide/capability.md');
+		for (const file of [reference, 'guide/core.md', 'guide/ai-maintenance.md']) {
+			assert.ok(guide.includes('](#' + file + ')'), file);
+		}
+		for (const command of ['capability list', 'capability show stock.read', 'capability verify stock.read', 'node check.js', 'node agent.js']) {
+			assert.ok(guide.includes(command), command);
+		}
+		assert.ok(guide.includes('not-run'));
+		for (const name of ['queryCapability', 'expectedRevision', 'unmarked', 'matched', 'INCOMPLETE_REFERENCES']) {
+			assert.ok(read(reference).includes(name), name);
+		}
+	});
+
+	it('HTTP 与 Skill 的接入点指回共用执行规则，身份由服务端提供', () => {
+		for (const page of ['server/controller.md', 'server/service.md', 'server/auth.md', 'ai/skill.md']) {
+			assert.ok(read(page).includes('](#guide/core.md'), page);
+		}
+		const skill = read('ai/skill.md');
+		assert.match(skill, /ai\.access/);
+		assert.doesNotMatch(skill, /经 HTTP 接口运行时为空对象|node_modules\/@fsiaonma\/elpis\/dist/);
+	});
+});
+
+describe('DX-06 五项维护指南', () => {
+	for (const file of ['guide/context', 'guide/repomap', 'ai/sandbox', 'guide/observe', 'guide/eval']) {
+		it(file + ' 有独立任务、预期和参考入口', () => {
+			const page = read(file + '.md');
+			assert.match(page, /## 交给编程助手[\s\S]*?```text\n[^\n]+[\s\S]*?```/);
+			assert.ok(page.includes('](#guide/maintenance-reference.md#' + file.split('/')[1] + ')'));
+			assert.ok(read('guide/maintenance-reference.md').includes('](#' + file + '.md)'));
+		});
+	}
+});
+
+it('DX-09 保持应用入口和签名，教程文件通过 Vue 编译', () => {
+	const guide = read('guide/crud.md');
+	assert.match(guide, /aiRuntime: false/);
+	const vue = guide.split('```vue\n')[1].split('```')[0];
+	const { parse, compileScript, compileTemplate } = require('vue/compiler-sfc');
+	const { descriptor, errors } = parse(vue);
+	assert.deepEqual(errors, []);
+	assert.match(compileScript(descriptor, { id: 'notes' }).content, /\$elpisCurl/);
+	assert.deepEqual(compileTemplate({ source: descriptor.template.content, id: 'notes', filename: 'notes.vue' }).errors, []);
+	const api = guide.split('```ts\n')[1].split('```')[0];
+	for (const verb of ['Get', 'Post', 'Put', 'Delete']) assert.ok(api.includes('@' + verb + '('));
+	assert.ok(api.includes('class HelloController'));
+});
+
+it('DX-12 助手接入指南提供非脚本入口、只读命令和需授权动作', () => {
+	const page = read('guide/assistant.md');
+	const sample = page.split('```md\n')[1].split('```')[0];
+	for (const action of ['--help', 'capability list', 'capability show', 'capability verify', '--strict', 'not-run']) {
+		assert.ok(sample.includes(action), action);
+	}
+	assert.ok(sample.includes('授权') && sample.includes('未知'));
+	for (const [, file] of page.matchAll(/https:\/\/raw.githubusercontent.com\/fsiaonma\/elpis\/main\/docs\/([\w/-]+\.md)/g)) {
+		assert.ok(read(file).startsWith('# '), file);
+	}
+	assert.ok(page.includes('node_modules/@fsiaonma/elpis/docs/guide/ai-maintenance.md'));
+});
+
+it('DX-19 两种语言首屏能直接选择体验、接入或创建，演示结果一致', () => {
+	const files = ['../README.md', '../README.zh-CN.md'].map(read);
+	for (const body of files) {
+		const intro = body.split('```sh')[0];
+		for (const path of ['./examples/stock/README.md', '#guide/adopt.md', '#guide/assistant.md', '#guide/crud.md', '#guide/first-agent.md']) {
+			assert.ok(intro.includes(path), path);
+		}
+		assert.ok(intro.includes('aiRuntime: false'));
+		assert.match(body, /stock\.read OK\nstock\.read binding matched\nstock\.read trace saved\nstock\.read failed -> succeeded\nstock\.read answer-mismatch -> passed \(fixed\)/);
+	}
+});
+
+it('DX-20 英文导航、排错与操作使用当前教程的同一份代码', () => {
+	const en = read('en/index.html');
+	assert.match(read('app.js'), /en\/index\.html/);
+	assert.match(en, /lang="en"/);
+	assert.match(en, /type="search"/);
+	const files = ['quick-start', 'crud', 'first-agent', 'adopt', 'ai-maintenance'];
+	for (const name of files) {
+		const file = 'guide/' + name + '.md';
+		assert.ok(en.includes('id="' + file + '"') && en.includes('href="#' + file + '"'), file);
+		const blocks = [...read(file).matchAll(/^```(\w+)\n([\s\S]*?)^```$/gm)];
+		for (const [i, [, lang, source]] of blocks.entries()) {
+			if (lang === 'text' || (name === 'ai-maintenance' && i > 0)) continue;
+			const escaped = source.trimEnd().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+			assert.ok(en.includes('<code>' + escaped + '</code>'), file + ' ' + i);
+		}
+	}
+	for (const term of ['445', '500', 'unavailable', 'not-run', 'stale', 'answer-mismatch', 'SANDBOX_FORBIDDEN', 'execution', 'persistence']) {
+		assert.ok(en.includes(term), term);
+	}
+});
+
+it('DX-21 首屏提供离线正文、原文和索引，Markdown 不再依赖远端脚本', () => {
+	const home = read('index.html');
+	assert.match(home, /<noscript>[\s\S]*?read\/index\.html[\s\S]*?<\/noscript>/);
+	assert.doesNotMatch(home, /src="https:[^"]*marked/);
+	const staticPage = read('read/index.html');
+	for (const file of ['guide/quick-start.md', 'guide/adopt.md', 'guide/first-agent.md', 'guide/crud.md']) {
+		assert.ok(staticPage.includes('id="' + file + '"') && staticPage.includes('href="../' + file + '"'));
+	}
+	for (const expected of ['npm run build:dev', 'api/hello', '445', 'price OK', 'node run.js']) {
+		assert.ok(staticPage.includes(expected));
+	}
+	assert.doesNotMatch(staticPage, /<script\b/i);
+	for (const suffix of ['', 'read/', 'en/']) assert.ok(read('sitemap.xml').includes('<loc>https://fsiaonma.github.io/elpis/' + suffix + '</loc>'));
 });

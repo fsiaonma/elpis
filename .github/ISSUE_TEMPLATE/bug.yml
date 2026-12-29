@@ -1,0 +1,32 @@
+name: Bug report · 错误报告
+description: Reproduce an unexpected result · 复现异常行为
+body:
+  - type: markdown
+    attributes:
+      value: "Security concern? [Report privately · 私下报告](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)"
+  - type: input
+    id: version
+    attributes:
+      label: Elpis version or commit, Node, npm and OS · 版本与环境
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction and actual result · 最小复现步骤和实际结果
+      description: Use synthetic data and remove private details. 仅使用脱敏的合成示例。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome and how to verify it · 预期结果和验证方法
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting · 公开前检查
+      options:
+        - label: No security findings, credentials or personal data · 不含安全问题、凭据或个人信息
+          required: true

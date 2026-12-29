@@ -144,3 +144,41 @@ describe('V3-15 受限采集与独立复核', () => {
 		}
 	});
 });
+
+describe('DX-27 模型对照与成本', () => {
+	let review, historical;
+	before(() => { ({ review, historical } = require('../../sdd/part6-dx/comparison.cjs')); });
+
+	it('按历史判据重算八组，不能将未询问的成功声明与维护成本记为零', () => {
+		const rows = historical(require('../../sdd/part6-dx/replay.json').rows);
+		const result = review(rows);
+		assert.equal(result.passed, 16);
+		assert.equal(result.access, 4);
+		assert.equal(result.invalid, 3);
+		assert.equal(result.gain.delta.overCore, -2 / 6);
+		assert.equal(result.byModel['deepseek-flash'].harness.maintenanceMs, null);
+		assert.equal(result.byModel['deepseek-flash'].harness.falseSuccess, null);
+		assert.equal(result.byModel['deepseek-flash'].harness.tools, 0);
+		assert.equal(result.byModel['deepseek-flash'].harness.declarationBytes, 604);
+		assert.equal(result.measured, false);
+		assert.equal(review(rows.slice(1)).gain, null);
+		assert.throws(() => historical(rows.map((r, i) => i ? r : { ...r, failed: [] })));
+	});
+
+	it('仅统计明确报成的误报，保留无效项、失败成本、零合格与缺失值', () => {
+		const rows = historical().map(r => ({ ...r, claimed: true, maintenanceMs: 5 }));
+		let result = review(rows);
+		const ordinary = result.byModel['deepseek-flash']['nest-vue'];
+		assert.equal(ordinary.falseSuccess, 6);
+		assert.equal(ordinary.perPass, null);
+		assert.equal(ordinary.maintenanceMs, 30);
+		assert.equal(result.measured, true);
+		rows[0].claimed = false;
+		rows[1].maintenanceMs = null;
+		result = review(rows);
+		assert.equal(result.byModel['deepseek-flash']['nest-vue'].falseSuccess, 5);
+		assert.equal(result.measured, false);
+		assert.equal(result.byModel['deepseek-flash']['2.2'].maintenanceMs, null);
+		assert.throws(() => review([{ ...rows[0], maintenanceMs: -1 }, ...rows.slice(1)]));
+	});
+});

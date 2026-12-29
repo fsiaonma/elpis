@@ -41,7 +41,7 @@ describe('V3-16 本地候选版', () => {
 		assert.ok(summary.complete);
 		assert.deepEqual(summary.byModel, report.byModel);
 		assert.deepEqual(summary.gain, report.gain);
-		const page = read('docs/guide/benchmark-3.0.md');
+		const page = read('sdd/part6-dx/dx-03-benchmark.md');
 		for (const [model, results] of Object.entries(summary.byModel)) {
 			const columns = ['nest-vue', '2.2', 'core', 'harness'].map(g => results[g].passed + '/' + results[g].attempts);
 			assert.ok(page.includes('| ' + model + ' | ' + columns.join(' | ') + ' |'));

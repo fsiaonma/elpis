@@ -110,3 +110,16 @@ describe('V3-18 AI 依赖与兼容传输', function() {
 		});
 	});
 });
+
+it('DX-17 发布清单和生产锁排除未使用依赖，保留扫描器依赖', () => {
+	const { dependencies } = require('../../package.json');
+	const { packages } = require('../../package-lock.json');
+	assert.deepEqual(dependencies, packages[''].dependencies);
+	assert.ok(dependencies.glob);
+	for (const name of ['generate-password', 'superagent', 'path']) {
+		assert.equal(dependencies[name], undefined, name);
+		const production = Object.entries(packages).filter(([dir, entry]) =>
+			!entry.dev && dir.endsWith('node_modules/' + name));
+		assert.deepEqual(production, [], name);
+	}
+});

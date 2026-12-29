@@ -53,7 +53,7 @@ menu: [
       menu: [
         {
           key: 'analysis',
-          name: '电商罗盘',
+          name: '数据概览',
           menuType: 'module',
           moduleType: 'custom',
           customConfig: { path: '/todo' },

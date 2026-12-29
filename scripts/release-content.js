@@ -1,0 +1,53 @@
+// 本地发布输入与归档复核。线上标签和 Release 另用 check-github.cjs。
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { candidateArchive } = require('./compat/candidate-archive');
+
+function check(root, archive) {
+	const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+	const pkg = JSON.parse(read('package.json'));
+	const meta = JSON.parse(read('sdd/part6-dx/github.json'));
+	const tag = 'v' + pkg.version;
+	const release = 'sdd/part6-dx/release-' + pkg.version + '.md';
+	const install = 'npm install --save-exact ' + pkg.name + '@' + pkg.version;
+	assert.ok(pkg.description.trim() && pkg.repository.url === 'git+https://github.com/fsiaonma/elpis.git', 'package.json');
+	assert.ok(meta.tag === tag && meta.homepage === pkg.homepage && meta.description.trim() &&
+		meta.title.startsWith('Elpis ' + pkg.version + ' '), 'sdd/part6-dx/github.json');
+	for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/quick-start.md',
+		'docs/index.html', 'docs/en/index.html', 'CHANGELOG.md', release]) {
+		const content = read(file);
+		assert.ok(content.includes(install), file + ' · ' + install);
+		for (const match of content.matchAll(/npm install --save-exact @fsiaonma\/elpis@[\w.-]+/g)) {
+			assert.equal(match[0], install, file);
+		}
+	}
+	assert.ok(read('docs/index.html').includes('window.ELPIS_VERSION="' + pkg.version + '"'), 'docs/index.html');
+	assert.ok(read('docs/en/index.html').includes('<small>' + tag + '</small>'), 'docs/en/index.html');
+	assert.ok(read(release).includes('/blob/' + tag + '/'), release);
+	const heading = read('CHANGELOG.md').match(/^## (.*) · \d{4}-\d{2}-\d{2}$/m);
+	assert.ok(heading && heading.index === read('CHANGELOG.md').search(/^## /m) && heading[1] === pkg.version, 'CHANGELOG.md');
+	const example = 'examples/stock/README.md';
+	assert.doesNotMatch(read(example), /候选包|待发布/, example);
+	for (const command of ['node check.js', 'node agent.js']) {
+		for (const file of [example, release, 'README.md', 'README.zh-CN.md']) {
+			assert.ok(read(file).includes(command), file + ' · ' + command);
+		}
+	}
+	if (!archive) return;
+
+	const { file } = candidateArchive(archive);
+	const content = name => execFileSync('tar', ['-xOf', file, 'package/' + name], { encoding: 'utf8', timeout: 10000 });
+	const manifest = JSON.parse(content('package.json'));
+	for (const key of ['name', 'version', 'description', 'homepage', 'repository', 'engines', 'dependencies', 'files']) {
+		assert.deepEqual(manifest[key], pkg[key], 'package.json · ' + key);
+	}
+	for (const name of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md',
+		...pkg.files.filter(name => name.startsWith('docs/guide/') || name.startsWith('examples/stock/'))]) {
+		assert.ok(content(name) === read(name), name + ' · archive differs from source');
+	}
+}
+
+module.exports = check;
+if (require.main === module) check(path.resolve(__dirname, '..'), process.argv[2]);
