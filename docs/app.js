@@ -774,7 +774,7 @@
     document.body.style.overflow = '';
   }
   searchModal.addEventListener('click', (e) => {
-    if (e.target === searchModal || e.target.closest('.search-item')) closeSearch();
+    if (e.target === searchModal || e.target.closest('.search-item, .search-close')) closeSearch();
   });
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
 

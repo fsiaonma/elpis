@@ -37,6 +37,20 @@ async function docs({base,legacy}) {
       throw Error('Overflow '+path);
     }
     if (path !== 'index.md') {
+      const body = find('#md');
+      if (body.scrollWidth > body.clientWidth + 1) throw Error('Body overflow in '+path);
+      for (const pre of all('#md pre:not(.prompt)')) {
+        const button = pre.querySelector('.copy-btn');
+        if (!button) continue;
+        const code = pre.querySelector('code');
+        if (button.getBoundingClientRect().bottom > code.getBoundingClientRect().top + 1) {
+          throw Error('Copy control overlaps code in '+path);
+        }
+      }
+      if (all('#md td, #md th').some(cell => cell.clientWidth < 80)) throw Error('Cramped table in '+path);
+      if (innerWidth < 860 && all('.doc-pager a').some(a => a.offsetWidth < a.parentElement.clientWidth - 1)) {
+        throw Error('Inconsistent pager widths in '+path);
+      }
       const label = nav.closest('.nav-group').querySelector('summary').textContent;
       if (!find('.doc-breadcrumb')?.innerText.includes(label)) throw Error('Breadcrumb '+path);
       if (all('.doc-pager a').some(a => find('.nav-archive a[href="'+a.getAttribute('href')+'"]'))) throw Error('Archive in pager');
@@ -65,7 +79,7 @@ async function docs({base,legacy}) {
       const target = document.getElementById(id);
       const rect = target?.getBoundingClientRect();
       if (!rect || !target.getClientRects().length || scrolled !== id || rect.top>innerHeight ||
-          rect.bottom < (innerWidth===390 ? 57 : 0)) throw Error('Anchor '+from+' → '+id);
+          rect.bottom < (innerWidth<=860 ? 57 : 0)) throw Error('Anchor '+from+' → '+id);
     }
     checks++;
   };
@@ -102,6 +116,11 @@ async function historicViews() {
         const box = document.querySelector('#panel');
         if (!document.documentElement.lang.startsWith(lang) || box?.dataset.version!==version ||
             box.dataset.step!==step || !box.innerText.trim()) throw Error(location.hash);
+        for (const el of document.querySelectorAll('.hx-version, .hx-version span, .hx-verdict, #panel')) {
+          if (el.scrollWidth > el.clientWidth + 1) throw Error('Clipped '+el.className+' on '+location.hash);
+        }
+        const stepLink = document.querySelector('.hx-steps [aria-current]').getBoundingClientRect();
+        if (stepLink.left < 0 || stepLink.right > innerWidth) throw Error('Step out of view '+location.hash);
         count++;
       }
     }
@@ -115,10 +134,48 @@ run(async (open, url) => {
   await p.goto(url+'#index.md');
   await p.waitForSelector('.hero');
   await p.evaluate(()=>document.fonts.ready);
-  for (const width of [1440,390]) {
+  for (const width of [1440,390,320]) {
     await p.setViewportSize({width,height:960});
     console.log(width,await p.evaluate(docs,{base,legacy}));
   }
+  await p.setViewportSize({width:320,height:640});
+  await p.click('#mobile-search-btn');
+  await p.fill('#search-input','capability');
+  await p.waitForSelector('.search-item-snippet');
+  for (const viewport of [{width:320,height:640},{width:640,height:320}]) {
+    await p.setViewportSize(viewport);
+    assert.ok(await p.evaluate(() => {
+      const results = document.querySelector('.search-results');
+      return results.scrollWidth <= results.clientWidth && document.querySelector('.search-panel').getBoundingClientRect().bottom <= innerHeight;
+    }), 'search results '+viewport.width);
+  }
+  await p.click('.search-close');
+  assert.ok(await p.locator('#search-modal').isHidden());
+  await p.setViewportSize({width:320,height:640});
+  await p.goto(url+'read/');
+  assert.ok(await p.evaluate(() => [...document.querySelectorAll('table td')].every(cell => cell.clientWidth >= 80)), 'reader column width');
+  await p.goto(url+'en/');
+  const chapters = await p.locator('#chapters a').evaluateAll(links => links.map(a => a.hash));
+  for (const hash of chapters) {
+    await p.goto(url+'en/'+hash);
+    await p.locator('#chapters a[aria-current][href="'+hash+'"]').waitFor();
+    const issues = await p.evaluate(() => {
+      const bad = [];
+      const link = document.querySelector('#chapters a[aria-current]');
+      const bounds = link.parentElement.getBoundingClientRect();
+      const active = link.getBoundingClientRect();
+      if (active.left < bounds.left-1 || active.right > bounds.right+1) bad.push('chapter out of view');
+      for (const pre of document.querySelectorAll('article:not([hidden]) pre')) {
+        const copy = pre.querySelector('button');
+        pre.scrollLeft = pre.scrollWidth;
+        if (copy.getBoundingClientRect().left < pre.getBoundingClientRect().left) bad.push('copy scrolled away');
+      }
+      if (document.documentElement.scrollWidth > innerWidth) bad.push('overflow');
+      return bad;
+    });
+    assert.deepEqual(issues, [], hash+' '+issues.join(', '));
+  }
+  console.log('Mobile search, static reader and', chapters.length, 'English chapters');
   await p.goto(url+'harness/index.html#/zh');
   await p.waitForSelector('#panel');
   assert.equal(await p.evaluate(historicViews),70);
