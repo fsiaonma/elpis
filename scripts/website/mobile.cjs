@@ -142,7 +142,7 @@ run(async (open, base) => {
       }
       await sky.click('[data-pause]');
       await stopped();
-      for (const name of ['引力之眼', '星河深处', '双星黎明', '星光汇聚', '星环彼岸']) {
+      for (const name of ['引力之眼', '双星黎明', '星光汇聚', '星环彼岸']) {
         await sky.locator('[data-next]').press('Enter');
         assert.equal(await sky.locator('[data-next] span').innerText(), name);
         if (name === '星光汇聚') assert.ok(await sky.evaluate(()=>window.particles>0));

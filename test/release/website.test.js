@@ -17,14 +17,15 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 	for (const term of ['webgl2', 'traveller', 'axisRing', 'beacon', 'horizon', 'drawArraysInstanced', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
 	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
 	assert.doesNotMatch(sky, /data-replay|KeyL|53\.25|#full/);
-	assert.match(sky, /const period\s*=\s*80\b/);
+	assert.doesNotMatch(sky, /'spiral'|spiral\s*\(/);
+	assert.match(sky, /const period\s*=\s*68\b/);
 	assert.ok(Buffer.byteLength(sky) < 42 * 1024);
 	assert.ok(require('node:zlib').gzipSync(sky).length < 18 * 1024);
-	for (const [file, rings, hole, spiral, binary, hope] of [['index.html','星环彼岸','引力之眼','星河深处','双星黎明','星光汇聚'], ['en/home/index.html','Beyond the rings','Event horizon','Spiral galaxy','Binary sunrise','Hope']]) {
+	for (const [file, rings, hole, binary, hope] of [['index.html','星环彼岸','引力之眼','双星黎明','星光汇聚'], ['en/home/index.html','Beyond the rings','Event horizon','Binary sunrise','Hope']]) {
 		const html = read(file);
-		assert.doesNotMatch(html, /data-replay|重播结尾|Replay finale/i);
+		assert.doesNotMatch(html, /data-replay|重播结尾|Replay finale|data-spiral|星河深处|Spiral galaxy/i);
 		assert.ok(html.includes('data-hope="'+hope+'"'), file);
-		assert.ok(html.includes('data-spiral="'+spiral+'"') && html.includes('data-binary="'+binary+'"'), file);
+		assert.ok(html.includes('data-binary="'+binary+'"'), file);
 		assert.ok(html.includes('data-rings="'+rings+'"') && html.includes('data-hole="'+hole+'"'), file);
 	}
 });
