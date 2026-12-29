@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 14/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 15/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 通过 |
 | APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 通过 |
 | APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 通过 |
-| APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 待办 |
+| APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 通过 |
 | APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 待办 |
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 待办 |
 | APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 待办 |
@@ -84,3 +84,7 @@ radar 25c66ed、demo 85320e2、fitroom f511cd6、wayplay 3be4550、careermap 35d
 ### APP-14 · 业务执行、Trace、Observe 与 Eval
 
 radar 3f1b5c9、demo c2b8acc、fitroom 8113ada、wayplay 5a1d9d8、careermap db9793e、playlab 1265a99、rag 30325ae、lens 15e05fd。原声明没有可执行的验收 Skill。npm run verify:business 和 npm run verify:impact 通过。scripts/business/replay.cjs 在临时 Job 装配真实 Skill、固定模型和合成对象。核对注册和版本，拒绝时零读取，授权后实调业务，四次 Trace flush 和回读通过。Observe 复核步骤，Eval 区分错误回答与修复（answer-mismatch → passed），错范围、对象、字段、缺取数记录或无审核均不得通过。审核和版本为测试值，不替代线上模型或生产授权。
+
+### APP-15 · 旧 Harness 复核和迁移
+
+只读复核旧五仓实现及当前接入点，见[迁移说明](harness.md)。先复现说明缺失，再完成 npm run build、node --test sdd/part8-apps/*.test.cjs 4/4、impact、capability-regression、builtin-sandbox、sandbox 专项 47/47、npm test 460/460。确认未登记任务拒绝，不启动旧服务，未做 Docker 实机复验。
