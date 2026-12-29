@@ -61,9 +61,12 @@
   color:#fff; background:linear-gradient(162deg,#fff 46%,#d5e6ff 70%,#82aaff 99%);
   background-clip:text; -webkit-text-fill-color:transparent; padding:0 .13em .1em 0;
 }
-.site .motto {width:fit-content; font-size:clamp(22px,2.12vw,42px); font-weight:600; letter-spacing:-.025em; line-height:1.45}
-.site .motto:lang(en) {font-size:clamp(30px,2.72vw,54px); letter-spacing:-.04em; line-height:1.14}
-.site .pitch {width:fit-content; font-size:clamp(16px,1.26vw,22px); color:#becce3; margin-top:16px; line-height:1.65; text-wrap:balance}
+.site .pitch {
+  width:fit-content; max-width:46vw; color:var(--paper);
+  font-size:clamp(22px,2.08vw,42px); font-weight:650; line-height:1.35; letter-spacing:-.025em; text-wrap:balance;
+}
+.site .pitch span {display:inline-block}
+.site .motto {width:fit-content; margin-top:14px; color:#b7c8e1; font-size:clamp(16px,1.26vw,22px); line-height:1.6}
 .site .pitch strong {color:#82c6ff; font-weight:700; white-space:nowrap; text-shadow:0 0 .7em #418bff59}
 @media(max-width:980px) {
   .site .pitch {max-width:42vw}
@@ -106,9 +109,8 @@
   .cosmos::after {background:linear-gradient(#04091777,transparent 21%,transparent 86%,var(--ink))}
   .site .intro {padding:0}
   .site .intro h1 {font-size:clamp(84px,23vw,110px); margin:18px 0 12px -.06em}
-  .site .motto {font-size:clamp(18px,5.4vw,29px)}
-  .site .motto:lang(en) {font-size:clamp(27px,7.5vw,38px)}
-  .site .pitch {max-width:100%; font-size:clamp(14px,3.7vw,17px); margin-top:12px}
+  .site .pitch {max-width:100%; font-size:clamp(21px,5.6vw,30px)}
+  .site .motto {font-size:clamp(15px,3.9vw,18px); margin-top:10px}
   .site .go {gap:10px; margin:24px 0 12px}
   .site .go a {padding-inline:17px; min-height:48px; font-size:15px; gap:8px}
   .orbit {bottom:16px}

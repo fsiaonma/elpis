@@ -232,3 +232,9 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 官网 WEB-02 回归先在原 68 秒脚本上失败。接入后 npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。脚本 gzip 后 19185 字节，预算内首页资源 450335 字节。
 - Chrome 执行 home.cjs、mobile.cjs 及双语切段验证通过，覆盖 104 组布局、暂停、五段定位和降级。临时脚本记录从第 0 秒起播，76.9795 秒后进入下一轮的 0.0128 秒。1440×900 与 390×844 的首尾逐像素一致。检查了俯冲、时空隧道与双星画面，未测实体手机。
+
+### WEB-03 与 WEB-08 · 调整首页副标题层级
+
+- [x] 中英文首页将框架定位放在 Elpis 下方，白色加粗并以蓝色突出 AI 全栈。星际口号下移为两行灰蓝色描述。窄屏中文按语义换行，沿用原文、动画和交互。
+- 新顺序断言在旧页面失败。修改模板和样式后，npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、58 项专项和 npm test 480 项均通过。
+- Chrome 运行 scripts/website 下的 mobile.cjs、home.cjs、prompt.cjs，通过 104 组布局及动效、跳转和复制检查。检查了 1440、390 和 320 像素的本地预览。未部署官网。

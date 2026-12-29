@@ -56,12 +56,12 @@ it('WEB-03/08 双语首页标语只强调 AI 全栈，中文高亮后留一个�
 	}
 });
 
-it('WEB-03/08 品牌口号紧随 Elpis，保留下一行的产品定位', () => {
+it('WEB-03/08 框架定位紧随 Elpis，品牌口号作为下方描述', () => {
 	for (const [file, line] of [
 		['index.html', '当 AI 赋予我们穿越星际的速度，Elpis 让我们始终知道方向。'],
 		['en/home/index.html', 'Beyond Code. Guided by Elpis.'],
 	]) {
-		const hero = read(file).match(/<h1>Elpis<\/h1>\s*<p class="motto">(.+?)<\/p>\s*<p class="pitch">/);
+		const hero = read(file).match(/<h1>Elpis<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
 		assert.ok(hero, file);
 		assert.equal(hero[1].replace(/<[^>]*>/g, ''), line);
 	}

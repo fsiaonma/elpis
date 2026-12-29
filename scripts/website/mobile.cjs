@@ -92,6 +92,14 @@ run(async (open, base) => {
       assert.deepEqual(bad,[],view+' '+width+' '+bad.join(' '));
       if (view === '' || view === 'en/home/') {
         await checkHomepage(p, view);
+        const hierarchy = await p.locator('.pitch').evaluate(el => {
+          const description = el.nextElementSibling;
+          const title = getComputedStyle(el), body = getComputedStyle(description);
+          return description.matches('.motto') && el.getBoundingClientRect().bottom < description.getBoundingClientRect().top &&
+            parseFloat(title.fontSize) > parseFloat(body.fontSize) && Number(title.fontWeight) > Number(body.fontWeight) &&
+            title.color !== body.color;
+        });
+        assert.ok(hierarchy,view+' '+width+' subtitle before description');
         const lines = await p.locator('.motto').evaluate(el =>
           Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
         assert.equal(lines,2,view+' '+width+' motto');

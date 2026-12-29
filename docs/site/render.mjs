@@ -86,8 +86,8 @@ function hero(version, {guide,tr}) {
       <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('3.1.0 预览','3.1.0 preview')} ${icon('arrow')}</a>
     </div>
     <h1>Elpis</h1>
-    <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
+    <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <p class="explain">${tr('在 Codex 里打开空目录，试试这条需求。','Open an empty folder in Codex and try this prompt.')}</p>
     ${request('staff', tr('员工管理','Employee directory'), tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."), tr)}
     <p class="staff-check">${tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')} <a href="${guide}#guide/assistant.md">${tr('查看验收步骤','Check the result')} →</a></p>
