@@ -89,7 +89,7 @@ run(async (open,base) => {
       return cards.map(a => a.href);
     });
     assert.equal(new Set(links).size,8);
-    await p.click('.section-head a');
+    await p.click('.showcase .section-head a');
     assert.deepEqual(await p.locator('.app-card').evaluateAll(cards=>cards.map(a=>a.href)),links);
     await p.click('#elpis-lens .detail-links a');
     await p.reload();

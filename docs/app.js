@@ -472,7 +472,7 @@
       const btn = document.createElement('button');
       btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = '复制';
       btn.dataset.copy = code.textContent;
-      if (currentDocPath === 'guide/collaboration.md' && lang === 'text') {
+      if (['guide/collaboration.md', 'guide/assistant.md'].includes(currentDocPath) && lang === 'text') {
         pre.classList.add('prompt');
         btn.textContent = '复制这段话';
         btn.dataset.copy = code.textContent.trimEnd();

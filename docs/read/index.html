@@ -41,7 +41,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <li><a href="#guide/crud.md">第一个清单应用</a></li>
 <li><a href="#guide/first-agent.md">第一个离线 Agent</a></li>
 <li><a href="#guide/adopt.md">已有项目渐进接入</a></li>
-<li><a href="#guide/assistant.md">接入编程助手</a></li>
+<li><a href="#guide/assistant.md">用 Codex 开发和维护 Elpis 应用</a></li>
 <li><a href="#guide/capability.md">业务能力 · Capability</a></li>
 <li><a href="#guide/core.md">Core · 普通服务与 Agent 共用业务规则</a></li>
 <li><a href="#guide/context.md">Context · 给编程助手一份可以核对的业务说明</a></li>
@@ -57,6 +57,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <p>Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。</p>
 <p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">如何与 AI 协作</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
+<p>想让 Codex 直接动手？在空目录试试“请使用 Elpis 帮我开发一个员工管理系统”。<a href="#guide/assistant.md">复制完整需求，查看如何验收、接手和排错</a>。</p>
 <table>
 <thead>
 <tr>
@@ -615,8 +616,37 @@ node -e &quot;require(&#39;node:assert/strict&#39;).equal(require(&#39;./src/rep
 <p>把 <code>analysis.sources</code> 改为 <code>[&quot;src&quot;, &quot;legacy&quot;]</code>，重新运行 <code>./node_modules/.bin/elpis capability snapshot &gt; expanded.json</code>。确认候选包含购物车、报表和 <code>legacy/outside.js</code> 三个调用方。核实后在练习副本中执行 <code>cp expanded.json elpis.impact.json</code>，严格重扫才恢复 <code>matched</code>。原测试仍输出 <code>price OK</code>。真实变更还要补报表业务测试，审查动态调用并确认授权。只需要离线分析时到此为止。</p>
 <p>撤销时按版本差异仅撤回新增的声明、快照和练习文件，若工具仅为本次引入再执行 <code>npm uninstall -D @fsiaonma/elpis</code>。保留原有依赖和其他人的更改，重跑原测试。</p>
 </article>
-<article id="guide/assistant.md"><a href="#contents">返回目录</a> · <a href="../guide/assistant.md">Markdown 原文</a><h1 id="guide/assistant.md#接入编程助手">接入编程助手</h1>
-<p>让新会话从项目文件找到操作规则。这里用<a href="#guide/adopt.md">已有应用练习</a>的价格查询举例。应用可以完全没有运行中的 Agent。无需额外账号、MCP 服务或编辑器插件。</p>
+<article id="guide/assistant.md"><a href="#contents">返回目录</a> · <a href="../guide/assistant.md">Markdown 原文</a><h1 id="guide/assistant.md#用-codex-开发和维护-elpis-应用">用 Codex 开发和维护 Elpis 应用</h1>
+<p>在 Codex 里打开项目目录，说清楚要解决的业务问题。Codex 负责写代码、启动应用和运行测试。如果只做普通管理后台，应用无需配置模型。</p>
+<h2 id="guide/assistant.md#在空目录创建员工管理系统">在空目录创建员工管理系统</h2>
+<p>准备 Node.js 22.12+、npm 9+ 和安装权限。打开一个空目录，先发一条需求。</p>
+<pre><code class="language-text">请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
+</code></pre>
+<p>如果 Codex 找到同名项目或不确定版本，补充包名 <code>@fsiaonma/elpis@3.0.0</code> 和<a href="#guide/quick-start.md">快速开始</a>。已有应用先核对锁文件，保留已有版本和配置。可以继续发送下面这段话。</p>
+<pre><code class="language-text">请在本地启动应用，给出浏览器地址和停止命令。用测试账号新增员工，刷新后调动部门。让只读账号直接请求删除，检查服务端拒绝且记录不变。再检查缺签名的请求。列出你实际跑过的测试和未验证项。
+</code></pre>
+<p>传统应用可以使用 <code>serverStart({ aiRuntime: false })</code>。关闭内置 AI 后仍可用 Codex 开发。应用需要由服务端检查身份和操作权限，隐藏删除按钮不能阻止直接请求。</p>
+<h2 id="guide/assistant.md#创建-ai-简历分析应用">创建 AI 简历分析应用</h2>
+<p>另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。Elpis 开发 Skill 供编程助手参考，正式 3.0.0 不要求安装它。应用 Skill 则是用户提问时由运行时调用的业务工具。</p>
+<pre><code class="language-text">请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
+</code></pre>
+<ul>
+<li>上传两份虚构简历，一份擅长 Vue 和 TypeScript，另一份擅长 Python 和 Django。先匹配前端职位，再切换到后端职位。提问“我的匹配度如何？”，核对简历、分数和回答。</li>
+<li>用另一浏览器会话请求第一份简历。核实拒绝发生在读取受限数据之前，检查工具和回答里是否有多余的联系方式。</li>
+<li>在有权查看的 Trace 中，用同一个 <code>runId</code> 核对授权、应用 Skill、读取对象和回答。若项目禁用了 Trace 留存，或写入显示 <code>saved</code> 却无法回读，把该项标记为未验证。不要为了取证保存真实简历原文。<a href="#guide/ai-maintenance.md">查看业务验收方法</a>。</li>
+</ul>
+<h2 id="guide/assistant.md#在新会话增加推荐">在新会话增加推荐</h2>
+<p>先让 Codex 把启动与停止方式、业务入口、授权规则、测试和数据清理方式补入项目说明，合并到现有 <code>AGENTS.md</code>。在新会话打开同一简历项目，保留源码和锁文件，无需粘贴旧聊天。</p>
+<pre><code class="language-text">请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。
+</code></pre>
+<p>检查两类岗位的第一名是否互换。切换推荐职位后，原会话选中的简历和对话应保持不变。推荐列表只返回允许展示的摘要。让 Codex 指出旧调用方、新入口和共享评分函数，并重跑原业务测试。</p>
+<h2 id="guide/assistant.md#根据用户反馈排错">根据用户反馈排错</h2>
+<p>这一步需要已有面试查询业务。提供一个有权复核的脱敏案例和独立的预期阶段，例如“测试候选人 A 已进入复试”。前面的简历应用不一定包含面试安排。</p>
+<pre><code class="language-text">用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
+</code></pre>
+<p>核对三层证据。查 A 却读到 B，检查编号映射。读到 A 却返回初试，检查是否取了历史阶段。工具返回复试却答成初试，检查回答生成。缺少依据时保留未知。要求同一个测试在修复前失败、修复后通过，再复查另一人和无权访问场景。</p>
+<h2 id="guide/assistant.md#把已有项目交给编程助手">把已有项目交给编程助手</h2>
+<p>下面用<a href="#guide/adopt.md">已有应用练习</a>里的价格查询演示如何写项目指令。</p>
 <h2 id="guide/assistant.md#先确定工具能读到什么">先确定工具能读到什么</h2>
 <p>在应用仓库根目录打开编程助手，检查它是否显示当前目录的项目指令。如果工具不读取 <code>AGENTS.md</code>，把文件作为上下文附上，或复制到项目支持的规则入口。多包仓库要明确工作目录。不要让多个入口维护互相矛盾的规则。</p>
 <ul>

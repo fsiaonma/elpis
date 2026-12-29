@@ -82,15 +82,25 @@ describe('Part 9 · 编程助手', () => {
 	});
 });
 
-it('CA-12 两种语言首页和 README 都能找到同一条需求和版本边界', () => {
-	for (const [home, readme, prompt] of [
-		['docs/index.html', 'README.zh-CN.md', '请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。'],
-		['docs/en/home/index.html', 'README.md', 'Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.'],
-	]) {
-		const html = read(home);
-		const section = html.match(/<section class="wrap coding-prompt">([\s\S]*?)<\/section>/)?.[1];
-		assert.ok(section && section.includes(prompt) && section.includes('data-clip'));
-		assert.ok(section.includes('guide/quick-start.md') && section.includes('3.0.0'));
-		assert.ok(read(readme).includes(prompt) && read(readme).includes('./DEVELOPMENT.md'));
+it('CA-12 两种语言的首屏、README 与指南提供可复制的真实开发任务', () => {
+	for (const en of [false, true]) {
+		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
+		const readme = read(en ? 'README.md' : 'README.zh-CN.md');
+		const guide = read(en ? 'docs/en/guide.html.in' : 'docs/guide/assistant.md');
+		const hero = home.match(/<section class="cosmos">([\s\S]*?)<\/section>/)[1];
+		const prompts = [...home.matchAll(/data-task="([^"]+)"[^>]*>\s*<code>([^<]+)<\/code>/g)];
+		assert.deepEqual(prompts.map(m => m[1]), ['staff', 'resume', 'recommend', 'interview']);
+		assert.ok(hero.includes(prompts[0][2]) && hero.includes('Codex'));
+		assert.ok(readme.indexOf(prompts[0][2]) < readme.indexOf('wayplay.webp'));
+		for (const [, task, prompt] of prompts) {
+			assert.ok(readme.includes(prompt) && guide.includes(prompt), task);
+		}
+		assert.match(prompts[0][2], en ? /^Use Elpis to build an employee directory/ : /^请使用 Elpis 帮我开发一个员工管理系统/);
+		assert.match(prompts[1][2], en ? /synthetic.*local.*cloud/i : /合成.*本地.*云端/);
+		for (const text of [home, readme, guide]) {
+			for (const term of ['@fsiaonma/elpis@3.0.0', 'runId', 'Trace']) assert.ok(text.includes(term), term);
+		}
+		assert.ok(home.includes('#guide/assistant.md') && home.includes('#guide/quick-start.md'));
+		assert.ok(readme.includes('./DEVELOPMENT.md') && readme.includes('./skills/elpis-dev/SKILL.md'));
 	}
 });

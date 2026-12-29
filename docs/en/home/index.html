@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elpis · A full-stack AI framework built for coding agents</title>
-  <meta name="description" content="Build TypeScript apps and check business rules with Vue, NestJS and your coding assistant.">
+  <meta name="description" content="Ask Codex to build a TypeScript app with Elpis. Try prompts for an employee directory, résumé analysis, candidate ranking and debugging.">
   <link rel="canonical" href="https://fsiaonma.github.io/elpis/en/home/">
   <link rel="alternate" hreflang="zh-CN" href="https://fsiaonma.github.io/elpis/">
   <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/home/">
@@ -13,7 +13,7 @@
   <style>body{margin:0;background:#050811}</style>
 </head>
 <body>
-<link rel="stylesheet" href="../../site/site.css?v=3.0.0-7de23264b88b">
+<link rel="stylesheet" href="../../site/site.css?v=3.0.0-279866236ef0">
 <div class="site" data-sky-src="../../site/sky.js?v=3.0.0-fa936a2c8696">
 <header class="site-nav wrap">
   <a class="wordmark" href="../../en/home/index.html"><img src="../../assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -34,7 +34,13 @@
     <a class="new-version" href="https://github.com/fsiaonma/elpis/releases"><i></i>v3.0.0 <span>Release notes</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
     <h1>Elpis</h1>
     <p class="pitch">A <strong>full-stack AI</strong> framework built for coding agents</p>
-    <p class="explain">Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.</p>
+    <p class="explain">Open an empty folder in Codex and try this prompt.</p>
+    <div class="command request" data-task="staff">
+    <code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.</code>
+    <button type="button" data-clip hidden aria-label="Copy prompt · Employee directory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+    <p class="staff-check">Add an employee, refresh and transfer them. Check that a read-only user can’t delete them. <a href="../index.html#guide/assistant.md">Check the result →</a></p>
     <div class="go">
       <a href="../index.html#guide/quick-start.md">Get started <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#applications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Applications</a>
@@ -47,19 +53,44 @@
   </div>
 </section>
 <section class="wrap coding-prompt">
-  <div>
-    <p class="kicker">START WITH CODEX</p>
-    <h2>Start with a request</h2>
-    <p class="lead">Open an empty folder in your coding assistant. The app needs Node.js 22.12+ and npm. No model key is required.</p>
+  <p class="kicker">RECRUITING WORKFLOWS</p>
+  <div class="section-head">
+    <h2>What to ask Codex</h2>
+    <a href="../index.html#guide/assistant.md">Open walkthrough <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
-  <div class="prompt-example">
-    <div class="command">
-      <code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.</code>
-      <button type="button" data-clip hidden aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
-      <span role="status"></span>
-    </div>
-    <p>Ask to see an employee survive a refresh and a read-only user fail to delete it. If needed, share the <a href="../index.html#guide/quick-start.md">3.0.0 quick start</a>.</p>
+  <div class="task-grid">
+    <article>
+      <p class="context">Empty folder</p>
+      <h3>Build a résumé analyzer</h3>
+      <div class="command request" data-task="resume">
+    <code>Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code>
+    <button type="button" data-clip hidden aria-label="Copy prompt · Build a résumé analyzer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
   </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Upload frontend and backend résumés. Switch jobs and check the scores and answers.</p>
+    </article>
+    <article>
+      <p class="context">Résumé project · New session</p>
+      <h3>Rank candidates</h3>
+      <div class="command request" data-task="recommend">
+    <code>Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.</code>
+    <button type="button" data-clip hidden aria-label="Copy prompt · Rank candidates"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Switch jobs and check who ranks first. A second account should see none of the first user’s résumés.</p>
+    </article>
+    <article>
+      <p class="context">Existing interview tracker</p>
+      <h3>Debug a wrong answer</h3>
+      <div class="command request" data-task="interview">
+    <code>The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.</code>
+    <button type="button" data-clip hidden aria-label="Copy prompt · Debug a wrong answer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Look up the runId in Elpis Trace. Flag missing evidence and run the same test before and after the fix.</p>
+    </article>
+  </div>
+  <p class="setup">For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. If needed, specify <b>@fsiaonma/elpis@3.0.0</b> and share the <a href="../index.html#guide/quick-start.md">quick start</a>. Keep the locked version in existing apps.</p>
 </section>
 <section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2><a href="../../en/applications/index.html">View all <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

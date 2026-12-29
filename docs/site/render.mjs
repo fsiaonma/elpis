@@ -38,6 +38,44 @@ function header({en, root, guide, gallery, home, full, tr}) {
 </header>`;
 }
 
+function request(task, label, text, tr) {
+  return `<div class="command request" data-task="${task}">
+    <code>${text}</code>
+    <button type="button" data-clip hidden aria-label="${tr('复制需求','Copy prompt')} · ${label}">${icon('copy')}${icon('tick')}</button>
+    <span role="status"></span>
+  </div>`;
+}
+
+function scenarios({guide, tr}) {
+  const tasks = [
+    ['resume', tr('新建简历分析应用','Build a résumé analyzer'), tr('空目录','Empty folder'),
+      tr("请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。", "Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services."),
+      tr('上传前端和后端各一份简历。切换职位，核对分数和回答。','Upload frontend and backend résumés. Switch jobs and check the scores and answers.')],
+    ['recommend', tr('增加候选人推荐','Rank candidates'), tr('简历项目 · 新会话','Résumé project · New session'),
+      tr("请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。", "Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work."),
+      tr('切换岗位，看第一名是否变化。换个账号，确认看不到原来的简历。','Switch jobs and check who ranks first. A second account should see none of the first user’s résumés.')],
+    ['interview', tr('排查错误回答','Debug a wrong answer'), tr('已有面试查询功能','Existing interview tracker'),
+      tr("用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。", "The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests."),
+      tr('用同一 runId 查看 Trace。缺少记录时标明未知，修复前后跑同一条测试。','Look up the runId in Elpis Trace. Flag missing evidence and run the same test before and after the fix.')],
+  ];
+  return `<section class="wrap coding-prompt">
+  <p class="kicker">${tr('招聘系统实战','RECRUITING WORKFLOWS')}</p>
+  <div class="section-head">
+    <h2>${tr('把开发任务交给 Codex','What to ask Codex')}</h2>
+    <a href="${guide}#guide/assistant.md">${tr('查看完整演练','Open walkthrough')} ${icon('arrow')}</a>
+  </div>
+  <div class="task-grid">
+    ${tasks.map(([id, title, context, prompt, check]) => `<article>
+      <p class="context">${context}</p>
+      <h3>${title}</h3>
+      ${request(id, title, prompt, tr)}
+      <p class="task-check">${icon('tick')}${check}</p>
+    </article>`).join('\n    ')}
+  </div>
+  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。找不到框架时，指定 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. If needed, specify ')}<b>@fsiaonma/elpis@3.0.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
+</section>`;
+}
+
 function hero(version, {guide,tr}) {
   const galaxy = tr('旋涡星系','Spiral galaxy');
   const pause = tr('暂停星空','Pause sky');
@@ -47,7 +85,9 @@ function hero(version, {guide,tr}) {
     <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
     <h1>Elpis</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
-    <p class="explain">${tr('用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。','Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.')}</p>
+    <p class="explain">${tr('在 Codex 里打开空目录，试试这条需求。','Open an empty folder in Codex and try this prompt.')}</p>
+    ${request('staff', tr('员工管理','Employee directory'), tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."), tr)}
+    <p class="staff-check">${tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')} <a href="${guide}#guide/assistant.md">${tr('查看验收步骤','Check the result')} →</a></p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
@@ -114,21 +154,7 @@ function landing(ctx, version, {style, sky, script, viewerScript}) {
 ${header(ctx)}
 <div role="main">
 ${hero(version,ctx)}
-<section class="wrap coding-prompt">
-  <div>
-    <p class="kicker">${tr('用 CODEX 开始','START WITH CODEX')}</p>
-    <h2>${tr('从一句需求开始','Start with a request')}</h2>
-    <p class="lead">${tr('在空目录里把这句话发给编程助手。需要 Node.js 22.12+ 和 npm，应用无需模型密钥。','Open an empty folder in your coding assistant. The app needs Node.js 22.12+ and npm. No model key is required.')}</p>
-  </div>
-  <div class="prompt-example">
-    <div class="command">
-      <code>${tr('请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。','Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.')}</code>
-      <button type="button" data-clip hidden aria-label="${tr('复制需求','Copy request')}">${icon('copy')}${icon('tick')}</button>
-      <span role="status"></span>
-    </div>
-    <p>${tr('让助手演示刷新后仍能看到新增员工，并验证只读用户无法删除。找不到框架时，附上','Ask to see an employee survive a refresh and a read-only user fail to delete it. If needed, share the ')}<a href="${ctx.guide}#guide/quick-start.md">${tr('3.0.0 快速开始','3.0.0 quick start')}</a>${tr('。','.')}</p>
-  </div>
-</section>
+${scenarios(ctx)}
 <section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2><a href="${gallery}">${tr('查看全部','View all')} ${icon('arrow')}</a></div>
   <div class="app-grid">${cards(ctx)}</div>
@@ -154,7 +180,7 @@ async function standalone(ctx, assets, version) {
   const {en, full, root, guide, home, tr} = ctx;
   const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
   const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = full ? tr('浏览 Elpis 的八个公开应用，从智能简历分析、空间规划到知识问答和产品试用。','Explore eight Elpis projects, from room planning to document search.') : 'Build TypeScript apps and check business rules with Vue, NestJS and your coding assistant.';
+  const description = full ? tr('浏览 Elpis 的八个公开应用，从智能简历分析、空间规划到知识问答和产品试用。','Explore eight Elpis projects, from room planning to document search.') : 'Ask Codex to build a TypeScript app with Elpis. Try prompts for an employee directory, résumé analysis, candidate ranking and debugging.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>

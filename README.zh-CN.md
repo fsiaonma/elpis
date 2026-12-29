@@ -4,12 +4,56 @@
 
 **为 Coding Agent 打造的 AI 全栈开发框架**
 
-用 TypeScript 构建 Web 和 AI 应用。<br>
-让编程助手按业务规则找到代码和测试。
+把业务需求交给 Codex，用 Elpis 和 TypeScript 构建 Web 与 AI 应用。<br>
+新建系统、增加功能或排查错误，都可以从一句业务需求开始。
 
 **[官网](https://fsiaonma.github.io/elpis/)** · [文档](https://fsiaonma.github.io/elpis/#index.md) · [快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [应用案例](https://fsiaonma.github.io/elpis/applications/)
 
 [English](./README.md) · 简体中文
+
+</div>
+
+## 在 Codex 里说出你想做的应用
+
+用 Codex 打开一个空目录，准备好 Node.js 22.12+、npm 9+ 和安装权限。把下面这句话发给 Codex，也可以换成自己的业务需求。
+
+```text
+请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
+```
+
+**怎么验收？** 让 Codex 启动应用并给出本地地址。新增一名测试员工，刷新页面，再把他调到另一个部门。换成只读账号尝试删除，确认服务端拒绝请求，员工还在。这个后台可以关闭内置 AI，不需要应用模型密钥。
+
+如果 Codex 找不到框架，可以把安装命令 `npm install --save-exact @fsiaonma/elpis@3.0.0` 和[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 发给它。已有项目先核对锁文件，保留当前版本。
+
+### 从新建到接手，再到排错
+
+**新建一个 AI 应用** · 在另一个空目录中试。
+
+```text
+请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
+```
+
+用前端、后端两份测试简历切换岗位，检查排名和回答是否跟着变化。换个身份，确认读不到原来的简历。
+
+**换一个 Codex 会话继续开发** · 打开刚才的简历项目，保留源码、锁文件和测试。
+
+```text
+请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。
+```
+
+**排查用户反馈** · 适用于已经有面试进度查询的系统。只提供有权查看的脱敏记录。
+
+```text
+用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
+```
+
+**实测限制**　在 18 次独立开发对照中，使用 3.1.0 候选包构建的两份简历应用都能回答问题，但没有保留可回读的 Trace。验收时要用同一 `runId` 核对实际读取的记录，不能只看最终回答。查看[完整演练与交接清单](https://fsiaonma.github.io/elpis/#guide/assistant.md)。
+
+[开发指南](./DEVELOPMENT.md)介绍本分支的起步模板和可选的 [elpis-dev 开发 Skill](./skills/elpis-dev/SKILL.md)。正式包 3.0.0 未包含这两项，开始上面的对话无需预装 Skill。
+
+## 看看用 Elpis 做出的应用
+
+<div align="center">
 
 <a href="https://fsiaonma.github.io/elpis/applications/#elpis-wayplay"><img src="https://fsiaonma.github.io/elpis/site/previews/wayplay.webp" width="32%" alt="途演行程规划"></a>
 <a href="https://fsiaonma.github.io/elpis/applications/#elpis-fitroom"><img src="https://fsiaonma.github.io/elpis/site/previews/fitroom.webp" width="32%" alt="小屋沙盘"></a>
@@ -18,14 +62,6 @@
 [探索全部 8 个应用及源码 →](https://fsiaonma.github.io/elpis/applications/)
 
 </div>
-
-## 在 Codex 里试一条需求
-
-> 请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
-
-在空目录里试。需要 Node.js 22.12+、npm 和安装权限，传统应用无需模型密钥。让助手演示新增、刷新、调动部门和只读用户删除被拒。助手找不到框架时，附上 [3.0.0 快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。
-
-[编程助手指南](./DEVELOPMENT.md)包含本分支的起步模板与可选 [Elpis 开发 Skill](./skills/elpis-dev/SKILL.md)。已发布的 3.0.0 包未包含这两项。
 
 ## 用 Elpis 可以做什么？
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elpis 3.0 · 为 Coding Agent 打造的 AI 全栈开发框架</title>
-  <meta name="description" content="让 AI 编程助手开发和维护传统系统与 AI 应用。Elpis 提供可查的业务规则、受权调用、运行记录与复验工具。" />
+  <meta name="description" content="在 Codex 里描述需求，用 Elpis 构建 Web 与 AI 应用。试用员工管理、简历分析、候选人推荐和排错提示词，逐步检查业务结果。" />
   <meta name="theme-color" content="#090d16" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <!-- site-meta -->
@@ -23,10 +23,10 @@
   <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
   <script>window.ELPIS_VERSION="3.0.0";</script>
-  <script src="./docs.bundle.js?v=3.0.0-2066207dd46f"></script>
+  <script src="./docs.bundle.js?v=3.0.0-53c370c297e3"></script>
   <!-- @elpis-docs-build end -->
   <link rel="stylesheet" href="./styles.css?v=3.0.0-d07b350d1b16" />
-  <script src="./app.js?v=3.0.0-c300a634e898"></script>
+  <script src="./app.js?v=3.0.0-ac6f98ae6496"></script>
   </template>
   <style>
     body{margin:0;background:#050811} [hidden]{display:none!important}
@@ -111,7 +111,7 @@
   </div>
 </div>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-7de23264b88b">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-279866236ef0">
 <div class="site" data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -132,7 +132,13 @@
     <a class="new-version" href="./read/index.html#changelog.md" data-route="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
     <h1>Elpis</h1>
     <p class="pitch"><span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span></p>
-    <p class="explain">用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。</p>
+    <p class="explain">在 Codex 里打开空目录，试试这条需求。</p>
+    <div class="command request" data-task="staff">
+    <code>请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 员工管理"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+    <p class="staff-check">新增员工并刷新，调岗后确认只读账号无法删除。 <a href="./read/index.html#guide/assistant.md" data-route="#guide/assistant.md">查看验收步骤 →</a></p>
     <div class="go">
       <a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#applications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Applications</a>
@@ -145,19 +151,44 @@
   </div>
 </section>
 <section class="wrap coding-prompt">
-  <div>
-    <p class="kicker">用 CODEX 开始</p>
-    <h2>从一句需求开始</h2>
-    <p class="lead">在空目录里把这句话发给编程助手。需要 Node.js 22.12+ 和 npm，应用无需模型密钥。</p>
+  <p class="kicker">招聘系统实战</p>
+  <div class="section-head">
+    <h2>把开发任务交给 Codex</h2>
+    <a href="./read/index.html#guide/assistant.md" data-route="#guide/assistant.md">查看完整演练 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
-  <div class="prompt-example">
-    <div class="command">
-      <code>请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。</code>
-      <button type="button" data-clip hidden aria-label="复制需求"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
-      <span role="status"></span>
-    </div>
-    <p>让助手演示刷新后仍能看到新增员工，并验证只读用户无法删除。找不到框架时，附上<a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">3.0.0 快速开始</a>。</p>
+  <div class="task-grid">
+    <article>
+      <p class="context">空目录</p>
+      <h3>新建简历分析应用</h3>
+      <div class="command request" data-task="resume">
+    <code>请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 新建简历分析应用"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
   </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>上传前端和后端各一份简历。切换职位，核对分数和回答。</p>
+    </article>
+    <article>
+      <p class="context">简历项目 · 新会话</p>
+      <h3>增加候选人推荐</h3>
+      <div class="command request" data-task="recommend">
+    <code>请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 增加候选人推荐"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>切换岗位，看第一名是否变化。换个账号，确认看不到原来的简历。</p>
+    </article>
+    <article>
+      <p class="context">已有面试查询功能</p>
+      <h3>排查错误回答</h3>
+      <div class="command request" data-task="interview">
+    <code>用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 排查错误回答"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div>
+      <p class="task-check"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>用同一 runId 查看 Trace。缺少记录时标明未知，修复前后跑同一条测试。</p>
+    </article>
+  </div>
+  <p class="setup">新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。找不到框架时，指定 <b>@fsiaonma/elpis@3.0.0</b>，附上<a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">快速开始</a>。已有项目保留锁定版本。</p>
 </section>
 <section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2><a href="./applications/index.html">查看全部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

@@ -23,6 +23,7 @@
 <p class="eyebrow">Developer guide</p>
 <h1>Build an app. Check what it actually did.</h1>
 <p>Elpis connects TypeScript, NestJS, Vite and Vue. A coding assistant can inspect business rules and callers before editing your project. An optional agent inside your app can invoke the same authorized operations.</p>
+<p><a href="#guide/assistant.md">Start with a prompt in Codex →</a> Build an employee directory, add recommendations to a résumé app or investigate a wrong answer.</p>
 <div class="paths">
 <a href="#guide/quick-start.md"><b>Build a web app →</b>A signed request, then a CRUD list.</a>
 <a href="#guide/adopt.md"><b>Keep your stack →</b>Trace a change across an existing project.</a>
@@ -98,7 +99,31 @@
 <p>After confirming both callers under src, copy next.json to elpis.impact.json. The snapshot matches but strict impact is still unavailable. One declared entry is outside the scanned folders. Change analysis.sources to <code>["src", "legacy"]</code>, generate a fresh candidate and check all three callers before saving. Rerun strict impact and expect matched. To remove the tool, undo only the new files and development dependency and rerun the original tests.</p>
 </article>
 <article id="guide/assistant.md" data-title="Coding assistant · AGENTS.md">
-<h1>Give a coding assistant a bounded task</h1>
+<h1>Build and maintain an Elpis app with Codex</h1>
+<p>Open your project folder in Codex and describe what you want users to do. Codex can write code and run tests even if your app has no AI features.</p>
+<h2>Build an employee directory</h2>
+<p>Start in an empty folder with Node.js 22.12+, npm 9+ and permission to install packages.</p>
+<pre class="request"><code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.</code></pre>
+<p>If Codex needs help identifying Elpis, specify <code>@fsiaonma/elpis@3.0.0</code> and share the <a href="#guide/quick-start.md">quick start</a>. Keep the locked version in an existing app. Follow up with a request for evidence.</p>
+<pre class="request"><code>Start the app locally. Give me the URL and stop command. Add a test employee, refresh and transfer them. Try deleting them through the API as a read-only user. Verify the server denies the request and the record stays intact. Test an unsigned request too. List the checks you ran and anything you couldn’t verify.</code></pre>
+<p>Use <code>serverStart({ aiRuntime: false })</code> for a conventional app. It needs no model key. Check access on the server even when the UI hides a button.</p>
+<h2>Build a résumé analyzer</h2>
+<p>Use another empty folder and an environment without service credentials. The optional development skill guides Codex. An application Skill runs when an end user asks a question. You can start with the published 3.0.0 package without installing a development skill.</p>
+<pre class="request"><code>Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code></pre>
+<ul>
+<li>Upload a Vue and TypeScript résumé and a Python and Django résumé. Switch between frontend and backend jobs. Ask how well each candidate fits. Check the selected record, score and answer.</li>
+<li>Try the first user’s résumé from a different browser session. Confirm denial before any protected read. Check tool results and answers for unnecessary contact details.</li>
+<li>Use an authorized <code>runId</code> to check the application Skill, authorization, record and answer in Elpis Trace. If retention is off or a <code>saved</code> result can’t be read back, mark that check unverified. Keep real résumés out of test logs.</li>
+</ul>
+<h2>Hand off a feature</h2>
+<p>Have Codex document how to start, stop, test and clear sample data. Merge the entry points and permissions into the project’s AGENTS.md. Open the same résumé project in a new session with its source and lockfile.</p>
+<pre class="request"><code>Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.</code></pre>
+<p>Switch job requirements and check that the top candidate changes. Preserve the active résumé and chat. Check which fields appear in the list. Ask Codex to identify the new and existing callers of the scoring function and rerun the original tests.</p>
+<h2>Investigate an incorrect answer</h2>
+<p>Use an app that already tracks interviews. Give Codex an authorized, redacted example and the independently verified stage. The résumé analyzer alone may have no interview data.</p>
+<pre class="request"><code>The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.</code></pre>
+<p>If the query for A read B, check ID mapping. If it read A but returned an earlier stage, check the selected field. If the tool returned the right stage, inspect the final answer. Mark gaps as unknown. Run the same test before and after the fix, then check another candidate and an unauthorized user.</p>
+<h2>Project instructions for an existing app</h2>
 <p>Start a new session at the application root. Merge these rules into your existing project instructions. If your tool does not read AGENTS.md, attach it to the session. Change the ID and test to match your project.</p>
 <pre><code>Read the local manifest, rule and test files before proposing edits.
 Run ./node_modules/.bin/elpis --help, then capability list,
