@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 19/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 20/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 通过 |
 | APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 通过 |
 | APP-19 | 独立安装与浏览器回归 | 全新检出、页面与回归 | 通过 |
-| APP-20 | 公开 CI、部署与线上验收 | 逐仓检查、部署与实测 | 待办 |
+| APP-20 | 公开 CI、部署与线上验收 | 逐仓检查、部署与实测 | 通过 |
 
 ## 验收记录
 
@@ -104,3 +104,7 @@ radar 89bfdaf、demo 642ae08、fitroom 6d2ab0f、wayplay 0958253、careermap 830
 ### APP-19 · 独立安装与浏览器回归
 
 radar a2255e0、demo 07c83d3、fitroom 78fdd6a、wayplay fb9a40d、careermap a914c16、playlab 652005e、rag edb9d9b、lens 7feef85。APP-17 的应用提交在独立临时目录通过离线 npm ci --ignore-scripts、完整构建、原业务测试、verify:impact、verify:business、站点检查。Chrome 从首页进入业务页，检查 320、390、761、1366 宽度并打开原示例。中央检查器原先错误解析到框架自身，改为从应用清单解析并补缺失入口反例。同步检查器后各仓再跑 npm run verify:elpis 和 node scripts/check-site.cjs 通过。主仓 node --test sdd/part8-apps/*.test.cjs 6/6。用 npm_config_offline=true node sdd/part8-apps/replay.cjs 传入各应用名、绝对路径、APP-17 完整提交，8/8 REPLAY OK。Radar 使用合成存档，RAG 使用 dist-demo，未启动生产服务。
+
+### APP-20 · 公开 CI、部署与线上验收
+
+原应用缺少本轮 PR 检查，主站缺少两个交互案例检查。候选提交增加只读工作流并按仓验证。9 个 PR、10 项公开检查、9 个对应提交的 Pages 部署均通过。主站 31/31、应用业务页 8/8 和关联文件 32/32 逐字节一致。线上 Chrome 验证双语、窄屏、应用示例、星空、旧文档及演示。原工作区摘要 8/8 不变。详见[提交、命令、实测和限制](live.md)。

@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**当前阶段为 [Part 8 · 应用生态升级与 Harness 实践](part8-apps/tasks.md)。** [Part 7 已完成](part7-website/web-11.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
+**[Part 8 · 应用生态升级与 Harness 实践](part8-apps/tasks.md) 已完成 20/20。** [线上验收](part8-apps/live.md)。 [Part 7 已完成](part7-website/web-11.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
 
 Elpis 3.0.0 研发周期已于 2026-12-29 [正式结束](part5-elpis-3/README.md#线上验收与结项)。框架以单个 [npm 包](part5-elpis-3/v3-23-npm.md)交付。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
 
