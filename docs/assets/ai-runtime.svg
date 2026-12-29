@@ -37,7 +37,7 @@
   </defs>
   <rect width="1200" height="620" rx="24" fill="url(#bg)"/>
   <text x="40" y="48" font-size="20" font-weight="700" fill="#1e5fc4">AI 运行时分层：一次 Agent 调用经过哪些模块</text>
-  <text x="40" y="72" font-size="13" fill="#5d7c99">与 Nest 服务同进程运行；模型、Embedding、Chunker、向量库都可以替换</text>
+  <text x="40" y="72" font-size="13" fill="#5d7c99">与 Nest 服务同进程运行。应用可替换模型、Embedding、Chunker 和向量库。</text>
 
   <!-- entry layer -->
   <g filter="url(#sh)"><rect x="40" y="96" width="1120" height="84" rx="18" fill="#fff"/></g>
@@ -50,15 +50,15 @@
   <rect x="896" y="110" width="240" height="56" rx="12" fill="#fff4ea" stroke="#ffd4b0"/>
   <g font-size="11.5" font-weight="700" fill="#7c3d12" font-family="Menlo,Consolas,monospace">
     <text x="264" y="133">POST /api/ai/agent/run</text>
-    <text x="476" y="133">POST /agent/run/stream</text>
+    <text x="472" y="133" font-size="10">POST /api/ai/agent/run/stream</text>
     <text x="688" y="133">orchestrator.run()</text>
-    <text x="910" y="133">GET agent/list · tool/list</text>
+    <text x="910" y="133">GET /api/ai/agent/list</text>
   </g>
   <g font-size="11.5" fill="#b0724a">
-    <text x="264" y="153">同步返回 RunResult</text>
+    <text x="264" y="153">获准回答与步骤摘要</text>
     <text x="476" y="153">SSE：step · delta · done</text>
     <text x="688" y="153">Nest Service 进程内直调</text>
-    <text x="910" y="153">trace/:runId 授权摘要</text>
+    <text x="910" y="153">GET /api/ai/trace/:runId 授权摘要</text>
   </g>
   <path d="M693 181 L693 196" stroke="#3b82f0" stroke-width="2" fill="none" marker-end="url(#arr)"/>
 

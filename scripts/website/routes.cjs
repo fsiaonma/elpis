@@ -93,7 +93,7 @@ async function docs({base,legacy}) {
     if (path==='changelog.md' && !find('.release-note a[href$="/blob/v3.0.0/CHANGELOG.md"]')) throw Error('Release source');
   }
   const relevant = base['index.md'].filter(id => !id.startsWith('plogo-') && id!=='hero-canvas');
-  for (const id of [...relevant,'hero-term-content','harness-integration']) {
+  for (const id of [...relevant,'fig-maintenance','fig-core','hero-term-content','harness-integration']) {
     let path = 'guide/examples.md';
     if (id==='hero-term-content') path = 'guide/quick-start.md';
     if (id==='harness-integration' || id.startsWith('stock-')) path = 'guide/ai-maintenance.md';
@@ -140,8 +140,10 @@ run(async (open, url) => {
     await p.waitForSelector('#fig-runtime');
     const gallery = p.locator('.gallery');
     const figures = gallery.locator('figure:visible');
-    assert.deepEqual(await figures.evaluateAll(items => items.map(item => item.id)),
-      base['index.md'].filter(id => id.startsWith('fig-')));
+    const ids = await figures.evaluateAll(items => items.map(item => item.id));
+    assert.deepEqual(ids.slice(0, 4), ['fig-architecture','fig-maintenance','fig-core','fig-loop']);
+    assert.deepEqual(ids.slice().sort(), [...base['index.md'].filter(id => id.startsWith('fig-')),
+      'fig-maintenance','fig-core'].sort());
     assert.equal(await gallery.locator('nav, select').count(),0);
     const bounds = await gallery.boundingBox();
     let bottom = bounds.y;
@@ -149,12 +151,29 @@ run(async (open, url) => {
       const box = await figure.boundingBox();
       const image = figure.locator('[data-zoom] img');
       const rect = await image.boundingBox();
-      const ratio = await image.evaluate(img => img.getAttribute('width') / img.getAttribute('height'));
+      const ratio = await image.evaluate(img => {
+        const source = img.closest('picture')?.querySelector('source');
+        const selected = source && matchMedia(source.media).matches ? source : img;
+        return selected.getAttribute('width') / selected.getAttribute('height');
+      });
       assert.ok(box.y >= bottom && Math.abs(rect.width - bounds.width) < 1);
       assert.ok(Math.abs(rect.height - rect.width / ratio) < 1);
       assert.equal(await figure.locator('figcaption a[href]').first().isVisible(),true);
       bottom = box.y + box.height;
     }
+    await p.click('#fig-architecture [data-zoom]');
+    for (const id of ids.slice(0, 3)) {
+      const figure = p.locator('#'+id);
+      const file = id.slice(4) + (width <= 700 ? '-compact' : '') + '.svg';
+      assert.ok((await figure.locator('img').evaluate(img => img.currentSrc)).endsWith(file));
+      assert.equal(await p.locator('#lb-doc').getAttribute('href'), await figure.locator('figcaption a').first().getAttribute('href'));
+      assert.ok(await p.locator('#lb-img').evaluate(async (img, file) => {
+        await img.decode();
+        return img.currentSrc.endsWith(file) && img.getBoundingClientRect().width > 0;
+      }, file));
+      await p.keyboard.press('ArrowRight');
+    }
+    await p.keyboard.press('Escape');
     await p.click('#fig-runtime [data-zoom]');
     assert.equal(await p.locator('#lightbox.open #lb-title').innerText(),'AI 运行时分层');
     await p.keyboard.press('Escape');
@@ -177,6 +196,15 @@ run(async (open, url) => {
   await p.setViewportSize({width:320,height:640});
   await p.goto(url+'read/');
   assert.ok(await p.evaluate(() => [...document.querySelectorAll('table td')].every(cell => cell.clientWidth >= 80)), 'reader column width');
+  await p.click('a[href="#index.md#fig-architecture"]');
+  for (const name of ['architecture','maintenance','core']) {
+    const graphic = p.locator('[id="index.md#fig-'+name+'"] + picture img');
+    await graphic.scrollIntoViewIfNeeded();
+    assert.ok(await graphic.evaluate(async (img, name) => {
+      await img.decode();
+      return img.currentSrc.endsWith('/assets/'+name+'-compact.svg') && img.width <= innerWidth;
+    }, name), 'static reader '+name);
+  }
   await p.goto(url+'en/');
   const chapters = await p.locator('#chapters a').evaluateAll(links => links.map(a => a.hash));
   for (const hash of chapters) {

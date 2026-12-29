@@ -55,7 +55,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <li><a href="#guide/maintenance-reference.md">维护命令与结果速查</a></li></ul>
 <article id="index.md"><a href="#contents">返回目录</a> · <a href="../index.md">Markdown 原文</a><h1 id="index.md#elpis-30">Elpis 3.0</h1>
 <p>Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。</p>
-<p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">如何与 AI 协作</a> · <a href="#index.md">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
+<p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">如何与 AI 协作</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
 <table>
 <thead>
@@ -91,7 +91,21 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <h2 id="index.md#构建应用">构建应用</h2>
 <p><a href="../guide/structure.md">项目结构</a> · <a href="../server/controller.md">服务端接口</a> · <a href="../frontend/entry.md">前端页面</a> · <a href="#guide/ai-maintenance.md">无密钥实践</a></p>
 <p><a href="../guide/whats-new.md">3.0 新能力</a> · <a href="../guide/upgrade-3.0.md">从 2.2 升级</a> · <a href="#changelog.md">更新日志</a></p>
-</article>
+<h3 id="index.md#fig-architecture"><a href="#guide/collaboration.md">编程助手与应用内 Agent</a></h3>
+<picture>
+  <source media="(max-width: 700px)" srcset="../assets/architecture-compact.svg">
+  <img src="../assets/architecture.svg" alt="编程助手与应用内 Agent" loading="lazy">
+</picture>
+<h3 id="index.md#fig-maintenance"><a href="#guide/ai-maintenance.md">编程助手如何验证一次改动</a></h3>
+<picture>
+  <source media="(max-width: 700px)" srcset="../assets/maintenance-compact.svg">
+  <img src="../assets/maintenance.svg" alt="编程助手如何验证一次改动" loading="lazy">
+</picture>
+<h3 id="index.md#fig-core"><a href="#guide/core.md">普通服务与 Agent Skill 共用业务规则</a></h3>
+<picture>
+  <source media="(max-width: 700px)" srcset="../assets/core-compact.svg">
+  <img src="../assets/core.svg" alt="普通服务与 Agent Skill 共用业务规则" loading="lazy">
+</picture></article>
 <article id="guide/quick-start.md"><a href="#contents">返回目录</a> · <a href="../guide/quick-start.md">Markdown 原文</a><h1 id="guide/quick-start.md#快速开始">快速开始</h1>
 <p>从空目录做一个会打招呼的页面。打开首页会看到 <strong>Hello, Elpis</strong>。把名字改成 <code>Mina</code>，点击「打招呼」，页面会显示接口返回的 <strong>Hello, Mina</strong>。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。</p>
 <p>也可以把本页交给编程助手。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>

@@ -88,6 +88,8 @@ const assetVersion = async (file) => {
 indexHtml = indexHtml.replace(/\.\/styles\.css\?v=[^"]+/, `./styles.css?v=${await assetVersion('styles.css')}`);
 indexHtml = indexHtml.replace(/\.\/app\.js\?v=[^"]+/, `./app.js?v=${await assetVersion('app.js')}`);
 if (bundle['index.md']) {
+  const { buildDiagrams } = await import('./site/diagrams.mjs');
+  await buildDiagrams();
   const { renderSite } = await import('./site/render.mjs');
   indexHtml = await renderSite(indexHtml, pkg.version, assetVersion, pkg.homepage);
 }

@@ -261,6 +261,28 @@ function siteNavigation() {
 }
 
 describe('DX-03 官网阅读路径', () => {
+	it('总览先区分两类 Agent，再解释维护和执行，保留全部历史图解', () => {
+		const diagrams = vm.runInNewContext(read('app.js').match(/const DIAGRAMS = (\[[\s\S]*?\n  \]);/)[1]);
+		const ids = Array.from(diagrams, d => 'fig-' + d.id);
+		const old = require('../../sdd/part7-website/anchors.json')['index.md'].filter(id => id.startsWith('fig-'));
+		assert.deepEqual(ids.slice(0, 4), ['fig-architecture', 'fig-maintenance', 'fig-core', 'fig-loop']);
+		assert.deepEqual(ids.slice().sort(), [...old, 'fig-maintenance', 'fig-core'].sort());
+		const concepts = [
+			['编程助手', '应用内 Agent', 'Capability', 'aiRuntime: false'],
+			['Context', 'RepoMap', '--strict', 'Observe', 'Eval', 'runId'],
+			['stock.invoke', 'parse', 'authorize', 'execute', 'present', '拒绝'],
+		];
+		for (const [i, words] of concepts.entries()) {
+			const d = diagrams[i];
+			assert.ok(pages.includes(d.doc));
+			for (const { src, size } of [d, d.compact]) {
+				const svg = read(src);
+				assert.ok(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'), src);
+				for (const word of words) assert.ok(svg.includes(word), src + ' ' + word);
+			}
+		}
+	});
+
 	it('八个栏目按用途排列，业务声明与执行绑定独立于五项维护工具', () => {
 		const { DOC_SECTIONS: nav } = siteNavigation();
 		assert.deepEqual(Array.from(nav, s => s.label), [

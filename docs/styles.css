@@ -422,7 +422,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 .gallery figure { margin: 0; scroll-margin-top: 26px; }
 .gallery figure + figure { margin-top: clamp(32px, 4vw, 56px); }
 .diagram-view { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: #f8fbff; overflow: hidden; cursor: zoom-in; }
-.diagram-view img { display: block; width: 100%; height: auto; }
+.diagram-view picture, .diagram-view img { display: block; width: 100%; height: auto; }
 .gallery figcaption { margin-bottom: 14px; }
 .gallery figcaption a { display: inline-block; margin: 0 18px 6px 0; font-weight: 600; }
 .steps { margin: 22px 0; gap: 10px; }
@@ -687,6 +687,16 @@ code, pre, kbd { font-family: var(--font-mono); }
   .steps code, .install { font-size: 11px; }
   .btn { padding-inline: 12px; gap: 7px; font-size: 13px; }
   .lightbox-count { display: none; }
+}
+@media (max-width: 700px) {
+  .lightbox-stage {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0 8px 12px; gap: 12px;
+  }
+  .lightbox-frame { grid-area: 1 / 1 / 2 / 3; width: 100%; max-height: 100%; overflow: auto; }
+  .lightbox-frame img { padding: 0; min-width: 380px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+  #lb-prev { justify-self: end; }
 }
 @media (max-width: 360px) {
   .home { --gutter: 15px; }

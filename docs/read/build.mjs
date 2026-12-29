@@ -9,6 +9,19 @@ const slug = html => html.replace(/<[^>]+>/g, '').trim().toLowerCase()
 export async function buildReader(bundle, chapters, homepage) {
   const pages = new Set([...chapters, 'guide/collaboration.md', 'guide/capability-reference.md', 'guide/maintenance-reference.md']);
   const targets = new Set(pages);
+  const overview = [
+    ['architecture', '编程助手与应用内 Agent', 'guide/collaboration.md'],
+    ['maintenance', '编程助手如何验证一次改动', 'guide/ai-maintenance.md'],
+    ['core', '普通服务与 Agent Skill 共用业务规则', 'guide/core.md'],
+  ].map(([name, label, doc]) => {
+    const id = 'index.md#fig-' + name;
+    targets.add(id);
+    return `<h3 id="${id}"><a href="#${doc}">${label}</a></h3>
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/${name}-compact.svg">
+  <img src="assets/${name}.svg" alt="${label}" loading="lazy">
+</picture>`;
+  }).join('\n');
   const articles = [...pages].map(file => {
     const html = marked.parse(bundle[file]).replace(/<h([1-3])>(.*?)<\/h\1>/g, (_, level, label) => {
       const name = file + '#' + slug(label);
@@ -17,7 +30,7 @@ export async function buildReader(bundle, chapters, homepage) {
       targets.add(key);
       return `<h${level} id="${key}">${label}</h${level}>`;
     });
-    return `<article id="${file}"><a href="#contents">返回目录</a> · <a href="../${file}">Markdown 原文</a>${html}</article>`;
+    return `<article id="${file}"><a href="#contents">返回目录</a> · <a href="../${file}">Markdown 原文</a>${html}${file === 'index.md' ? overview : ''}</article>`;
   });
   const links = [...pages].map(file => `<li><a href="#${file}">${esc(title(bundle[file]))}</a></li>`);
   const extra = Object.keys(bundle).filter(f => !pages.has(f) && f !== 'changelog.md').sort()
@@ -29,7 +42,7 @@ export async function buildReader(bundle, chapters, homepage) {
       if (targets.has(decoded)) return `href="#${esc(decoded)}"`;
       if (pages.has(file)) return `href="#${esc(file)}"`;
       return file === 'changelog.md' ? 'href="#changelog.md"' : `href="../${esc(file)}"`;
-    }).replace(/src="(?:\.\/)?assets\//g, 'src="../assets/');
+    }).replace(/(src|srcset)="(?:\.\/)?assets\//g, '$1="../assets/');
   const content = `<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,6 +1,9 @@
 # 项目结构与扫描约定
 
-<img src="assets/architecture.svg" alt="Elpis 整体架构" />
+<picture>
+  <source media="(max-width: 700px)" srcset="assets/architecture-compact.svg" width="380" height="934" />
+  <img src="assets/architecture.svg" alt="编程助手在开发时核对业务规则、调用方和测试，应用内 Agent 在运行时调用获准的 Skill 或 Tool。" />
+</picture>
 
 先看[应用目录](#guide/structure.md#业务仓库推荐结构)，维护框架源码时再看[框架目录](#guide/structure.md#框架仓库结构)。模块、页面和 Agent 有各自的发现规则，业务能力的[执行绑定](#guide/core.md)需要应用显式提供。
 
