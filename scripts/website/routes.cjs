@@ -134,8 +134,12 @@ async function checkDiagramResize(open, url, before, after) {
   const asset = url+'assets/architecture'+(after <= 700 ? '-compact' : '')+'.svg';
   let resume;
   const pending = new Promise(done => { resume = done; });
-  await page.route(asset, async route => { await pending; await route.fallback(); });
-  await page.goto(url+'#index.md#fig-architecture');
+  await page.route(url+'assets/*.svg', async route => {
+    const file = route.request().url().split('/').pop();
+    if (file !== (before <= 700 ? 'architecture-compact.svg' : 'architecture.svg')) await pending;
+    await route.fallback();
+  });
+  await page.goto(url+'#index.md#fig-architecture', {waitUntil:'domcontentloaded'});
   const image = page.locator('#fig-architecture img');
   await image.evaluate(img => img.decode());
   const request = page.waitForRequest(asset);
@@ -143,7 +147,10 @@ async function checkDiagramResize(open, url, before, after) {
   await request;
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
   const waiting = await image.boundingBox();
+  const collapsed = await page.locator('.gallery img').evaluateAll(images =>
+    images.filter(img => !img.clientHeight).map(img => img.closest('figure').id));
   resume();
+  assert.deepEqual(collapsed, [], 'unloaded diagrams must reserve space');
   await image.evaluate(img => img.decode());
   const ready = await image.boundingBox();
   assert.ok(Math.abs(waiting.height - ready.height) < 1, 'diagram moved on load '+before+' → '+after);
