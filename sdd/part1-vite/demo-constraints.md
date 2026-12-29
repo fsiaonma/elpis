@@ -1,5 +1,7 @@
 # Part1 · 业务仓约束（elpis-demo）
 
+> 历史附注。下文的“本仓库”指当时的 Demo 应用。框架开发约定见 [Part 1 规格](spec.md)。
+
 本 Part 的 spec / plan / tasks 在 **elpis** 仓库：`sdd/part1-vite/`。
 Cursor 实现 Vite 时，工作区必须是 elpis，不要在本仓库写构建器。
 

@@ -1,4 +1,4 @@
-# 五项目联动
+# 2.2 历史演示 · 五项目联动
 
 > 本页保留 2.2 的历史演示。独立 Harness 项目已停止维护。3.0 在一个 Elpis 包内提供五项能力。运行已登记任务见 [Sandbox 受控执行](#ai/sandbox.md)。
 
@@ -168,14 +168,6 @@ node qa/lab.mjs destroy "$LAB"
 | 预览批次 | Observe 整理好、准备交给 Eval 的一组记录。人批准之前只是预览 |
 | 受控执行 | 用验收与教学专用的替代层执行，不是真实容器，不代表实机验证 |
 
-## 独立使用
+## 现在如何验证
 
-五个产品仍可独立使用。这里只提供可拆分的参考应用，不把它们绑成必装依赖。不启动整套参考应用时，可以单独打开各产品已有入口：
-
-- [Elpis RepoMap](https://fsiaonma.github.io/elpis-repomap/)
-- [Elpis Context](https://fsiaonma.github.io/elpis-context/)
-- [Elpis Sandbox](https://fsiaonma.github.io/elpis-sandbox/)
-- [Elpis Observe](https://fsiaonma.github.io/elpis-observe/)
-- [Elpis Eval](https://fsiaonma.github.io/elpis-eval/)
-
-这些链接指向各产品现有文档站，不表示本轮已经部署新页面。
+在 3.0 中，从[库存示例](#guide/ai-maintenance.md)验证业务授权、取数和回答。需要运行登记过的受控任务时，另读 [Sandbox 使用说明](#ai/sandbox.md)。上面的提交、命令和合成数据仅用于理解当年的验证过程。

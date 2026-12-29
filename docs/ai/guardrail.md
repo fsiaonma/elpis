@@ -19,6 +19,8 @@ ai: {
 
 ### 拦截结果
 
+下例展示服务端运行结果。内置 HTTP 和 SSE 仅公开步骤摘要，拦截原因不会进入公开步骤。应用按 [ai.access](#ai/api.md) 筛选最终回答。
+
 ```json
 {
   "runId": "…",
@@ -67,7 +69,7 @@ module.exports = {
 }
 ```
 
-当模型提交 `{ mode: 'apply' }` 时，框架跳过 `edit.execute`，在运行结果、Trace 和 SSE 的 `step` 事件中记录拒绝。以下为步骤节选。
+当模型提交 `{ mode: 'apply' }` 时，框架跳过 `edit.execute`，在服务端运行结果和 Trace 中记录拒绝。SSE 的 `step` 事件只返回公开摘要。以下为服务端步骤节选。
 
 ```json
 {

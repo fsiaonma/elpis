@@ -21,15 +21,6 @@
   const SITE_HOME = '../index.html#index.md';
   // 指南随文档发布后把 published 改为 true；测试会核对它与 docs/guide 下的文件是否一致。
   const GUIDE = { route: 'guide/harness-integration.md', published: true };
-  // 与官网首页「Elpis Harness 工程体系」里已有的入口保持一致，不新增未上线的地址。
-  const PRODUCT_LINKS = [
-    ['Elpis RepoMap', 'https://fsiaonma.github.io/elpis-repomap/'],
-    ['Elpis Context', 'https://fsiaonma.github.io/elpis-context/'],
-    ['Elpis Sandbox', 'https://fsiaonma.github.io/elpis-sandbox/'],
-    ['Elpis Observe', 'https://fsiaonma.github.io/elpis-observe/'],
-    ['Elpis Eval', 'https://fsiaonma.github.io/elpis-eval/'],
-  ];
-
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const code = (s) => `<code>${esc(s)}</code>`;
 
@@ -39,7 +30,7 @@
       htmlLang: 'zh-CN',
       docTitle: '五项目联动 · Elpis Harness',
       brandBack: '返回 Elpis 官网',
-      demoName: '五项目联动',
+      demoName: '2.2 历史演示',
       badge: '合成演示 · 不是本机运行',
       caveatsLabel: '三点说明',
       caveats: [
@@ -265,14 +256,13 @@
       j3: ['想排查问题', '每一环都有自己的 ID，可以顺着 ID 逐环核对。在“运行记录”里可以看到长 ID 的对照方式。'],
       guide: '图文说明与本地运行',
       guidePending: '图文说明 · 随文档发布',
-      products: '五个产品都可以单独使用',
-      footNote: '本页是 Elpis 官网的一部分，只加载同目录的静态文件。',
+      footNote: '独立项目已停止维护。Elpis 3.0 已内置这五项能力。',
     },
     en: {
       htmlLang: 'en',
       docTitle: 'Harness Integration · Elpis',
       brandBack: 'Back to Elpis',
-      demoName: 'Harness Integration',
+      demoName: '2.2 Archive',
       badge: 'Synthetic demo · not run on this machine',
       caveatsLabel: 'Three notes',
       caveats: [
@@ -491,8 +481,7 @@
       j3: ['Want to troubleshoot', 'Every link has its own ID, so you can check them one by one. "Run record" shows how long IDs are cross-checked.'],
       guide: 'Walkthrough and local run',
       guidePending: 'Walkthrough · ships with the docs',
-      products: 'Each of the five products can be used on its own',
-      footNote: 'This page is part of the Elpis site and only loads static files from its own folder.',
+      footNote: 'The standalone projects have been retired. Elpis 3.0 includes all five capabilities.',
     },
   };
 
@@ -1046,7 +1035,6 @@
         <li><b>${t.j2[0]}</b><p>${t.j2[1]}</p>${guide}</li>
         <li><b>${t.j3[0]}</b><p>${t.j3[1]}</p></li>
       </ul>
-      <p class="hx-products"><span>${t.products}</span>${PRODUCT_LINKS.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener">${name} ↗</a>`).join('')}</p>
       <p class="hx-foot-note">${t.badge} · ${t.footNote}</p>
     </footer>`;
   }
@@ -1105,7 +1093,7 @@
   }
 
   return {
-    LANGS, VERSIONS, STEPS, UPSTREAM, GUIDE, PRODUCT_LINKS, SITE_HOME, T,
+    LANGS, VERSIONS, STEPS, UPSTREAM, GUIDE, SITE_HOME, T,
     parseRoute, formatRoute, validate, syntheticId,
     defaultReview, applyReview, reviewGate, stepTone,
     renderApp, pageTitle,

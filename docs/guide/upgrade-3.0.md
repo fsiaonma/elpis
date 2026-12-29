@@ -91,7 +91,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 | 场景 | 选择 | 运行条件 |
 | --- | --- | --- |
-| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D /path/to/fsiaonma-elpis-3.0.0.tgz` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
+| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D --save-exact @fsiaonma/elpis@3.0.0` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
 | 传统业务要执行能力 | 作为生产依赖安装，从 `@fsiaonma/elpis/core` 导入 | 只加载声明和授权实现。无模型、Nest 上下文或 Docker 要求 |
 | Web、Job 或业务 Agent | 保留包根入口和 `@fsiaonma/elpis/nest` | 沿用服务端配置和 Guard。接入真实模型才需要相应凭据 |
 | 影响分析、运行复核、受控任务 | 同一安装中按需调用 | RepoMap 和 Context 需要显式声明范围，Observe 和 Eval 需要获准的记录。只有内置 Sandbox 执行需要本机 Docker 与审核镜像 |
@@ -108,7 +108,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 ### AI 依赖迁移
 
-3.0.0的仓库锁使用 `@langchain/core@1.5.7`、`@langchain/langgraph@1.8.2`、`@langchain/openai@1.9.1`、`openai@7.82.1`、`langsmith@0.16.2` 和 `zod@4.6.7`。应用单独安装时会按自己的约束解析版本。直接引入这些库的应用请显式声明依赖，复查 Zod 类型、消息结构与插件的对等版本。保留旧锁和构建以便回退。
+3.0.0 的仓库锁使用 `@langchain/core@1.5.7`、`@langchain/langgraph@1.8.2`、`@langchain/openai@1.9.1`、`openai@7.82.1`、`langsmith@0.16.2` 和 `zod@4.6.7`。应用单独安装时会按自己的约束解析版本。直接引入这些库的应用请显式声明依赖，复查 Zod 类型、消息结构与插件的对等版本。保留旧锁和构建以便回退。
 
 1. 在应用副本运行 `npm ls @langchain/core @langchain/langgraph @langchain/openai openai langsmith zod uuid --all` 和 `npm audit --omit=dev`，确认实际版本和重复依赖。若存在对等冲突，先核对应用使用的扩展。不要跳过类型检查或强制覆盖依赖。
 2. 保留 `ai.llm`、`ai.embedding` 及自定义 `use` 配置。`openai-compatible` 在服务根地址下使用 `/chat/completions` 和 `/embeddings`，聊天不按模型名自动切换到 `/responses`。在获准的网关用合成输入检查模型别名、调用 ID、非法参数拒绝、用量、取消与向量顺序。仅支持 Responses 的服务需要应用另行适配。
@@ -116,7 +116,7 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 
 ### 数据库迁移
 
-原 RC2 使用 Knex 0.19.5，处于 [GHSA-4jv9-3563-23j3](https://github.com/advisories/GHSA-4jv9-3563-23j3) 的影响范围。3.0.0按仓库锁验证 `knex@3.3.0` 与 `mysql2@3.27.0`。应用的实际安装以自身锁文件为准。升级前保留原始锁、配置、构建和数据备份。在隔离副本执行 `npm ls knex mysql2 --all` 与 `npm audit --omit=dev`，排查应用自行安装的旧版和重复版本。
+2.2.0 与原 RC2 锁定的 Knex 0.19.5 处于 [GHSA-4jv9-3563-23j3](https://github.com/advisories/GHSA-4jv9-3563-23j3) 的影响范围。3.0.0 按仓库锁验证 `knex@3.3.0` 与 `mysql2@3.27.0`。应用的实际安装以自身锁文件为准。升级前保留原始锁、配置、构建和数据备份。在隔离副本执行 `npm ls knex mysql2 --all` 与 `npm audit --omit=dev`，排查应用自行安装的旧版和重复版本。
 
 - 继续使用原有 `db` 配置与 `DatabaseProvider.db`，未配置时为 `undefined`。仅使用框架提供的 mysql2 连接无需再安装驱动。应用直接导入的驱动或 Knex 要自行声明。业务 TypeScript 若直接使用旧的 `knex.Config`，请改为 `import type { Knex } from 'knex'` 和 `Knex.Config`。
 - 如果 `.modify()` 报 TS2345，先检查筛选回调里的 `where` 或 `andWhere` 是否声明为接受任意 `unknown[]`。优先让 TypeScript 推断构造器类型，或仅声明实际调用的参数组合。复核后续 `.first()` 和 `.orderBy()` 的返回类型。
@@ -145,4 +145,4 @@ V3-10 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据
 npm run verify:release -- outputs/fsiaonma-elpis-3.0.0.tgz
 ```
 
-同目录的 `ai-maintenance.md` 给出换会话维护流程，`benchmark-3.0.md` 说明工程对照范围。
+继续查看 [AI 接手指南](./ai-maintenance.md)和[工程基准](./benchmark-3.0.md)。

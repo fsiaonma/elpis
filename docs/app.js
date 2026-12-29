@@ -61,19 +61,18 @@
       ],
     },
     {
-      // harness: 在本组末尾追加静态 Demo 入口（不是 Markdown 页面，不进搜索与上下页）。
-      label: '工程验证', harness: true,
+      label: 'Elpis 3.0',
       items: [
-        { path: 'guide/benchmark-3.0.md', label: '3.0 工程基准' },
-        { path: 'guide/harness-integration.md', label: '2.2 历史联动演示' },
+        { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
+        { path: 'guide/benchmark-3.0.md', label: '工程基准与适用范围' },
       ],
     },
     {
-      label: '版本',
+      label: '历史版本',
       items: [
-        { path: 'changelog.md', label: '更新日志' },
-        { path: 'guide/upgrade-3.0.md', label: '3.0 升级与回退' },
         { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
+        { path: 'guide/harness-integration.md', label: '2.2 联动演示与记录' },
       ],
     },
   ];
@@ -96,29 +95,9 @@
   ];
 
   const PROJECT_LOGOS = {
-    repomap: {
-      from: '#2fd6b4', to: '#0a7f8f', glow: 'rgba(47,214,180,0.32)',
-      mark: '<path d="M32 17 18 34M32 17l14 12M18 34l13 13M46 29 31 47M18 34l28-5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/><circle cx="32" cy="17" r="6" fill="#fff"/><circle cx="18" cy="34" r="5" fill="#fff"/><circle cx="46" cy="29" r="5" fill="#fff"/><circle cx="31" cy="47" r="6" fill="#fff"/><circle cx="32" cy="17" r="2.4" fill="#0a7f8f"/><circle cx="31" cy="47" r="2.4" fill="#0a7f8f"/>',
-    },
-    'elpis-context': {
-      from: '#ffb648', to: '#e8590c', glow: 'rgba(255,182,72,0.32)',
-      mark: '<rect x="14" y="13" width="30" height="38" rx="5" fill="#fff"/><circle cx="21.5" cy="22.5" r="2.2" fill="#e8590c"/><circle cx="21.5" cy="31" r="2.2" fill="#e8590c"/><circle cx="21.5" cy="39.5" r="2.2" fill="#e8590c"/><path d="M27 22.5h11M27 31h8M27 39.5h5" stroke="#f08a24" stroke-width="2.6" stroke-linecap="round"/><circle cx="42" cy="41" r="8" fill="#b8400a"/><circle cx="41" cy="40" r="3.6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="m43.8 42.8 3 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
-    },
     'elpis-rag': {
       from: '#40c057', to: '#1b7f46', glow: 'rgba(64,192,87,0.32)',
       mark: '<path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>',
-    },
-    'elpis-sandbox': {
-      from: '#818cf8', to: '#3730a3', glow: 'rgba(129,140,248,0.32)',
-      mark: '<path d="M32 11 50 21.5v21L32 53 14 42.5v-21Z M14 21.5 32 32l18-10.5M32 32v21" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
-    },
-    'elpis-eval': {
-      from: '#d966ff', to: '#7c2ae8', glow: 'rgba(217,102,255,0.32)',
-      mark: '<rect x="14" y="34" width="9" height="16" rx="3.2" fill="#fff" opacity="0.72"/><rect x="27.5" y="26" width="9" height="24" rx="3.2" fill="#fff" opacity="0.88"/><rect x="41" y="18" width="9" height="32" rx="3.2" fill="#fff"/><path d="m16.5 26 11-7 15.5-5.5" fill="none" stroke="#ffe066" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="13.5" r="3.4" fill="#ffe066"/>',
-    },
-    'elpis-observe-platform': {
-      from: '#334155', to: '#0f172a', glow: 'rgba(94,234,212,0.28)', border: true,
-      mark: '<path d="M14 21h36M14 33h36M14 45h36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.16"/><path d="M15 43 26 29l9 8 14-18" fill="none" stroke="#5eead4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="43" r="3.2" fill="#fff"/><circle cx="26" cy="29" r="3.2" fill="#fff"/><circle cx="35" cy="37" r="3.2" fill="#fff"/><circle cx="49" cy="19" r="3.8" fill="#5eead4"/>',
     },
     'resume-studio': {
       from: '#8b7bff', to: '#4a32d4', glow: 'rgba(139,123,255,0.34)',
@@ -156,92 +135,16 @@
     return `<svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:${l.glow}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l.from}"/><stop offset="1" stop-color="${l.to}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"${l.border ? ' stroke="rgba(148,163,184,0.45)" stroke-width="1.5"' : ''}/>${l.mark}</svg>`;
   }
 
-  const ECOSYSTEM_GROUPS = [
-    {
-      title: 'AI 应用',
-      dot: 'ora',
-      projects: [
-        { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-        { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
-        { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
-        { logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
-        { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
-        { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-        { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
-        { logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
-      ],
-    },
-    {
-      title: 'Elpis 内置 Harness',
-      dot: 'sky',
-      harness: true,
-      projects: [
-        { logo: 'repomap', name: '调用关系', en: 'RepoMap', href: '#guide/ai-maintenance.md#变更前查影响' },
-        { logo: 'elpis-context', name: '业务依据', en: 'Context', href: '#guide/ai-maintenance.md#从库存例子开始' },
-        { logo: 'elpis-sandbox', name: '受控执行', en: 'Sandbox', href: '#ai/sandbox.md' },
-        { logo: 'elpis-eval', name: '回归评测', en: 'Eval', href: '#ai/trace-eval.md' },
-        { logo: 'elpis-observe-platform', name: '运行记录', en: 'Observe', href: '#guide/ai-maintenance.md#排查助手说成功但没有结果' },
-      ],
-    },
+  const APPLICATIONS = [
+    { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+    { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+    { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+    { logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
+    { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
+    { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
+    { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
+    { logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
   ];
-
-  /* ---------- 内置 Harness 及历史演示 ---------- */
-  // 静态交互 Demo 在 docs/harness/ 下，中英两个入口都是相对地址；指南文档打包后才显示指南链接。
-  const HARNESS_DEMO = 'harness/index.html';
-  const HARNESS_GUIDE = 'guide/benchmark-3.0.md';
-  const HARNESS_ENTRY_CSS = `
-.harness-entry {
-  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
-  margin-top: 14px; padding: 14px 16px; border-radius: 14px;
-  background: linear-gradient(120deg, rgba(94, 163, 255, 0.12), rgba(124, 140, 255, 0.08));
-  border: 1px solid var(--border-strong);
-}
-.harness-entry-text { flex: 1 1 320px; min-width: 0; }
-.harness-entry-tag {
-  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em;
-  color: var(--amber); background: rgba(255, 184, 77, 0.12); border: 1px solid rgba(255, 184, 77, 0.32);
-}
-.harness-entry-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
-.harness-entry strong { display: block; margin-top: 8px; font-size: 16px; font-weight: 800; color: var(--text); }
-.harness-entry strong span { margin-left: 8px; font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); color: var(--muted); }
-.harness-entry p { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
-.harness-entry-flow { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 0; padding: 0; list-style: none; }
-.harness-entry-flow li { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-2); }
-.harness-entry-flow li b { font-weight: 700; color: var(--text); }
-.harness-entry-flow li + li::before { content: "→"; margin-right: 3px; color: var(--muted); }
-.harness-entry-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.harness-entry-actions .btn { height: 40px; padding: 0 18px; font-size: 13.5px; }
-.harness-entry-guide { font-size: 13px; font-weight: 600; }
-@media (max-width: 860px) {
-  .harness-entry-actions { width: 100%; }
-  .harness-entry-actions .btn { flex: 1; justify-content: center; }
-}`;
-  document.head.insertAdjacentHTML('beforeend', `<style id="harness-entry-style">${HARNESS_ENTRY_CSS}</style>`);
-
-  function renderHarnessEntry() {
-    const guide = window.DOCS_BUNDLE?.[HARNESS_GUIDE] != null
-      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">工程基准 →</a>` : '';
-    return `
-      <div class="harness-entry" id="harness-integration">
-        <div class="harness-entry-text">
-          <span class="harness-entry-tag"><i></i>随包示例 · 无需模型密钥</span>
-          <strong>助手说查询完成，库存真的读到了吗？</strong>
-          <p>用同一条库存规则检查普通服务和业务 Agent，在运行记录里区分拒绝和成功。</p>
-          <ol class="harness-entry-flow" aria-label="五项内置能力">
-            <li><b>RepoMap</b>找代码</li>
-            <li><b>Context</b>找约定</li>
-            <li><b>Sandbox</b>跑检查</li>
-            <li><b>Observe</b>留记录</li>
-            <li><b>Eval</b>比前后</li>
-          </ol>
-        </div>
-        <div class="harness-entry-actions">
-          <a class="btn btn-primary" href="#guide/ai-maintenance.md">查看验收步骤 →</a>
-          ${guide}
-        </div>
-      </div>`;
-  }
 
   const ICONS = {
     server: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
@@ -304,14 +207,13 @@
       <div class="nav-group">
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
-        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">2.2 演示（合成数据） →</a>` : ''}
       </div>`).join('');
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
         <a class="brand" href="#${HOME}" data-path="${HOME}">
           <img class="brand-logo" src="assets/favicon.svg" alt="Elpis" width="34" height="34" />
-          <div class="brand-text"><strong>Elpis</strong><span>企业级全栈应用框架</span></div>
+          <div class="brand-text"><strong>Elpis</strong><span>面向 AI 的全栈框架</span></div>
           ${ver ? `<span class="brand-version">${ver}</span>` : ''}
         </a>
         <button type="button" class="side-search" id="side-search-btn">
@@ -387,11 +289,11 @@
   /* ---------- Hero Terminal Tabs ---------- */
   // All panes are rendered stacked in one grid cell, so the terminal keeps the
   // height of the tallest pane and does not jump when switching tabs.
-  function renderHeroTerm(tab = 'boot') {
+  function renderHeroTerm(tab = 'stock') {
     const el = document.getElementById('hero-term-content');
     if (!el) return;
     if (!el.firstElementChild) {
-      const code = `import { serverStart } from '@fsiaonma/elpis';
+      const code = `const { serverStart } = require('@fsiaonma/elpis');
 
 serverStart({
   name: 'MyApp',
@@ -402,13 +304,15 @@ serverStart({
 // ✓ 加载 model/ 与分层配置
 // ✓ 注册 dist/agents/、dist/skills/ 与已启用的 MCP`;
       const panes = {
-        boot: `<pre><span class="t-dim">$</span> npm run dev
+        stock: `<pre><span class="t-dim"># 在随包示例 stock 目录下运行</span>
+<span class="t-sky">$</span> node check.js
+<span class="t-ok">stock.read OK</span>
 
-<span class="t-sky">[BOOT]</span>   Merging config: default → local          <span class="t-dim">8ms</span>
-<span class="t-sky">[SCAN]</span>   Loaded 6 Nest modules from dist/modules <span class="t-dim">42ms</span>
-<span class="t-sky">[MODEL]</span>  Compiled 2 models → 5 project schemas   <span class="t-dim">19ms</span>
-<span class="t-ora">[AI]</span>     Registered 3 agents, 8 tools, 2 MCP    <span class="t-dim">115ms</span>
-<span class="t-ok">[READY]</span>  Elpis listening on http://127.0.0.1:8080</pre>`,
+<span class="t-sky">$</span> node agent.js
+stock.read binding matched
+stock.read trace saved
+stock.read <span class="t-ora">failed</span> -&gt; <span class="t-ok">succeeded</span>
+stock.read <span class="t-ora">answer-mismatch</span> -&gt; <span class="t-ok">passed (fixed)</span></pre>`,
         tree: `<pre><span class="t-sky">my-app/</span>
 ├── <span class="t-sky">app/</span>
 │   ├── modules/     <span class="t-dim"># 编译后自动装配</span>
@@ -471,7 +375,7 @@ serverStart({
       { tag: 'tool', cls: 'tool', text: 'query_orders({ days: 7, status: "failed" }) → 3 rows', ms: '96ms' },
       { tag: 'tool', cls: 'tool', text: 'retrieve({ query: "支付回调重试策略", topK: 2 })', ms: '142ms' },
       { tag: 'delta', text: '发现 3 笔超时订单，已关联文档 #doc-pay-04…', ms: '310ms' },
-      { tag: 'done', cls: 'done', text: 'traceId: tr_9f42a · tokens: 618 · 已写入 Trace', ms: '744ms' },
+      { tag: 'done', cls: 'done', text: 'runId: tr_9f42a · 已完成会话提交', ms: '744ms' },
     ];
     el.innerHTML = `<div class="trace-list">${steps.map((s) => `<div class="trace-item"><span class="trace-tag ${s.cls || ''}">${s.tag}</span><span>${esc(s.text)}</span><span class="trace-ms">${s.ms}</span></div>`).join('')}</div>`;
     el.querySelectorAll('.trace-item').forEach((item, i) => {
@@ -513,7 +417,7 @@ serverStart({
       { icon: 'plug', title: 'MCP · Skill · Tool', desc: '本地函数、Nest 服务、Python / Java / Go MCP Server 统一成工具。', link: 'ai/mcp.md', orange: true },
       { icon: 'book', title: 'RAG 与记忆', desc: '可插拔 Chunker、Embedding、file / Qdrant 向量库，threadId 多轮记忆。', link: 'ai/rag.md', orange: true },
       { icon: 'shield', title: 'Guardrail 安全', desc: '关键词与正则拦截，同时作用于用户输入与子 Agent 委派。', link: 'ai/guardrail.md' },
-      { icon: 'chart', title: 'Trace 与 Eval', desc: '每一步可回放，配合用例断言做 prompt 与模型的回归评测。', link: 'ai/trace-eval.md' },
+      { icon: 'chart', title: 'Trace 与 Eval', desc: '核对实际调用、返回数据和最终回答，用同一组业务用例检查回归。', link: 'ai/trace-eval.md' },
     ];
 
     const schemaSnippet = `product_name: {
@@ -544,7 +448,7 @@ serverStart({
               </div>
               <h1>Elpis</h1>
               <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
-              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用，查得到规则，追得到调用，改完能复验。</p>
+              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用。改动前查清规则和调用方，改动后用运行记录和测试验证结果。</p>
               <div class="hero-actions">
                 ${window.ELPIS_PREVIEW && !legacyGuide
                   ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>'
@@ -567,18 +471,16 @@ serverStart({
                 <div class="term-bar">
                   <i></i><i></i><i></i>
                   <div class="term-tabs">
-                    <button type="button" class="term-tab active" data-htab="boot">启动日志</button>
+                    <button type="button" class="term-tab active" data-htab="stock">库存验收</button>
                     <button type="button" class="term-tab" data-htab="tree">目录约定</button>
                     <button type="button" class="term-tab" data-htab="entry">server.js</button>
                   </div>
-                  <span class="term-badge">● READY</span>
+                  <span class="term-badge">EXAMPLE</span>
                 </div>
                 <div class="term-content" id="hero-term-content"></div>
                 <div class="term-foot">
-                  <div><small>MODULES</small><b>6</b></div>
-                  <div><small>SCHEMAS</small><b>2 → 5</b></div>
-                  <div><small>AGENTS</small><b>3</b></div>
-                  <div><small>MCP</small><b>2</b></div>
+                  <a href="#guide/ai-maintenance.md#从库存例子开始">运行库存示例 →</a>
+                  <a href="#guide/benchmark-3.0.md">查看工程基准 →</a>
                 </div>
               </div>
             </div>
@@ -588,24 +490,16 @@ serverStart({
         <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
           <div class="incubated-head">
             <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
-            <strong>Elpis 生态与孵化项目</strong>
-            <span class="incubated-count">${ECOSYSTEM_GROUPS.reduce((n, g) => n + g.projects.length, 0)}</span>
-            <span class="incubated-hint">查看应用示例和内置能力文档</span>
+            <strong>基于 Elpis 构建的应用</strong>
+            <span class="incubated-count">${APPLICATIONS.length}</span>
           </div>
-          <div class="eco-groups">
-            ${ECOSYSTEM_GROUPS.map((g) => `
-              <div class="eco-group" style="--cols:${g.projects.length}">
-                <div class="eco-group-title"><i class="pdot-${g.dot}"></i><span>${g.title}</span><b>${g.projects.length}</b></div>
-                <div class="eco-list">
-                  ${g.projects.map((p) => `
-                    <a class="eco-item" href="${p.href}" ${g.harness ? '' : 'target="_blank" rel="noopener"'}>
-                      ${renderProjectLogo(p.logo)}
-                      <strong>${p.name}</strong>
-                      <span>${p.en}</span>
-                    </a>`).join('')}
-                </div>
-                ${g.harness ? renderHarnessEntry() : ''}
-              </div>`).join('')}
+          <div class="eco-list">
+            ${APPLICATIONS.map((p) => `
+              <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
+                ${renderProjectLogo(p.logo)}
+                <strong>${p.name}</strong>
+                <span>${p.en}</span>
+              </a>`).join('')}
           </div>
         </section>
 
@@ -613,7 +507,7 @@ serverStart({
           <div class="section-head reveal">
             <span class="eyebrow">FEATURES</span>
             <h2>一套框架，<em>覆盖从页面到智能体</em></h2>
-            <p>服务端、前端、AI 三层能力开箱即用，每一层都留好了扩展点。</p>
+            <p>传统系统可关闭内置 AI 运行时。需要 Agent 时，让它调用已有服务，沿用应用的授权规则。</p>
           </div>
           <div class="features">
             ${features.map((f) => `
@@ -625,13 +519,6 @@ serverStart({
               </a>`).join('')}
           </div>
         </section>
-
-        <div class="stats">
-          <div class="stat reveal"><b>0 <small>行</small></b><span>注册代码，约定目录自动扫描</span></div>
-          <div class="stat reveal"><b>1 <small>份</small></b><span>schemaConfig 生成完整 CRUD 页面</span></div>
-          <div class="stat reveal"><b>7 <small>类</small></b><span>Agent Step 全链路可观测</span></div>
-          <div class="stat reveal"><b>∞</b><span>MCP 工具，任意语言接入</span></div>
-        </div>
 
         <section class="section section--tight">
           <div class="section-head reveal">
@@ -699,20 +586,20 @@ serverStart({
             <div class="split-media reveal">
               <div class="demo-box">
                 <div class="term-bar">
-                  <i></i><i></i><i></i><span>SSE Trace · project-assistant</span>
-                  <button type="button" class="replay-btn" id="replay-trace">↻ 重新运行</button>
+                  <i></i><i></i><i></i><span>服务端运行示意 · project-assistant</span>
+                  <button type="button" class="replay-btn" id="replay-trace">↻ 重播示例</button>
                 </div>
                 <div class="demo-body" id="agent-demo-body"></div>
               </div>
             </div>
             <div class="split-text reveal">
               <span class="eyebrow orange">AI NATIVE</span>
-              <h2>Agent 就是一个配置文件</h2>
-              <p>声明 prompt、可用的 Skill 和 Tool，框架负责调用模型、执行工具、回填结果、记录 Trace。MCP Server 启动即注册，invoke_agent 让多个 Agent 组队协作。</p>
+              <h2>让 Agent 调用已授权的业务操作</h2>
+              <p>用 Agent 声明可用的 Skill 和工具。应用验证调用者身份并控制数据范围，框架负责模型调度、工具执行和 Trace 记录。</p>
               <ul class="check orange">
-                <li>OpenAI 兼容模型一行配置，自定义 Provider 随意扩展</li>
-                <li>同步与 SSE 流式接口，步骤实时推送</li>
-                <li>Guardrail、线程记忆、Eval 回归一应俱全</li>
+                <li>配置兼容 OpenAI 的模型或自定义 Provider</li>
+                <li>通过 ai.access 授权内置 HTTP 接口并筛选回答</li>
+                <li>用独立用例检查权限、执行结果和回答</li>
               </ul>
               <pre class="mini-code"><code class="hljs">${hl(agentSnippet, 'typescript')}</code></pre>
             </div>
@@ -723,7 +610,7 @@ serverStart({
           <div class="section-head reveal">
             <span class="eyebrow orange">AGENT LOOP</span>
             <h2>看得见的<em>Agent 运行循环</em></h2>
-            <p>每一次 plan、工具调用、观察与委派都会成为一个 Step，写入 Trace 并通过 SSE 实时推送到前端。</p>
+            <p>服务端记录规划、调用、观察与委派。浏览器通过 SSE 接收步骤摘要和获准显示的回答，Trace 是否保存成功需单独核实。</p>
           </div>
           ${renderDiagram('loop')}
           ${renderDiagram('runtime')}
@@ -811,7 +698,7 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
         </section>
       </div>`;
 
-    renderHeroTerm('boot');
+    renderHeroTerm('stock');
     renderSchemaDemo();
     renderAgentDemo();
     initHeroCanvas(document.getElementById('hero-canvas'));
@@ -951,7 +838,7 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
     if (path === HOME) {
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
-      document.title = 'Elpis · 企业级全栈应用框架';
+      document.title = 'Elpis · 面向 AI 编程助手的全栈框架';
       scrollToAnchor(anchor);
       return;
     }

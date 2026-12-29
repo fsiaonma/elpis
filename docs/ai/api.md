@@ -101,9 +101,9 @@ data: {"success":true,"data":{"runId":"6f1c…","output":"jd 项目是京东电�
 
 | event | data |
 | --- | --- |
-| `step` | 一个 Step，可用于实时展示「正在调用 xxx 工具」 |
+| `step` | 公开的步骤摘要，可展示获准的本层工具名称 |
 | `delta` | `{ content }` 回答内容 |
-| `done` | `{ success, data: RunResult }`；出错时为 `{ success: false, message, code }` |
+| `done` | 成功时为 `{ success: true, data }`，含筛选后的回答与步骤摘要。出错时为 `{ success: false, message, code }` |
 
 ### 连接与终态
 

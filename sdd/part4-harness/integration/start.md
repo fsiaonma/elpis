@@ -1,5 +1,7 @@
 # 新窗口启动 · 五项目联动
 
+> 历史记录，原专项已结束。下文保留当时的路径和操作指令。当前工作请从 [Elpis 3.0](../../part5-elpis-3/README.md) 进入。
+
 在 Cursor **Agent 模式**选择 **GPT-6.3 Astra**，打开包含 `elpis` 和五个 `elpis-*` 产品仓的 `github-workspace`。复制以下整段：
 
 ```text

@@ -9,8 +9,6 @@ Elpis 是面向 AI 编程助手的全栈框架，支持开发和维护传统系�
 - [工程基准与适用范围](#guide/benchmark-3.0.md)
 - [快速开始](#guide/quick-start.md)
 - [更新日志](#changelog.md)
-- [从 2.1.6 升级到 2.2.0](#guide/upgrade-2.2.md)
-- [2.2 历史演示](#guide/harness-integration.md)
 - [项目结构与扫描约定](#guide/structure.md)
 - [服务端：Controller / Service](#server/controller.md)
 - [前端：schema-view](#frontend/schema-view.md)

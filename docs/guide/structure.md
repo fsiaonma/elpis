@@ -63,7 +63,8 @@ my-app/
 elpis/
 ├── app/
 │   ├── main.ts              # Nest bootstrap：全局 Pipe / Guard / Interceptor / Filter
-│   ├── app.module.ts        # 动态加载业务模块
+│   ├── elpis.module.ts      # 扫描业务模块并按需装配 AI 运行时
+│   ├── app.module.ts        # 组合配置、运行模式和框架模块
 │   ├── common/              # BaseController、DTO、全局中间层
 │   ├── config/              # ConfigService
 │   ├── extend/              # DatabaseProvider、LoggerProvider
@@ -74,6 +75,9 @@ elpis/
 │   ├── nest-public.ts       # 后端公开接口与类型
 │   ├── ai/                  # Agent 运行时（llm/agent/skill/tool/mcp/rag/memory/...）
 │   ├── pages/               # 前端通用页面与 widgets
+│   ├── public/              # 随包静态文件
+│   ├── view/                # 服务端页面模板
+│   ├── types/               # 类型扩展
 │   └── vite/                # 前端构建（dev / prod）
 ├── config/config.default.js # 框架默认配置
 ├── model/index.js           # model / project 解析与继承
@@ -81,7 +85,18 @@ elpis/
 └── nest.js                  # @fsiaonma/elpis/nest 公共导出
 ```
 
-### 3.0的能力模块
+### 从仓库根目录找文件
+
+| 目的 | 位置与维护约定 |
+| --- | --- |
+| 核对公开入口 | `index.js`、`nest.js` 和同名 `.d.ts` 对应包根入口和 `/nest`。`/core` 和 CLI 的构建路径由 `package.json` 声明。 |
+| 复验一项业务 | 根目录 `elpis.capabilities.json` 和 `elpis.impact.json` 是 `project.query` 的声明与影响快照。按[接手指南](#guide/ai-maintenance.md)先复核再更新。 |
+| 找可运行示例 | `examples/stock/` 随包安装。`examples/project-query/` 用于源码回归。`examples/harness-integration/` 和 `docs/harness/` 只保留 2.2 演示。 |
+| 测试与复验 | `test/` 读取编译结果。先执行 `npm run build`，再执行 `npm test`。`scripts/` 包含发布验证、实机检查和历史对照脚本，使用前确认环境和权限。 |
+| 更新官网与开发记录 | `docs/` 保存站点源文件。更新页面或根目录 `CHANGELOG.md` 后执行 `npm run docs:build`，同步提交 `docs.bundle.js` 和 `index.html`。按阶段查 [SDD 索引](https://github.com/fsiaonma/elpis/tree/main/sdd)。 |
+| 区分本机构建产物 | `node_modules/`、`dist/`、`app/public/dist/`、`outputs/` 和 `*.tsbuildinfo` 不入库。`outputs/` 可能包含发布原件与验收数据，请单独保全。 |
+
+### 3.0 的能力模块
 
 `app/capability/` 是框架内部目录。业务应用沿用现有 Controller、Service 和 Skill。使用离线命令时，在业务仓库根目录提供 `elpis.capabilities.json`。应用代码通过下方的公开入口导入能力接口。
 
@@ -97,7 +112,7 @@ elpis/
 
 ## 公共导出
 
-在 3.0中，普通业务可从 `@fsiaonma/elpis/core` 导入 `loadCapabilityDefinition`、`bindCapability` 与 `CapabilityError`。该入口只加载能力声明和执行模块。使用真实注册状态或运行记录时再选择完整入口。详见[按需安装](#guide/upgrade-3.0.md)。
+在 3.0 中，普通业务可从 `@fsiaonma/elpis/core` 导入 `loadCapabilityDefinition`、`bindCapability` 与 `CapabilityError`。该入口只加载能力声明和执行模块。使用真实注册状态或运行记录时再选择完整入口。详见[按需安装](#guide/upgrade-3.0.md)。
 
 根入口提供启动函数，并转出 `@fsiaonma/elpis/nest` 的公开值和类型。已有项目可继续从 `/nest` 导入服务和注入令牌，两处指向同一实现。Express 请求扩展按[控制器指南](#server/controller.md)单独引入。
 

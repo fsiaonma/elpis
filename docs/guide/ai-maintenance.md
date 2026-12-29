@@ -4,7 +4,28 @@
 
 ## 从库存例子开始
 
-按迁移指南把库存示例复制到空应用的 `stock` 目录。从这里运行已安装的命令。实际项目则以声明所在应用根目录为工作目录，使用它自己的本地 CLI。
+一位助手说“已完成”，但它有权查库存吗？用 Node.js 22.12.0 及以上版本，在空目录执行以下命令。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。
+
+```sh
+npm init -y
+npm install --save-exact @fsiaonma/elpis@3.0.0
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+node check.js
+node agent.js
+```
+
+| 关键输出 | 怎么判断 |
+| --- | --- |
+| `stock.read OK` | 普通服务拒绝越权读取。允许读取时只返回商品编号和数量。 |
+| `stock.read failed -> succeeded` | 第一版助手两次都说完成。服务端先拒绝、再授权，只有第二次读到库存。 |
+| `stock.read answer-mismatch -> passed (fixed)` | 对比两版获准读取的运行。修复版依据工具结果回答 A1 库存为 7。 |
+
+## 让编程助手查清依据
+
+五项能力随 Elpis 一起安装。RepoMap 定位调用方，Context 关联规则和测试依据，Observe 读取获准的运行记录，Eval 对照独立预期。示例直接运行本地测试脚本。需要隔离执行已登记的任务时，可另行配置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。
+
+继续在 `stock` 目录运行。实际项目请切换到声明所在应用的根目录，使用应用自己的 CLI。
 
 ```sh
 CLI=../node_modules/.bin/elpis

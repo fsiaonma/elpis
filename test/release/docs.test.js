@@ -13,6 +13,25 @@ const pages = ['changelog.md', ...fs.readdirSync(docs, { recursive: true })
 	.filter(file => file.endsWith('.md')).map(file => file.split(path.sep).join('/'))].sort();
 
 describe('文档发布产物', () => {
+	it('双语 README 的库存示例、Agent 和 Job 使用同一套可执行代码', () => {
+		const examples = name => [...read('../' + name).matchAll(/```(sh|ts)\n([\s\S]*?)```/g)]
+			.map(match => match[2]);
+		const en = examples('README.md');
+		assert.deepEqual(examples('README.zh-CN.md'), en);
+		const demo = en.find(code => code.includes('node agent.js'));
+		assert.ok(demo && demo.includes('node check.js') && demo.includes('capability verify stock.read'));
+		assert.ok(demo.includes('npm install --save-exact @fsiaonma/elpis@' + require('../../package.json').version));
+	});
+
+	it('3.0 正式日志集中列出升级差异，候选记录不再标为待发布', () => {
+		const release = read('changelog.md').split('## 3.0.0 · ')[1].split('\n## ')[0];
+		assert.match(release, /2\.2\.0 → 3\.0\.0/);
+		for (const change of ['ai.access', 'aiRuntime', 'Knex', 'SSE', 'upgrade-3.0.md']) {
+			assert.ok(release.includes(change), change);
+		}
+		assert.doesNotMatch(read('changelog.md'), /^## 3\.0\.0-rc\..*待发布/m);
+	});
+
 	it('V3-08 候选包、预览、单包接入、复验报告和试装入口一致', () => {
 		const { version } = require('../../package.json');
 		const window = {};

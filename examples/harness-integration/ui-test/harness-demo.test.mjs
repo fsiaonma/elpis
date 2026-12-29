@@ -51,12 +51,7 @@ test('页面只引用存在的相对静态资源，不加载任何外部地址',
   assert.doesNotMatch(html, /https?:|\/\//);
   assert.doesNotMatch(read('harness.css'), /https?:|@import|url\(/);
   assert.doesNotMatch(read('main.js'), /https?:/);
-  // 核心脚本里仅有的绝对地址是五个产品的已有入口，且都已出现在官网首页。
-  const site = readFileSync(join(docs, 'app.js'), 'utf8');
-  const absolute = [...read('core.js').matchAll(/https?:\/\/[^'"`\s)]+/g)].map((m) => m[0]);
-  assert.deepEqual(absolute, Array.from(Core.PRODUCT_LINKS, ([, href]) => href));
-  assert.equal(absolute.length, 5);
-  for (const href of absolute) assert.ok(site.includes(`href: '${href}'`), href);
+  assert.doesNotMatch(read('core.js'), /https?:\/\//);
 });
 
 test('零后端、零写入：只读取同目录 public.json，不带运行目录或私有配置', () => {
@@ -100,7 +95,6 @@ test('深链可解析、可还原；省略的片段被补全，不认识的片�
 /* ---------- 全部视图 ---------- */
 
 test('70 个视图都能渲染：始终标注合成演示与三条前提，站内链接全部有效', () => {
-  const allowed = new Set(Core.PRODUCT_LINKS.map(([, href]) => href));
   let views = 0;
   for (const lang of Core.LANGS) for (const version of Core.VERSIONS) for (const step of Core.STEPS) {
     const route = Core.parseRoute(`#/${lang}/${version}/${step}`, 'zh');
@@ -118,7 +112,7 @@ test('70 个视图都能渲染：始终标注合成演示与三条前提，站�
     const guideHref = `../index.html#${Core.GUIDE.route}`;
     assert.equal(html.includes(`href="${guideHref}"`), Core.GUIDE.published, '发布后才出现指南链接');
     for (const href of hrefs(html)) {
-      if (href === '#panel' || href === Core.SITE_HOME || allowed.has(href)) continue;
+      if (href === '#panel' || href === Core.SITE_HOME) continue;
       if (href === guideHref && Core.GUIDE.published) continue;
       const target = Core.parseRoute(href, 'zh');
       assert.equal(target.notFound, false, href);
@@ -537,19 +531,16 @@ test('键盘：方向键在版本/步骤/语言内移动焦点，跳转链接只
 
 /* ---------- 官网入口 ---------- */
 
-test('官网首页与侧栏各有一个入口，默认进中文；指南路由未发布时不出现失效链接', () => {
+test('2.2 演示由历史指南进入，保留双语深链和返回官网的入口', () => {
   const site = readFileSync(join(docs, 'app.js'), 'utf8');
-  assert.match(site, /const HARNESS_DEMO = 'harness\/index\.html';/);
-  assert.equal(count(site, 'href="${HARNESS_DEMO}#/zh"'), 2);
-  // 英文不单列入口，进入后在页内切换；品牌是唯一的返回官网入口。
-  assert.equal(count(site, '${HARNESS_DEMO}#/en'), 0);
+  const guide = readFileSync(join(docs, Core.GUIDE.route), 'utf8');
+  assert.match(site, /label: '历史版本'[\s\S]*?path: 'guide\/harness-integration\.md'/);
+  assert.doesNotMatch(site, /harness\/index\.html/);
+  assert.doesNotMatch(guide, /github\.io\/elpis-(?:repomap|context|sandbox|observe|eval)\//);
+  for (const lang of Core.LANGS) assert.ok(guide.includes(`(./harness/index.html#/${lang})`));
   const home = page('#/zh/after/conclusion');
   assert.equal(count(home, `href="${Core.SITE_HOME}"`), 1);
   assert.ok(home.includes('data-fk="l:en"'));
-  assert.ok(site.includes('合成演示 · SYNTHETIC DEMO'));
-  assert.ok(site.includes('不是本机运行'));
-  assert.ok(site.includes(`const HARNESS_GUIDE = '${Core.GUIDE.route}';`));
-  assert.ok(site.includes('window.DOCS_BUNDLE?.[HARNESS_GUIDE] != null'));
   assert.equal(Core.GUIDE.route, 'guide/harness-integration.md');
 
   // 入口指向的两个深链都是有效视图，品牌返回指向官网首页。

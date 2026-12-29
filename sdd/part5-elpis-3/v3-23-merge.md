@@ -25,7 +25,7 @@ sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIc
 预检与实际合并都只在以下两处产生冲突。
 
 - `docs/index.html` 的脚本版本号。核对 `docs/app.js` 仅将 3.0 的 AI Radar 图标替换为原 main 的实现。重建 41 页站点，入口只改为 `app.js?v=3.0.0-b5543392e2c2`，3.0.0 待发布提示和 2.2.0 稳定安装说明保留。
-- `sdd/README.md` 的旧专项入口。合并历史链接并标明停止维护。[原六份记录](../part4-harness-integration/acceptance.md)与原 main 逐字节一致。框架按单项目交付，不重启多仓流程。
+- `sdd/README.md` 的旧专项入口。合并历史链接并标明停止维护。[原六份记录](../part4-harness/integration/acceptance.md)与原 main 逐字节一致。框架按单项目交付，不重启多仓流程。
 
 相对版本分支，SDD 之外仅上述两个站点文件有差异。框架、公开入口、测试、依赖、锁和随包说明均未改动。版本分支和标签同名，后续使用完整引用，避免以缩写解析到错误对象。
 
