@@ -128,6 +128,29 @@ async function historicViews() {
   return count;
 }
 
+// Check embedded labels at the actual SVG viewBox size, independently of page zoom.
+async function checkIllustrations(open, base, gallery) {
+  const urls = await gallery.locator('picture').evaluateAll(pictures => pictures.flatMap(pic =>
+    [pic.querySelector('img').src, new URL(pic.querySelector('source').srcset, document.baseURI).href]));
+  assert.equal(new Set(urls).size, 28);
+  const svg = await open();
+  for (const url of urls) {
+    assert.ok(url.startsWith(base+'assets/'));
+    await svg.goto(url);
+    const overflow = await svg.evaluate(async () => {
+      await document.fonts.ready;
+      const { width, height } = document.documentElement.viewBox.baseVal;
+      return [...document.querySelectorAll('text')].filter(node => {
+        const { x, y, width: w, height: h } = node.getBBox();
+        return x < 0 || y < 0 || x + w > width || y + h > height;
+      }).map(node => node.textContent);
+    });
+    assert.deepEqual(overflow, [], url);
+  }
+  await svg.close();
+  console.log(urls.length, 'SVG label bounds');
+}
+
 // Keep the previous image decoded while the new source is still in flight.
 async function checkDiagramResize(open, url, before, after) {
   const page = await open({viewport:{width:before,height:960}});
@@ -217,6 +240,7 @@ run(async (open, url) => {
     await p.goto(url+'#index.md#fig-runtime');
     await p.waitForSelector('#fig-runtime');
     const gallery = p.locator('.gallery');
+    if (width === 1440) await checkIllustrations(open, url, gallery);
     const figures = gallery.locator('figure:visible');
     const ids = await figures.evaluateAll(items => items.map(item => item.id));
     assert.deepEqual(ids.slice(0, 4), ['fig-architecture','fig-maintenance','fig-core','fig-loop']);

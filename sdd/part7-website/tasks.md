@@ -190,3 +190,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 新增口号回归在旧模板失败。双语模板更新后，官网 13 项、本地 npm test 470 项、npm run build、npm run docs:build、npm run lint、npm run verify:content 及 git diff --check 通过。
 - 合入文档侧栏样式后复跑 scripts/website/home.cjs 和 mobile.cjs。Chrome 在 320 至 1920 px 的 92 组页面布局上验证两行口号、技术定位、应用与指南跳转。未在实体手机验证。未调整星空脚本、README 和文档标题。
+
+### WEB-09 · 全套架构插图
+
+- [x] 生成 14 组等轴测插图，核实内容、移动端、路由和侧栏回归。
+
+- 采用确认的第 05 张分层设计。14 张图分别按层次、汇合、分支、循环、时序和字段映射编排。每张生成横版和窄屏版，保留深浅主题、锚点、放大和原生尺寸占位。保留中英文侧栏滚动修复和最新首页。
+- 旧版缺少图号，新增回归失败。首轮浏览器检查发现窄屏总览标题越界 21 px，缩短标题后重测 28 个 SVG，无文字越界或重叠。新增 Chrome 画布边界检查。
+- `npm run build`、连续两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档和网站专项 54 项及 `npm test` 471 项通过。
+- Chrome 跑通 `scripts/website/{routes,home,mobile,gallery,harness}.cjs`，覆盖 92 组布局及 3 种宽度各 56 页、761 条链接、405 个锚点。另测 1622、390、320 px 的侧栏滚动、主题和位置保持。未用实体手机或其他浏览器。

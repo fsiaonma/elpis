@@ -286,13 +286,24 @@ describe('DX-03 官网阅读路径', () => {
 	it('总览所有流程图共用明暗主题，并提供独立的窄屏布局', () => {
 		const diagrams = vm.runInNewContext(read('app.js').match(/const DIAGRAMS = (\[[\s\S]*?\n  \]);/)[1]);
 		const palette = read('assets/architecture.svg').match(/<style>[\s\S]*?<\/style>/)[0];
-		for (const item of diagrams) {
+		const topics = [
+			'编程助手', 'RepoMap', 'stock.invoke', 'observe', 'ai.access', 'ToolRegistry', 'topK',
+			'invoke_agent', 'streamRun', 'serverStart', 'ApiSignGuard', 'schemaConfig', 'mergeWith', 'moduleType',
+		];
+		assert.equal(diagrams.length, topics.length);
+		assert.match(palette, /prefers-color-scheme/);
+		for (const [index, item] of diagrams.entries()) {
 			assert.ok(item.compact, item.src);
 			for (const { src, size } of [item, item.compact]) {
 				const svg = read(src);
 				assert.ok(svg.includes(palette), src);
 				assert.ok(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'), src);
-				assert.doesNotMatch(svg, /<linearGradient|<feDropShadow/);
+				assert.ok(svg.includes(topics[index]), src);
+				assert.ok(svg.includes('FIG. ' + String(index + 1).padStart(2, '0')), src);
+				assert.match(svg, /<linearGradient/);
+				assert.match(svg, /<desc>.+<\/desc>/);
+				assert.equal(size[0] < size[1], src === item.compact.src, src);
+				assert.doesNotMatch(svg, /<script|<foreignObject|<image\b/);
 			}
 		}
 	});
