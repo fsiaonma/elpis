@@ -80,7 +80,7 @@ run(async (open, base) => {
         view+' '+width+' expected margin '+margins.get(width)+' got '+JSON.stringify(edges));
       if (width >= 1687) assert.ok(Math.abs(margin - width * .06) < 1, view+' '+width+' margin '+margin);
       const bad = await p.evaluate(() => {
-        const elements = document.querySelectorAll('.site-nav a,.pitch,.go a,.app-card,.section-head a,.command,.receipt');
+        const elements = document.querySelectorAll('.site-nav a,.motto,.pitch,.go a,.app-card,.section-head a,.command,.receipt');
         return [...elements].filter(e => {
           const bounds=e.getBoundingClientRect();
           return bounds.right>innerWidth+1 || bounds.left < -1 || e.scrollWidth > e.clientWidth+1;
@@ -89,6 +89,9 @@ run(async (open, base) => {
       assert.deepEqual(bad,[],view+' '+width+' '+bad.join(' '));
       if (view === '' || view === 'en/home/') {
         await checkHomepage(p, view);
+        const lines = await p.locator('.motto').evaluate(el =>
+          Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+        assert.equal(lines,2,view+' '+width+' motto');
         const highlighted = await p.locator('.pitch strong').evaluate(el =>
           el.getClientRects().length === 1 && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
         assert.ok(highlighted, view+' '+width+' slogan highlight');
@@ -131,7 +134,7 @@ run(async (open, base) => {
       }
       await sky.click('[data-pause]');
       await stopped();
-      for (const name of ['引力之眼', '星环彼岸']) {
+      for (const name of ['引力之眼', '星河深处', '双星黎明', '星环彼岸']) {
         await sky.locator('[data-next]').press('Enter');
         assert.equal(await sky.locator('[data-next] span').innerText(), name);
         assert.equal(await sky.locator('[data-pause]').getAttribute('aria-label'), '播放星空');

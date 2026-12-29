@@ -46,8 +46,8 @@ function hero(version, {guide,tr}) {
   <div class="intro wrap">
     <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
     <h1>Elpis</h1>
+    <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong>开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
-    <p class="explain">${tr('用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。','Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.')}</p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
@@ -55,7 +55,7 @@ function hero(version, {guide,tr}) {
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
   </div>
   <div class="orbit wrap" data-sky-controls hidden>
-    <button type="button" data-next data-rings="${rings}" data-hole="${tr('引力之眼','Event horizon')}" aria-label="${tr('前往下一段航程','Next flyby')}"><span aria-live="polite">${rings}</span>${icon('right')}</button>
+    <button type="button" data-next data-rings="${rings}" data-hole="${tr('引力之眼','Event horizon')}" data-spiral="${tr('星河深处','Spiral galaxy')}" data-binary="${tr('双星黎明','Binary sunrise')}" aria-label="${tr('前往下一段航程','Next flyby')}"><span aria-live="polite">${rings}</span>${icon('right')}</button>
     <button type="button" data-pause="${pause}" data-play="${tr('播放星空','Play sky')}" aria-label="${pause}">${icon('pause')}${icon('play')}</button>
   </div>
 </section>`;

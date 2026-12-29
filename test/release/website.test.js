@@ -17,8 +17,9 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 	for (const term of ['webgl2', 'traveller', 'axisRing', 'beacon', 'horizon', 'drawArraysInstanced', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
 	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
 	assert.ok(Buffer.byteLength(sky) < 32 * 1024);
-	for (const [file, rings, hole] of [['index.html','星环彼岸','引力之眼'], ['en/home/index.html','Beyond the rings','Event horizon']]) {
+	for (const [file, rings, hole, spiral, binary] of [['index.html','星环彼岸','引力之眼','星河深处','双星黎明'], ['en/home/index.html','Beyond the rings','Event horizon','Spiral galaxy','Binary sunrise']]) {
 		const html = read(file);
+		assert.ok(html.includes('data-spiral="'+spiral+'"') && html.includes('data-binary="'+binary+'"'), file);
 		assert.ok(html.includes('data-rings="'+rings+'"') && html.includes('data-hole="'+hole+'"'), file);
 	}
 });
@@ -44,6 +45,17 @@ it('WEB-03/08 双语首页标语和标题一致，只强调 AI 全栈', () => {
 		assert.equal(readme.match(/^\*\*(.+)\*\*$/m)?.[1], slogan);
 		assert.ok(html.includes(slogan + '</title>'));
 		assert.ok(pitch.includes('<strong>' + accent + '</strong>'));
+	}
+});
+
+it('WEB-03/08 品牌口号紧随 Elpis，保留下一行的产品定位', () => {
+	for (const [file, line] of [
+		['index.html', '当 AI 赋予我们穿越星际的速度，Elpis 让我们始终知道方向。'],
+		['en/home/index.html', 'Beyond Code. Guided by Elpis.'],
+	]) {
+		const hero = read(file).match(/<h1>Elpis<\/h1>\s*<p class="motto">(.+?)<\/p>\s*<p class="pitch">/);
+		assert.ok(hero, file);
+		assert.equal(hero[1].replace(/<[^>]*>/g, ''), line);
 	}
 });
 

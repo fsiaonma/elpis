@@ -174,3 +174,19 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 原版悬停时目录的滚动条宽度为 `thin`。限定中英文侧栏隐藏滚动条，保留代码、表格和正文原有滚动行为。Chrome 短视口滚轮可到达目录底部，另测桌面键盘和 390 px 模拟触屏，滚动期间正文位置不变。
 - `npm run build`、`npm run docs:build`、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项、`scripts/website/{routes,home,mobile}.cjs` 通过。未测其他浏览器及实体手机。
 - 运行时分层样稿按四层拆解，在本地预览第 05 张图的替换效果。等待样式确认，未替换站点图解或部署。
+
+### WEB-02 补充 · 连续星空
+
+- [x] 验证四段航程、左侧星光、双语及移动端回归，保留原有产品定位。
+
+旧模板缺少双星与星系，更新前 WEB-02 失败。更新后四段共享一条 64 秒航线，双语标签及暂停切段保持一致。桌面和窄屏静图取自同一渲染器。脚本 31,796 字节，含两张备用图的首屏资源合计 433,613 字节，未放宽原体积上限。
+
+- 本地 npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、官网专项 12 项与 npm test 469 项通过。
+- Chrome 运行 scripts/website 下 mobile、home、gallery、harness、routes 通过。覆盖 92 组布局、56 页路由、四段切换与静态降级。另用 1050 × 695 视口实跑一轮，记录 1,922 帧，人物、引路星和镜头中心均在横向 59% 至 87% 区间。检查上下文恢复及文档往返。未测实体手机和其他浏览器。
+
+### WEB-03 与 WEB-08 · 首页品牌口号
+
+- [x] 确认首页口号、技术定位和双语排版，复查窄屏与文档跳转。
+
+- 新增口号回归在旧模板失败。双语模板更新后，官网 13 项、本地 npm test 470 项、npm run build、npm run docs:build、npm run lint、npm run verify:content 及 git diff --check 通过。
+- 合入文档侧栏样式后复跑 scripts/website/home.cjs 和 mobile.cjs。Chrome 在 320 至 1920 px 的 92 组页面布局上验证两行口号、技术定位、应用与指南跳转。未在实体手机验证。未调整星空脚本、README 和文档标题。

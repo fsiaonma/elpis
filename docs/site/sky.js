@@ -8,12 +8,16 @@ const pause = controls.querySelector('[data-pause]');
 const next = controls.querySelector('[data-next]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const intro = box.querySelector('.intro');
+// Translation key, arrival time and paused preview time (seconds).
+const stops = [
+  ['rings',0,0], ['hole',12,21], ['spiral',29,36], ['binary',44,50]
+];
 let still = false, scene = 0;
 
 function labels() {
   pause.classList.toggle('paused', still);
   pause.setAttribute('aria-label', still ? pause.dataset.play : pause.dataset.pause);
-  next.querySelector('span').textContent = scene ? next.dataset.hole : next.dataset.rings;
+  next.querySelector('span').textContent = next.dataset[stops[scene][0]];
 }
 
 function createScene() {
@@ -407,6 +411,41 @@ vec3 stardust(vec2 p){
   }
   return vec3(.72,.85,1.)*light*S(.15,1.34,radiusP)*(.29+transit*.67);
 }
+// A tilted disk. Fine dust traces the inner edge of each arm.
+vec3 spiral(vec2 p){
+  float t=seconds-36.;
+  p=turn(.38+.012*t)*p;
+  p.y*=2.04;
+  p*=exp(-.086*t);
+  float r=length(p);
+  vec2 q=turn(3.35*log(.13+r)-.074*t)*p;
+  float dust=fbm(q*10.);
+  float k=.61*fbm(p*23.+dust)+.39*fbm(p*122.);
+  float a=q.y/(r+.06)+.68*(dust-.48)+.39*(k-.5);
+  float arm=bell(a*3.8)+.27*bell((abs(a)-.79)*8.);
+  float mass=exp(-r*1.45)*(.31+arm*2.96)*pow(1.85*k,3.1);
+  float stars=pin(p,84.,.025)*5.+pin(p,178.,.09)*3.7+pin(p,375.,.11)*2.5;
+  vec3 c=mix(vec3(.15,.4,.94),vec3(.93,.39,.71),S(.42,.77,dust));
+  c=c*(.71+stars)+vec3(.7,.79,1.)*(stars+.13);
+  return mass*c*(1.-.89*bell((a-.24)*12.))+vec3(.16,.26,.59)*exp(-r*2.)+vec3(1.3,.84,.61)*(1.83*exp(-r*7.)+3.*exp(-r*34.));
+}
+
+vec3 sun(vec3 sky,vec2 p,vec3 tint){
+  float r=length(p),h=max(0.,r-1.);
+  if(h>2.)return sky;
+  vec2 q=p/max(.01,r)*10.+vec2(h*5.-seconds*.39,h*2.);
+  float f=fbm(q+fbm(3.*q));
+  vec3 glow=tint*(.44*exp(-h*2.4)+1.4*exp(-h*26.)+1.36*exp(-h*5.)*S(.35,.8,f));
+  if(r>1.01)return sky+glow;
+  float z=sqrt(max(0.,1.-r*r));
+  q=vec2(atan(p.x,z)+seconds*.09,asin(clamp(p.y,-1.,1.)))*5.;
+  float gas=fbm(q);
+  float v=.36*gas+.64*fbm(q*5.+gas*4.)+.28*fbm(q*18.+gas);
+  float flare=pow(v,4.)*1.61;
+  vec3 disk=tint*(.18+.9*v*v+.47*gas)+vec3(.88,.71,.5)*flare;
+  return mix(disk*(.49+.58*z)+glow*.23,sky+glow,S(.993,1.009,r));
+}
+
 vec3 drive(vec2 uv){
   vec2 p=turn(-tilt)*((uv-traveller)*res/res.y)/scaleSuit;
   float y=-p.y-.28;
@@ -439,10 +478,24 @@ void main(){
   }
   if(seconds<17.){
     c=planet(xy,c);
-  }else if(reveal>0.){
+  }else if(reveal>0.&&seconds<49.){
     float bend=pow(clamp(eye/max(.04,iris),0.,1.),3.)*(1.-S(.86,1.32,iris));
     vec2 warped=hole+turn(bend*.25)*(xy-hole)*(1.+.28*bend);
-    c=mix(c,planet(warped,sky),reveal);
+    c+=spiral(warped)*reveal*(1.-S(40.,49.,seconds));
+  }
+  // The next ring system rises behind the binary before the stars pass us.
+  if(seconds>47.)c=mix(c,planet(xy,c),S(47.,56.,seconds));
+  if(seconds>40.&&seconds<60.){
+    float t=seconds-50., z=exp(.18*t);
+    vec2 u=turn(.51+.14*t)*vec2(.69+.064*max(t,0.),0.);
+    vec2 path=turn(-.51-.14*t)*(xy/z);
+    float dust=fbm(vec2(path.x*6.-t,path.y*19.));
+    float bridge=path.y+.1*sin(6.*path.x)+.14*(dust-.52);
+    vec3 wind=mix(vec3(.25,.53,1.),vec3(1.,.62,.29),S(-.48,.12,path.x));
+    c+=wind*bell(path.x*2.)*exp(-abs(bridge)*13.)*dust*S(42.,49.,seconds)*(1.-S(50.,54.,seconds));
+    vec3 pair=sun(c,(xy/z+u)/.35,vec3(.32,.59,1.06));
+    pair=sun(pair,(xy/z-u*.64)/.59,vec3(1.07,.42,.145));
+    c=mix(c,pair,S(40.,44.,seconds)*(1.-S(55.,60.,seconds)));
   }
   if(iris>0.&&iris<1.21){
     float ring=abs(eye-iris);
@@ -453,6 +506,7 @@ void main(){
   float len=length(light);
   // Keep the beacon readable when it crosses the sunlit ring or disk.
   float glare=max(0.,dot(c,vec3(.27,.66,.07))-.34);
+  c*=1.-.75*S(29.,34.,seconds)*(1.-S(56.,61.,seconds))*S(.29,.8,glare)*exp(-len*20.);
   c*=1.-.64*min(1.,glare*1.67)*exp(-len*12.);
   float starDepth=1.-.3*S(.62,1.,glare);
   float pulse=1.+.07*sin(phase*7.)+.32*transit;
@@ -465,10 +519,14 @@ void main(){
   c+=drive(uv);
   c=figure(uv,c);
   float fall=mix(S(border.x,border.y,uv.x),1.-S(border.x,border.y,uv.y),portrait);
-  vec3 dim=vec3(.009,.021,.045)+sky*.21;
+  // Keep pinpoints visible across the title, masking only the bright objects.
+  vec2 field=base.xy/base.z+drift*.009;
+  float glints=pin(field,17.,.0016)+pin(field,46.,.0044)*.75;
+  vec3 dim=vec3(.009,.021,.045)+min(sky*.6,vec3(.19,.26,.33));
   float nav=S(.805,.971,uv.y);
   float controls=S(.708,.83,uv.x)*(1.-S(.034,.16,uv.y));
   c=mix(dim,min(c,vec3(1.23)),fall*(1.-.75*max(nav,controls)));
+  c+=vec3(.74,.87,1.)*glints*(1.-fall*.92);
   c*=1.02-.38*pow(abs(uv.y*2.-1.),2.);
   c+=.014*(n(gl_FragCoord.xy)-.5);
   frag=vec4(c,1.);
@@ -501,7 +559,7 @@ void main(){
   }
   const portrait=matchMedia('(max-aspect-ratio:11/10), (max-width:850px)');
   let W,H,aspect,isTall,extent,baseY,border;
-  const period=36,TAU=2*Math.PI;
+  const period=64,TAU=2*Math.PI;
   // Screen coordinates in units of the planet's initial apparent radius.
   // End tangents are shared with the start and the guide always leads the pilot.
   const path=[
@@ -519,9 +577,17 @@ void main(){
     [26,-.515,-.495,-.42,.13,.093],
     [28,-.313,-.291,-.041,.093,.077],
     [29.7,-.064,-.159,.134,.113,.068],
-    [31,.064,-.217,.069,.319,.074],
-    [33,-.229,-.696,-.542,.544,.102],
-    [35,-.524,-1.024,-.938,.53,.118]
+    [32,.12,-.46,.35,.41,.084],
+    [36,.02,-.88,-.66,.46,.103],
+    [39,-.42,-.71,-.74,.13,.095],
+    [42,-.36,-.43,-.07,.18,.075],
+    [45,-.08,-.31,.23,.36,.069],
+    [48,.21,-.68,.04,.58,.086],
+    [51,-.08,-.84,-.8,.3,.11],
+    [54,-.33,-.48,-.1,.13,.084],
+    [57,-.06,-.27,.23,.22,.068],
+    [60,.04,-.53,-.36,.43,.081],
+    [63,-.524,-1.024,-.938,.53,.118]
   ];
   function smooth(a,b,v){
     const f=clamp((v-a)/(b-a),0,1);
@@ -566,11 +632,11 @@ void main(){
   function draw(){
     const sec=t%period,ang=TAU*sec/period;
     const [ux,uy,bx,by,size]=pose(sec);
-    const shot=sec>=12&&sec<29.9?1:0;
+    const shot=sec>=59?0:stops.findLastIndex(stop=>stop[1]<=sec);
     if(shot!==scene){scene=shot;labels()}
     const wake=smooth(5,10.9,sec)*(1-smooth(11.1,15,sec));
     const sling=smooth(22,29.6,sec)*(1-smooth(30,34.2,sec));
-    const rush=wake+.89*sling;
+    const rush=wake+.89*sling+.66*smooth(38,43,sec)*(1-smooth(43,47,sec));
     const dx=.008*Math.sin(ang*2)+.006*x+subX*.013;
     const dy=.015*Math.sin(ang*3)+.012*y+subY*.015;
     const r=extent*(1+.064*zoom);
@@ -677,8 +743,8 @@ void main(){
     } else request();
   }, options);
   next.addEventListener('click', () => {
-    const goToHole = target === null ? !scene : target % period !== 21;
-    const goal = goToHole ? 21 : 0;
+    const index = target === null ? scene : stops.findIndex(stop => stop[2] === target % period);
+    const goal = stops[(index + 1) % stops.length][2];
     if (still) {
       t = goal;
       draw();
