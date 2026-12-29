@@ -111,9 +111,8 @@ run(async (open, base) => {
       if (mode === 'shader') gl.getShaderParameter=()=>false;
       const draw = gl.drawArrays;
       gl.drawArrays=function(...args) {
-        if (args[0]===this.POINTS) {
+        if (args[0]===this.TRIANGLES) {
           window.framesDrawn++;
-          window.starCount=args[2];
         }
         return draw.apply(this,args);
       };
@@ -122,9 +121,8 @@ run(async (open, base) => {
     await sky.goto(base);
     if (mode === 'motion') {
       await sky.waitForFunction(()=>window.framesDrawn>=2);
-      assert.ok(await sky.evaluate(()=>window.starCount<=26000 && document.querySelector('canvas').width*document.querySelector('canvas').height<=380000));
-      await sky.locator('[data-next]').press('Enter');
-      assert.equal(await sky.locator('[data-next] span').innerText(),'初生星云');
+      assert.ok(await sky.evaluate(()=>document.querySelector('canvas').width*document.querySelector('canvas').height<=380000));
+      assert.equal(await sky.locator('[data-next] span').innerText(),'星环彼岸');
       async function stopped() {
         await sky.waitForTimeout(350);
         const first = await sky.evaluate(()=>window.framesDrawn);
@@ -132,6 +130,12 @@ run(async (open, base) => {
         assert.equal(await sky.evaluate(()=>window.framesDrawn),first);
       }
       await sky.click('[data-pause]');
+      await stopped();
+      for (const name of ['引力之眼', '星环彼岸']) {
+        await sky.locator('[data-next]').press('Enter');
+        assert.equal(await sky.locator('[data-next] span').innerText(), name);
+        assert.equal(await sky.locator('[data-pause]').getAttribute('aria-label'), '播放星空');
+      }
       await stopped();
       await sky.click('[data-pause]');
       await sky.locator('footer').scrollIntoViewIfNeeded();
@@ -142,7 +146,7 @@ run(async (open, base) => {
       await warning;
     }
     assert.equal(await sky.locator('canvas:visible,[data-sky-controls]:visible').count(),0);
-    assert.ok(await sky.locator('.cosmos').evaluate(e=>getComputedStyle(e).backgroundImage.includes('galaxy.webp')));
+    assert.ok(await sky.locator('.cosmos').evaluate(e=>getComputedStyle(e).backgroundImage.includes('rings-tall.webp')));
     await sky.locator('.go a').first().click();
     await sky.waitForSelector('#md h1');
     await sky.close();

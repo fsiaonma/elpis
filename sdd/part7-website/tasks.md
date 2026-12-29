@@ -140,3 +140,11 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - `npm run build`、`npm run docs:build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。隔离副本连续构建两次，入口、正文包、静态阅读和 SVG 一致。`npm test` 469 项通过。并行导航改动合入工作区后复跑文档和网站专项 48 项通过。
 - `node scripts/website/routes.cjs` 在 Chrome 1440、390、320 px 逐一核对 56 页、761 条链接、405 次锚点，放大切换、静态图解及 70 个历史视图通过。另查明暗主题、文字边界及 1720、390、320 px 的顶部导航遮挡。未测其他浏览器及实体手机，未部署线上。
+
+### WEB-02 补充 · 希望之星
+
+- [x] 接入双语首页，验证镜头、交互、静态降级、资源预算和导航。
+
+- 旧版在新镜头和封面两项检查失败。更新后，星环、黑洞和返航共用一条时间线。暂停时切段直接定位，文档页、后台和离屏停止绘制。WebGL 上下文恢复不会刷新页面。脚本单项上限从 24,000 字节调整到 32 KiB，含两张备用图的全部首屏资源共 327,176 字节，低于 500 KiB。
+- 独立工作树的 .git 为文件，ghooks 安装失败。在独立依赖目录按锁文件执行 npm ci 后构建通过。npm test 通过 468 项，npm run lint、npm run verify:content、npm run docs:build、git diff --check 和官网专项 12 项通过。
+- Chrome 本地执行 scripts/website 下 mobile、home、gallery、harness、routes 五组检查。复核 92 组布局、暂停切段、静图、WebGL 丢失与恢复。同步架构文档后重测首页和 56 页路由。未测实体手机和其他浏览器。线上以该 PR 对应的 Pages 部署和匿名访问结果为准。

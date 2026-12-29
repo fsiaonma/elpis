@@ -39,7 +39,7 @@ function header({en, root, guide, gallery, home, full, tr}) {
 }
 
 function hero(version, {guide,tr}) {
-  const galaxy = tr('旋涡星系','Spiral galaxy');
+  const rings = tr('星环彼岸','Beyond the rings');
   const pause = tr('暂停星空','Pause sky');
   return `<section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
@@ -55,7 +55,7 @@ function hero(version, {guide,tr}) {
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
   </div>
   <div class="orbit wrap" data-sky-controls hidden>
-    <button type="button" data-next data-galaxy="${galaxy}" data-nebula="${tr('初生星云','Nebula')}" aria-label="${tr('切换星空','Switch scene')}"><span aria-live="polite">${galaxy}</span>${icon('right')}</button>
+    <button type="button" data-next data-rings="${rings}" data-hole="${tr('引力之眼','Event horizon')}" aria-label="${tr('前往下一段航程','Next flyby')}"><span aria-live="polite">${rings}</span>${icon('right')}</button>
     <button type="button" data-pause="${pause}" data-play="${tr('播放星空','Play sky')}" aria-label="${pause}">${icon('pause')}${icon('play')}</button>
   </div>
 </section>`;

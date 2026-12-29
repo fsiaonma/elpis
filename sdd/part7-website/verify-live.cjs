@@ -12,7 +12,7 @@ const versions = [...read('index.html').toString().matchAll(/(?:src|href)="\.\/(
 const targets = [
   '','index.html','applications/','en/home/','en/applications/','en/','read/',
   'sitemap.xml','robots.txt','index.md','guide/quick-start.md','guide/collaboration.md',
-  'assets/favicon.svg','vendor/marked-17.0.1.js','site/galaxy.webp',...versions,
+  'assets/favicon.svg','vendor/marked-17.0.1.js','site/rings.webp','site/rings-tall.webp',...versions,
   ...fs.readdirSync(path.join(root,'site/previews')).filter(f=>f.endsWith('.webp')).map(f=>'site/previews/'+f)
 ];
 const mismatches = [];
