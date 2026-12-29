@@ -339,3 +339,14 @@ describe('DX-05 业务能力', () => {
 		assert.doesNotMatch(skill, /经 HTTP 接口运行时为空对象|node_modules\/@fsiaonma\/elpis\/dist/);
 	});
 });
+
+describe('DX-06 五项维护指南', () => {
+	for (const file of ['guide/context', 'guide/repomap', 'ai/sandbox', 'guide/observe', 'guide/eval']) {
+		it(file + ' 有独立任务、预期和参考入口', () => {
+			const page = read(file + '.md');
+			assert.match(page, /## 交给编程助手[\s\S]*?```text\n[^\n]+[\s\S]*?```/);
+			assert.ok(page.includes('](#guide/maintenance-reference.md#' + file.split('/')[1] + ')'));
+			assert.ok(read('guide/maintenance-reference.md').includes('](#' + file + '.md)'));
+		});
+	}
+});

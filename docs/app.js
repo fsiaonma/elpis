@@ -75,6 +75,7 @@
       items: [
         { path: 'guide/config.md', label: '配置与启动' },
         { path: 'guide/capability-reference.md', label: '声明与核验 · Capability', keywords: 'elpis.capabilities.json verify queryCapability' },
+        { path: 'guide/maintenance-reference.md', label: '维护命令与结果速查', keywords: 'Context RepoMap Sandbox Observe Eval' },
         { path: 'frontend/schema-table.md', label: '表格 schema-table' },
         { path: 'frontend/schema-search-bar.md', label: '搜索栏 schema-search-bar' },
         { path: 'frontend/schema-form.md', label: '表单 schema-form' },

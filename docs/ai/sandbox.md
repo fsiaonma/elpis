@@ -2,6 +2,40 @@
 
 从 3.0 起，服务端可用 `createSandbox` 登记一个固定程序。每次调用先按真实身份取得获准输入，再启动一次性 Linux 容器。普通服务、Job 和 Skill 可调用同一个任务。无需其他 Elpis 工程、常驻沙箱服务或大模型。已有 2.2 应用可以继续使用下文的 `runInSandbox` 适配器。
 
+## 需要单独限制程序资源时再用
+
+固定程序要处理受限输入时，先在服务端登记任务和取数规则。普通查询可直接用 [Core](#guide/core.md)。只有显式调用才进入沙箱，同一 Agent 的其他步骤仍在原环境执行。
+
+## 交给编程助手
+
+```text
+只读检查 count_slow 的输入授权、镜像来源、超时、输出上限与回收判据。只运行下方拒绝示例。不拉取镜像、不启容器、不运行宿主命令。发现授权放行或回执泄露时立即停止。
+```
+
+先在已安装 Elpis 的空应用保存下面的 `deny.cjs`，运行 `node deny.cjs`。占位镜像只用于验证拒绝路径。授权器返回 `null`，预期 `SANDBOX_FORBIDDEN`，无需安装 Docker。
+
+```js
+// deny.cjs
+const assert = require('node:assert/strict');
+const { createSandbox } = require('@fsiaonma/elpis/nest');
+const sandbox = createSandbox([{
+  operation: 'count_slow', image: 'sha256:' + 'a'.repeat(64),
+  command: ['/usr/local/bin/node', '-v'],
+  limits: { timeoutMs: 8000, cpuTimeMs: 2000, memoryMb: 128,
+    maxInputBytes: 256, maxOutputBytes: 64 },
+  authorize: () => null
+}]);
+sandbox.run({ operation: 'count_slow', inputRef: 'sample-1' }, {}).then(result => {
+  assert.equal(result.ok, false);
+  assert.equal(result.receipt.code, 'SANDBOX_FORBIDDEN');
+  console.log(result.receipt.code);
+}).catch(error => { console.error(error); process.exitCode = 1; });
+```
+
+这条检查只覆盖前置拒绝。成功执行需要受信镜像与本机引擎。保留回执，通过 `runId` 关联 [Observe](#guide/observe.md) 的执行记录，输出仍需业务验收。
+
+[查字段与排错](#guide/maintenance-reference.md#sandbox)
+
 ## 内置任务示例
 
 下面演示对一份合成样本统计超过 200 毫秒的记录数。先由运维人员审核本地 Node 镜像，固定完整的 `sha256:` 镜像 ID 作为服务配置。示例程序通过标准输入读取 JSON。镜像内无需安装 Elpis。
