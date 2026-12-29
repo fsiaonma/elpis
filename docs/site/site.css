@@ -267,3 +267,18 @@
   .lab .inputs p {margin-top:13px}
   .lab .workbench code {font-size:13px}
 }
+
+.collection .app-grid {align-items:start}
+.collection .architecture {margin-top:12px; background:#101929; border-radius:12px;color:#c9d6ef}
+.architecture summary {display:flex; align-items:center; gap:10px; font-size:14px; padding:15px 18px; cursor:pointer}
+.architecture summary::after {content:"+";font:20px monospace}
+.architecture[open] summary::after {content:"−"}
+.architecture code {margin-right:auto; color:#9fcaff;overflow-wrap:anywhere}
+.architecture :is(p,div) {padding:0 18px 14px; font-size:15px}
+.architecture p:first-of-type {color:white;font-weight:600}
+.architecture div {display:flex;flex-wrap:wrap;gap:14px}
+.architecture a {color:#a5c9ff;text-decoration:underline;text-underline-offset:4px}
+.architecture a:hover {color:white}
+@media(max-width:420px) {
+  .architecture summary {font-size:13px;padding-inline:12px;gap:6px}
+}

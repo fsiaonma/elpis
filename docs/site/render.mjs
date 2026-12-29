@@ -1,7 +1,7 @@
 import { harnessPage } from './harness.mjs';
 import { workflow } from './workflow.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { applications, renderProjectLogo } from './apps.mjs';
+import { applications, examples, renderProjectLogo } from './apps.mjs';
 
 // Static markup also serves browsers without JS. Paths are relative for file:// previews.
 const icons = {
@@ -64,6 +64,7 @@ function hero(version, {guide,tr}) {
 
 function cards({en,root,tr,full}) {
   return applications.map(app => {
+    const example = examples[app.id];
     const preview = root+'site/previews/'+app.id+'.webp';
     const card = `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
     <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
@@ -72,6 +73,14 @@ function cards({en,root,tr,full}) {
   </a>`;
     return full ? `<article id="elpis-${app.id}">
     ${card}
+    <details class="architecture">
+      <summary><code>${example.id}</code>${tr('查看实现','Inside the app')}</summary>
+      <p>${tr(...example.flow)}</p>
+      <p>${tr(...example.check)}</p>
+      <div><a href="${app.href}${app.id==='radar'?'':'site/'}business.html">${tr('业务样例','Example')} ↗</a>
+      <a href="${repo}-${app.id}/blob/main/${example.source}">${tr('源码','Source')} ↗</a>
+      <a href="${repo}-${app.id}/blob/main/elpis.capabilities.json">${tr('能力声明','Manifest')} ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-${app.id}"># elpis-${app.id}</a><a href="${preview}" target="_blank" rel="noopener">${tr('查看大图','View image')} ${icon('out')}</a></div>
   </article>` : card;
   }).join('\n');
@@ -134,7 +143,7 @@ ${full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
-  <p>${tr('八个独立应用。选择卡片前往项目官网，或打开大图查看界面。','Choose a project to visit its site in Chinese, or open a larger screenshot.')}</p>
+  <p>${tr('八个独立应用，均使用 Elpis 3.0.0。点击卡片访问官网，展开业务能力查看调用路径、规则和源码。','Eight independent apps built with Elpis 3.0.0. Visit a project or expand its capability to see the code path, rule and source.')}</p>
   <div class="app-grid">${cards(ctx)}</div>
 </main>
 <footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>` : '<body>\n'+landing(ctx, version, assets)}

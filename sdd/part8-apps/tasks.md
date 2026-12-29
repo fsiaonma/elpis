@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 17/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 18/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 | APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 通过 |
 | APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 通过 |
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 通过 |
-| APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 待办 |
+| APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 通过 |
 | APP-19 | 独立安装与浏览器回归 | 全新检出、页面与回归 | 待办 |
 | APP-20 | 公开 CI、部署与线上验收 | 逐仓检查、部署与实测 | 待办 |
 
@@ -96,3 +96,7 @@ radar 3f1b5c9、demo c2b8acc、fitroom 8113ada、wayplay 5a1d9d8、careermap db9
 ### APP-17 · 八个应用网站与 README
 
 radar 89bfdaf、demo 642ae08、fitroom 6d2ab0f、wayplay 0958253、careermap 8303b74、playlab 92a545b、rag 4b3af8b、lens 81408bb。先复现站点缺少入口。新增双语业务示例、可核对的实现链接和 README 操作步骤。node scripts/check-site.cjs 通过。静态示例不调用用户后端。Radar 空归档 pages:offline 按预期拒绝。以合成归档离线重建，npm test 123/123 通过并确认缓存内容不变。RAG npm run build:demo、node scripts/check-site.cjs dist-demo 通过。
+
+### APP-18 · Applications 架构与能力入口
+
+先复现中英文缺少业务入口。保留 8 个原官网、锚点和预览，新增可展开的调用路径、规则和示例、源码、声明链接。npm run docs:build、npm run lint、文档专项 47/47、npm test 464/464。Chrome gallery、mobile、home 通过。键盘展开双语 16 项，检查 48 个链接控件。外部页面内容待公开部署核对。

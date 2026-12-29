@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/applications/">
   <link rel="alternate" hreflang="x-default" href="https://fsiaonma.github.io/elpis/applications/">
   <link rel="icon" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../site/site.css?v=3.0.0-d356ed1baad9">
+  <link rel="stylesheet" href="../site/site.css?v=3.0.0-f15e93e4ac20">
 </head>
 <body class="site collection">
 <header class="site-nav wrap">
@@ -28,13 +28,21 @@
 </header>
 <main class="wrap">
   <h1>Applications</h1>
-  <p>八个独立应用。选择卡片前往项目官网，或打开大图查看界面。</p>
+  <p>八个独立应用，均使用 Elpis 3.0.0。点击卡片访问官网，展开业务能力查看调用路径、规则和源码。</p>
   <div class="app-grid"><article id="elpis-demo">
     <a class="app-card" href="https://fsiaonma.github.io/elpis-demo/" target="_blank" rel="noopener noreferrer">
     <img class="preview" src="../site/previews/demo.webp" width="800" height="500" loading="lazy" decoding="async" alt="">
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(139,123,255,0.34)"><defs><linearGradient id="plogo-resume-studio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#4a32d4"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-resume-studio)"/><rect x="17" y="12" width="26" height="36" rx="5" fill="#fff"/><circle cx="25.5" cy="22" r="3.6" fill="#6a55ea"/><path d="M32.5 20.5h6M32.5 24.5h4M22 31.5h16M22 37h10" stroke="#6a55ea" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="45" r="9" fill="#ffc94d"/><path d="m38.8 45.2 3 3 5.4-6" fill="none" stroke="#3b2aa8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Resume Studio</h3><p>智能简历分析</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">从简历里提取技能证据，对照岗位查看匹配度。</p>
   </a>
+    <details class="architecture">
+      <summary><code>resume.owner</code>查看实现</summary>
+      <p>简历控制器 → 归属检查 → 文件记录</p>
+      <p>只有上传账号可以读取归属记录指向的简历。其他账号和不存在的编号收到相同错误。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-demo/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-demo/blob/main/app/modules/resume/resume-access.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-demo/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-demo"># elpis-demo</a><a href="../site/previews/demo.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-fitroom">
@@ -43,6 +51,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(255,159,107,0.34)"><defs><linearGradient id="plogo-elpis-fitroom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9f6b"/><stop offset="1" stop-color="#e85d4c"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-fitroom)"/><path d="M17 32V23l15-11 15 11v9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="24" y="32" width="16" height="13" rx="2" fill="#fff" opacity="0.92"/><path d="M28 37h8M28 41h5" stroke="#e85d4c" stroke-width="2" stroke-linecap="round"/><rect x="36" y="34" width="8" height="6" rx="1.2" fill="#ffe066"/></svg><div><h3>FitRoom</h3><p>小屋沙盘</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">按户型、尺寸和预算摆放家具，检查通行空间。</p>
   </a>
+    <details class="architecture">
+      <summary><code>fitroom.evaluate</code>查看实现</summary>
+      <p>房间预设 → 空间计算 → 通行诊断</p>
+      <p>28 平米 L 型原方案应报衣柜开门受阻和 48 厘米窄道，改造预设不应继续报开门受阻。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-fitroom/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-fitroom/blob/main/app/modules/fitroom/fitroom.spatial.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-fitroom/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-fitroom"># elpis-fitroom</a><a href="../site/previews/fitroom.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-wayplay">
@@ -51,6 +67,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(59,158,255,0.32)"><defs><linearGradient id="plogo-elpis-wayplay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b9eff"/><stop offset="1" stop-color="#1d6fd4"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-wayplay)"/><path d="M15 44c9-15 13-23 17-29 4 6 8 14 17 29" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="21" cy="38" r="4" fill="#fff"/><circle cx="41" cy="24" r="4" fill="#ffe066"/><circle cx="46" cy="44" r="3.5" fill="#fff"/></svg><div><h3>Wayplay</h3><p>途演行程规划</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">按天串起目的地，在地图上调整路线和预算。</p>
   </a>
+    <details class="architecture">
+      <summary><code>trip.constraints</code>查看实现</summary>
+      <p>行程编排 → 约束提取 → 规划参数</p>
+      <p>重庆三日游应识别两位长辈、一名儿童和总预算 4000 元，不能把年龄当人数。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-wayplay/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-wayplay/blob/main/app/modules/trip/trip.engine.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-wayplay/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-wayplay"># elpis-wayplay</a><a href="../site/previews/wayplay.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-careermap">
@@ -59,6 +83,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(52,211,153,0.32)"><defs><linearGradient id="plogo-elpis-careermap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-careermap)"/><path d="M16 46h14V34h10V22h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="46" r="4" fill="#fff"/><circle cx="30" cy="34" r="3.6" fill="#fff" opacity="0.9"/><circle cx="40" cy="22" r="3.6" fill="#fff" opacity="0.9"/><circle cx="48" cy="22" r="4.4" fill="#ffe066"/></svg><div><h3>Careermap</h3><p>职途职业沙盘</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">试走不同的职业路径，比较每次选择带来的变化。</p>
   </a>
+    <details class="architecture">
+      <summary><code>careermap.share</code>查看实现</summary>
+      <p>世界状态 → 分享投影 → 只读地图</p>
+      <p>分享视图使用独立编号，仅保留已定位节点，过滤隐藏分支和私有对话。分享前仍要检查生成文字。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-careermap/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-careermap/blob/main/app/modules/careermap/careermap.share.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-careermap/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-careermap"># elpis-careermap</a><a href="../site/previews/careermap.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-playlab">
@@ -67,6 +99,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(168,85,247,0.34)"><defs><linearGradient id="plogo-elpis-playlab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-playlab)"/><rect x="15" y="38" width="4" height="12" rx="2" fill="#fff"/><rect x="23" y="30" width="4" height="20" rx="2" fill="#fff"/><rect x="31" y="34" width="4" height="16" rx="2" fill="#fff"/><circle cx="44" cy="22" r="9" fill="#fff" opacity="0.92"/><path d="m40 22 3.5 2.8 5.5-6.5" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Playlab</h3><p>万物互联实验室</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">把一个抽象原理变成可调参数的互动动画。</p>
   </a>
+    <details class="architecture">
+      <summary><code>playlab.repair</code>查看实现</summary>
+      <p>实验模板 → 参数校验 → 自动修复</p>
+      <p>滑块上下限倒置时把最大值修复为最小值加 10，越界默认值回到中点。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-playlab/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-playlab/blob/main/app/modules/lab/lab.eval.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-playlab/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-playlab"># elpis-playlab</a><a href="../site/previews/playlab.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-rag">
@@ -75,6 +115,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(64,192,87,0.32)"><defs><linearGradient id="plogo-elpis-rag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40c057"/><stop offset="1" stop-color="#1b7f46"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-rag)"/><path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/></svg><div><h3>Elpis RAG</h3><p>智能知识问答</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">围绕上传的文档提问，沿引用回到原文核对答案。</p>
   </a>
+    <details class="architecture">
+      <summary><code>rag.chunk</code>查看实现</summary>
+      <p>摄取流水线 → 文档分块 → 引用元数据</p>
+      <p>结构化分块按原页码标记文档与知识库。相同内容出现在不同页时引用不能合并。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-rag/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-rag/blob/main/app/rag/chunk-document.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-rag/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-rag"># elpis-rag</a><a href="../site/previews/rag.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-radar">
@@ -83,6 +131,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(9,174,120,0.32)"><defs><linearGradient id="plogo-ai-radar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f24"/><stop offset="1" stop-color="#13161a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-ai-radar)" stroke="rgba(148,163,184,0.45)" stroke-width="1.5"/><g transform="translate(10 10) scale(1.1)"><path d="M22 3A17 17 0 1 0 37 17M21 10a10 10 0 1 0 9 9M20 20 34 6" fill="none" stroke="#09ae78" stroke-linecap="round" stroke-width="4"/><circle cx="20" cy="20" r="3.8" fill="#09ae78"/><circle cx="34" cy="6" r="3.7" fill="#09ae78"/></g></svg><div><h3>AI Radar</h3><p>AI 资讯雷达</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">浏览每日 AI 资讯，追踪就业趋势和开源项目。</p>
   </a>
+    <details class="architecture">
+      <summary><code>radar.rank</code>查看实现</summary>
+      <p>资讯入库 → 链接归一化 → 去重排序</p>
+      <p>跟踪参数和锚点不产生新条目。保留最早发现时间，改变业务参数则保留两条。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-radar/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-radar/blob/main/lib/rank.mjs">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-radar/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-radar"># elpis-radar</a><a href="../site/previews/radar.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article>
 <article id="elpis-lens">
@@ -91,6 +147,14 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(65,224,214,0.32)"><defs><linearGradient id="plogo-elpis-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#41e0d6"/><stop offset="1" stop-color="#8f7bff"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-lens)"/><ellipse cx="32" cy="47" rx="21" ry="6.5" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.28"/><ellipse cx="32" cy="42.5" rx="17" ry="5.2" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/><circle cx="32" cy="28" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="28" r="5.5" fill="#fff"/><path d="M44.5 15.5 50 10M19.5 15.5 14 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/><circle cx="51.5" cy="8.5" r="2.6" fill="#ffe066"/><circle cx="12.5" cy="8.5" r="2.6" fill="#fff"/></svg><div><h3>Elpis Lens</h3><p>体验之镜</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">让智能体在浏览器里试用产品，回看遇到的问题。</p>
   </a>
+    <details class="architecture">
+      <summary><code>lens.redact</code>查看实现</summary>
+      <p>浏览会话 → 脱敏规则 → 记录摘要</p>
+      <p>日志中已知敏感值和链接的 token 应被遮蔽，保留普通参数以便复核。只覆盖已知模式。</p>
+      <div><a href="https://fsiaonma.github.io/elpis-lens/site/business.html">业务样例 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-lens/blob/main/app/lens/security/redact.ts">源码 ↗</a>
+      <a href="https://github.com/fsiaonma/elpis-lens/blob/main/elpis.capabilities.json">能力声明 ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-lens"># elpis-lens</a><a href="../site/previews/lens.webp" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </article></div>
 </main>
