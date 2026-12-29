@@ -119,10 +119,9 @@ run(async (open, base) => {
       const draw = gl.drawArrays;
       gl.drawArrays=function(...args) {
         if (args[0]===this.TRIANGLES) {
-          if (!window.framesDrawn) {
-            const program = this.getParameter(this.CURRENT_PROGRAM);
-            window.firstSecond = this.getUniform(program, this.getUniformLocation(program,'seconds'));
-          }
+          const program = this.getParameter(this.CURRENT_PROGRAM);
+          window.flight = this.getUniform(program, this.getUniformLocation(program,'flight'));
+          if (!window.framesDrawn) window.firstSecond = window.flight;
           window.framesDrawn++;
         } else if (args[0]===this.POINTS) {
           window.particles = args[2];
@@ -145,9 +144,10 @@ run(async (open, base) => {
       }
       await sky.click('[data-pause]');
       await stopped();
-      for (const name of ['引力之眼', '双星黎明', '星光汇聚', '星环彼岸']) {
+      for (const [name, time] of [['引力之眼',21], ['时空隧道',32], ['双星黎明',47], ['星光汇聚',62.5], ['星环彼岸',0]]) {
         await sky.locator('[data-next]').press('Enter');
         assert.equal(await sky.locator('[data-next] span').innerText(), name);
+        assert.equal(await sky.evaluate(()=>window.flight),time);
         if (name === '星光汇聚') assert.ok(await sky.evaluate(()=>window.particles>0));
         assert.equal(await sky.locator('[data-pause]').getAttribute('aria-label'), '播放星空');
       }
