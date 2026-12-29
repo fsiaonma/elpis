@@ -13,43 +13,41 @@ English · [简体中文](./README.zh-CN.md)
 
 </div>
 
-## Build and check an app in Codex
+## Open Codex and paste this request
 
-Open an empty folder in Codex with Node.js 22.12+, npm 9+ and permission to install packages. **Paste this one request.** No application model key is needed. If you installed the optional skill, prefix the request with `$elpis-dev`.
+Start in an empty folder with Node.js 22.12+, npm 9+ and permission to install packages. This example needs no application model key or preinstalled skill.
 
 ```text
 Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
-Use @fsiaonma/elpis and synthetic data. Start locally.
-Share the URL, test accounts and stop command.
+Use synthetic data. Share a local URL and test accounts.
 
-Return a request ID for every transfer. Log the ID, duration, outcome and error code.
-Match a browser request to a server log. Omit names and tokens.
+Add a request ID to transfers. Show timings and errors. Omit names and tokens.
 
-Check access on the server. Try a signed delete as a read-only user,
-then an unsigned delete as an admin. Verify both fail without changing data.
+Try a read-only delete and an unsigned admin delete. Verify neither changes data.
 
-Write and run regression tests for creation, refresh, transfer and denied deletion.
-Report commands, results and gaps. Save rerun instructions in AGENTS.md.
+Run regression tests for creation, transfers, refresh and access. List gaps and rerun steps.
 ```
 
-**What to look for** · Open the URL, transfer an employee and refresh. Match the request ID to the log. Check the denied requests left the record intact and rerun the tests from AGENTS.md.
+[Follow the four steps](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)
 
-[Follow the four steps](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md) · [Set up the optional $elpis-dev skill](https://fsiaonma.github.io/elpis/en/#guide/assistant.md)
+## 3.1.0 preview · Four Codex skills
 
-**Adding an AI assistant?** Give the app a business Skill with server-side access checks. Use [Observe](https://fsiaonma.github.io/elpis/en/#guide/observe.md) to trace an authorized run by `runId` and [Eval](https://fsiaonma.github.io/elpis/en/#guide/eval.md) to compare the result and answer with an independent expectation.
+[Install them in your project](https://fsiaonma.github.io/elpis/en/#guide/assistant.md), reopen Codex and send one request.
 
-## What’s new in the 3.1.0 preview
+- **Start a project** — $elpis-dev Build an employee directory with transfers and a read-only role.
+- **Investigate latency** — $elpis-observe A transfer was slow. Use redacted logs to locate the delay.
+- **Check access** — $elpis-security Test a read-only account’s delete request. Did any records change?
+- **Verify a fix** — $elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix.
 
-**3.0.0 is still the npm release.** It already lets Codex inspect business rules, callers and tests in an existing app. The preview gives Codex a starting project and the next session a written handoff.
+**What to verify** — Find the new employee after refreshing. Look up the transfer time by request ID. Check that the rejected delete made zero writes. Run the same test before and after the fix to see it fail, then pass.
 
-- **Start a Web app** — The `web` starter builds a Vue page and a signed NestJS endpoint with AI off. Enter Mina. Both the page and the API return Hello, Mina.
-- **Try an agent offline** — The `agent` starter runs an inventory Job with a fixed model and sample data. Denied requests read nothing. The test catches a wrong answer.
-- **Continue in a new session** — Both starters generate `AGENTS.md`, `elpis.capabilities.json` and `check.js`. Ask Codex to locate the rule, implementation and test without the previous chat.
-- **Guide Codex** — The [development guide](./DEVELOPMENT.md) and optional [elpis-dev skill](./skills/elpis-dev/SKILL.md) explain how to check the version and choose a starter. Once installed, invoke `$elpis-dev` in Codex.
+**Using the npm release?** The full request above works as a starting point with 3.0.0. The four skills and two starters are available in the 3.1.0 preview source and have not shipped to npm.
 
-**Try the preview from source** · Run `node starter/start.cjs web my-web` at the Elpis repository root to list files without writing. [Create a Web or agent project](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). The starters provide small examples. Codex still needs to build your employee directory.
+**Continue in a new session.** Both the Web and offline agent starters generate AGENTS.md, a capability manifest and tests. The next session can find the rules and rerun the checks.
 
-**Use the published package** · If Codex needs help finding Elpis, share `npm install --save-exact @fsiaonma/elpis@3.0.0` and the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md). Keep the locked version in existing apps. The released package does not include the starters or development skill.
+[Try the starters](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) · [Local setup](./DEVELOPMENT.md) · [Development skill](./skills/elpis-dev/SKILL.md)
+
+For in-app agents, use [Observe](https://fsiaonma.github.io/elpis/en/#guide/observe.md) to check an authorized run by runId and [Eval](https://fsiaonma.github.io/elpis/en/#guide/eval.md) to compare data and answers. The app still needs alerting, server-side access controls and business tests.
 
 ## Apps built with Elpis
 

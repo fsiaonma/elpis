@@ -58,7 +58,7 @@ describe('本地 npm 归档', function() {
 		}
 		const write = writer(source);
 		for (const file of ['docs/assets/favicon.svg', 'docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
-			'docs/guide/benchmark-3.0.md', 'examples/stock', 'DEVELOPMENT.md', 'starter', 'skills/elpis-dev',
+			'docs/guide/benchmark-3.0.md', 'examples/stock', 'DEVELOPMENT.md', 'starter', 'skills',
 			'docs/guide/crud.md', 'docs/guide/assistant.md', 'docs/guide/first-agent.md', 'docs/guide/capability-reference.md']) {
 			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
@@ -66,7 +66,7 @@ describe('本地 npm 归档', function() {
 			'config/config.local.js', 'app/.env.local', 'app/public/dist/business.js',
 			'.elpis/traces/fixture.json', 'test/fixture.js', 'sdd/fixture.md', 'elpis-codex-handoff.md',
 			'examples/stock/elpis.impact.json', 'examples/stock/.elpis/run.json', 'examples/stock/.env',
-			'examples/stock/src/private.js',
+			'examples/stock/src/private.js', 'skills/elpis-security/private.txt',
 			...localFiles,
 		]) {
 			write(file, file.endsWith('.ts') ? 'export const fixture = true;' : 'fixture');
@@ -152,6 +152,26 @@ describe('本地 npm 归档', function() {
 			assert.equal(result.status, 0, result.stderr);
 			assert.doesNotMatch(result.stdout + result.stderr, /UnknownElementException/);
 		}
+	});
+
+	it('CA-17 从独立归档安装四个项目 Skill，排除未声明文件', () => {
+		const cwd = fs.mkdtempSync(path.join(temp,'skills-app-'));
+		execFileSync(process.execPath,[path.join(installed,'starter/skills.cjs'),'--write'],{cwd});
+		for (const id of ['dev','observe','security','eval']) {
+			const rel = 'skills/elpis-'+id+'/SKILL.md';
+			assert.deepEqual(fs.readFileSync(path.join(cwd,'.agents',rel)),fs.readFileSync(path.join(root,rel)));
+		}
+		assert.ok(!fs.existsSync(path.join(installed,'skills/elpis-security/private.txt')));
+		assert.ok(!fs.existsSync(path.join(cwd,'dist')));
+		// Run the packaged scanner in an app that has both kinds of skills.
+		writer(cwd)('dist/skills/demo.skill.js',
+			"module.exports = { name: 'demo', description: 'app only', inputSchema: {}, execute() {} };");
+		execFileSync(process.execPath,['-e', `
+			const { SkillScannerService } = require(process.argv[1]);
+			const scanner = new SkillScannerService();
+			scanner.onModuleInit();
+			require('node:assert/strict').deepEqual(scanner.toToolsPayload().map(t => t.function.name), ['demo']);
+		`,path.join(installed,'dist/ai/skill/skill-scanner.service.js')],{cwd});
 	});
 
 	it('V3-08 只靠归档内公开示例通过传统业务、离线 Agent 和证据重建', () => {

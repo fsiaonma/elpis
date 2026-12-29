@@ -24,4 +24,17 @@ cd my-app
 
 第一条只列出文件。第二条只在当前目录创建一个全新子目录，遇冲突停止。检查生成的 AGENTS.md 和 package.json。模板默认固定包清单版本。**本地试装时**，先将生成的依赖改为已审核的同一份归档（例如 `file:../candidate.tgz`），避免装到同号正式包。随后执行 `npm install`，保留锁文件，按项目指令验收。模板不会安装依赖、覆盖旧项目或自动部署。中断后保留现场，检查未完成目录，改用新名称重试。
 
-需要 Codex 发现开发 Skill 时，检查 [SKILL.md](skills/elpis-dev/SKILL.md) 后在项目自己的 `.agents/skills/elpis-dev/` 放入该文件。先确认目录和上级路径均由自己控制，无冲突或符号链接。升级时比对来源与本地修改，仅替换已确认的副本。卸载时只移除本次放置的副本。重开会话核对发现结果，或显式使用 `$elpis-dev`。其他助手可直接阅读本文。开发 Skill 不要放入应用的 dist/skills。
+## 在应用目录启用 Codex Skills
+
+[创建项目](skills/elpis-dev/SKILL.md) · [运行核查](skills/elpis-observe/SKILL.md) · [权限检查](skills/elpis-security/SKILL.md) · [质量回归](skills/elpis-eval/SKILL.md)
+
+3.1.0 预览提供四个可选 Skill，3.0.0 正式包不含这些文件。先审阅指令和脚本。若已在应用安装同一份候选归档，请从应用根目录运行第一条命令预览，确认后再运行第二条。若仅有源码，用源码中 starter/skills.cjs 的绝对路径替换脚本路径。
+
+```sh
+node node_modules/@fsiaonma/elpis/starter/skills.cjs
+node node_modules/@fsiaonma/elpis/starter/skills.cjs --write
+```
+
+只在自己控制的目录内操作，期间不要并发改动安装目录。脚本不联网，不写全局配置。目标是当前项目的 .agents/skills。已有相同内容会跳过，不同内容或链接会停止。安装中断后检查现场再试。只需其中一项时，手动复制相应目录。升级前比对并保留本地改动，卸载时只移除自己安装的副本。
+
+重开 Codex 会话，用 $elpis-dev、$elpis-observe、$elpis-security 或 $elpis-eval 选择任务。未发现时可附上对应文件。不要把开发指令放入应用的 dist/skills。见[项目用法](docs/guide/assistant.md)。

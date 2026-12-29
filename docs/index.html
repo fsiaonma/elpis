@@ -23,10 +23,10 @@
   <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
   <script>window.ELPIS_VERSION="3.0.0";</script>
-  <script src="./docs.bundle.js?v=3.0.0-17367f5c86d5"></script>
+  <script src="./docs.bundle.js?v=3.0.0-79bb7e35fdd0"></script>
   <!-- @elpis-docs-build end -->
-  <link rel="stylesheet" href="./styles.css?v=3.0.0-007529b563c2" />
-  <script src="./app.js?v=3.0.0-6f98da9ee1ed"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.0.0-c04f5978aedd" />
+  <script src="./app.js?v=3.0.0-98be1d56041b"></script>
   </template>
   <style>
     body{margin:0;background:#050811} [hidden]{display:none!important}
@@ -50,7 +50,7 @@
   </div>
 </noscript>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-dda0b08ee757">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-7e46a2f859df">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -94,16 +94,32 @@
   </div>
 </section>
 <section class="wrap version-preview">
-  <div>
-    <p class="kicker">3.1.0 预览 · 尚未发布到 npm</p>
-    <h2>从创建项目到下一次接手</h2>
-    <a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">查看试用步骤 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <p class="kicker">3.1.0 预览 · 尚未发布到 npm</p>
+  <h2>今天想让 Codex 做什么？</h2>
+  <p class="skills-intro"><a href="./read/index.html#guide/assistant.md" data-route="#guide/assistant.md">安装四个 Skill <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> 重开会话，复制一句试试。</p>
+  <div class="skill-list">
+    <article><h3>开发项目</h3><div class="command request" data-skill>
+    <code>$elpis-dev 帮我建一个员工管理系统，能新增员工、调岗，支持只读账号。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 开发项目"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div></article>
+    <article><h3>排查慢请求</h3><div class="command request" data-skill>
+    <code>$elpis-observe 调岗很慢。用脱敏日志查这次请求，告诉我时间花在哪。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 排查慢请求"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div></article>
+    <article><h3>检查权限</h3><div class="command request" data-skill>
+    <code>$elpis-security 用测试账号检查只读用户能否删除员工，核对数据有没有变化。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 检查权限"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div></article>
+    <article><h3>验证修复</h3><div class="command request" data-skill>
+    <code>$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。</code>
+    <button type="button" data-clip hidden aria-label="复制需求 · 验证修复"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+    <span role="status"></span>
+  </div></article>
   </div>
-  <dl>
-    <dt>创建项目</dt><dd>用 Web 模板生成带签名接口的页面，或用 Agent 模板离线跑通库存查询。</dd>
-    <dt>交给新会话</dt><dd>两套模板都生成 AGENTS.md、业务声明和测试。新会话可以从文件找到规则和验证命令。</dd>
-    <dt><a href="./read/index.html#guide/assistant.md" data-route="#guide/assistant.md">配置 Skill <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></dt><dd>可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。</dd>
-  </dl>
+  <p class="starter-link"><a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">试用 Web 和离线 Agent 模板 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> 自动生成 AGENTS.md，方便下一次接手。</p>
 </section>
 <section class="wrap coding-prompt">
   <p class="kicker">招聘系统实战</p>

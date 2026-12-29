@@ -58,3 +58,5 @@ article summary { color:var(--accent); font-weight:600; cursor:pointer; }
 
 .project-steps > button { background:var(--accent); color:var(--bg); font-weight:650; padding:.65rem 1rem; cursor:pointer; }
 .project-steps .request { border-left:3px solid var(--accent); }
+.skill-grid section h2:has(+ pre button) {padding-right:76px}
+.skill-grid pre button {position:absolute;right:16px;top:16px;color:var(--accent)}

@@ -6,7 +6,7 @@
 
 - **两个起步模板**　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。
 - **随项目交接**　两个模板都生成 AGENTS.md、elpis.capabilities.json 和 check.js。新会话能从项目中查到业务规则、实现入口和验证命令。
-- **可选的开发 Skill**　Codex 可以按 DEVELOPMENT.md 核实版本、选择模板、检查改动。安装开发 Skill 后可用 $elpis-dev 显式调用。应用运行时不会加载它。
+- **四个 Codex Skill**　[创建项目、查慢请求、检查权限、验证修复](#guide/assistant.md)。按需安装，应用运行时不会加载它们。
 
 ## 1. 先预览文件
 
@@ -50,7 +50,7 @@ npm test
 
 ## 4. 在新会话接手
 
-如果想启用开发 Skill，先审阅[开发指令](https://github.com/fsiaonma/elpis/blob/main/skills/elpis-dev/SKILL.md)，放到应用的 `.agents/skills/elpis-dev/SKILL.md`。保留已有文件，重开会话检查发现结果。未安装时也可以直接发下面的需求。
+[配置项目 Skill](#guide/assistant.md) 后可用 $elpis-dev 接手项目。没有安装时，也可以直接发下面的需求。
 
 ```text
 请先只读查看 AGENTS.md、elpis.capabilities.json 和 check.js。

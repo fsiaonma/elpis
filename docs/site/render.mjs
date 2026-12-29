@@ -39,7 +39,7 @@ function header({en, root, guide, gallery, home, full, tr, reader}) {
 }
 
 function request(task, label, text, tr) {
-  return `<div class="command request" data-task="${task}">
+  return `<div class="command request" ${task ? 'data-task="'+task+'"' : 'data-skill'}>
     <code>${text}</code>
     <button type="button" data-clip hidden aria-label="${tr('复制需求','Copy prompt')} · ${label}">${icon('copy')}${icon('tick')}</button>
     <span role="status"></span>
@@ -168,16 +168,16 @@ ${header(ctx)}
 <div role="main">
 ${hero(version,ctx)}
 <section class="wrap version-preview">
-  <div>
-    <p class="kicker">${tr('3.1.0 预览 · 尚未发布到 npm','3.1.0 preview · Not yet on npm')}</p>
-    <h2>${tr('从创建项目到下一次接手','Start a project and hand it off')}</h2>
-    <a href="${ctx.guide}#guide/codex-3.1.md">${tr('查看试用步骤','Try the starters')} ${icon('arrow')}</a>
+  <p class="kicker">${tr('3.1.0 预览 · 尚未发布到 npm','3.1.0 preview · Not yet on npm')}</p>
+  <h2>${tr('今天想让 Codex 做什么？','What should Codex do today?')}</h2>
+  <p class="skills-intro"><a href="${ctx.guide}#guide/assistant.md">${tr('安装四个 Skill','Install the four skills')} ${icon('arrow')}</a> ${tr('重开会话，复制一句试试。','Start a fresh session and copy a request.')}</p>
+  <div class="skill-list">
+    <article><h3>${tr("开发项目","Start a project")}</h3>${request(null,tr("开发项目","Start a project"),tr("$elpis-dev 帮我建一个员工管理系统，能新增员工、调岗，支持只读账号。","$elpis-dev Build an employee directory with transfers and a read-only role."),tr)}</article>
+    <article><h3>${tr("排查慢请求","Investigate latency")}</h3>${request(null,tr("排查慢请求","Investigate latency"),tr("$elpis-observe 调岗很慢。用脱敏日志查这次请求，告诉我时间花在哪。","$elpis-observe A transfer was slow. Use redacted logs to locate the delay."),tr)}</article>
+    <article><h3>${tr("检查权限","Check access")}</h3>${request(null,tr("检查权限","Check access"),tr("$elpis-security 用测试账号检查只读用户能否删除员工，核对数据有没有变化。","$elpis-security Test a read-only account’s delete request. Did any records change?"),tr)}</article>
+    <article><h3>${tr("验证修复","Verify a fix")}</h3>${request(null,tr("验证修复","Verify a fix"),tr("$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。","$elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix."),tr)}</article>
   </div>
-  <dl>
-    <dt>${tr('创建项目','Start')}</dt><dd>${tr('用 Web 模板生成带签名接口的页面，或用 Agent 模板离线跑通库存查询。','Generate a Web page with a signed API or run an offline inventory agent.')}</dd>
-    <dt>${tr('交给新会话','Hand off')}</dt><dd>${tr('两套模板都生成 AGENTS.md、业务声明和测试。新会话可以从文件找到规则和验证命令。','Both starters include AGENTS.md, a capability manifest and tests so the next session can find the rules and run checks.')}</dd>
-    <dt><a href="${ctx.guide}#guide/assistant.md">${tr('配置 Skill','Set up skills')} ${icon('arrow')}</a></dt><dd>${tr('可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。','The optional elpis-dev skill guides Codex through version checks, template selection and verification.')}</dd>
-  </dl>
+  <p class="starter-link"><a href="${ctx.guide}#guide/codex-3.1.md">${tr('试用 Web 和离线 Agent 模板','Try the Web and offline agent starters')} ${icon('arrow')}</a> ${tr('自动生成 AGENTS.md，方便下一次接手。','Both include AGENTS.md for handoff.')}</p>
 </section>
 ${scenarios(ctx)}
 <section class="wrap showcase" id="applications">

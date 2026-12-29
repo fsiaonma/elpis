@@ -746,7 +746,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   .practice pre.prompt code { white-space:normal; font-size:14px; }
 }
 
-#md.practice .lesson h3 { scroll-margin-top:150px; }
+#md .practice .lesson h3 { scroll-margin-top:105px; }
 .practice .exercise-menu li:has([aria-current]) { font-weight:650; }
 .practice .exercise-menu a { height:100%; }
 
@@ -781,3 +781,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   .codex-guide > pre.prompt { padding:12px; }
   .codex-guide > pre.prompt code { font-size:14px; white-space:normal; }
 }
+.codex-guide .skill-grid .copy-btn {color:var(--sky);background:var(--bg);padding:6px 12px}
+.markdown-body.codex-guide :not(pre) > code {padding:0;background:none;border:0;color:inherit;font-size:.93em}
+.codex-guide .skill-grid pre.prompt {background:transparent;color:inherit}
+.codex-guide .skill-grid pre.prompt code {white-space:normal}

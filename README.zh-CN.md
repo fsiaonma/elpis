@@ -13,42 +13,41 @@
 
 </div>
 
-## 在 Codex 里做一个项目
+## 打开 Codex，粘贴这段需求
 
-用 Codex 打开空目录，准备 Node.js 22.12+、npm 9+ 和安装权限。**复制下面整段发给 Codex。** 无需模型密钥。已配置开发 Skill 时，可在开头加 `$elpis-dev`。
+用空目录开始。准备 Node.js 22.12+、npm 9+ 和安装权限。这个例子不用模型密钥，也不用预装 Skill。
 
 ```text
 请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
-使用 @fsiaonma/elpis 和虚构数据。本地启动后给我地址、测试账号和停止命令。
+用虚构数据，本地启动后给我地址和测试账号。
 
-每次调岗都返回请求 ID，在服务端记录同一 ID、耗时、结果和错误码。
-演示如何用同一个 ID 从浏览器查到服务端日志。不要记录姓名或令牌。
+给调岗操作加请求 ID，演示怎么查耗时和错误。日志里不要存姓名或令牌。
 
-在服务端校验权限。用只读账号带签名调用删除接口，再用管理员账号去掉签名重试。
-确认两次请求都被拒绝，员工记录不变。
+用只读账号尝试删除员工，再用管理员发起无签名请求。确认两次都失败，数据不变。
 
-补上新增、刷新、调岗和越权删除的回归测试并运行。
-列出测试命令、实际结果和未验证项，把复跑步骤写进 AGENTS.md。
+运行新增、调岗、刷新和越权删除的回归测试。告诉我结果、遗漏和复跑方法。
 ```
 
-**拿到项目后**　打开本地地址，调岗后刷新。用请求 ID 找到日志，核对两次删除被拒后数据没变，再按 AGENTS.md 复跑测试。
+[跟着四步做一遍](https://fsiaonma.github.io/elpis/#guide/collaboration.md) · [查看安装指南](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
 
-[逐步跟做，查看每一步的结果](https://fsiaonma.github.io/elpis/#guide/collaboration.md) · [配置可选的 $elpis-dev 开发 Skill](https://fsiaonma.github.io/elpis/#guide/assistant.md)
+## 3.1.0 预览 · 四个 Codex Skill
 
-**还想让 AI 查员工？** 给应用接入受服务端权限约束的业务 Skill。用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 按 `runId` 核查获准查看的运行记录，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 分别检查取数结果和回答是否符合事先约定。
+[先装到当前项目](https://fsiaonma.github.io/elpis/#guide/assistant.md)，重开会话后，选一句发给 Codex。
 
-## 3.1.0 预览增加了什么？
+- **开发项目**　$elpis-dev 帮我建一个员工管理系统，能新增员工、调岗，支持只读账号。
+- **排查慢请求**　$elpis-observe 调岗很慢。用脱敏日志查这次请求，告诉我时间花在哪。
+- **检查权限**　$elpis-security 用测试账号检查只读用户能否删除员工，核对数据有没有变化。
+- **验证修复**　$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。
 
-**npm 正式版仍是 3.0.0。** 3.0 已能让 Codex 在已有项目里查规则、找调用方、跑测试。3.1.0 把起步代码和交接说明一起生成，让第一次开发和下一次接手都有据可查。
+**怎么验收**　新增后能查到员工，调岗后能按请求 ID 找到耗时。只读账号删除被拒且写入为零。同一个测试在修复前失败，修复后通过。
 
-- **创建 Web 应用**　`web` 模板生成 Vue 页面和带签名的 NestJS 接口，默认关闭内置 AI。输入 Mina，页面和接口都显示 Hello, Mina。
-- **离线试跑 Agent**　`agent` 模板生成库存查询任务，用固定模型和合成数据，无需密钥。无权时读取 0 次，答错时测试能指出错误。
-- **换个会话继续开发**　两套模板都生成 `AGENTS.md`、`elpis.capabilities.json` 和 `check.js`。不粘贴旧聊天，要求 Codex 指出规则、代码入口和测试。
-- **让 Codex 按项目约定工作**　[开发指南](./DEVELOPMENT.md)和可选的 [elpis-dev 开发 Skill](./skills/elpis-dev/SKILL.md) 指导它核对版本、选择模板。安装后可在 Codex 中用 `$elpis-dev` 显式调用。
+**从正式版开始**　npm 3.0.0 可以直接用上面的完整需求。四个 Skill 和两种起步模板随 3.1.0 预览源码提供，尚未发布到 npm。
 
-**试用预览版** · 在 Elpis 源码根目录运行 `node starter/start.cjs web my-web`，先看文件清单，不写入磁盘。[查看两种模板的创建步骤](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。模板提供最小示例，员工管理等业务仍由 Codex 按需求实现。
+**换个会话继续**　Web 和离线 Agent 模板会生成 AGENTS.md、业务声明与测试。新会话可以从文件里找到规则和复跑方式。
 
-**使用正式版** · 如果 Codex 找不到 Elpis，给它 `npm install --save-exact @fsiaonma/elpis@3.0.0` 和[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。正式包不含上述模板和开发 Skill。已有项目保留锁定版本。
+[试用模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md) · [本地安装说明](./DEVELOPMENT.md) · [查看开发 Skill](./skills/elpis-dev/SKILL.md)
+
+应用里有 AI 助手时，用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 按 runId 查获准查看的运行记录，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 比对数据与回答。持续告警、服务端授权和业务测试仍需应用接入。
 
 ## 看看用 Elpis 做出的应用
 

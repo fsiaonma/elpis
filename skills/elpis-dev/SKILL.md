@@ -1,6 +1,6 @@
 ---
 name: elpis-dev
-description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全栈应用和业务 Agent。适用于“请使用 Elpis 帮我开发…”、接手 Elpis 项目、改业务能力或排查 Agent 答错。
+description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全栈应用和业务 Agent。适用于“请使用 Elpis 帮我开发…”、接手 Elpis 项目或实现业务变更。Use for building and extending Elpis apps. 单独查运行、审权限、做回归分别优先使用 elpis-observe、elpis-security、elpis-eval。
 ---
 
 # Elpis 应用开发
