@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 4/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 5/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | APP-02 | 统一升级规范 | 正式包来源、最低环境、授权与存储 | 通过 |
 | APP-03 | 跨应用复验与回退 | 反例、对照和回退命令 | 通过 |
 | APP-04 | AI Radar 正式版 | 安装、锁、构建和原业务测试 | 通过 |
-| APP-05 | Resume Studio 正式版 | 安装、锁、构建和原业务测试 | 待办 |
+| APP-05 | Resume Studio 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-06 | FitRoom 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-07 | Wayplay 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-08 | Careermap 正式版 | 安装、锁、构建和原业务测试 | 待办 |
@@ -44,3 +44,7 @@
 ### APP-04 · AI Radar 正式版
 
 elpis-radar 475819f。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。离线生成与 122/122 用例通过，无跳过。真实采集、主题状态写入与付费模型未运行。
+
+### APP-05 · Resume Studio 正式版
+
+elpis-demo d52a8e3。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build:modules、npm run build:prod、npm run test 通过。从 430054e 的已提交差异承接身份、对象授权、SSE 与构建适配，排除 RC 归档及原工作区。先复现项目查询内部路径断言失败，改用公开 ProjectService。3.0 尚未公开 ModelService，保留旧模型加载路径并核对摘要字段和缺失项目。12/12 通过、5 张模板。未对接真实账号、业务库和外部模型，部署前需提供 DEMO_JWT_SECRET 与管理员名单，未配置时不授予管理员权限。
