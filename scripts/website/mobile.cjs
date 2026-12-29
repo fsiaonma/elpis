@@ -1,6 +1,39 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
 
+// The Chinese guide loads its own stylesheet on first visit and keeps it on Back.
+async function checkHomepage(p, view) {
+  const issues = await p.evaluate(() => {
+    const errors = [];
+    const center = rect => rect.top + rect.height / 2;
+    const range = document.createRange();
+    for (const el of document.querySelectorAll('.go a, .layer-list a > span')) {
+      const box = el.getBoundingClientRect();
+      const label = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+      range.selectNodeContents(label);
+      if (Math.abs(center(range.getBoundingClientRect()) - center(box)) > 3) errors.push(el.textContent+' label');
+      const icon = el.querySelector('svg');
+      if (icon?.getClientRects().length && Math.abs(center(icon.getBoundingClientRect()) - center(box)) > 1) errors.push(el.textContent+' icon');
+    }
+    for (const title of document.querySelectorAll('.showcase h3')) {
+      if (title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) + 1) errors.push(title.textContent+' wraps');
+    }
+    const tools = document.querySelector('.framework-tools');
+    const links = tools.querySelectorAll('a');
+    if (links.length !== 5 || [...links].some(a => parseFloat(getComputedStyle(a).borderTopWidth))) errors.push('tool dividers');
+    if (innerWidth >= 1024) {
+      const y = center(tools.querySelector('strong').getBoundingClientRect());
+      if ([...links].some(a => Math.abs(center(a.getBoundingClientRect()) - y) > 1)) errors.push('tool alignment');
+      const copy = document.querySelector('.start p');
+      if (document.documentElement.lang === 'zh-CN' && copy.offsetHeight > parseFloat(getComputedStyle(copy).lineHeight) + 1) {
+        errors.push('wrapped desktop call to action');
+      }
+    }
+    return errors;
+  });
+  assert.deepEqual(issues, [], view+' '+p.viewportSize().width+' '+issues.join(', '));
+}
+
 run(async (open, base) => {
   const phone = {viewport:{width:390,height:844}};
   const plain = await open({...phone,javaScriptEnabled:false});
@@ -17,12 +50,21 @@ run(async (open, base) => {
   console.log('Static guides 17 + 14');
 
   const p = await open();
+  await p.goto(base);
+  await p.locator('.go a').first().press('Enter');
+  await p.waitForSelector('#md h1');
+  await p.goBack();
+  await p.waitForSelector('.cosmos');
+  await checkHomepage(p, 'Back from guide');
+  await p.setViewportSize(phone.viewport);
+  await checkHomepage(p, 'Back from guide');
+  const widths = [320,360,375,390,480,481,600,601,760,761,820,860,861,1024,1190,1191,1280,1440];
   const views = ['', 'applications/', 'en/home/', 'en/applications/'];
   for (const view of views) {
     await p.goto(base+view);
     assert.equal(await p.locator('.app-card:visible').count(),8);
     assert.equal(await p.locator('canvas:visible').count(),0);
-    for (const width of [320,360,375,390,600,761,820,1024,1280,1440]) {
+    for (const width of widths) {
       await p.setViewportSize({width,height:844});
       const bad = await p.evaluate(() => {
         const elements = document.querySelectorAll('.site-nav a,.pitch,.go a,.app-card,.section-head a,.command,.receipt');
@@ -33,6 +75,7 @@ run(async (open, base) => {
       });
       assert.deepEqual(bad,[],view+' '+width+' '+bad.join(' '));
       if (view === '' || view === 'en/home/') {
+        await checkHomepage(p, view);
         const highlighted = await p.locator('.pitch strong').evaluate(el =>
           el.getClientRects().length === 1 && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
         assert.ok(highlighted, view+' '+width+' slogan highlight');
@@ -55,13 +98,8 @@ run(async (open, base) => {
     }
   }
   console.log('Wide homepages, aligned navigation, hero and sections');
-  await p.goto(base);
-  await p.locator('.go a').first().press('Enter');
-  await p.waitForSelector('#md h1');
-  await p.goBack();
-  await p.waitForSelector('.cosmos');
   await p.close();
-  console.log('40 responsive layouts, reduced motion and keyboard');
+  console.log(views.length * widths.length, 'responsive layouts, reduced motion and keyboard');
 
   for (const mode of ['missing','shader','motion']) {
     const sky = await open({...phone,reducedMotion:'no-preference'});

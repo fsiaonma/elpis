@@ -48,7 +48,7 @@
              linear-gradient(90deg,#04081488 0%,#04081470 32%,transparent 59%);
 }
 .site .intro {position:relative; padding-top:10px}
-.site .intro a {display:inline-flex; align-items:center; font-weight:550}
+.site .new-version, .site .go a {display:inline-flex; align-items:center; justify-content:center; font-weight:550}
 .site .new-version {border:1px solid #8db2ff40; border-radius:40px; padding:6px 13px; font-size:13px; color:#c2d8ff; background:#192a4e55; gap:10px}
 .site .new-version:hover {border-color:#a3c8ff}
 .site .new-version i {width:6px; height:6px; border-radius:50%; background:#88bdff; box-shadow:0 0 10px #598dff}
@@ -65,9 +65,9 @@
 @media(max-width:980px) {
   .site .pitch span {display:block}
 }
-.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:pretty}
-.site .go {display:flex; gap:14px; margin:34px 0 21px}
-.site .go a {gap:11px; height:52px; padding:0 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}
+.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:balance}
+.site .go {display:flex; flex-wrap:wrap; gap:14px; margin:34px 0 21px}
+.site .go a {gap:11px; min-height:52px; padding:10px 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}
 .site .go a:first-child {background:#f4f8ff; color:#0b1431; box-shadow:0 6px 32px #629bff30}
 .site .go a:first-child:hover {background:#cde0ff}
 .command {display:flex; align-items:center; gap:9px; font-size:14px; color:#becbe3}
@@ -100,11 +100,11 @@
   .site .pitch {font-size:clamp(20px,5.8vw,29px)}
   .site .explain {max-width:460px; font-size:15px; line-height:1.7; margin-top:12px}
   .site .go {gap:10px; margin:24px 0 12px}
-  .site .go a {padding:0 17px; height:48px; font-size:15px; gap:8px}
+  .site .go a {padding-inline:17px; min-height:48px; font-size:15px; gap:8px}
   .orbit {bottom:16px}
 }
 
-.site .showcase {padding:48px 0 96px}
+.site .showcase {padding:48px 0 clamp(56px,5vw,80px)}
 .section-head {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:32px}
 .site .section-head h2 {font-size:clamp(34px,3.25vw,54px); line-height:1.15; letter-spacing:-.05em}
 .app-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
@@ -130,12 +130,18 @@
 }
 @media(max-width:365px) {
   .site-nav nav [href$="applications/index.html"] {display:none}
-  .site .go a {padding:0 12px}
+  .site .go a {padding-inline:12px}
 }
 
 .app-card .preview {display:block; width:100%; height:auto; background:#18233b; border-bottom:1px solid var(--rule)}
-.app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:pretty}
+.app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:balance}
 .app-card .app-title {padding-bottom:13px}
+.showcase .app-card {container-type:inline-size}
+@container (max-width:280px) {
+  .showcase .app-title {gap:10px; padding:16px 16px 10px}
+  .showcase .app-title h3 {font-size:17px}
+  .showcase .purpose {padding:0 16px 18px}
+}
 
 html:has(.app-viewer[open]) {overflow:hidden}
 .app-viewer {
@@ -188,47 +194,57 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site .section-head a {font-size:13px}
 }
 
-.workflow, .layers, .start {padding-block:clamp(62px,7vw,112px); border-top:1px solid var(--rule)}
+.workflow, .layers, .start {padding-block:clamp(48px,5vw,80px); border-top:1px solid var(--rule)}
 .site .kicker {font:600 12px/1.6 ui-monospace,monospace; color:#95baff; letter-spacing:.16em; margin-bottom:18px}
 .site h2 {font-size:clamp(30px,2.8vw,44px); line-height:1.3; letter-spacing:-.045em; text-wrap:balance}
 .workflow {display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center}
-.site .lead, .site .start p {font-size:17px; color:#b6c3da; margin-top:18px; line-height:1.85; max-width:48ch}
+.site .lead, .site .start p {font-size:17px; color:#b6c3da; margin-top:18px; line-height:1.8; max-width:48ch; text-wrap:balance}
 .site .read-on {display:inline-flex; gap:8px; align-items:center; margin:24px 22px 0 0; color:#adcbff}
-.site .read-on:hover,.site .layer-list a:hover span,.site .tools a:hover {color:white}
+.site .read-on:hover,.site .layer-list a:hover>span,.site .framework-tools a:hover {color:white}
 .receipt {background:linear-gradient(140deg,#101b33,#090e1a); border:1px solid #aecbff40; border-radius:20px; padding-inline:6%; box-shadow:0 18px 90px #2d70ff12}
 .receipt>div {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:24px}
 .receipt strong,.receipt code {font-family:ui-monospace,monospace}
-.receipt span {font-size:13px; color:var(--hint)}
+.receipt span {font-size:13px; color:var(--hint); text-align:right; text-wrap:balance}
 .receipt dl,.receipt dd {margin:0}
+.receipt dd {text-wrap:balance}
 .receipt dl div {display:grid; grid-template-columns:26% auto; padding:18px 0; border-top:1px solid var(--rule); gap:12px}
 .receipt dt {color:var(--hint)}
 .receipt code {display:block; margin-top:5px; font-size:14px; color:#ffbf80; overflow-wrap:anywhere}
 .receipt dl div:last-child code {color:#71e4c5}
-.layer-list {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin:52px 0}
-.layer-list a {border-top:1px solid #7099e65e; padding-top:24px}
+.layer-list {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin:clamp(32px,3vw,48px) 0}
+.layer-list a {container-type:inline-size; border-top:1px solid #7099e65e; padding-top:24px}
 .layer-list a:hover {border-color:#97bcff}
-.layer-list span {color:#a4c3ff; display:flex; justify-content:space-between}
-.site .layer-list h3 {font-size:23px; margin:24px 0 10px}
-.layer-list p {color:#b6c3da; line-height:1.75}
-.tools {display:flex; gap:14px 36px; flex-wrap:wrap; padding-top:28px; border-top:1px solid var(--rule)}
-.tools a {color:#a4c3ff}
+.layer-list a>span {color:#a4c3ff; display:flex; align-items:center; justify-content:space-between}
+.site .layer-list h3 {font-size:23px; margin:18px 0 8px}
+.layer-list p {max-width:22em; color:#b6c3da; line-height:1.75; text-wrap:balance}
+@container (min-width:19em) {
+  .layer-list p span {display:block}
+}
+.layers {padding-bottom:20px}
+.framework-tools {
+  display:grid; grid-template-columns:repeat(6,max-content); align-items:center;
+  column-gap:clamp(24px,3vw,48px); border-top:1px solid var(--rule); padding-top:20px;
+}
+.site .framework-tools a {display:flex; align-items:center; min-height:44px; color:#a4c3ff}
 .start {text-align:center; background:radial-gradient(ellipse at center bottom,#182f62,transparent 68%)}
-.site .start p {margin:18px auto 0}
-.start .go {justify-content:center}
+.site .start p {margin:16px auto 0; max-width:36em}
+.site .start .go {justify-content:center; margin-bottom:0}
 @media(max-width:860px) {
   .workflow, .layer-list {grid-template-columns:1fr; gap:32px}
   .site .layer-list h3 {margin-top:14px}
   .receipt {font-size:14px}
   .site .lead,.site .start p {font-size:16px}
   .site .read-on {font-size:14px; margin-right:12px}
-  .tools {gap:16px 24px}
-  .tools strong {width:100%}
+  .framework-tools {grid-template-columns:repeat(5,max-content); column-gap:24px}
+  .framework-tools strong {grid-column:1 / -1; margin-bottom:6px}
+}
+@media(max-width:480px) {
+  .framework-tools {grid-template-columns:repeat(3,1fr); column-gap:12px; font-size:15px}
 }
 
 :lang(en) .intro .pitch {max-width:24ch; text-wrap:balance}
 @media(max-width:450px) {
-  html[lang="en"] .site .go a {font-size:14px; padding:0 12px; gap:6px}
-  html[lang="en"] .site .go {flex-wrap:wrap}
+  html[lang="en"] .site .go a {font-size:14px; padding-inline:12px; gap:6px}
 }
 @media(max-width:370px) {
   html[lang="en"] .go a svg {display:none}
@@ -237,7 +253,6 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .static-notice {padding:12px 6%; color:#d2def2; font:14px/1.7 system-ui,sans-serif; overflow-wrap:anywhere}
 .static-notice a {color:#bbd5ff}
 .static-notice summary {cursor:pointer}
-.site .intro .go,.site .start .go {flex-wrap:wrap}
 .site .command [role=status] {font-size:12px}
 @media(prefers-reduced-motion:reduce) {
   .site :is(a,button) {transition:none}

@@ -86,3 +86,12 @@
 - `npm run build`、两次 `npm run docs:build` 产物一致性、`npm run lint`、`npm run verify:content`、文档相关 49 项、`node --test sdd/part8-apps/*.test.cjs` 6 项及 `npm test` 466 项均通过。
 - `node scripts/website/gallery.cjs` 离线验证双语四页共 32 次打开和关闭、地址、尺寸、滚动位置与焦点。home、mobile、harness、routes 四组 Chrome 回归通过。
 - Chrome 在本地生成的官网页面按 Pages 同源路径加载 [8 个公开示例](../part8-apps/apps.json)。桌面点击、示例内 Esc 退出及 390 × 844 模拟触屏开关各通过 8/8。部分示例自身的窄屏布局仍拥挤，尤其是 RAG 的侧栏和正文。本次未修改示例仓库，未验收真机和合并后的主站部署。
+
+### WEB-08 与 WEB-09 补充 · 首页排版
+
+- [x] 复现并修复首页按钮、开发工具链接、区块间距和短说明折行，复验双语及文档返回路径。
+
+Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底部按钮偏上、开发工具链接出现四条额外横线、中文说明末行只剩“库。”。隔离两套页面的工具栏类名，共用按钮对齐规则，收紧区块间距，按卡片宽度调整标题和分句。英文 370 以下原设计隐藏图标，测试仅测量可见图标。
+
+- `npm run build`、重复 `npm run docs:build` 产物比对、`npm run verify:content`、`npm run lint`、文档与应用专项 50 项、`node --test sdd/part8-apps/*.test.cjs` 6 项通过。首次 `npm test` 的本地监听被沙箱拒绝，放行后 467 项通过。
+- `node scripts/website/mobile.cjs` 覆盖双语四页 72 组布局，另验从中文文档返回、宽屏对齐、无脚本和星空降级。home、gallery、harness、routes 均通过。手机使用 Chrome 模拟视口，未测真机。公开检查与部署以合并提交对应的 GitHub Actions 为准。
