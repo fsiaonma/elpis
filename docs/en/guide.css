@@ -51,3 +51,5 @@ pre code { display: block; overflow-x: auto; padding: .9rem 1rem; color: var(--t
   h3 { line-height: 1.45; }
   small { display: none; }
 }
+
+pre.request code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }

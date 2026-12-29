@@ -44,7 +44,7 @@ function check(root, archive) {
 		assert.deepEqual(manifest[key], pkg[key], 'package.json · ' + key);
 	}
 	for (const name of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md',
-		...pkg.files.filter(name => name.startsWith('docs/guide/') || name.startsWith('examples/stock/'))]) {
+		...pkg.files.filter(name => name === 'DEVELOPMENT.md' || name.startsWith('skills/') || name.startsWith('starter/') || name.startsWith('docs/guide/') || name.startsWith('examples/stock/'))]) {
 		assert.ok(content(name) === read(name), name + ' · archive differs from source');
 	}
 }

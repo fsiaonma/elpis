@@ -1,0 +1,19 @@
+<style>
+body{background:#edf3f1;color:#193531;font:16px/1.6 system-ui;margin:0}
+main{max-width:800px;margin:5vh auto;padding:clamp(16px,4vw,42px);background:white;border-radius:20px}
+h1{font-size:30px;line-height:1.15;margin:12px 0 24px}
+small{font-weight:650;color:#307268;letter-spacing:.08em}
+form,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;align-items:end}
+label{display:grid;gap:4px;font-size:14px}
+input,select,button{box-sizing:border-box;max-width:100%;border:1px solid #a5bcb6;border-radius:8px;background:white;font:inherit;padding:8px 12px;color:inherit}
+button{cursor:pointer;background:#14675e;color:white;border-color:#14675e;font-size:14px}
+button:hover{background:#124b45}
+button:disabled{opacity:.6}
+.secondary{color:#165850;background:#e3f2ef;border-color:transparent}
+table{width:100%;text-align:left;border-collapse:collapse}
+td,th{border-top:1px solid #dbe6e4;padding:10px 3px}
+td button{margin:2px}
+article{border-left:3px solid #368777;padding:8px 18px;margin:20px 0;background:#f5faf8}
+[role=status]{min-height:1.6em;color:#755021}
+@media(max-width:600px){main{margin:0;border-radius:0}td{font-size:14px}input{max-width:78vw}td button{padding:6px}}
+</style>

@@ -306,3 +306,40 @@ html:has(.app-viewer[open]) {overflow:hidden}
 @media(max-width:420px) {
   .architecture summary {font-size:13px;padding-inline:12px;gap:6px}
 }
+
+/* Business prompts use the same copy action as the installation command. */
+.site .request {position:relative;align-items:flex-start;gap:12px}
+.site .request code {min-width:0;white-space:normal;overflow-wrap:anywhere;font-family:inherit;font-weight:500;font-size:16px;line-height:1.65;color:var(--paper)}
+.site .request code::before {content:none}
+.site .request button {flex:none;border-radius:9px;background:#a7c6ff18;color:#b4d3ff;width:40px;height:40px}
+.site .request button:hover,.site .request button.copied {background:#a7c6ff36;color:white}
+.site .request [role=status]:not(:empty) {position:absolute;top:43px;right:0;background:#162742;color:#d5e5ff;padding:2px 6px;border-radius:6px}
+.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:balance}
+.site .intro .request,.site .staff-check {width:min(46vw,580px)}
+.site .intro .request {margin-top:12px;border:1px solid #9ebfff59;border-radius:16px;padding:16px 16px 16px 20px;background:linear-gradient(110deg,#172747e8,#0c1633ce);box-shadow:inset 0 1px #ffffff0d,0 10px 32px #05081733}
+.site .intro .request code {font-size:clamp(16px,1.3vw,20px)}
+.site .staff-check {margin-top:10px;color:#bfcee7;font-size:14px;line-height:1.6}
+.site .intro .go {margin:22px 0 12px}
+.site .coding-prompt {padding:clamp(34px,4vw,66px) 0;border-bottom:1px solid var(--rule)}
+.coding-prompt .section-head {flex-wrap:wrap;gap:14px;margin:9px 0 25px}
+.site .coding-prompt .section-head h2 {font-size:clamp(26px,2.7vw,44px)}
+.site .task-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.site .task-grid article {display:flex;flex-direction:column;padding:clamp(18px,1.8vw,30px);border:1px solid var(--rule);border-radius:18px;background:linear-gradient(145deg,#111f37,#0b121f 70%)}
+.site .task-grid h3 {font-size:clamp(20px,1.5vw,25px);line-height:1.32;margin:5px 0 18px;letter-spacing:-.025em}
+.site .task-grid .context {color:#a5caff;font-size:14px}
+.site .task-grid .request {margin-bottom:24px}
+.site .task-check {display:flex;gap:9px;color:#b8c7e2;font-size:14px;line-height:1.7;border-top:1px solid var(--rule);margin-top:auto;padding-top:16px}
+.site .task-check svg {color:#8adebe;margin-top:4px}
+.site .coding-prompt .setup {font-size:14px;color:var(--hint);line-height:1.7;margin-top:20px;overflow-wrap:anywhere}
+.site .setup b {color:#d5e5ff;font-weight:500}
+.site .staff-check a,.site .setup a {color:#adcbff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1050px) {
+  .site .task-grid {grid-template-columns:minmax(0,1fr);gap:14px}
+  .site .task-grid .request {margin-bottom:16px}
+}
+@media(max-width:760px) {
+  .site .explain {max-width:460px; font-size:15px; line-height:1.7; margin-top:12px}
+  .site .intro .request,.site .staff-check {width:min(100%,540px)}
+  .site .intro .request {padding:14px;gap:10px}
+  .site .intro .go {margin-top:18px}
+}

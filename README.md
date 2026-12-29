@@ -4,12 +4,56 @@
 
 **A full-stack AI framework built for coding agents**
 
-Build web and AI apps in TypeScript.<br>
-Help your coding assistant find the code and tests behind each business rule.
+Tell Codex what you want to build with Elpis and TypeScript.<br>
+Build Web and AI apps, test them in the browser and continue in a fresh session.
 
 **[Website](https://fsiaonma.github.io/elpis/en/home/)** · [Docs](https://fsiaonma.github.io/elpis/en/#index.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [Apps](https://fsiaonma.github.io/elpis/en/applications/)
 
 English · [简体中文](./README.zh-CN.md)
+
+</div>
+
+## Start with a request in Codex
+
+Open an empty folder in Codex. You’ll need Node.js 22.12+, npm 9+ and permission to install packages. Try this prompt or replace the example with your own idea.
+
+```text
+Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+```
+
+**Check the result.** Ask Codex to start the app and share the local URL. Add a test employee, refresh and move them to another department. Try deleting them as a read-only user. Check that the server rejects the request and the record is still there. This app can run with the AI runtime off and needs no model key.
+
+If Codex can’t find Elpis, share the install command `npm install --save-exact @fsiaonma/elpis@3.0.0` and the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md). In an existing project, check the lockfile and keep the installed version.
+
+### Build, hand off and debug
+
+**Build an AI app** in a separate empty folder.
+
+```text
+Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.
+```
+
+Try a frontend résumé and a backend résumé. Switch jobs and check the rankings and answers. A second user should have no access to the first user’s records.
+
+**Continue in a fresh Codex session.** Open the résumé project with its source, lockfile and tests.
+
+```text
+Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.
+```
+
+**Investigate a report** in an app that already tracks interviews. Share only redacted records you’re allowed to inspect.
+
+```text
+The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
+```
+
+**What we found in 18 independent trials.** Both résumé apps built with the 3.1.0 candidate answered questions but discarded their traces. Use Elpis Trace to look up the same `runId` and verify which record the app read. See the [walkthrough and handoff checklist](https://fsiaonma.github.io/elpis/en/#guide/assistant.md).
+
+The [development guide](./DEVELOPMENT.md) covers this branch’s starters and optional [elpis-dev skill](./skills/elpis-dev/SKILL.md). Neither ships in 3.0.0. You can try these prompts without installing a skill.
+
+## Apps built with Elpis
+
+<div align="center">
 
 <a href="https://fsiaonma.github.io/elpis/en/applications/#elpis-wayplay"><img src="https://fsiaonma.github.io/elpis/site/previews/wayplay.webp" width="32%" alt="Wayplay"></a>
 <a href="https://fsiaonma.github.io/elpis/en/applications/#elpis-fitroom"><img src="https://fsiaonma.github.io/elpis/site/previews/fitroom.webp" width="32%" alt="FitRoom"></a>

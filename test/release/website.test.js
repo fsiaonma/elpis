@@ -40,14 +40,15 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
-it('WEB-03/08 双语首页标语和标题一致，只强调 AI 全栈', () => {
+it('WEB-03/08 双语首页标语只强调 AI 全栈，中文高亮后留一个空格', () => {
 	for (const [file, slogan, accent] of [
 		['index.html', '为 Coding Agent 打造的 AI 全栈开发框架', 'AI 全栈'],
 		['en/home/index.html', 'A full-stack AI framework built for coding agents', 'full-stack AI'],
 	]) {
 		const html = read(file);
 		const pitch = html.match(/<p class="pitch">(.+?)<\/p>/)[1];
-		assert.equal(pitch.replace(/<[^>]*>/g, ''), slogan);
+		const visibleSlogan = file === 'index.html' ? '为 Coding Agent 打造的 AI 全栈 开发框架' : slogan;
+		assert.equal(pitch.replace(/<[^>]*>/g, ''), visibleSlogan);
 		const readme = read(file === 'index.html' ? '../README.zh-CN.md' : '../README.md');
 		assert.equal(readme.match(/^\*\*(.+)\*\*$/m)?.[1], slogan);
 		assert.ok(html.includes(slogan + '</title>'));

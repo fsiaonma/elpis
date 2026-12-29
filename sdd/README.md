@@ -1,11 +1,14 @@
 # Elpis 开发记录
 
-**[Part 8 · 应用生态升级与 Harness 实践](part8-apps/tasks.md) 已完成 20/20。** [线上验收](part8-apps/live.md)。 [Part 7 已完成](part7-website/web-11.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
+**[Part 9 · 面向 Coding Agent 的应用开发体验](part9-coding-agent/tasks.md) 已验收 13 项，12 项通过，CA-08 未通过。** 以 3.1.0 为规划目标，验证从一句业务需求创建应用、跨会话迭代与排错。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
+
+[Part 8 · 应用生态升级与 Harness 实践](part8-apps/tasks.md) 已完成 20/20，见[线上验收](part8-apps/live.md)。[Part 7 已完成](part7-website/web-11.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28。
 
 Elpis 3.0.0 研发周期已于 2026-12-29 [正式结束](part5-elpis-3/README.md#线上验收与结项)。框架以单个 [npm 包](part5-elpis-3/v3-23-npm.md)交付。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
 
 | 阶段 | 需求 | 方案 | 任务与验收 | 相关记录 |
 | --- | --- | --- | --- | --- |
+| 9 · Coding Agent 应用开发体验 | [规格](part9-coding-agent/spec.md) | [方案](part9-coding-agent/plan.md) | [任务板](part9-coding-agent/tasks.md) | [18 次独立对照](part9-coding-agent/trials.md) · [工程复验与版本建议](part9-coding-agent/results.md) · [基线](part9-coding-agent/baseline.md) |
 | 8 · 应用生态 | [规格](part8-apps/spec.md) | [方案](part8-apps/plan.md) | [任务板](part8-apps/tasks.md) | [框架升级指南](../docs/guide/upgrade-3.0.md) |
 | 7 · 官网 | [规格](part7-website/spec.md) | [方案](part7-website/plan.md) | [任务板](part7-website/tasks.md) | [页面分工](part7-website/README.md) |
 | 6 · 开发者体验与开源质量 | [规格](part6-dx/spec.md) | [方案](part6-dx/plan.md) | [任务板](part6-dx/tasks.md) | [阶段索引](part6-dx/README.md) · [架构复核](part6-dx/dx-01.md) · [复验](part6-dx/dx-01-checks.md) |

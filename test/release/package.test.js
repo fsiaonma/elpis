@@ -58,7 +58,8 @@ describe('本地 npm 归档', function() {
 		}
 		const write = writer(source);
 		for (const file of ['docs/assets/favicon.svg', 'docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
-			'docs/guide/benchmark-3.0.md', 'examples/stock']) {
+			'docs/guide/benchmark-3.0.md', 'examples/stock', 'DEVELOPMENT.md', 'starter', 'skills/elpis-dev',
+			'docs/guide/crud.md', 'docs/guide/assistant.md', 'docs/guide/first-agent.md', 'docs/guide/capability-reference.md']) {
 			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
 		for (const file of [
@@ -78,6 +79,20 @@ describe('本地 npm 归档', function() {
 
 	after(() => {
 		if (temp) fs.rmSync(temp, { recursive: true, force: true });
+	});
+
+	it('CA-04/10 独立归档支持创建和面试进度三类错误回归', function() {
+		const stage = path.join(consumer, 'handoff');
+		fs.mkdirSync(stage);
+		execFileSync(process.execPath, [path.join(installed, 'starter/start.cjs'), 'web', 'sample', '--write'], { cwd: stage });
+		assert.ok(fs.existsSync(path.join(stage, 'sample/AGENTS.md')));
+		for (const file of ['interview-test.cjs', 'interview.cjs']) {
+			fs.copyFileSync(path.join(root, 'sdd/part9-coding-agent/lab', file), path.join(stage, file));
+		}
+		const output = execFileSync(process.execPath, ['interview-test.cjs'], { cwd: stage, encoding: 'utf8', timeout: 30000 });
+		for (const key of ['target', 'result', 'answer']) {
+			assert.ok(output.includes(key + '-mismatch → passed, missing evidence → incomparable'));
+		}
 	});
 
 	it('V3-08 轻量入口只加载能力模块，CommonJS、ESM 和旧入口共享实现', () => {
