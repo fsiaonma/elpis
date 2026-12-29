@@ -74,6 +74,7 @@
 ### WEB-03 与 WEB-08 补充 · 首页标语
 
 - [x] 核对双语首页标语、浏览器标题和「AI 全栈」在不同宽度的高亮与折行。
+- [x] 中文首页「AI 全栈」后加一个空格。新增断言先失败，更新模板后官网 12 项测试通过。`npm run build`、`npm run docs:build` 和 `node scripts/website/mobile.cjs` 通过。沙箱禁止本机监听，`npm test` 在本机重跑 474 项通过。
 
 旧标语首先未通过新增的双语静态检查。更新标语及标题，亮蓝色强调「AI 全栈」。Chrome 在 1728 宽度中文单行，320、390 宽度中文分两行，两种语言的高亮均未被拆开。npm run build、lint、重复 docs:build、verify:content、文档专项 48 项、npm test 465 项和 scripts/website 下的 mobile、home、gallery、harness、routes 均通过。手机验证使用模拟视口。
 

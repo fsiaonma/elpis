@@ -46,7 +46,7 @@ function hero(version, {guide,tr}) {
   <div class="intro wrap">
     <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
     <h1>Elpis</h1>
-    <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong>开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
+    <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="explain">${tr('用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。','Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.')}</p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
