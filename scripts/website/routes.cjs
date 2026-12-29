@@ -128,7 +128,31 @@ async function historicViews() {
   return count;
 }
 
+// Keep the previous image decoded while the new source is still in flight.
+async function checkDiagramResize(open, url, before, after) {
+  const page = await open({viewport:{width:before,height:960}});
+  const asset = url+'assets/architecture'+(after <= 700 ? '-compact' : '')+'.svg';
+  let resume;
+  const pending = new Promise(done => { resume = done; });
+  await page.route(asset, async route => { await pending; await route.fallback(); });
+  await page.goto(url+'#index.md#fig-architecture');
+  const image = page.locator('#fig-architecture img');
+  await image.evaluate(img => img.decode());
+  const request = page.waitForRequest(asset);
+  await page.setViewportSize({width:after,height:960});
+  await request;
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  const waiting = await image.boundingBox();
+  resume();
+  await image.evaluate(img => img.decode());
+  const ready = await image.boundingBox();
+  assert.ok(Math.abs(waiting.height - ready.height) < 1, 'diagram moved on load '+before+' → '+after);
+  await page.close();
+}
+
 run(async (open, url) => {
+  await checkDiagramResize(open, url, 1440, 390);
+  await checkDiagramResize(open, url, 390, 1440);
   const p = await open();
   await p.addInitScript(() => Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));
   await p.goto(url+'#index.md');
@@ -160,6 +184,11 @@ run(async (open, url) => {
       assert.ok(Math.abs(rect.height - rect.width / ratio) < 1);
       assert.equal(await figure.locator('figcaption a[href]').first().isVisible(),true);
       bottom = box.y + box.height;
+    }
+    for (const id of ids.slice(0, 3)) {
+      const image = p.locator('#'+id+' img');
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
     }
     await p.click('#fig-architecture [data-zoom]');
     for (const id of ids.slice(0, 3)) {

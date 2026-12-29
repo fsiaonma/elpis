@@ -411,6 +411,11 @@ code, pre, kbd { font-family: var(--font-mono); }
 .gallery figure + figure { margin-top: clamp(32px, 4vw, 56px); }
 .diagram-view { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: #f8fbff; overflow: hidden; cursor: zoom-in; }
 .diagram-view picture, .diagram-view img { display: block; width: 100%; height: auto; }
+/* Keep the target layout while the browser downloads the other SVG. */
+.diagram-view img { aspect-ratio: var(--wide-ratio, auto); object-fit: contain; }
+@media (max-width: 700px) {
+  .diagram-view img { aspect-ratio: var(--compact-ratio, auto); }
+}
 .gallery figcaption { margin-bottom: 14px; }
 .gallery figcaption a { display: inline-block; margin: 0 18px 6px 0; font-weight: 600; }
 .steps { margin: 22px 0; gap: 10px; }
