@@ -61,6 +61,10 @@
   background-clip:text; -webkit-text-fill-color:transparent; padding:0 .13em .1em 0;
 }
 .site .pitch {font-size:clamp(25px,2.25vw,37px); letter-spacing:-.035em; font-weight:600; line-height:1.3}
+.site .pitch strong {color:#82c6ff; font-weight:700; white-space:nowrap; text-shadow:0 0 .7em #418bff59}
+@media(max-width:980px) {
+  .site .pitch span {display:block}
+}
 .site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:pretty}
 .site .go {display:flex; gap:14px; margin:34px 0 21px}
 .site .go a {gap:11px; height:52px; padding:0 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}

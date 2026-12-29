@@ -70,3 +70,9 @@
 - [x] 缩小宽屏首页留白，核对导航、主标题和应用区对齐及窄屏兼容。
 
 在 1728 × 962 视口先复现单侧 224 px 留白。调整中英文首页内容容器后，实测为 86.4 px，导航、介绍、应用区及后续区块左侧对齐。独立应用页和 Harness 页的内容宽度不变。Chrome 运行 scripts/website 下 mobile、home、gallery、harness、routes，新增两种桌面宽度的双语回归通过，原 40 组布局、星空切换与降级、历史入口均通过。npm run build、重复 docs:build、verify:content、lint、文档专项 47 项及 npm test 464 项通过。本次仅本地验收，手机为模拟视口。
+
+### WEB-03 与 WEB-08 补充 · 首页标语
+
+- [x] 核对双语首页标语、浏览器标题和「AI 全栈」在不同宽度的高亮与折行。
+
+旧标语首先未通过新增的双语静态检查。更新标语及标题，亮蓝色强调「AI 全栈」。Chrome 在 1728 宽度中文单行，320、390 宽度中文分两行，两种语言的高亮均未被拆开。npm run build、lint、重复 docs:build、verify:content、文档专项 48 项、npm test 465 项和 scripts/website 下的 mobile、home、gallery、harness、routes 均通过。手机验证使用模拟视口。

@@ -47,7 +47,7 @@ function hero(version, {guide,tr}) {
   <div class="intro wrap">
     <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
     <h1>Elpis</h1>
-    <p class="pitch">${tr('面向 AI 编程助手的全栈框架','A full-stack framework for AI coding assistants')}</p>
+    <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong>开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="explain">${tr('用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。','Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.')}</p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
@@ -126,7 +126,7 @@ function metadata(base, {en,full,lab}) {
 async function standalone(ctx, assets, version) {
   const {en, full, root, guide, home, tr} = ctx;
   const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
-  const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · Full-stack development with AI coding assistants';
+  const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
   const description = full ? tr('浏览 Elpis 的八个公开应用，从智能简历分析、空间规划到知识问答和产品试用。','Explore eight Elpis projects, from room planning to document search.') : 'Build TypeScript apps and check business rules with Vue, NestJS and your coding assistant.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">

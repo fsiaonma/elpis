@@ -28,6 +28,19 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
+it('WEB-03/08 双语首页标语和标题一致，只强调 AI 全栈', () => {
+	for (const [file, slogan, accent] of [
+		['index.html', '为 Coding Agent 打造的 AI 全栈开发框架', 'AI 全栈'],
+		['en/home/index.html', 'A full-stack AI framework built for coding agents', 'full-stack AI'],
+	]) {
+		const html = read(file);
+		const pitch = html.match(/<p class="pitch">(.+?)<\/p>/)[1];
+		assert.equal(pitch.replace(/<[^>]*>/g, ''), slogan);
+		assert.ok(html.includes(slogan + '</title>'));
+		assert.ok(pitch.includes('<strong>' + accent + '</strong>'));
+	}
+});
+
 it('WEB-04 八个公开应用各出现一次，不进入文档运行时', () => {
 	const page = read('index.html');
 	for (const id of ['demo','fitroom','wayplay','careermap','playlab','rag','radar','lens']) {

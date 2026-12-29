@@ -25,13 +25,18 @@ run(async (open, base) => {
     for (const width of [320,360,375,390,600,761,820,1024,1280,1440]) {
       await p.setViewportSize({width,height:844});
       const bad = await p.evaluate(() => {
-        const elements = document.querySelectorAll('.site-nav a,.go a,.app-card,.section-head a,.command,.receipt');
+        const elements = document.querySelectorAll('.site-nav a,.pitch,.go a,.app-card,.section-head a,.command,.receipt');
         return [...elements].filter(e => {
           const bounds=e.getBoundingClientRect();
           return bounds.right>innerWidth+1 || bounds.left < -1 || e.scrollWidth > e.clientWidth+1;
         }).map(e => e.className || e.textContent);
       });
       assert.deepEqual(bad,[],view+' '+width+' '+bad.join(' '));
+      if (view === '' || view === 'en/home/') {
+        const highlighted = await p.locator('.pitch strong').evaluate(el =>
+          el.getClientRects().length === 1 && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
+        assert.ok(highlighted, view+' '+width+' slogan highlight');
+      }
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), view+' '+width);
     }
   }
