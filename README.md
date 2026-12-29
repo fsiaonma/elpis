@@ -146,3 +146,5 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 - **Evaluating Elpis?** Read the [engineering benchmarks and limitations](./docs/guide/benchmark-3.0.md). The current experiments leave the effect of stronger models open.
 - **Working on the framework?** Use Node.js 22.22.3+ on the 22.x line or 24.15.0+ on 24.x. Run `npm ci`, `npm run build` and `npm test`. See the [repository map](https://fsiaonma.github.io/elpis/#guide/structure.md) and [development records](https://github.com/fsiaonma/elpis/tree/main/sdd).
 - **Maintaining an older installation?** See the [2.2 upgrade guide](./docs/guide/upgrade-2.2.md).
+
+[Contributing](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [Report a security concern privately](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)

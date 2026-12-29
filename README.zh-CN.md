@@ -146,3 +146,5 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 - **评估是否采用**时，参考[工程基准与适用范围](./docs/guide/benchmark-3.0.md)。现有实验尚未证实更强的模型能带来更大的收益。
 - **参与框架开发**时，建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。依次执行 `npm ci`、`npm run build`、`npm test`。参阅[仓库结构](https://fsiaonma.github.io/elpis/#guide/structure.md)和[开发记录](https://github.com/fsiaonma/elpis/tree/main/sdd)。
 - **维护更早的版本**可查阅 [2.2 升级指南](./docs/guide/upgrade-2.2.md)。
+
+[参与贡献](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [私下报告安全问题](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)

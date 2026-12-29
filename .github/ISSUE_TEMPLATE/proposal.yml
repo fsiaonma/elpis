@@ -1,0 +1,32 @@
+name: Proposal · 改进建议
+description: Describe a task and its cost · 说明需求和现有成本
+body:
+  - type: markdown
+    attributes:
+      value: "Security concern? [Report privately · 私下报告](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)"
+  - type: input
+    id: version
+    attributes:
+      label: Elpis version or commit, Node, npm and OS · 版本与环境
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Current steps, workaround and cost · 当前步骤、替代方法和成本
+      description: Use synthetic data and remove private details. 仅使用脱敏的合成示例。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome and how to verify it · 预期结果和验证方法
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting · 公开前检查
+      options:
+        - label: No security findings, credentials or personal data · 不含安全问题、凭据或个人信息
+          required: true

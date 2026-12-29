@@ -107,3 +107,24 @@ it('DX-18 GitHub 文案只引用已归档 3.0.0 的正式标签与安装方法',
 	assert.ok(notes.includes('/blob/' + plan.tag + '/docs/guide/upgrade-3.0.md'));
 	assert.doesNotMatch(notes, /\/main\/|--preview|@latest/);
 });
+
+it('DX-24 双语入口、反馈表单和变更模板都能引导私密报告', () => {
+	const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+	for (const file of ['README.md', 'README.zh-CN.md']) {
+		for (const page of ['CONTRIBUTING.md', 'SECURITY.md']) {
+			assert.ok(read(file).includes('https://github.com/fsiaonma/elpis/blob/main/' + page), file + ' ' + page);
+		}
+	}
+	const guide = read('CONTRIBUTING.md');
+	for (const step of ['npm ci', 'npm run build', 'npm test', 'npm run lint', 'npm run docs:build', 'npm run verify:quick-start']) {
+		assert.ok(guide.includes(step), step);
+	}
+	assert.match(read('SECURITY.md'), /npm view @fsiaonma\/elpis maintainers --json --registry=https:\/\/registry.npmjs.org/);
+	for (const file of ['config.yml', 'bug.yml', 'proposal.yml']) {
+		const form = read('.github/ISSUE_TEMPLATE/' + file);
+		assert.ok(form.includes('/SECURITY.md'));
+		if (file === 'config.yml') assert.match(form, /blank_issues_enabled: false/);
+		else for (const id of ['version', 'expected', 'steps', 'privacy']) assert.ok(form.includes('id: ' + id));
+	}
+	assert.match(read('.github/pull_request_template.md'), /SECURITY\.md/);
+});
