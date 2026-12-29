@@ -2,7 +2,7 @@
 
 [产品决策](product.md) · [规格](spec.md) · [方案](plan.md) · [任务板](tasks.md) · [后续会话](start.md)
 
-**当前状态 · 2026-12-29**　[V3-23 本地合并与正式标签](v3-23-merge.md)完成。当前交付点在本地 main，正式附注标签使用 `refs/tags/v3.0.0`，同名版本分支 `refs/heads/v3.0.0` 保留。核对[原登记](v3-23-results.json)、[发布前复核](v3-23-final.md)及[合并实测](v3-23-merge-results.json)。继续冻结功能，单项目交付，保留开发工具告警和原始 405 未定位记录。不自动启动其他阶段。未发布 npm、推送远端或部署，分别等待授权。
+**当前状态 · 2026-12-29**　[V3-23 远端交付](v3-23-remote.md)通过。远端 main 的交付点和 `refs/tags/v3.0.0` 均指向 `8f68df0`，版本分支保留在本地。Pages 已自动部署待发布文档。核对[原包登记](v3-23-results.json)、[发布前风险](v3-23-final.md)及[远端证据](v3-23-remote-results.json)。推送后的 SDD 记录单独提交在本地。冻结功能，独立 Harness 不再维护。npm 尚未发布，不自动发布、推送或移动标签。
 
 > 继续 Elpis 3.0。在 elpis 仓库读取 AGENTS.md、sdd/README.md 和 Part 5 的 spec、plan、tasks。根据任务板核对已完成证据，本轮只执行我指定的 V3-XX。保持 AI 作为第一使用者、传统应用零模型可用、业务规则与验收标准可追溯。按仓库流程实现并验证，更新任务状态，说明哪些结论仍未验证。
 

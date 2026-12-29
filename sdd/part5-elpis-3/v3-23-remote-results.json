@@ -1,0 +1,94 @@
+{
+  "stage": "V3-23",
+  "date": "2026-12-29",
+  "repository": "https://github.com/fsiaonma/elpis",
+  "mainBefore": "a7001bf5408e86b10b7d7e7b67023e209cbd1447",
+  "mainAtDelivery": "8f68df072d04f851d6a6269cdeb856368f2e8fcd",
+  "fastForwardCommits": 82,
+  "tagRef": "refs/tags/v3.0.0",
+  "annotatedTag": "0b9d86b82aa16efc4b2dc68cdc1c1d0ad13bf155",
+  "tagTarget": "8f68df072d04f851d6a6269cdeb856368f2e8fcd",
+  "remoteTree": "eca40e49df3ffc0dabae60b4f2871e0486c4d482",
+  "atomicPush": true,
+  "remoteVersionBranchCreated": false,
+  "fullHistoryFsck": "passed",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "filename": "fsiaonma-elpis-3.0.0.tgz",
+    "size": 663727,
+    "entryCount": 518,
+    "unpackedSize": 1536314,
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "sha512": "361532446c20c7136369c8d82101fdcfec8ffb3383cc2927d4f45e59ba2904125d70d8e337096ef59740018f822bc8c23f11d263e74871b412bce1ea68657c8b"
+  },
+  "sourceLockSha256": "9df9134a4b5a855d0628ec05914a19dab35b8d2335da69e8dfd0b5bdb352602d",
+  "consumerLockSha256": "b41e17ca5c3a00b594a9ca002505935f4368f64d4b05eb4d3ac639da7d5b9bb3",
+  "platform": "macOS 26.5.1 arm64",
+  "npm": "10.9.4",
+  "runs": [
+    {
+      "node": "v22.22.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "3e3ff742ee3e9e157bb8c1ce267e7bff4de7ee202f6e6dd36cb2961f9072f648"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "beee81c0b1ab4f7746f3c4fbb9b54116706a795269ea625226ac98bb4b679b63"
+      },
+      "rollback": "2.2.0",
+      "forward": "3.0.0"
+    },
+    {
+      "node": "v24.24.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "c110b3ce4ac20e9f42131fa6598ff077ed68497347386d18070e702649bb82cf"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "a7482eeaae15ac5e52f63add21a264d2e72c648c07f1eaeb0fb359c4cf9148c1"
+      },
+      "rollback": "2.2.0",
+      "forward": "3.0.0"
+    }
+  ],
+  "perNode": {
+    "sourceBuildAndDocs": true,
+    "archiveByteMatch": true,
+    "queryPassed": 19,
+    "targetedPassed": 126,
+    "fullPassed": 402,
+    "fullFailed": 0,
+    "fullSkipped": 0,
+    "auditChecksPassed": 5,
+    "productionInstall": true,
+    "stockSamplePassed": true,
+    "directRounds": 100,
+    "proxyRounds": 100,
+    "databasePassed": true,
+    "sandboxPassed": 5,
+    "sandboxResidualContainers": 0
+  },
+  "workflow": {
+    "id": 52463938023,
+    "head_sha": "8f68df072d04f851d6a6269cdeb856368f2e8fcd",
+    "conclusion": "success",
+    "status": "completed",
+    "event": "push",
+    "name": "Deploy docs",
+    "html_url": "https://github.com/fsiaonma/elpis/actions/runs/52463938023",
+    "created_at": "2026-12-29T06:23:26Z",
+    "updated_at": "2026-12-29T06:23:54Z",
+    "path": ".github/workflows/pages.yml"
+  },
+  "liveSha256": {
+    "index.html": "bf4c2943648b3ea9eb6d10abbb1370df35c6dedb6420a42877a3a525c3ef953f",
+    "app.js": "b5543392e2c2da8a6601485ff355789b4ec0316fe97bca4c53cd9e8c0dae0694",
+    "docs.bundle.js": "36b1d353433886594e4639eebd59c58d5dced48357c77496c1beae551b521909"
+  },
+  "docsPreview": true,
+  "auditReplayOnly": true,
+  "npmPublished": false
+}
