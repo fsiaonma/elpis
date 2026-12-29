@@ -131,3 +131,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 改前 README 和导航 3 项检查、宽屏边距检查失败。改后 `npm run build`、两次 `npm run docs:build` 产物比对、`npm run verify:content`、`npm run lint`、`git diff --check`、`node dist/cli.js capability snapshot --check` 均通过。文档、网站、应用专项 51 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 468 项通过。
 - Chrome 运行 `scripts/website/{mobile,harness,home,gallery,routes}.cjs` 和 `sdd/part8-apps/legacy.cjs` 通过。覆盖 320 至 1920 px 共 92 组布局、无脚本导航和跳转、应用弹层、12 张连续图解和历史链接。未测实体手机和其他浏览器。
+
+### WEB-09 补充 · 面向编程助手的架构总览
+
+- [x] 更新架构总览和两条库存示例路径，核对 3.0 运行边界、历史图解和窄屏阅读。
+
+改前新增回归在第 2 张失败，旧顺序直接进入服务启动。重绘首图，补上编程助手核查改动、服务和 Skill 共用 Core 两图，更新运行时和工具图的接口标注。中文概览共 14 张，保留 12 个原锚点。前三张由 `docs/site/diagrams.mjs` 生成桌面和窄屏 SVG，也可在静态指南阅读。
+
+- `npm run build`、`npm run docs:build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。隔离副本连续构建两次，入口、正文包、静态阅读和 SVG 一致。`npm test` 469 项通过。并行导航改动合入工作区后复跑文档和网站专项 48 项通过。
+- `node scripts/website/routes.cjs` 在 Chrome 1440、390、320 px 逐一核对 56 页、761 条链接、405 次锚点，放大切换、静态图解及 70 个历史视图通过。另查明暗主题、文字边界及 1720、390、320 px 的顶部导航遮挡。未测其他浏览器及实体手机，未部署线上。
