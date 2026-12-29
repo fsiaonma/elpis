@@ -224,3 +224,10 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 新增边距回归在旧版 1440 px 视口测得 96 px，未达到预期。调整后 1440、1720、1920 px 的单侧留白分别为 120、162、192 px。1720 px 下原为 103 px。390 px 下仍约 21 px。临时截图脚本首次误用正文选择器等待文档总览，改用总览标题后复核通过。
 - npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、文档及官网专项 54 项、npm test 471 项均通过。Chrome 运行 scripts/website 下 mobile、home、routes、gallery、harness 通过，覆盖 104 组布局和 56 个文档页。手机使用模拟视口，未测实体机和其他浏览器。
 - PR #21 同步主分支 #20，保留四段航程与两侧留白，解决三份网站开发记录的追加冲突。重新构建并验证文档产物、54 项专项测试、Chrome 的 mobile.cjs 和 home.cjs，通过 104 组布局和四段动画切换检查。
+
+### WEB-02 黑洞与时空隧道
+
+- [x] 验证双语五段播放、预览控制隔离和移除旋涡星系，检查自动与手动播放、回环及静态降级。
+
+- 官网 WEB-02 回归先在原 68 秒脚本上失败。接入后 npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。脚本 gzip 后 19185 字节，预算内首页资源 450335 字节。
+- Chrome 执行 home.cjs、mobile.cjs 及双语切段验证通过，覆盖 104 组布局、暂停、五段定位和降级。临时脚本记录从第 0 秒起播，76.9795 秒后进入下一轮的 0.0128 秒。1440×900 与 390×844 的首尾逐像素一致。检查了俯冲、时空隧道与双星画面，未测实体手机。
