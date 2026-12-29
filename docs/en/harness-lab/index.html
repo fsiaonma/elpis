@@ -1,76 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harness · Did the answer hold up? · Elpis</title>
-  <meta name="description" content="Two links point to one story. See how AI Radar merges them, then check the assistant’s answer.">
-  <link rel="canonical" href="https://fsiaonma.github.io/elpis/en/harness-lab/">
-  <link rel="alternate" hreflang="zh-CN" href="https://fsiaonma.github.io/elpis/harness-lab/">
-  <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/harness-lab/">
-  <link rel="alternate" hreflang="x-default" href="https://fsiaonma.github.io/elpis/harness-lab/">
-  <link rel="icon" href="../../assets/favicon.svg">
-  <link rel="stylesheet" href="../../site/site.css?v=3.0.0-0593b1cd65a3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=../index.html#guide/ai-maintenance.md">
+  <title>Troubleshooting · Elpis</title>
 </head>
-<body class="site collection lab">
-<header class="site-nav wrap">
-  <a class="wordmark" href="../../en/home/index.html"><img src="../../assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
-  <nav aria-label="Main">
-    <a href="../../en/home/index.html">Home</a>
-    <a href="../index.html#index.md">Docs</a>
-    <a aria-current="page" href="../../en/harness-lab/index.html">Harness</a>
-    <a href="../../en/applications/index.html">Applications</a>
-  </nav>
-  <div class="site-tools">
-    <a href="../../harness-lab/index.html" lang="zh-CN" aria-label="Simplified Chinese"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg> ZH</a>
-    <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  </div>
-</header>
-<main class="wrap">
-  <p class="eyebrow">ELPIS HARNESS &nbsp; / &nbsp; AI RADAR</p>
-  <h1>Did the answer hold up?</h1><p>Two links point to one story. See how AI Radar merges them, then check the assistant’s answer.</p>
-  <div class="workbench">
-    <section class="inputs"><h2>radar.rank</h2>
-      <p>Input links</p>
-      <code>/posts/new?a=1</code><code>/posts/new?a=1<mark>&amp;utm_source=test#read</mark></code>
-      <p>Expected result</p>
-      <strong>1 story</strong>
-      <time datetime="2026-12-14T12:00:00Z">2026-12-14 12:00 UTC</time>
-    </section>
-    <fieldset><legend>Choose a run</legend>
-      <input id="wrong" type="radio" name="case" checked><label for="wrong">Before</label><input id="fixed" type="radio" name="case"><label for="fixed">After</label><input id="denied" type="radio" name="case"><label for="denied">Denied</label>
-      <section class="verdict" data-case="wrong">
-        <p>1 read · step completed</p>
-        <h2>Done</h2><code>answer-mismatch</code><p>The merge worked. The answer omitted the count and the first observation time.</p>
-      </section><section class="verdict" data-case="fixed">
-        <p>1 read · step completed</p>
-        <h2>1 story · 14 Dec 2026, 12:00 UTC</h2><code>passed</code><p>The answer uses the actual result. The target, scope and both fields match the rule.</p>
-      </section><section class="verdict" data-case="denied">
-        <p>0 reads · step failed</p>
-        <h2>Access denied</h2><code>denied</code><p>The caller lacks access. Permission supplied by the model has no effect. The business function never runs.</p>
-      </section>
-    </fieldset>
-  </div>
-  <p class="caption">Summarized fixture results. Switching runs changes only this page. No model, backend or container runs.</p>
-  <section class="method"><h2>How to check the answer</h2>
-    <details open>
-      <summary><span>01 &nbsp; RepoMap</span>Who calls the ranking function?</summary>
-      <p>lib/store.mjs imports lib/rank.mjs directly. Run the strict check in Radar to find new direct callers in scope.</p><code>node_modules/.bin/elpis capability impact radar.rank --strict</code>
-      <a href="../index.html#guide/repomap.md">Developer guide ↗</a></details><details>
-      <summary><span>02 &nbsp; Context</span>Why count one story?</summary>
-      <p>Ignore tracking parameters and fragments. Keep the earliest observation. A different business parameter still identifies a separate item.</p><code>sdd/elpis-3/business.md</code>
-      <a href="../index.html#guide/context.md">Developer guide ↗</a></details><details>
-      <summary><span>03 &nbsp; Observe</span>What happened after authorization?</summary>
-      <p>Confirm persistence first. One read succeeds when authorized. Denial fails the step with zero reads. Full access records stay on the server.</p><code>TraceService.flush → observeCapabilityRun</code>
-      <a href="../index.html#guide/observe.md">Developer guide ↗</a></details><details>
-      <summary><span>04 &nbsp; Eval</span>Is correct data enough?</summary>
-      <p>Check target, scope, result and answer against an independent rule. Without review or access evidence, a fix cannot be confirmed.</p><code>compareCapabilityRuns</code>
-      <a href="../index.html#guide/eval.md">Developer guide ↗</a></details><details>
-      <summary><span>05 &nbsp; Sandbox</span>Does this example use a container?</summary>
-      <p>This example only processes fixed data. For isolated work, register a server-side task and explicitly invoke local Docker after authorization. Never retry on the host.</p><code>createSandbox</code>
-      <a href="../index.html#ai/sandbox.md">Developer guide ↗</a></details>
-  </section>
-  <aside><a href="https://github.com/fsiaonma/elpis-radar/tree/main/scripts/business">Reproduce in Radar ↗</a><code>npm run verify:business</code></aside>
-</main>
-<footer class="wrap"><a href="../../en/applications/index.html">Applications</a>
-<a data-legacy href="../../harness/index.html#/en/after/compare">Legacy 2.2 demo</a></footer>
-</body></html>
+<body><a href="../index.html#guide/ai-maintenance.md">Troubleshooting</a></body>
+</html>

@@ -113,3 +113,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - `node scripts/website/routes.cjs` 在 Chrome 1440 和 390 宽度核对 12 张图的顺序、宽高、放大和退出，各 56 页、759 条站内链接、401 次锚点及 70 个历史视图通过。站内链接减少的 12 条为已移除的二级菜单。
 - `npm run build`、两次 `npm run docs:build` 入口比对、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 和 `npm test` 467 项通过。微调标语下方说明后重新运行 `_ENV=local node_modules/.bin/mocha test/release/{docs,website}.test.js` 46 项通过。README 使用 GitHub 风格本地预览，中文标语在 390 宽度一行，320 宽度自然折行。未做真机和线上部署验收。
+
+### WEB-09 补充 · 首页与应用页
+
+- [x] 统一双语首页和 Applications 宽度，移除 Harness 展示页，验证两种语言的导航、旧书签及响应式布局。
+
+改前 1687 px 宽度下首页单侧留白约 84 px，应用页受 1280 px 上限限制。现在两页共用容器，宽屏单侧留白 6%。旧站点入口转向对应语言的维护指南，历史演示仍可直接访问。
+
+- 改前 README 和导航 3 项检查、宽屏边距检查失败。改后 `npm run build`、两次 `npm run docs:build` 产物比对、`npm run verify:content`、`npm run lint`、`git diff --check`、`node dist/cli.js capability snapshot --check` 均通过。文档、网站、应用专项 51 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 468 项通过。
+- Chrome 运行 `scripts/website/{mobile,harness,home,gallery,routes}.cjs` 和 `sdd/part8-apps/legacy.cjs` 通过。覆盖 320 至 1920 px 共 92 组布局、无脚本导航和跳转、应用弹层、12 张连续图解和历史链接。未测实体手机和其他浏览器。

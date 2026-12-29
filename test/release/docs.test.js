@@ -63,8 +63,9 @@ describe('文档发布产物', () => {
 			for (const term of ['TypeScript', prefix ? 'full-stack' : '全栈', 'Web', 'AI']) {
 				assert.ok(intro.includes(term), file + ' → ' + term);
 			}
+			assert.ok(!body.includes('harness-lab/'), file);
 			const overview = body.split('<details>')[0];
-			for (const term of ['Vue', 'Vite', 'NestJS', 'LangGraph', prefix + 'harness-lab/']) {
+			for (const term of ['Vue', 'Vite', 'NestJS', 'LangGraph', prefix + '#guide/capability.md']) {
 				assert.ok(overview.includes(term), file + ' → ' + term);
 			}
 			assert.ok(body.includes('```js\n' + server + '```'), file + ' → server.js');

@@ -3,17 +3,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.resolve(__dirname, '../../docs', file), 'utf8');
 
-describe('APP-16 · Harness', function() {
+describe('WEB-09 · 下线 Harness 展示页', function() {
 	for (const lang of ['', 'en/']) {
-		it('独立页面保留旧版入口和三组固定证据 ' + (lang || 'zh'), function() {
-			const html = read(lang + 'harness-lab/index.html');
-			for (const name of ['RepoMap', 'Context', 'Observe', 'Eval', 'Sandbox', 'radar.rank',
-				'answer-mismatch', 'passed', 'denied', 'harness/index.html#/' + (lang ? 'en' : 'zh') + '/after/compare']) {
-				assert.ok(html.includes(name), name);
+		it('导航移除展示页，旧书签指向同语言的维护指南 ' + (lang || 'zh'), function() {
+			for (const dir of [lang ? 'en/home/' : '', lang + 'applications/']) {
+				assert.doesNotMatch(read(dir + 'index.html'), /harness-lab|>Harness<|class="site lab"/);
 			}
-			assert.doesNotMatch(html, /<script|runId|local-review|access_token/);
-			assert.ok(read('sitemap.xml').includes('/elpis/' + lang + 'harness-lab/'));
-			assert.ok(read((lang ? 'en/home/' : '') + 'index.html').includes('harness-lab/index.html'));
+			assert.doesNotMatch(read('sitemap.xml'), /harness-lab/);
+			const html = read(lang + 'harness-lab/index.html');
+			assert.match(html, /name="robots" content="noindex"/);
+			assert.match(html, /http-equiv="refresh" content="0; url=.*#guide\/ai-maintenance\.md"/);
 		});
 	}
 });

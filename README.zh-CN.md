@@ -51,7 +51,7 @@
 
 编程助手可以用 Elpis 命令行查找指定目录里的调用方。改完后，再运行测试，确认无权访问时没有读取库存，授权后也只返回允许的字段。
 
-[已有项目](https://fsiaonma.github.io/elpis/#guide/adopt.md) · [编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md) · [排错实验](https://fsiaonma.github.io/elpis/harness-lab/)
+[已有项目](https://fsiaonma.github.io/elpis/#guide/adopt.md) · [编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md) · [业务能力](https://fsiaonma.github.io/elpis/#guide/capability.md)
 
 ## 快速开始
 

@@ -1,76 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harness · 回答对了吗？ · Elpis</title>
-  <meta name="description" content="同一篇新闻有两条链接。看 AI Radar 如何合并它们，再核对助手说了什么。">
-  <link rel="canonical" href="https://fsiaonma.github.io/elpis/harness-lab/">
-  <link rel="alternate" hreflang="zh-CN" href="https://fsiaonma.github.io/elpis/harness-lab/">
-  <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/harness-lab/">
-  <link rel="alternate" hreflang="x-default" href="https://fsiaonma.github.io/elpis/harness-lab/">
-  <link rel="icon" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../site/site.css?v=3.0.0-0593b1cd65a3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=../read/index.html#guide/ai-maintenance.md">
+  <title>业务维护指南 · Elpis</title>
 </head>
-<body class="site collection lab">
-<header class="site-nav wrap">
-  <a class="wordmark" href="../index.html"><img src="../assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
-  <nav aria-label="主导航">
-    <a href="../index.html">首页</a>
-    <a href="../index.html#index.md">文档</a>
-    <a aria-current="page" href="../harness-lab/index.html">Harness</a>
-    <a href="../applications/index.html">Applications</a>
-  </nav>
-  <div class="site-tools">
-    <a href="../en/harness-lab/index.html" lang="en" aria-label="English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg> EN</a>
-    <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-  </div>
-</header>
-<main class="wrap">
-  <p class="eyebrow">ELPIS HARNESS &nbsp; / &nbsp; AI RADAR</p>
-  <h1>回答对了吗？</h1><p>同一篇新闻有两条链接。看 AI Radar 如何合并它们，再核对助手说了什么。</p>
-  <div class="workbench">
-    <section class="inputs"><h2>radar.rank</h2>
-      <p>输入链接</p>
-      <code>/posts/new?a=1</code><code>/posts/new?a=1<mark>&amp;utm_source=test#read</mark></code>
-      <p>独立预期</p>
-      <strong>1 条新闻</strong>
-      <time datetime="2026-12-14T12:00:00Z">2026-12-14 12:00 UTC</time>
-    </section>
-    <fieldset><legend>切换记录</legend>
-      <input id="wrong" type="radio" name="case" checked><label for="wrong">修复前</label><input id="fixed" type="radio" name="case"><label for="fixed">修复后</label><input id="denied" type="radio" name="case"><label for="denied">拒绝访问</label>
-      <section class="verdict" data-case="wrong">
-        <p>读取 1 次 · 步骤成功</p>
-        <h2>已完成</h2><code>answer-mismatch</code><p>去重结果正确。回答漏了条数和首次发现时间。</p>
-      </section><section class="verdict" data-case="fixed">
-        <p>读取 1 次 · 步骤成功</p>
-        <h2>1 条 · 2026-12-14 12:00 UTC</h2><code>passed</code><p>回答使用实际返回值。对象、权限范围和两个字段都通过核对。</p>
-      </section><section class="verdict" data-case="denied">
-        <p>读取 0 次 · 步骤失败</p>
-        <h2>未授权</h2><code>denied</code><p>调用者无权读取样例。模型传入的许可无效，业务函数没有执行。</p>
-      </section>
-    </fieldset>
-  </div>
-  <p class="caption">合成样例的摘要。切换记录只改变本页显示，不调用模型、后端或容器。</p>
-  <section class="method"><h2>如何复核这次回答</h2>
-    <details open>
-      <summary><span>01 &nbsp; RepoMap</span>谁调用了排序函数？</summary>
-      <p>lib/store.mjs 直接引用 lib/rank.mjs。在 Radar 仓库运行严格检查，可发现扫描范围内新增的直接引用。</p><code>node_modules/.bin/elpis capability impact radar.rank --strict</code>
-      <a href="../index.html#guide/repomap.md">阅读指南 ↗</a></details><details>
-      <summary><span>02 &nbsp; Context</span>两条链接为何算一条？</summary>
-      <p>跟踪参数和锚点不改变新闻身份。保留首次发现时间。业务参数不同的链接仍要分开。</p><code>sdd/elpis-3/business.md</code>
-      <a href="../index.html#guide/context.md">阅读指南 ↗</a></details><details>
-      <summary><span>03 &nbsp; Observe</span>授权后实际做了什么？</summary>
-      <p>先确认记录已保存。授权后一次读取，步骤成功。拒绝时步骤失败、读取为零。只有服务端可查看完整授权记录。</p><code>TraceService.flush → observeCapabilityRun</code>
-      <a href="../index.html#guide/observe.md">阅读指南 ↗</a></details><details>
-      <summary><span>04 &nbsp; Eval</span>数据正确就够了吗？</summary>
-      <p>对照独立规则，分别核对对象、权限、返回字段和回答。缺少审核或取数证据时，不能判定已经修复。</p><code>compareCapabilityRuns</code>
-      <a href="../index.html#guide/eval.md">阅读指南 ↗</a></details><details>
-      <summary><span>05 &nbsp; Sandbox</span>这里需要容器吗？</summary>
-      <p>本例只运行固定数据的业务函数。若需隔离任务，由服务端登记命令并在授权后显式调用本机 Docker。失败时禁止在宿主机重试。</p><code>createSandbox</code>
-      <a href="../index.html#ai/sandbox.md">阅读指南 ↗</a></details>
-  </section>
-  <aside><a href="https://github.com/fsiaonma/elpis-radar/tree/main/scripts/business">在 Radar 中复跑 ↗</a><code>npm run verify:business</code></aside>
-</main>
-<footer class="wrap"><a href="../applications/index.html">Applications</a>
-<a data-legacy href="../harness/index.html#/zh/after/compare">2.2 历史演示</a></footer>
-</body></html>
+<body><a href="../read/index.html#guide/ai-maintenance.md">业务维护指南</a></body>
+</html>

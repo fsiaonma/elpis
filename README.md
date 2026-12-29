@@ -51,7 +51,7 @@ Before adding a report, try this prompt with your coding assistant.
 
 The assistant can use the Elpis CLI to locate the files and check callers in the directories you specify. After the change, run the tests to verify that a denied request reads nothing and an authorized request returns only the allowed fields.
 
-[Adoption](https://fsiaonma.github.io/elpis/en/#guide/adopt.md) · [Assistant setup](https://fsiaonma.github.io/elpis/en/#guide/assistant.md) · [Try the lab](https://fsiaonma.github.io/elpis/en/harness-lab/)
+[Adoption](https://fsiaonma.github.io/elpis/en/#guide/adopt.md) · [Assistant setup](https://fsiaonma.github.io/elpis/en/#guide/assistant.md) · [Business capabilities](https://fsiaonma.github.io/elpis/en/#guide/capability.md)
 
 ## Quick start
 
