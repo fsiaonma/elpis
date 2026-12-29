@@ -37,10 +37,33 @@ export async function buildReader(bundle, chapters, homepage) {
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
 <style>
-:root{color-scheme:light dark}body{font:16px/1.8 system-ui,sans-serif;margin:2rem auto;padding:0 1.2rem;max-width:52rem;overflow-wrap:anywhere}
-a{color:light-dark(#154ac9,#8ac2ff)}pre,table{display:block;overflow:auto;padding:1rem;background:light-dark(#f0f4fe,#172235);border-radius:.65rem}
-pre{line-height:1.55}table{border-collapse:collapse}td,th{padding:.5rem;text-align:left;border:1px solid #8893ab66}article{margin:4rem 0;border-top:1px solid #8893ab66;padding-top:1rem}img{max-width:100%}
-@media(min-width:720px){ul.index{columns:2}}li{break-inside:avoid}h1,h2{line-height:1.35}
+:root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
+body { color: light-dark(#16213a,#e4edff); background: light-dark(#fff,#090e19); font: 16px/1.8 system-ui,sans-serif; margin: 2rem auto; padding: 0 1.2rem; max-width: 52rem; overflow-wrap: anywhere; }
+a { color: light-dark(#154ac9,#8ac2ff); text-underline-offset: .18em; }
+pre, table { display: block; overflow-x: auto; background: var(--panel); border-radius: .65rem; }
+pre { padding: 1rem; font-size: .9rem; line-height: 1.6; }
+pre .language-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+table { border-collapse: collapse; font-size: .92rem; }
+td, th { min-width: 6em; padding: .6rem .75rem; vertical-align: top; text-align: left; border: 1px solid var(--line); }
+:is(td, th):not(:first-child) { min-width: 9em; }
+article { margin: 4rem 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+img { max-width: 100%; height: auto; }
+ul.index { list-style: none; margin: 1.5rem 0; padding: 0; }
+.index li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.index a { display: block; padding: .6rem 0; text-decoration: none; line-height: 1.6; text-wrap: balance; }
+.index a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
+:is(h1,h2,h3,article)[id] { scroll-margin-top: 1rem; }
+blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--line); }
+@media (min-width:720px) { ul.index { columns: 2; column-gap: 2.5rem; } }
+@media (max-width:719px) {
+  body { margin: 1.25rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.65rem; }
+  h2 { font-size: 1.3rem; }
+  ul, ol { padding-left: 1.4em; }
+  pre { font-size: .82rem; padding: .8rem; }
+  td, th { padding: .55rem; }
+}
 </style></head>
 <body><main id="contents"><h1>Elpis 中文指南</h1>
 <p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>

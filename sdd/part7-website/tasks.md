@@ -95,3 +95,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - `npm run build`、重复 `npm run docs:build` 产物比对、`npm run verify:content`、`npm run lint`、文档与应用专项 50 项、`node --test sdd/part8-apps/*.test.cjs` 6 项通过。首次 `npm test` 的本地监听被沙箱拒绝，放行后 467 项通过。
 - `node scripts/website/mobile.cjs` 覆盖双语四页 72 组布局，另验从中文文档返回、宽屏对齐、无脚本和星空降级。home、gallery、harness、routes 均通过。手机使用 Chrome 模拟视口，未测真机。公开检查与部署以合并提交对应的 GitHub Actions 为准。
+
+### WEB-09 与 WEB-10 补充 · 文档及内页排版
+
+- [x] 复查文档、应用页和 Harness 页面，修复窄屏排版并补充浏览器回归。
+
+旧版在 320 px 下有 163 个中文代码块的内容与复制按钮相交，快速开始的上下篇宽度不一，搜索长链接越界，历史演示从第三步起选中项不可见。中英文代码和操作区分开滚动，收紧窄屏列表缩进，表格保留列宽并局部滚动。统一翻页宽度，修正搜索面板、静态指南、应用入口和实践折叠区，定位英文目录与历史步骤的当前项。
+
+- `npm run build`、`npm run docs:build` 重复生成、`npm run verify:content`、`npm run lint`、`node --check docs/app.js`、文档与应用专项 50 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 467 项通过。
+- `node scripts/website/routes.cjs` 在 1440、390、320 宽度各复核 56 页、771 个链接和 401 个锚点。另验搜索横竖屏、静态表格、14 个英文章节及 70 个历史视图。gallery、harness、home、mobile 均通过。Chrome 另查 8 种宽度，中文 278 个代码块未检测到遮挡。模拟剪贴板核对中英文复制内容，抽查明暗主题。未测实体手机及其他浏览器，长代码和宽表格仍需在各自区域横向滚动。

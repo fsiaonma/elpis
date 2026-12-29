@@ -31,6 +31,12 @@
     root.innerHTML = Core.renderApp(state, route);
     document.documentElement.lang = Core.T[route.lang].htmlLang;
     document.title = Core.pageTitle(state, route);
+    // Each render rebuilds the step list. Only scroll its horizontal mobile strip.
+    const steps = root.querySelector('.hx-steps ol');
+    const current = steps?.querySelector('[aria-current]');
+    if (current && steps.scrollWidth > steps.clientWidth) {
+      steps.scrollLeft = current.getBoundingClientRect().left - steps.getBoundingClientRect().left - 4;
+    }
     const keep = focusKey ? root.querySelector(`[data-fk="${focusKey}"]`) : null;
     if (keep) { keep.focus(); return; }
     if (options && options.toPanel) {

@@ -26,6 +26,16 @@
     document.querySelector('#language').href = '../index.html#' + current.id;
     search.value = '';
     filter();
+    // Reveal the selected chapter without moving the article or the page header.
+    const active = links[articles.indexOf(current)];
+    const nav = active.parentElement;
+    if (nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+    } else {
+      const bounds = nav.parentElement.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.bottom > bounds.bottom || item.top < bounds.top) nav.parentElement.scrollTop += item.top - bounds.top;
+    }
     if (location.hash) current.scrollIntoView();
   }
 

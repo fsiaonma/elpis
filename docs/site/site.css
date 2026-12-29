@@ -173,8 +173,8 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .site .section-head a:hover,.site .detail-links a:hover {color:white}
 .collection {margin:0; background:radial-gradient(ellipse 65% 550px at 85% 0%,#152645,transparent),var(--ink)}
 .collection main {padding:74px 0}
-.collection h1 {font-size:clamp(40px,6vw,90px); letter-spacing:-.06em; line-height:1.2}
-.collection main>p {font-size:17px; color:var(--hint); margin:16px 0 42px}
+.collection h1 {text-wrap:balance; font-size:clamp(40px,6vw,90px); letter-spacing:-.06em; line-height:1.2}
+.collection main>p {max-width:46em; text-wrap:balance; font-size:17px; color:var(--hint); margin:16px 0 42px}
 .collection .app-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px}
 .collection article {display:flex; flex-direction:column; scroll-margin:26px}
 .collection article:target .app-card {border-color:#8ab3ff; box-shadow:0 0 0 4px #73a6ff30}
@@ -183,13 +183,16 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .collection .app-title h3 {font-size:22px}
 .collection .purpose {padding:0 26px 26px; font-size:16px}
 .collection .detail-links {display:flex; justify-content:space-between; padding:12px 4px 0}
-.collection .detail-links a {font-size:14px}
+.collection .detail-links a {min-height:36px; font-size:14px}
 .collection .detail-links a:first-child {font-family:ui-monospace,monospace; color:var(--hint)}
 @media(max-width:760px) {
   .collection main {padding:38px 0}
   .collection .app-grid {grid-template-columns:minmax(0,1fr); gap:32px}
   .collection .app-title {padding:16px 16px 10px}
   .collection .purpose {padding:0 16px 16px}
+  .collection .detail-links {padding-top:4px}
+  .collection .detail-links a {min-height:44px}
+  .collection main>p {font-size:16px; margin:12px 0 28px}
   .site .section-head {gap:10px}
   .site .section-head a {font-size:13px}
 }
@@ -298,6 +301,7 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .lab [data-case="fixed"] code {color:#77e6bd}
 .lab main .caption {font-size:14px;margin:16px 0 54px}
 .lab .method h2 {margin-bottom:18px}
+.lab .verdict :is(h2,p), .architecture p {text-wrap:pretty}
 .lab details {border-top:1px solid var(--rule); padding:18px 0}
 .lab summary {display:flex;align-items:center;cursor:pointer;gap:14px;font-size:17px}
 .lab summary span {flex:0 0 170px;color:#a9caff;font:15px ui-monospace,monospace}
@@ -309,9 +313,10 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .lab aside code {margin-top:10px}
 @media(max-width:760px) {
   .lab .workbench {grid-template-columns:100%}
-  .lab summary {display:block}
-  .lab summary span {display:block;margin-bottom:6px}
-  .lab summary::after {float:right}
+  .lab summary {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 14px; align-items:center}
+  .lab summary span {grid-area:1/1}
+  .lab summary::after {grid-area:1/2/3/3}
+  .lab .method summary {text-wrap:balance}
   .lab .inputs p {margin-top:13px}
   .lab .workbench code {font-size:13px}
 }
