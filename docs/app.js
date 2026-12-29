@@ -156,17 +156,17 @@
       desc: '应用通过 bindCapability 绑定处理函数。服务和 Skill 调用同一个 invoke，由服务端提供调用者身份，授权通过后才能读取库存。',
       src: 'assets/core.svg', size: [1120, 524], compact: { src: 'assets/core-compact.svg', size: [380, 777] },
     },
-    { id: 'loop', title: 'Agent 运行循环', src: 'assets/agent-loop.svg', size: [1200, 560], doc: 'ai/overview.md', desc: '输入通过 Guardrail 检查后，模型选择动作，运行时执行获准的调用，并把结果交回模型决定下一步。', demo: 'replay-trace' },
-    { id: 'runtime', title: 'AI 运行时分层', src: 'assets/ai-runtime.svg', size: [1200, 620], doc: 'ai/overview.md', desc: '内置运行时默认随 NestJS 启动。应用通过 ai.access 控制 HTTP 调用权限和可见回答，按需接入模型、记忆和检索。' },
-    { id: 'tools', title: '工具体系与 MCP', src: 'assets/tool-registry.svg', size: [600, 470], doc: 'ai/tool.md', desc: '注册 Skill、Tool 或 MCP 工具后，还要核对 Agent 的可用动作和调用者权限。' },
-    { id: 'rag', title: 'RAG 知识库', src: 'assets/rag-flow.svg', size: [600, 470], doc: 'ai/rag.md', desc: '文档切分、向量化并入库。Agent 通过 retrieve 检索片段，按 docId 引用作答。' },
-    { id: 'multi', title: '多 Agent 协作', src: 'assets/multi-agent.svg', size: [600, 470], doc: 'ai/multi-agent.md', desc: '父级需获准使用 invoke_agent 并委派目标 Agent。子运行会重新检查动作许可。' },
-    { id: 'stream', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [600, 470], doc: 'ai/api.md', desc: '浏览器接收步骤摘要。会话提交后才发送获准显示的回答和最终步骤。Trace 保存状态需单独核对。' },
-    { id: 'boot', title: '启动与构建', src: 'assets/boot-flow.svg', size: [1200, 540], doc: 'guide/dev-deploy.md', desc: 'serverStart 装配服务，frontendBuild 根据入口生成页面模板。传统应用可设置 aiRuntime: false。' },
-    { id: 'pipeline', title: '请求链路', src: 'assets/request-pipeline.svg', size: [1200, 380], doc: 'server/pipeline.md', desc: '签名校验请求时间。应用还要确认身份，并在读取数据前核对操作和对象权限。' },
-    { id: 'schema', title: 'Schema 到页面', src: 'assets/schema-flow.svg', size: [1200, 520], doc: 'frontend/schema-view.md', desc: '字段配置决定表格、搜索栏和表单中的展示方式。应用负责提供接口和权限检查。', demo: 'schema-demo-body' },
-    { id: 'inherit', title: 'model 与 project 继承', src: 'assets/model-inherit.svg', size: [1200, 380], doc: 'frontend/model.md', desc: 'model 定义模板，project 按 key 覆盖、新增或保留，一份配置派生出多个项目。' },
-    { id: 'render', title: '页面渲染流程', src: 'assets/page-render.svg', size: [1200, 500], doc: 'frontend/menu.md', desc: '服务端渲染模板，浏览器根据合并后的配置加载菜单、路由与视图。' },
+    { id: 'loop', title: 'Agent 运行循环', src: 'assets/agent-loop.svg', size: [1120, 620], compact: { src: 'assets/agent-loop-compact.svg', size: [380, 925] }, doc: 'ai/overview.md', desc: '输入通过 Guardrail 检查后，模型选择动作，运行时执行获准的调用，并把结果交回模型决定下一步。', demo: 'replay-trace' },
+    { id: 'runtime', title: 'AI 运行时分层', src: 'assets/ai-runtime.svg', size: [1120, 918], compact: { src: 'assets/ai-runtime-compact.svg', size: [380, 1387] }, doc: 'ai/overview.md', desc: '内置运行时默认随 NestJS 启动。应用通过 ai.access 控制 HTTP 调用权限和可见回答，按需接入模型、记忆和检索。' },
+    { id: 'tools', title: '工具体系与 MCP', src: 'assets/tool-registry.svg', size: [1120, 628], compact: { src: 'assets/tool-registry-compact.svg', size: [380, 1059] }, doc: 'ai/tool.md', desc: '注册 Skill、Tool 或 MCP 工具后，还要核对 Agent 的可用动作和调用者权限。' },
+    { id: 'rag', title: 'RAG 知识库', src: 'assets/rag-flow.svg', size: [1120, 628], compact: { src: 'assets/rag-flow-compact.svg', size: [380, 1091] }, doc: 'ai/rag.md', desc: '文档切分、向量化并入库。Agent 通过 retrieve 检索片段，按 docId 引用作答。' },
+    { id: 'multi', title: '多 Agent 协作', src: 'assets/multi-agent.svg', size: [1120, 647], compact: { src: 'assets/multi-agent-compact.svg', size: [380, 724] }, doc: 'ai/multi-agent.md', desc: '父级需获准使用 invoke_agent 并委派目标 Agent。子运行会重新检查动作许可。' },
+    { id: 'stream', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [1120, 772], compact: { src: 'assets/stream-sequence-compact.svg', size: [380, 868] }, doc: 'ai/api.md', desc: '浏览器接收步骤摘要。会话提交后才发送获准显示的回答和最终步骤。Trace 保存状态需单独核对。' },
+    { id: 'boot', title: '启动与构建', src: 'assets/boot-flow.svg', size: [1120, 730], compact: { src: 'assets/boot-flow-compact.svg', size: [380, 1112] }, doc: 'guide/dev-deploy.md', desc: 'serverStart 装配服务，frontendBuild 根据入口生成页面模板。传统应用可设置 aiRuntime: false。' },
+    { id: 'pipeline', title: '请求链路', src: 'assets/request-pipeline.svg', size: [1120, 628], compact: { src: 'assets/request-pipeline-compact.svg', size: [380, 1091] }, doc: 'server/pipeline.md', desc: '签名校验请求时间。应用还要确认身份，并在读取数据前核对操作和对象权限。' },
+    { id: 'schema', title: 'Schema 到页面', src: 'assets/schema-flow.svg', size: [1120, 672], compact: { src: 'assets/schema-flow-compact.svg', size: [380, 1012] }, doc: 'frontend/schema-view.md', desc: '字段配置决定表格、搜索栏和表单中的展示方式。应用负责提供接口和权限检查。', demo: 'schema-demo-body' },
+    { id: 'inherit', title: 'model 与 project 继承', src: 'assets/model-inherit.svg', size: [1120, 632], compact: { src: 'assets/model-inherit-compact.svg', size: [380, 1029] }, doc: 'frontend/model.md', desc: 'model 定义模板，project 按 key 覆盖、新增或保留，一份配置派生出多个项目。' },
+    { id: 'render', title: '页面渲染流程', src: 'assets/page-render.svg', size: [1120, 786], compact: { src: 'assets/page-render-compact.svg', size: [380, 1183] }, doc: 'frontend/menu.md', desc: '服务端渲染模板，浏览器根据合并后的配置加载菜单、路由与视图。' },
   ];
 
   const sidebarEl = document.getElementById('sidebar');
@@ -216,10 +216,20 @@
       const [name, term] = item.label.split(' · ');
       return `<a class="nav-link" href="#${item.path}" data-path="${item.path}">${name}${term ? `<span class="nav-tag">${term}</span>` : ''}</a>`;
     };
+    const sectionIcons = {
+      '开始使用': 'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15',
+      '业务能力': 'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+      'AI 开发与维护': 'M10 3c1 7 2 8 8 9-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-9zM19 2v6m-3-3h6',
+      '传统应用开发': 'M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
+      'AI 应用开发': 'M5 6h14v13H5zM9 10h6v5H9zM9 3v3m6-3v3M9 19v3m6-3v3M2 10h3m-3 5h3m14-5h3m-3 5h3',
+      '实践教程': 'M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+      '参考手册': 'M4 5q0-2 2-2h13v18H6a2 2 0 0 1 0-4h13M4 5v14M9 7h6m-6 4h4',
+      '版本与社区': 'M3 4h18v13H10l-5 4v-4H3zM8 9h8m-8 4h4',
+    };
     const groups = DOC_SECTIONS.map(s => {
       const history = s.items.filter(i => i.archive);
       return `<details class="nav-group"${s.open ? ' open' : ''}>
-        <summary class="nav-group-title">${s.label}</summary>
+        <summary class="nav-group-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${sectionIcons[s.label]}"/></svg>${s.label}</summary>
         ${s.items.filter(i => !i.archive).map(navLink).join('')}
         ${history.length ? `<a class="nav-link" href="${REPO}/issues" target="_blank" rel="noopener">反馈问题 ↗</a>
           <details class="nav-archive"><summary>历史资料</summary>${history.map(navLink).join('')}</details>` : ''}
@@ -229,24 +239,20 @@
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
-        <div class="sidebar-title">文档目录
-          ${ver ? `<span class="brand-version">${ver}</span>` : ''}
-        </div>
         <button type="button" class="side-search" id="side-search-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>搜索文档…</span>
+          <span>搜索文档</span>
           <kbd>${isMac ? '⌘K' : 'Ctrl K'}</kbd>
         </button>
+        <button type="button" class="topbar-btn drawer-close" id="close-menu-btn" aria-label="关闭文档目录">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
       </div>
-      <nav class="sidebar-nav">${groups}
+      <nav class="sidebar-nav" aria-label="文档章节">${groups}
       </nav>
       <div class="sidebar-foot">
-        <a href="${REPO}" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          GitHub ↗
-        </a>
-        <a href="./read/index.html" title="阅读静态版与 Markdown 原文" data-reader>原文</a>
-        <a data-english lang="en" href="./en/index.html">English</a>
+        <a href="./read/index.html" title="阅读静态版与 Markdown 原文" data-reader>静态阅读 ↗</a>
+        <span class="brand-version">${ver}</span>
         <button type="button" class="theme-btn" id="theme-btn" aria-label="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -349,7 +355,17 @@
     if (md.querySelector('#agent-demo-body')) renderAgentDemo();
   }
 
-  const narrowDiagram = window.matchMedia('(max-width: 700px)');
+  const narrowLightbox = window.matchMedia('(max-width: 700px)');
+
+  // At tablet widths the chapter menu can leave under 630px for an inline figure.
+  const inlineDiagramMedia = narrowLightbox.media + ', (min-width: 861px) and (max-width: 1010px)';
+
+  function diagramPicture(d, alt, lazy = false) {
+    return `<picture style="--wide-ratio:${d.size.join('/')};--compact-ratio:${d.compact.size.join('/')}">
+      <source media="${inlineDiagramMedia}" srcset="${d.compact.src}" width="${d.compact.size[0]}" height="${d.compact.size[1]}" />
+      <img src="${d.src}" alt="${esc(alt)}" width="${d.size[0]}" height="${d.size[1]}"${lazy ? ' loading="lazy"' : ''} />
+    </picture>`;
+  }
 
   function renderGallery() {
     return `<section class="gallery" aria-labelledby="gallery-title">
@@ -361,10 +377,7 @@
           <p>${d.desc}</p>
         </figcaption>
         <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看${d.title}">
-          <picture${d.compact ? ` style="--wide-ratio:${d.size.join('/')};--compact-ratio:${d.compact.size.join('/')}"` : ''}>
-            ${d.compact ? `<source media="${narrowDiagram.media}" srcset="${d.compact.src}" width="${d.compact.size[0]}" height="${d.compact.size[1]}" />` : ''}
-            <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
-          </picture>
+          ${diagramPicture(d, d.title, true)}
         </button>
       </figure>`).join('')}
     </section>`;
@@ -572,7 +585,7 @@
         if (archive) archive.open = true;
         const nav = link.closest('nav');
         const y = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
-        if (y < 0 || y + link.offsetHeight > nav.clientHeight) nav.scrollTop += y - nav.clientHeight / 2;
+        if (y < 0 || y + link.offsetHeight > nav.clientHeight - 24) nav.scrollTop += y - nav.clientHeight / 2;
       } else link.removeAttribute('aria-current');
     });
 
@@ -581,9 +594,8 @@
     traceTimers = [];
     const reader = sidebarEl.querySelector('[data-reader]');
     if (reader) reader.href = './read/index.html#' + path;
-    document.querySelectorAll('[data-english], .site-tools [lang=en]').forEach(link => {
-      link.href = './en/index.html' + (window.ELPIS_ENGLISH?.includes(path) ? '#' + path : '');
-    });
+    document.querySelector('.site-tools [lang=en]').href = './en/index.html' +
+      (window.ELPIS_ENGLISH?.includes(path) ? '#' + path : '');
     if (path === HOME) {
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
@@ -622,7 +634,7 @@
     enhanceMarkdown(md);
     for (const img of md.querySelectorAll('img')) {
       const figure = DIAGRAMS.find(d => d.src === img.getAttribute('src'));
-      if (figure) [img.width, img.height] = figure.size;
+      if (figure) (img.closest('picture') || img).outerHTML = diagramPicture(figure, img.alt);
     }
     mountExamples(md);
     const aliases = ANCHORS[path];
@@ -662,6 +674,11 @@
     document.getElementById('menu-btn').setAttribute('aria-expanded', String(open));
   }
 
+  function dismissMenu() {
+    toggleMenu(false);
+    document.getElementById('menu-btn').focus({ preventScroll: true });
+  }
+
   async function copyText(btn) {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
@@ -687,7 +704,7 @@
   function showLightbox(i) {
     lbIdx = (i + DIAGRAMS.length) % DIAGRAMS.length;
     const d = DIAGRAMS[lbIdx];
-    const image = narrowDiagram.matches && d.compact ? d.compact : d;
+    const image = narrowLightbox.matches ? d.compact : d;
     lbImg.src = image.src; lbImg.alt = d.title;
     lbFrame.style.setProperty('--ar', String(image.size[0] / image.size[1]));
     lbFrame.scrollTo(0, 0);
@@ -695,7 +712,7 @@
     lbCount.textContent = `${diagramNo(lbIdx)} / ${DIAGRAMS.length}`;
     lbDoc.href = `#${d.doc}`;
   }
-  narrowDiagram.addEventListener('change', () => {
+  narrowLightbox.addEventListener('change', () => {
     if (lbEl.classList.contains('open')) showLightbox(lbIdx);
   });
   function openLightbox(id) {
@@ -782,9 +799,7 @@
   document.addEventListener('keydown', (e) => {
     if (document.getElementById('guide-shell')?.hidden) return;
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
-      toggleMenu(false);
-      document.getElementById('menu-btn').focus();
-      return;
+      return dismissMenu();
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -844,6 +859,7 @@
   });
 
   sidebarEl.addEventListener('click', (e) => {
+    if (e.target.closest('#close-menu-btn')) return dismissMenu();
     if (e.target.closest('#side-search-btn')) return openSearch();
     if (e.target.closest('#theme-btn')) {
       const cur = document.documentElement.getAttribute('data-theme');
@@ -858,7 +874,7 @@
 
   document.getElementById('menu-btn')?.addEventListener('click', () => toggleMenu(!document.body.classList.contains('nav-open')));
   document.getElementById('mobile-search-btn')?.addEventListener('click', openSearch);
-  document.getElementById('backdrop')?.addEventListener('click', () => toggleMenu(false));
+  document.getElementById('backdrop')?.addEventListener('click', dismissMenu);
   window.addEventListener('hashchange', handleRoute);
 
   renderSidebar();

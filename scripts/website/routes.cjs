@@ -158,6 +158,25 @@ async function checkDiagramResize(open, url, before, after) {
 }
 
 run(async (open, url) => {
+  const chapter = await open();
+  await chapter.goto(url+'#guide/whats-new.md');
+  await chapter.waitForSelector('#md h1');
+  for (const width of [1622, 1440, 1024, 861]) {
+    await chapter.setViewportSize({width,height:840});
+    const [logo, search, group, article] = await chapter.evaluate(() =>
+      ['.wordmark img','.side-search','.nav-group-title','.doc-card'].map(selector => {
+        const {left, right} = document.querySelector(selector).getBoundingClientRect();
+        return {left,right};
+      }));
+    for (const box of [search, group]) {
+      assert.ok(Math.abs(logo.left - box.left) < 1, 'logo and sidebar at '+width+': '+logo.left+' vs '+box.left);
+      assert.ok(box.right < article.left);
+    }
+  }
+  await chapter.click('.nav-group-title');
+  await chapter.locator('.nav-group-title').first().press('Enter');
+  assert.ok(await chapter.locator('.nav-link[aria-current="page"]').isVisible());
+  await chapter.close();
   await checkDiagramResize(open, url, 1440, 390);
   await checkDiagramResize(open, url, 390, 1440);
   const p = await open();
@@ -165,6 +184,19 @@ run(async (open, url) => {
   await p.goto(url+'#index.md');
   await p.waitForSelector('.hero');
   await p.evaluate(()=>document.fonts.ready);
+  // The tablet sidebar narrows the article, but the lightbox still has the full viewport.
+  await p.setViewportSize({width:861,height:900});
+  await p.locator('#fig-loop img').scrollIntoViewIfNeeded();
+  assert.ok(await p.locator('#fig-loop img').evaluate(async img => {
+    await img.decode();
+    return img.currentSrc.endsWith('agent-loop-compact.svg') && img.clientHeight > img.clientWidth;
+  }), 'tablet diagram with sidebar');
+  await p.click('#fig-loop [data-zoom]');
+  assert.ok(await p.locator('#lb-img').evaluate(async img => {
+    await img.decode();
+    return img.currentSrc.endsWith('agent-loop.svg');
+  }));
+  await p.keyboard.press('Escape');
   for (const width of [1440,390,320]) {
     await p.setViewportSize({width,height:960});
     await p.goto(url+'#index.md#fig-runtime');
@@ -192,11 +224,13 @@ run(async (open, url) => {
       assert.equal(await figure.locator('figcaption a[href]').first().isVisible(),true);
       bottom = box.y + box.height;
     }
-    for (const id of ids.slice(0, 3)) {
-      const image = p.locator('#'+id+' img');
-      await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img => img.decode());
-    }
+    await gallery.locator('img').evaluateAll(images => Promise.all(images.map(async img => {
+      img.loading = 'eager';
+      await img.decode();
+      const source = img.closest('picture').querySelector('source');
+      const expected = matchMedia('(max-width: 700px)').matches ? source.srcset : img.src;
+      if (!img.currentSrc.endsWith(expected)) throw Error('wrong diagram source '+img.currentSrc);
+    })));
     await p.click('#fig-architecture [data-zoom]');
     for (const id of ids.slice(0, 3)) {
       const figure = p.locator('#'+id);

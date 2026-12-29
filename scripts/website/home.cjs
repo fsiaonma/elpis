@@ -119,7 +119,8 @@ run(async (open,base) => {
     await p.click('.wordmark');
     await p.waitForSelector('html[lang="en"] .cosmos');
     const english = await navigation(p,'Home');
-    await p.locator('.go a').first().click();
+    // The English home starts a fresh canvas. Its first interaction also waits for WebGL.
+    await p.locator('.go a').first().click(firstFrame);
     await p.waitForSelector('article[id="guide/quick-start.md"]:visible');
     assert.deepEqual(await navigation(p,'Docs'),english);
     assert.equal(await p.locator('#chapters a').count(),14);
@@ -142,6 +143,11 @@ run(async (open,base) => {
       await p.waitForSelector('.nav-open .sidebar');
       await p.keyboard.press('Escape');
       assert.equal(await p.getAttribute('#menu-btn','aria-expanded'),'false');
+      await p.click('#menu-btn');
+      assert.ok(await p.isVisible('#close-menu-btn'));
+      await p.click('#close-menu-btn');
+      assert.equal(await p.getAttribute('#menu-btn','aria-expanded'),'false');
+      assert.equal(await p.evaluate(() => document.activeElement.id),'menu-btn');
     }
     await p.click(width===390 ? '#mobile-search-btn' : '#side-search-btn');
     await p.fill('#search-input','RepoMap');

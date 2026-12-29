@@ -1,8 +1,10 @@
 // The gallery and the stand-alone SVGs share text and layout. Narrow screens
 // stack parallel branches and turn the execution path into a vertical one.
+import { flows } from './flows.mjs';
 import { writeFile } from 'node:fs/promises';
 
 const icons = {
+  database: 'M4 8a12 5 0 1 0 24 0 12 5 0 1 0-24 0M4 8v16a12 5 0 0 0 24 0V8M4 16a12 5 0 0 0 24 0',
   terminal: 'M3 6h26v20H3z M8 12l5 4-5 4m9 0h6',
   chat: 'M4 5h24v18H15l-7 5v-5H4z M10 12h12m-12 5h7',
   layers: 'M2 10l14-7 14 7-14 7z M2 16l14 7 14-7M2 22l14 7 14-7',
@@ -21,7 +23,7 @@ function diagram(name, compact) {
   const panel = (x, y, w, h, color = 'line') =>
     add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="var(--card)" stroke="var(--${color})" stroke-opacity="${color === 'line' ? 1 : .5}" stroke-width="1.5"/>`);
   const text = (x, y, value, size = 18, color = 'ink', weight = 400, center = false) =>
-    add(`<text x="${x}" y="${y}" font-size="${compact ? Math.max(15, size - 3) : size}" font-weight="${weight}" fill="var(--${color})"${center ? ' text-anchor="middle"' : ''}>${value}</text>`);
+    add(`<text x="${x}" y="${y}" font-size="${compact ? Math.max(15, size - 3) : size}" font-weight="${weight}" fill="var(--${color})"${center ? ' text-anchor="middle"' : ''}>${value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</text>`);
   const line = (d, arrow = false) =>
     add(`<path d="${d}" stroke="var(--wire)" stroke-width="2" fill="none"${arrow ? ' marker-end="url(#tip)"' : ''}/>`);
   const icon = (id, x, y, color) =>
@@ -39,8 +41,191 @@ function diagram(name, compact) {
     }
     return y + (compact ? 30 : 44);
   };
+  // All coordinates below use the same design space as the overview diagrams.
+  function drawFlow(flow) {
+    const gap = compact ? 14 : 24;
+    const stride = compact ? 25 : 29;
+    let y = edge;
+    function heading(symbol, label, color = 'blue') {
+      if (y !== edge) y += compact ? 25 : 34;
+      icon(symbol, edge, y, color);
+      text(edge + 44, y + 24, label, 22, 'ink', 700);
+      y += 52;
+    }
+    function note(symbol, label) {
+      y += 22;
+      icon(symbol, edge, y, symbol === 'lock' ? 'amber' : 'green');
+      text(edge + 44, y + 23, label, 19, 'ink', 600);
+      y += 32;
+    }
+    function tiles(items, linked) {
+      const step = items.length === 3 ? 360 : 540;
+      const w = compact ? inner : step - 32;
+      const h = (compact ? 60 : 76) + stride * Math.max(...items.map(item => item.length - 2));
+      items.forEach(([color, label, ...body], i) => {
+        const x = edge + (compact ? 0 : i * step);
+        panel(x, y, w, h, linked ? 'line' : color);
+        text(x + 19, y + (compact ? 33 : 41), (linked ? '0' + (i + 1) + '   ' : '') + label, 21, color, 700);
+        body.forEach((detail, j) => text(x + 19, y + (compact ? 66 : 82) + j * stride,
+          detail, 18, !j ? 'ink' : 'muted', !j ? 550 : 400));
+        if (linked && i < items.length - 1) {
+          line(compact ? `M190 ${y + h}v25` : `M${x + w} ${y + h / 2}h27`, true);
+        }
+        if (compact && i < items.length - 1) y += h + (linked ? 30 : gap);
+      });
+      y += h;
+    }
+    function path(items, color = 'blue') {
+      tiles(items.map(item => [color, ...item]), true);
+    }
+    function row(items) {
+      if (previousRow === y) y += gap;
+      tiles(items, false);
+      previousRow = y;
+    }
+    let previousRow;
+    function down() {
+      line(`M${width / 2} ${y}v${compact ? 25 : 37}`, true);
+      y += compact ? 30 : 42;
+    }
+    function converge(count) {
+      if (compact) return down();
+      if (count === 2) y = merge(y);
+      else {
+        line(`M200 ${y}v10q0 10 10 10h700q10 0 10-10v-10`);
+        down();
+      }
+    }
+    function split(count = 2) {
+      if (compact) return down();
+      const x = count === 2 ? 290 : 200;
+      line(`M560 ${y}v20M${x} ${y + 20}H${width - x}`);
+      for (const cx of count === 2 ? [x, width - x] : [x, 560, width - x]) {
+        line(`M${cx} ${y + 20}v19`, true);
+      }
+      y += 44;
+    }
+    function bar(color, label, left, right) {
+      const h = compact ? 120 : 108;
+      panel(edge, y, inner, h, color);
+      text(edge + 20, y + 37, label, 21, color, 700);
+      text(edge + 20, y + 72, left, 18);
+      text(compact ? edge + 20 : 596, y + (compact ? 98 : 72), right, 18, 'muted');
+      y += h;
+    }
+    function lanes(items) {
+      const offsets = [];
+      let h = 90;
+      items[0][3].forEach((_, i) => {
+        offsets.push(h);
+        h += 15 + stride * Math.max(...items.map(item => item[3][i].length));
+      });
+      y = pair(y, h - 7, (x, top, i) => {
+        const [color, symbol, label, rows] = items[i];
+        panel(x, top, half, h - 7, color);
+        icon(symbol, x + 18, top + 18, color);
+        text(x + 61, top + 41, label, 22, color, 700);
+        line(`M${x + 32} ${top + offsets[0]}V${top + offsets.at(-1)}`);
+        rows.forEach(([title, ...lines], j) => {
+          const cy = top + offsets[j];
+          add(`<circle cx="${x + 32}" cy="${cy}" r="6" fill="var(--card)" stroke="var(--${color})" stroke-width="3"/>`);
+          text(x + 52, cy + 6, title, 20, 'ink', 650);
+          lines.forEach((str, k) => text(x + 52, cy + 6 + (k + 1) * stride, str, 18, 'muted'));
+        });
+      });
+    }
+    function layers(groups) {
+      groups.forEach(([symbol, label, color, nodes]) => {
+        heading(symbol, label, color);
+        if (!compact) return row(nodes.map(node => [color, ...node]));
+        panel(edge, y, inner, 268, color);
+        nodes.forEach(([name, first, last], i) => {
+          const top = y + 30 + i * 84;
+          text(edge + 18, top, name, 20, color, 650);
+          text(edge + 18, top + 24, first, 18);
+          text(edge + 18, top + 46, last, 18, 'muted');
+        });
+        y += 268;
+      });
+    }
+    function loop() {
+      const start = y;
+      y += 26;
+      if (compact) {
+        line(`M190 ${start}v21`, true);
+        panel(edge, y, inner, 144, 'blue');
+        text(edge + 20, y + 32, 'tool_calls · 进入工具循环', 21, 'blue', 700);
+        text(edge + 20, y + 65, 'execute   并行执行工具', 19);
+        text(edge + 20, y + 94, 'observe   回填结果，再次 plan', 19);
+        text(edge + 20, y + 122, '无工具调用或达到上限时退出', 18, 'muted');
+        y += 162;
+      } else {
+        line(`M920 ${start}v22`, true);
+        panel(396, y, 328, 92, 'blue');
+        panel(756, y, 328, 92, 'blue');
+        line(`M756 ${y + 46}h-27`, true);
+        text(776, y + 35, 'execute · 并行调用', 21, 'blue', 700);
+        text(776, y + 67, '按 tool_calls 分发任务', 18, 'muted');
+        text(416, y + 35, 'observe · 回填结果', 21, 'blue', 700);
+        text(416, y + 67, '将结果交还模型', 18, 'muted');
+        line(`M560 ${y + 92}v14q0 10 10 10h520q12 0 12-12V${start - 55}q0-12-12-12h-2`, true);
+        icon('branch', edge, y + 10, 'blue');
+        text(edge + 44, y + 34, '循环决策', 21, 'blue', 700);
+        text(edge, y + 68, '回到 plan，直到回答或达到上限', 18, 'muted');
+        y += 148;
+      }
+    }
+    function sequence() {
+      heading('branch', 'POST /api/ai/agent/run/stream');
+      if (compact) {
+        path([
+          ['前端 → AiController', '发起流式请求'],
+          ['AiController → 编排器', '调用 streamRun()'],
+          ['编排器 → LLM 与工具', '循环执行，不超过 maxIterations'],
+        ]);
+        heading('chat', 'SSE · 发送给前端的事件', 'green');
+        row([
+          ['green', '执行摘要', 'step · plan  模型决策', 'step · skill / tool  并行执行', 'step · observe  回填结果'],
+          ['green', '会话提交后', 'delta · { content }  获准回答', 'step · final  最终步骤', 'done · 成功摘要'],
+        ]);
+      } else {
+        const xs = [132, 414, 696, 978];
+        const messages = [
+          [0,1,'POST · 请求'], [1,2,'streamRun()'], [2,3,'plan · LLM 决策'],
+          [2,0,'step · plan'], [2,3,'execute · 并行工具'], [2,0,'step · skill / tool'],
+          [2,0,'step · observe'], [2,3,'plan · 无工具调用'],
+          [2,0,'会话提交后发送 delta · { content }'], [2,0,'step · final'], [2,0,'done · 成功摘要'],
+        ];
+        ['前端','AiController','Orchestrator','LLM / Tool'].forEach((name,i) => {
+          const x = xs[i];
+          panel(x - 96, y, 192, 56, 'blue');
+          text(x, y + 35, name, 21, 'blue', 700, true);
+          add(`<path d="M${x} ${y + 56}v${messages.length * 44 + 20}" stroke="var(--wire)" stroke-dasharray="5 5" opacity=".55"/>`);
+        });
+        y += 56;
+        messages.forEach(([from,to,label]) => {
+          y += 44;
+          const outgoing = from < to;
+          const mid = (xs[from] + xs[to]) / 2;
+          const color = outgoing ? 'blue' : 'green';
+          if (!outgoing) add(`<rect x="${mid - 16}" y="${y - 34}" width="32" height="30" fill="var(--bg)"/>`);
+          text(mid, y - 11, label, 18, color, 600, true);
+          add(`<path d="M${xs[from]} ${y}H${xs[to]}" stroke="var(--${color})" stroke-width="2"${outgoing ? '' : ' stroke-dasharray="7 5"'} marker-end="url(#tip)"/>`);
+        });
+        text(839, y - 58, '循环上限 · maxIterations', 18, 'muted', 500, true);
+      }
+      note('check', '前端用 fetch + ReadableStream 读取');
+      note('lock', 'Trace 保存状态需要单独确认');
+    }
+    flow.draw({heading, note, path, row, bar, lanes, layers, converge, split, down, loop, sequence});
+    return y + edge;
+  }
+
   let height, title;
-  if (name === 'architecture') {
+  if (flows[name]) {
+    title = flows[name].title;
+    height = drawFlow(flows[name]);
+  } else if (name === 'architecture') {
     title = 'Elpis 3.0 · 编程助手维护代码，应用内 Agent 处理请求';
     const lanes = [
       ['blue', 'terminal', '编程助手', '开发时', [
@@ -160,7 +345,7 @@ ${parts.join('\n')}
 }
 
 export async function buildDiagrams() {
-  for (const name of ['architecture', 'maintenance', 'core']) {
+  for (const name of ['architecture', 'maintenance', 'core', ...Object.keys(flows)]) {
     for (const compact of [false, true]) {
       const file = name + (compact ? '-compact' : '') + '.svg';
       await writeFile(new URL('../assets/' + file, import.meta.url), diagram(name, compact));
