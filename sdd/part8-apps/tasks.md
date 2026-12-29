@@ -2,14 +2,14 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 3/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 4/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
 | APP-01 | 应用基线与工作区审计 | 版本、分支与改动摘要 | 通过 |
 | APP-02 | 统一升级规范 | 正式包来源、最低环境、授权与存储 | 通过 |
 | APP-03 | 跨应用复验与回退 | 反例、对照和回退命令 | 通过 |
-| APP-04 | AI Radar 正式版 | 安装、锁、构建和原业务测试 | 待办 |
+| APP-04 | AI Radar 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-05 | Resume Studio 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-06 | FitRoom 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-07 | Wayplay 正式版 | 安装、锁、构建和原业务测试 | 待办 |
@@ -40,3 +40,7 @@
 ### APP-03 · 跨应用复验与回退
 
 [回退与复验](rollback.md)。先检出入口缺失，`node --test sdd/part8-apps/*.test.cjs` 2 项通过。用 replay.cjs 的 baseline 模式从 8 个提交逐个离线重装，8/8 构建与既有用例通过。Radar 122、Careermap 47、RAG 2、Lens 42（含真实 Chromium）。Demo 旧版无 test，生成 5 张模板。未还原生产数据。
+
+### APP-04 · AI Radar 正式版
+
+elpis-radar 475819f。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。离线生成与 122/122 用例通过，无跳过。真实采集、主题状态写入与付费模型未运行。
