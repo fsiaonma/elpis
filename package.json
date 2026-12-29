@@ -24,6 +24,15 @@
   },
   "files": [
     "CHANGELOG.md",
+    "DEVELOPMENT.md",
+    "skills/elpis-dev/SKILL.md",
+    "starter/start.cjs",
+    "starter/guide.cjs",
+    "docs/guide/quick-start.md",
+    "docs/guide/crud.md",
+    "docs/guide/assistant.md",
+    "docs/guide/first-agent.md",
+    "docs/guide/capability-reference.md",
     "docs/guide/upgrade-2.2.md",
     "docs/guide/upgrade-3.0.md",
     "docs/guide/ai-maintenance.md",
@@ -66,6 +75,7 @@
     "verify:v3-07": "node scripts/field/index.js",
     "verify:v3-15": "node scripts/study",
     "verify:release": "node scripts/verify-release.js",
+    "verify:coding-agent": "node sdd/part9-coding-agent/lab/verify.cjs",
     "verify:quick-start": "node scripts/quick-start",
     "docs:build": "node docs/build.mjs"
   },

@@ -289,3 +289,14 @@ html:has(.app-viewer[open]) {overflow:hidden}
 @media(max-width:420px) {
   .architecture summary {font-size:13px;padding-inline:12px;gap:6px}
 }
+
+.site .coding-prompt {display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;padding:clamp(40px,5vw,80px) 0;border-bottom:1px solid var(--rule)}
+.site .prompt-example {min-width:0;padding:clamp(20px,2.2vw,32px);border:1px solid #aecbff40;border-radius:18px;background:linear-gradient(135deg,#11203a,#0a1120)}
+.site .prompt-example .command {align-items:flex-start;gap:16px;position:relative}
+.site .prompt-example code {font-weight:500;color:var(--paper);font-family:inherit;font-size:clamp(17px,1.4vw,22px);line-height:1.65}
+.site .prompt-example code::before {content:none}
+.site .prompt-example button {flex:none;border-radius:8px;background:#a7c6ff15;color:#adcbff}
+.site .prompt-example [role=status] {position:absolute;right:0;top:36px;background:#101b31}
+.site .prompt-example p {margin-top:20px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.8;color:var(--hint)}
+.site .prompt-example a {color:#adcbff;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.site .coding-prompt {grid-template-columns:minmax(0,1fr);gap:22px}}

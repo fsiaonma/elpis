@@ -1,0 +1,100 @@
+// Explicit local template expansion. No npm hooks, shell commands or parent project edits.
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseGuide } = require('./guide.cjs');
+const pkg = require('../package.json');
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const json = obj => JSON.stringify(obj, null, 2) + '\n';
+
+function web(meta) {
+  const { files, scripts } = parseGuide(read('docs/guide/quick-start.md'), pkg);
+  meta.devDependencies = { typescript: '^6', '@types/node': '^22', '@types/express': '^5', nodemon: '^3' };
+  meta.scripts = { ...scripts, 'verify:hello.read': 'npm run build:modules && node check.js', test: 'npm run verify:hello.read' };
+  const base = 'app/modules/hello/';
+  const controller = base + 'hello.controller.ts';
+  const body = files.get(controller);
+  const expected = 'return this.success({ text: `Hello, ${name}` });';
+  if (!body.includes(expected)) throw new Error('Review the greeting controller in quick-start.md');
+  files.set(controller, "import { greet } from './greet';\n" + body.replace(expected, 'return this.success(greet(name));'));
+  files.set(base + 'greet.ts', 'export function greet(name: string) {\n  return { text: `Hello, ${name}` };\n}\n');
+  files.set('check.js', `const assert = require('node:assert/strict');
+const { greet } = require('./dist/modules/hello/greet');
+assert.deepEqual(greet('Mina'), { text: 'Hello, Mina' });
+assert.deepEqual(greet('Ada'), { text: 'Hello, Ada' });
+console.log('hello.read OK');
+`);
+  files.set('README.md', '# 问候应用\n\n## 规则\n\n只返回问候文字。面向本机合成数据，不保存姓名。\n\n## 验收\n\n按快速开始，输入 Mina 后页面和接口都应为 Hello, Mina。无签名请求应收到业务码 445。\n');
+  files.set('elpis.capabilities.json', json([{
+    id: 'hello.read', purpose: '生成指定名字的问候', contract: 'name → { text }',
+    implementation: base + 'greet.ts#greet', entries: [controller], rules: 'README.md#规则',
+    evidence: 'README.md#验收', verify: 'check.js', analysis: { sources: [base.slice(0,-1)] }
+  }]));
+  for (const key of ['default','local','prod']) files.set('config/config.' + key + '.js', 'module.exports = {};\n');
+  return files;
+}
+
+function agent(meta) {
+  meta.scripts = { 'verify:stock.read': 'node check.js', start: 'node agent.js', test: 'node check.js && node agent.js' };
+  const files = new Map();
+  for (const file of ['README.md', 'src/stock.js', 'src/stock.skill.js', 'check.js', 'agent.js', 'elpis.capabilities.json']) {
+    files.set(file, read('examples/stock/' + file));
+  }
+  files.set('README.md', files.get('README.md')
+    .replace('将已安装的 `@fsiaonma/elpis` 中的 `examples/stock` 复制到空应用根目录，在副本里运行。请勿覆盖已有应用的声明。', '请从本应用的根目录运行。')
+    .replace('../../docs/guide/', 'node_modules/@fsiaonma/elpis/docs/guide/'));
+  return files;
+}
+
+function handoff(mode, id) {
+  const usage = mode === 'web'
+    ? 'npm run build:prod 后执行 IP=127.0.0.1 npm run prod，访问 http://127.0.0.1:8080/，Ctrl+C 停止。\n改名字后核对页面与签名接口，再确认无签名请求业务码 445。内置 AI 已关闭。'
+    : 'npm start 单次运行离线 Job 后自行退出。核对无权零读取、绑定、Trace 和回答修复。\n库存为合成输入，权限取自服务端。不要把模型参数当作身份或把成本返回给调用方。';
+  return `# 应用交接
+
+在本文件所在目录工作。先核对锁文件和未提交改动，保留现有规则。仅使用本机合成数据。
+阅读 README.md 与 elpis.capabilities.json，业务变更时同步更新规则、实现引用与独立测试。
+首次安装前审核 package.json，npm install 后保留锁文件。已有锁用 npm ci。
+
+## 只读检查
+
+- ./node_modules/.bin/elpis --help
+- ./node_modules/.bin/elpis capability list
+- ./node_modules/.bin/elpis capability show ${id}
+- ./node_modules/.bin/elpis capability verify ${id}
+- ./node_modules/.bin/elpis capability impact ${id} --strict
+
+先看 coverage，再解释 impact.state。首次没有快照时运行 capability snapshot 打印候选，
+审核后保存 elpis.impact.json，再执行 capability snapshot --check。不要自动覆盖旧快照。
+
+## 验收
+
+verify 只检查引用。审查脚本后运行 npm run verify:${id} 和 npm test。
+${usage}
+记录未验证行为。用版本控制恢复源码和锁文件，按锁重装并重新构建。不要提交密钥或运行数据。
+`;
+}
+
+function start([mode, name, flag, ...rest]) {
+  if (!['web','agent'].includes(mode) || !name || !/^[a-z][a-z0-9-]{0,63}$/.test(name)
+    || (flag !== undefined && flag !== '--write') || rest.length) {
+    throw new Error('Usage: node starter/start.cjs <web|agent> <new-directory> [--write]');
+  }
+  const meta = { name, private: true, engines: pkg.engines, dependencies: { [pkg.name]: pkg.version } };
+  const files = mode === 'web' ? web(meta) : agent(meta);
+  const [{id}] = JSON.parse(files.get('elpis.capabilities.json'));
+  files.set('package.json', json(meta));
+  files.set('AGENTS.md', handoff(mode,id));
+  files.set('.gitignore', 'node_modules/\ndist/\n.elpis/\n.env*\n*.log\n');
+  if (fs.lstatSync(name, {throwIfNoEntry:false})) throw new Error('Target already exists: ' + name);
+  console.log(json({mode, name, files:[...files.keys()], write: !!flag}));
+  if (!flag) return;
+  // Exclusive creation also rejects a dangling symlink or a concurrently created target.
+  fs.mkdirSync(name, {mode:0o700});
+  for (const [file, body] of files) {
+    const target = path.join(name, file);
+    fs.mkdirSync(path.dirname(target), {recursive:true});
+    fs.writeFileSync(target, body, {flag:'wx'});
+  }
+}
+try { start(process.argv.slice(2)); }
+catch (error) { console.error(error.message); process.exitCode = 1; }

@@ -3,21 +3,22 @@
   const guide = document.getElementById('guide-shell');
   const title = document.title;
   for (const link of site.querySelectorAll('[data-route]')) link.href = link.dataset.route;
-  const copy = site.querySelector('[data-clip]');
-  copy.hidden = false;
-  copy.onclick = async () => {
-    const code = copy.previousElementSibling;
-    const status = copy.nextElementSibling;
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.classList.add('copied');
-      status.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
-    } catch {
-      getSelection().selectAllChildren(code);
-      status.textContent = document.documentElement.lang === 'en' ? 'Selected' : '已选中';
-    }
-    setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 1800);
-  };
+  for (const copy of site.querySelectorAll('[data-clip]')) {
+    copy.hidden = false;
+    copy.onclick = async () => {
+      const code = copy.previousElementSibling;
+      const status = copy.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copy.classList.add('copied');
+        status.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
+      } catch {
+        getSelection().selectAllChildren(code);
+        status.textContent = document.documentElement.lang === 'en' ? 'Selected' : '已选中';
+      }
+      setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 1800);
+    };
+  }
 
   let guideState = 'idle';
   let sky = false;

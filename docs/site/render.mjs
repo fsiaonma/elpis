@@ -114,6 +114,21 @@ function landing(ctx, version, {style, sky, script, viewerScript}) {
 ${header(ctx)}
 <div role="main">
 ${hero(version,ctx)}
+<section class="wrap coding-prompt">
+  <div>
+    <p class="kicker">${tr('用 CODEX 开始','START WITH CODEX')}</p>
+    <h2>${tr('从一句需求开始','Start with a request')}</h2>
+    <p class="lead">${tr('在空目录里把这句话发给编程助手。需要 Node.js 22.12+ 和 npm，应用无需模型密钥。','Open an empty folder in your coding assistant. The app needs Node.js 22.12+ and npm. No model key is required.')}</p>
+  </div>
+  <div class="prompt-example">
+    <div class="command">
+      <code>${tr('请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。','Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.')}</code>
+      <button type="button" data-clip hidden aria-label="${tr('复制需求','Copy request')}">${icon('copy')}${icon('tick')}</button>
+      <span role="status"></span>
+    </div>
+    <p>${tr('让助手演示刷新后仍能看到新增员工，并验证只读用户无法删除。找不到框架时，附上','Ask to see an employee survive a refresh and a read-only user fail to delete it. If needed, share the ')}<a href="${ctx.guide}#guide/quick-start.md">${tr('3.0.0 快速开始','3.0.0 quick start')}</a>${tr('。','.')}</p>
+  </div>
+</section>
 <section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2><a href="${gallery}">${tr('查看全部','View all')} ${icon('arrow')}</a></div>
   <div class="app-grid">${cards(ctx)}</div>

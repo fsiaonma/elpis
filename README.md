@@ -19,6 +19,14 @@ English · [简体中文](./README.zh-CN.md)
 
 </div>
 
+## Try a request in Codex
+
+> Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+
+Open an empty folder. Use Node.js 22.12+, npm and permission to install packages. This app needs no model key. Ask to see a new employee survive a refresh, change departments and resist deletion by a read-only user. If the assistant needs help finding Elpis, share the [3.0.0 quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md).
+
+The [development guide](./DEVELOPMENT.md) covers this branch’s starter templates and optional [Elpis skill](./skills/elpis-dev/SKILL.md). The published 3.0.0 package predates both.
+
 ## What Elpis does
 
 When you build a product catalog, a **coding agent** can help you edit code and run tests. Store staff can use an **in-app assistant** to check inventory. If they only need a dashboard, the app can run without a model.
