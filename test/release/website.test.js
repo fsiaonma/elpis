@@ -27,3 +27,13 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
+
+it('WEB-04 八个公开应用各出现一次，不进入文档运行时', () => {
+	const page = read('index.html');
+	for (const id of ['demo','fitroom','wayplay','careermap','playlab','rag','radar','lens']) {
+		const url = 'https://fsiaonma.github.io/elpis-' + id + '/';
+		assert.equal(page.split('href="'+url+'"').length, 2, id);
+		assert.ok(!read('app.js').includes(url));
+	}
+	assert.equal((page.match(/class="app-card"/g) || []).length, 8);
+});

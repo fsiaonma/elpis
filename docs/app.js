@@ -639,7 +639,7 @@
   }
 
   function handleRoute() {
-    if (!location.hash) {
+    if (document.getElementById('guide-shell')?.hidden) {
       toggleMenu(false);
       closeSearch();
       closeLightbox();
@@ -773,7 +773,7 @@
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
 
   document.addEventListener('keydown', (e) => {
-    if (!location.hash) return;
+    if (document.getElementById('guide-shell')?.hidden) return;
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
       toggleMenu(false);
       document.getElementById('menu-btn').focus();

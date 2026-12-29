@@ -1,3 +1,5 @@
+import { applications, renderProjectLogo } from './apps.mjs';
+
 // Static markup also serves browsers without JS. Paths are relative for file:// previews.
 const icons = {
   arrow: 'M4 12h16m-7-7 7 7-7 7',
@@ -21,6 +23,7 @@ function header() {
   <nav aria-label="主导航">
     <a aria-current="page" href="./index.html">首页</a>
     <a href="#index.md">文档</a>
+    <a href="#applications">Applications</a>
   </nav>
   <div class="site-tools">
     <a href="./en/index.html" lang="en" aria-label="English">${icon('globe')} EN</a>
@@ -39,7 +42,7 @@ function hero(version) {
     <p class="explain">用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。</p>
     <div class="go">
       <a href="#guide/quick-start.md">快速开始 ${icon('arrow')}</a>
-      <a href="#index.md">${icon('book')} 阅读文档</a>
+      <a href="#applications">${icon('grid')} Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="复制安装命令">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
   </div>
@@ -47,6 +50,16 @@ function hero(version) {
     <button type="button" data-next data-galaxy="旋涡星系" data-nebula="初生星云" aria-label="切换星空"><span aria-live="polite">旋涡星系</span>${icon('right')}</button>
     <button type="button" data-pause="暂停星空" data-play="播放星空" aria-label="暂停星空">${icon('pause')}${icon('play')}</button>
   </div>
+</section>`;
+}
+
+function gallery() {
+  const cards = applications.map(app => `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
+    <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${app.name}</p></div>${icon('out')}</div>
+  </a>`);
+  return `<section class="wrap showcase" id="applications">
+  <div class="section-head"><h2>Applications</h2></div>
+  <div class="app-grid">${cards.join('\n')}</div>
 </section>`;
 }
 
@@ -59,6 +72,7 @@ export async function renderSite(html, version, assetVersion) {
 ${header()}
 <div role="main">
 ${hero(version)}
+${gallery()}
 </div>
 <footer class="wrap">Elpis · MIT <a href="./read/index.html">静态指南</a></footer>
 </div>

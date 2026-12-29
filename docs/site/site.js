@@ -21,7 +21,7 @@
   let loaded = false;
   let sky = false;
   function route() {
-    const docs = guide && !!location.hash;
+    const docs = guide && !!location.hash && location.hash !== '#applications';
     site.hidden = !!docs;
     if (guide) guide.hidden = !docs;
     if (!docs) {
