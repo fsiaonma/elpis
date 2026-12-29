@@ -21,11 +21,22 @@
 请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
 ```
 
-**怎么验收？** 让 Codex 启动应用并给出本地地址。新增一名测试员工，刷新页面，再把他调到另一个部门。换成只读账号尝试删除，确认服务端拒绝请求，员工还在。这个后台可以关闭内置 AI，不需要应用模型密钥。
+**怎么验收？** 让 Codex 给出本地地址。新增员工，刷新后调岗。用只读账号请求删除，确认服务端拒绝、记录仍在。
 
-如果 Codex 找不到框架，可以把安装命令 `npm install --save-exact @fsiaonma/elpis@3.0.0` 和[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 发给它。已有项目先核对锁文件，保留当前版本。
+## 3.1.0 预览增加了什么？
 
-### 从新建到接手，再到排错
+**npm 正式版仍是 3.0.0。** 3.0 已能让 Codex 在已有项目里查规则、找调用方、跑测试。3.1.0 把起步代码和交接说明一起生成，让第一次开发和下一次接手都有据可查。
+
+- **创建 Web 应用**　`web` 模板生成 Vue 页面和带签名的 NestJS 接口，默认关闭内置 AI。输入 Mina，页面和接口都显示 Hello, Mina。
+- **离线试跑 Agent**　`agent` 模板生成库存查询任务，用固定模型和合成数据，无需密钥。无权时读取 0 次，答错时测试能指出错误。
+- **换个会话继续开发**　两套模板都生成 `AGENTS.md`、`elpis.capabilities.json` 和 `check.js`。不粘贴旧聊天，要求 Codex 指出规则、代码入口和测试。
+- **让 Codex 按项目约定工作**　[开发指南](./DEVELOPMENT.md)和可选的 [elpis-dev 开发 Skill](./skills/elpis-dev/SKILL.md) 指导它核对版本、选择模板。安装后可在 Codex 中用 `$elpis-dev` 显式调用。
+
+**试用预览版** · 在 Elpis 源码根目录运行 `node starter/start.cjs web my-web`，先看文件清单，不写入磁盘。[查看两种模板的创建步骤](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。模板提供最小示例，员工管理等业务仍由 Codex 按需求实现。
+
+**使用正式版** · 如果 Codex 找不到 Elpis，给它 `npm install --save-exact @fsiaonma/elpis@3.0.0` 和[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。正式包不含上述模板和开发 Skill。已有项目保留锁定版本。
+
+## 更多可以交给 Codex 的任务
 
 **新建一个 AI 应用** · 在另一个空目录中试。
 
@@ -48,8 +59,6 @@
 ```
 
 **实测限制**　在 18 次独立开发对照中，使用 3.1.0 候选包构建的两份简历应用都能回答问题，但没有保留可回读的 Trace。验收时要用同一 `runId` 核对实际读取的记录，不能只看最终回答。查看[完整演练与交接清单](https://fsiaonma.github.io/elpis/#guide/assistant.md)。
-
-[开发指南](./DEVELOPMENT.md)介绍本分支的起步模板和可选的 [elpis-dev 开发 Skill](./skills/elpis-dev/SKILL.md)。正式包 3.0.0 未包含这两项，开始上面的对话无需预装 Skill。
 
 ## 看看用 Elpis 做出的应用
 

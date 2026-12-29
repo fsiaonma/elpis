@@ -689,3 +689,63 @@ code, pre, kbd { font-family: var(--font-mono); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
 }
+
+.home-content .preview-link {
+  display:block; padding:18px 0; border-bottom:1px solid var(--border);
+  color:var(--text-2); line-height:1.7;
+}
+.home-content .preview-link strong { color:var(--sky); margin-right:10px; }
+.home-content .preview-link:hover { color:var(--sky); }
+
+/* Keep a single exercise in view and pair each action with its prompt. */
+.practice { max-width:800px; }
+.practice h1 { margin-bottom:8px; }
+.practice h1 + p, .practice .lesson p { margin:8px 0; color:var(--muted); font-size:14px; line-height:1.7; }
+.practice h2 { font-size:17px; padding:0; border:0; margin:28px 0 12px; }
+.practice #先选一个任务 { font-size:14px; color:var(--muted); margin:20px 0 8px; }
+.practice .exercise-menu {
+  display:flex; gap:8px; flex-wrap:wrap; padding:0; margin:0; list-style:none;
+}
+.practice .exercise-menu li { margin:0; }
+.practice .exercise-menu a {
+  display:block; padding:7px 16px; border:1px solid var(--border-strong);
+  color:var(--text-2); border-radius:9px; font-size:14px; font-weight:550;
+}
+.practice .exercise-menu a:hover { border-color:var(--sky); text-decoration:none; }
+.practice .exercise-menu a[aria-current] { background:var(--sky); border-color:var(--sky); color:var(--bg); }
+.practice #第一次对话 { font-size:13px; color:var(--sky); margin:26px 0 5px; }
+.practice .lesson { counter-reset:step; }
+.practice .lesson h3 { font-size:22px; font-weight:700; margin:0 0 6px; }
+.practice .lesson h4 {
+  display:flex; align-items:center; gap:10px; margin:22px 0 8px;
+  font-size:16px; counter-increment:step; text-wrap:pretty;
+}
+.practice .lesson h4::before {
+  content:counter(step); flex:none; display:grid; place-items:center; width:25px; height:25px;
+  font:650 13px/1 var(--font-sans); color:var(--sky); border-radius:50%; background:color-mix(in srgb,var(--sky) 14%,transparent);
+}
+.practice .lesson h4:last-of-type::before { color:var(--emerald); background:color-mix(in srgb,var(--emerald) 13%,transparent); }
+.practice .copy-btn {
+  margin:0 0 0 auto; flex:none; padding:5px 11px; font:600 13px/1.5 var(--font-sans);
+  color:var(--sky); background:transparent; border:1px solid var(--border-strong);
+}
+.practice .copy-btn:hover { background:var(--surface-hover); border-color:var(--sky); }
+.practice pre.prompt { margin:0; padding:14px 18px; border-color:var(--border); background:var(--bg-2); }
+.practice pre.prompt code { font-size:15px; line-height:1.75; }
+.practice .lesson ul { padding:0; list-style:none; margin:12px 0; }
+.practice .lesson li { position:relative; padding-left:24px; color:var(--text-2); }
+.practice .lesson li::before { content:'✓'; color:var(--emerald); position:absolute; left:3px; }
+.practice .lesson :not(pre) > code { border:0; background:transparent; padding:0; color:inherit; font-size:.95em; }
+.practice .lesson + h2 { border-top:1px solid var(--border); padding-top:24px; }
+@media (max-width:640px) {
+  .practice .exercise-menu { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
+  .practice .exercise-menu a { display:grid; place-items:center; text-align:center; padding:7px 3px; min-height:52px; font-size:13px; line-height:1.35; text-wrap:balance; }
+  .practice .lesson h4 { font-size:15px; gap:7px; }
+  .practice .copy-btn { padding:6px; font-size:12px; }
+  .practice pre.prompt { padding:12px; }
+  .practice pre.prompt code { white-space:normal; font-size:14px; }
+}
+
+#md.practice .lesson h3 { scroll-margin-top:150px; }
+.practice .exercise-menu li:has([aria-current]) { font-weight:650; }
+.practice .exercise-menu a { height:100%; }

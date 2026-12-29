@@ -104,3 +104,33 @@ it('CA-12 两种语言的首屏、README 与指南提供可复制的真实开发
 		assert.ok(readme.includes('./DEVELOPMENT.md') && readme.includes('./skills/elpis-dev/SKILL.md'));
 	}
 });
+
+it('CA-12 首页与 README 明示 3.1.0 预览范围，指南可逐项试用两种模板', () => {
+	for (const en of [false, true]) {
+		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
+		const intro = read(en ? 'README.md' : 'README.zh-CN.md').split('wayplay.webp')[0];
+		const chapter = 'guide/codex-3.1.md';
+		for (const text of [home, intro]) {
+			for (const term of [en ? '3.1.0 preview' : '3.1.0 预览', '#' + chapter, 'elpis-dev', 'AGENTS.md']) {
+				assert.ok(text.includes(term), term);
+			}
+		}
+		const guide = en ? read('docs/en/index.html').split('<article id="' + chapter + '"')[1]?.split('</article>')[0] : read('docs/' + chapter);
+		for (const term of ['3.0.0', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
+			assert.ok(guide.includes(term), term);
+		}
+		for (const mode of ['web', 'agent']) {
+			const preview = 'node starter/start.cjs ' + mode + ' my-' + mode;
+			assert.ok(guide.includes(preview) && guide.indexOf(preview) < guide.indexOf(preview + ' --write'));
+		}
+	}
+});
+
+it('协作指南的每个练习分别列出规划、执行和可观察的验收结果', () => {
+	const lessons = read('docs/guide/collaboration.md').split(/^### /m).slice(1);
+	assert.equal(lessons.length, 3);
+	for (const lesson of lessons) {
+		assert.equal(lesson.match(/^#### /gm)?.length, 3);
+		assert.match(lesson, /#### .*核对[^\n]*\n\n- .+\n- .+\n- /);
+	}
+});

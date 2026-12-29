@@ -50,9 +50,40 @@ run(async (open, base) => {
           await page.waitForSelector('article[id="guide/quick-start.md"]');
           assert.match(await page.innerText('body'),/Hello, Mina/);
         }
+        await page.goto(base + lang);
+        await page.locator('.versions .preview-link').click();
+        const preview = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/codex-3.1.md"]' : '#md');
+        await preview.locator('h1').waitFor();
+        assert.match(await preview.innerText(),/node starter\/start.cjs agent my-agent --write/);
+        assert.ok(await preview.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
         await page.close();
       }
       console.log(lang||'zh',width,'4 prompts, copy, selection and static guides OK');
     }
+  }
+
+  for (const width of [1220,390,320]) {
+    const page = await open({viewport:{width,height:900}});
+    await page.goto(base + '#guide/collaboration.md');
+    await page.waitForSelector('.exercise-menu');
+    await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+    for (const [index,title] of ['创建传统应用','分析已有变更','给应用增加 Agent'].entries()) {
+      await page.locator('.exercise-menu a').nth(index).click();
+      const active = page.locator('.lesson:visible');
+      await active.locator('h3').filter({hasText:title}).waitFor();
+      assert.equal(await active.count(),1);
+      assert.equal(await active.locator('h4').count(),3);
+      assert.equal(await active.locator('li').count(),3);
+      assert.ok(await page.locator('.exercise-menu a').nth(index).getAttribute('aria-current'));
+      assert.ok(await active.evaluate(el => el.scrollWidth <= el.clientWidth+1));
+      for (const i of [0,1]) {
+        await active.locator('button').nth(i).click();
+        assert.equal(await page.evaluate(()=>window.copied),(await active.locator('pre code').nth(i).textContent()).trimEnd());
+      }
+    }
+    await page.goBack();
+    await page.locator('.lesson:visible h3').filter({hasText:'分析已有变更'}).waitFor();
+    await page.close();
+    console.log(width,'exercise selection, copy and history OK');
   }
 });

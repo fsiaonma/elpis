@@ -18,7 +18,7 @@ export async function buildEnglish(bundle, version, preview, siteStyle) {
     .replace('{{siteStyle}}', siteStyle)
     .replace('{{header}}', () => readerHeader(true))
     .replace('{{nav}}', nav)
-    .replace(/\{\{([\w/-]+):(\d+):(\w+)\}\}/g, (_, path, index, lang) => {
+    .replace(/\{\{([\w./-]+):(\d+):(\w+)\}\}/g, (_, path, index, lang) => {
       const source = bundle[path + '.md'];
       const block = [...source.matchAll(/^\`\`\`(\w+)\n([\s\S]*?)^\`\`\`$/gm)][Number(index)];
       if (!block || block[1] !== lang) throw new Error('Check English example ' + path + ' ' + index);

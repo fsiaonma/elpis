@@ -23,10 +23,10 @@
   <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
   <script>window.ELPIS_VERSION="3.0.0";</script>
-  <script src="./docs.bundle.js?v=3.0.0-53c370c297e3"></script>
+  <script src="./docs.bundle.js?v=3.0.0-e7d2359f7b5f"></script>
   <!-- @elpis-docs-build end -->
-  <link rel="stylesheet" href="./styles.css?v=3.0.0-b3c83940a1db" />
-  <script src="./app.js?v=3.0.0-8487884cfff9"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.0.0-bfcc09b1d2d4" />
+  <script src="./app.js?v=3.0.0-c20eff368dae"></script>
   </template>
   <style>
     body{margin:0;background:#050811} [hidden]{display:none!important}
@@ -50,7 +50,7 @@
   </div>
 </noscript>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-b53ad41399a4">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-a922ade70bda">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -69,7 +69,9 @@
 <section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
-    <a class="new-version" href="./read/index.html#changelog.md" data-route="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <div class="versions"><a class="new-version" href="./read/index.html#changelog.md" data-route="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="preview-link" href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">3.1.0 预览 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
     <h1>Elpis</h1>
     <p class="motto">当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。</p>
     <p class="pitch"><span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span></p>
@@ -90,6 +92,18 @@
     <button type="button" data-next data-rings="星环彼岸" data-hole="引力之眼" data-tunnel="时空隧道" data-hope="星光汇聚" data-binary="双星黎明" aria-label="前往下一段航程"><span aria-live="polite">星环彼岸</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" data-pause="暂停星空" data-play="播放星空" aria-label="暂停星空"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8z"/></svg></button>
   </div>
+</section>
+<section class="wrap version-preview">
+  <div>
+    <p class="kicker">3.1.0 预览 · 尚未发布到 npm</p>
+    <h2>从创建项目到下一次接手</h2>
+    <a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">查看试用步骤 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <dl>
+    <dt>创建项目</dt><dd>用 Web 模板生成带签名接口的页面，或用 Agent 模板离线跑通库存查询。</dd>
+    <dt>交给新会话</dt><dd>两套模板都生成 AGENTS.md、业务声明和测试。新会话可以从文件找到规则和验证命令。</dd>
+    <dt>指导 Codex</dt><dd>可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。</dd>
+  </dl>
 </section>
 <section class="wrap coding-prompt">
   <p class="kicker">招聘系统实战</p>

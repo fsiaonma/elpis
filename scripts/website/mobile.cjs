@@ -41,13 +41,13 @@ run(async (open, base) => {
   assert.equal(await plain.locator('.app-card:visible').count(),8);
   await plain.locator('.go a').first().click();
   await plain.waitForURL(base+'read/index.html#guide/quick-start.md');
-  assert.equal(await plain.locator('article').count(),17);
+  assert.equal(await plain.locator('article').count(),18);
   assert.match(await plain.locator('article:target').innerText(),/Hello, Mina/);
   await plain.goto(base+'en/home/');
   await plain.locator('.go a').first().click();
-  assert.equal(await plain.locator('article:visible').count(),14);
+  assert.equal(await plain.locator('article:visible').count(),15);
   await plain.close();
-  console.log('Static guides 17 + 14');
+  console.log('Static guides 18 + 15');
 
   const p = await open();
   await p.goto(base);

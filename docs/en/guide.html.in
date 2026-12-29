@@ -24,6 +24,7 @@
 <h1>Build an app. Check what it actually did.</h1>
 <p>Elpis connects TypeScript, NestJS, Vite and Vue. A coding assistant can inspect business rules and callers before editing your project. An optional agent inside your app can invoke the same authorized operations.</p>
 <p><a href="#guide/assistant.md">Start with a prompt in Codex →</a> Build an employee directory, add recommendations to a résumé app or investigate a wrong answer.</p>
+<p><a href="#guide/codex-3.1.md">3.1.0 preview →</a> Try two starters, generated project instructions and the optional elpis-dev skill.</p>
 <div class="paths">
 <a href="#guide/quick-start.md"><b>Build a web app →</b>A signed request, then a CRUD list.</a>
 <a href="#guide/adopt.md"><b>Keep your stack →</b>Trace a change across an existing project.</a>
@@ -34,6 +35,34 @@
 {{guide/ai-maintenance:0:sh}}
 <p>Expect <code>stock.read OK</code>. The first agent says “done” after both a denied and a permitted request. In the two authorized runs, only the repaired agent gives the quantity. Look for <code>answer-mismatch → passed (fixed)</code>.</p>
 <p>Keep each exercise in a separate folder. The examples use synthetic data. The controls and expected replies in the shared code are in Chinese. Each exercise explains them in English. The <a href="../index.html#index.md">full Chinese reference</a> includes additional APIs and advanced configuration.</p>
+</article>
+<article id="guide/codex-3.1.md" data-title="3.1.0 preview · Codex">
+<h1>Start a project with Codex and hand it off</h1>
+<p><strong>3.1.0 preview · The npm release is still 3.0.0.</strong> The release already lets you <a href="#guide/assistant.md">describe an app to Codex</a> and inspect rules, callers and tests. The preview adds starter projects and a handoff for your next session.</p>
+<h2>What you get</h2>
+<ul>
+<li><b>Two starters.</b> Choose a Web page with a signed API or an offline inventory agent. Neither needs a model key. Codex builds your business features on top.</li>
+<li><b>Project instructions.</b> Both starters create AGENTS.md, elpis.capabilities.json and check.js. A fresh session can follow the rule to its implementation and test.</li>
+<li><b>An optional Codex skill.</b> The development guide and elpis-dev skill explain how to check versions, choose a starter and verify changes. The application runtime does not load this skill.</li>
+</ul>
+<h2>1. Preview the files</h2>
+<p>From the <a href="https://github.com/fsiaonma/elpis">Elpis source root</a> with Node.js 22.12+ and npm 9+, run these commands. Both should show <code>write: false</code>. The script is absent from the published 3.0.0 package.</p>
+{{guide/codex-3.1:0:sh}}
+<h2>2. Create one project</h2>
+<p>Pick one command. The target folder must be new. The script leaves dependency installation and startup to you.</p>
+<h3>Web · Signed greeting</h3>
+{{guide/codex-3.1:1:sh}}
+<p>Open my-web in Codex. After installation, run npm test to check hello.read. Follow AGENTS.md to start the app. Enter Mina and look for Hello, Mina in both the page and the API response. An unsigned request should return code 445.</p>
+<h3>Agent · Offline inventory</h3>
+{{guide/codex-3.1:2:sh}}
+<p>Open my-agent in Codex. After installation, run npm test to check stock.read. Expect zero reads for a denied request and one for an authorized request. The test catches a wrong answer and reports answer-mismatch → passed (fixed) after the repair.</p>
+<h2>3. Check the dependency before installation</h2>
+<p>The generated package.json currently says 3.0.0 as well. To test a candidate, point the dependency at the same reviewed local archive as described in <a href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">DEVELOPMENT.md</a>. Run these commands inside the new app and keep the lockfile. Preserve existing instructions and locked versions when working in an existing app.</p>
+{{guide/codex-3.1:3:sh}}
+<h2>4. Continue in a new session</h2>
+<p>To use the optional skill, review <a href="https://github.com/fsiaonma/elpis/blob/main/skills/elpis-dev/SKILL.md">SKILL.md</a> and place it at <code>.agents/skills/elpis-dev/SKILL.md</code> in the app without overwriting existing files. Reopen Codex and invoke <code>$elpis-dev</code>. You can also send this prompt without the skill.</p>
+<pre class="request"><code>Read AGENTS.md, elpis.capabilities.json and check.js without editing. Find the entry point, access rules, tests and callers. Flag anything you cannot verify.</code></pre>
+<p><b>Known limitation.</b> In the trials, neither résumé app built with the candidate retained a readable Trace. If you cannot retrieve it by runId, mark the data access check as unverified.</p>
 </article>
 <article id="guide/quick-start.md" data-title="Quick start · Web app">
 <h1>Serve a signed greeting</h1>

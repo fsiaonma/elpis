@@ -1,87 +1,104 @@
 # 如何与 AI 协作
 
-把任务发给你在项目里使用的**编程助手**。你决定要做什么、它能改哪里、怎样算做对。助手找依据、实现和验证。**应用内 Agent** 在程序运行时处理用户请求，只有第三个任务需要它。
+选一个练习，复制第一条消息给 Codex。核对计划后再发第二条。三个练习都无需模型密钥。
 
 ## 先选一个任务
 
-- [创建传统应用](#guide/collaboration.md#创建传统应用)　做一个能从接口拿到问候的页面。
-- [分析已有变更](#guide/collaboration.md#分析已有变更)　同事加了报表，原来的调用清单还可信吗？
-- [给应用增加 Agent](#guide/collaboration.md#给应用增加-agent)　让应用内 Agent 调用已有服务，核对它读了什么、回答了什么。
+- [创建传统应用](#guide/collaboration.md#创建传统应用)
+- [分析已有变更](#guide/collaboration.md#分析已有变更)
+- [接入 Agent](#guide/collaboration.md#给应用增加-agent)
 
 ## 第一次对话
 
-三个练习互相独立。打开相应目录，把练习指南提供给助手。**先复制第一段，核对回复后，再决定是否发送第二段。** 下面是示例对话，实际路径、命令和结果以你的环境为准。
-
-安装 Elpis 不会授予编辑器文件、终端或浏览器权限。缺少权限时，让助手列出没做的检查。不要粘贴密钥、签名值或真实用户数据。
-
 ### 创建传统应用
 
-准备一个空目录和[快速开始](#guide/quick-start.md)。需要 Node.js 22.12.0 及以上、npm 9 及以上、联网安装和本机浏览器。无需模型密钥。
+**准备**　用 Codex 打开空目录，附上[快速开始](#guide/quick-start.md)。需要 Node.js 22.12+、npm 9+、联网安装权限和浏览器。
 
-**你先问**
-
-```text
-请按我提供的 Elpis 快速开始做一个问候页面，改名字后从接口更新问候。先只读检查目录和环境，列出要创建的文件、安装和启动命令、占用的端口。等我确认再动手。
-```
-
-**助手**　“我会新建 `my-app/`，用 `entry.project-list.js` 加载页面，用 `GET /api/hello` 提供问候。两个终端分别执行 `npm run build:dev` 和 `npm run dev`。可以按清单安装依赖并启动吗？”
-
-先核对安装来源和脚本。目录已存在或 9002、8080 被占用就停下，不覆盖文件或关闭别人的服务。
-
-**确认后再发**
+#### 请 Codex 先列计划
 
 ```text
-我确认只在新建的 my-app 里按指南安装和开发。设置 aiRuntime: false，保留接口签名。启动后用浏览器把名字改成 Mina，给我看请求路径、响应和页面文字。再验证无签名请求被拒、正常提交能恢复。最后停止你启动的服务，列出未验证项。
+请按 Elpis 快速开始做一个问候页面。用户改名后，页面从接口获取新的问候。
+先只读检查环境，列出文件、安装命令和端口，等我确认再动手。
 ```
 
-**你来验收**　先看助手交回的浏览器记录。首页先显示 `Hello, Elpis`。改名并点击「打招呼」后，`GET /api/hello?name=Mina` 的 `data.text` 和页面都应是 `Hello, Mina`。直接访问同一接口即使返回 HTTP 200，正文也应是 `success: false`、`code: 445`。回到页面重新提交应成功。只有启动日志或固定文案时，按[启动步骤](#guide/quick-start.md#7-启动)重开两个终端，亲自验证。
+核对依赖来源和脚本。确认 my-app 目录还不存在，9002 和 8080 端口都空闲。
+
+#### 确认后，创建并启动页面
+
+```text
+确认在新的 my-app 里安装和开发。设置 aiRuntime: false，保留接口签名。
+启动后用浏览器把名字改为 Mina，对比接口和页面，再测试无签名请求和正常重试。
+给我本地地址、验证结果和停止命令。我确认验收后再停止服务。
+```
+
+#### 核对页面和接口
+
+- **打开首页**　初次显示 Hello, Elpis。
+- **输入 Mina，点「打招呼」**　页面和接口返回的 data.text 都是 Hello, Mina。
+- **直接访问接口**　打开 `/api/hello?name=Mina`，即使 HTTP 状态为 200，响应也应为 success: false、code: 445。回到页面正常提交仍能成功。
+
+只看到启动日志？按[启动步骤](#guide/quick-start.md#7-启动)重开两个终端，分别运行 `npm run build:dev` 和 `npm run dev`，再用浏览器检查。
 
 ### 分析已有变更
 
-用合成数据练习时，按[库存示例](#guide/ai-maintenance.md#从库存例子开始)做到 `cd stock` 即可。再按[调用影响](#guide/repomap.md)建好快照，新增 `src/report.js` 后停下，保留原快照。在 `stock/` 打开助手。
+**准备**　按[库存示例](#guide/ai-maintenance.md#从库存例子开始)做到 cd stock。按[调用影响](#guide/repomap.md)建立快照，新增 src/report.js 后保留旧快照。在 stock 目录打开 Codex。
 
-**你先问**
-
-```text
-同事加了报表，我想把库存返回的 available 改名。先以只读方式检查工作区、业务约定、声明和现有测试。指出哪些地方依赖这个字段，哪些还不能确定。给我文件位置和准备运行的命令，等我确认再执行。不要改文件。
-```
-
-**助手**　“`elpis.capabilities.json` 把查询关联到 `stock.read`。`src/stock.js` 返回 `available`，`check.js` 也断言了这个字段。报表里有导入，还没看到字段读取。我能用 `../node_modules/.bin/elpis` 复查调用范围吗？”
-
-对照 `README.md` 的规则，核对拟执行的命令。缺声明、规则或快照时，先让它列出缺口和可人工核对的位置。
-
-**确认后再发**
+#### 找到依赖库存字段的代码
 
 ```text
-我确认可以用本地 Elpis CLI 只读查询。先看帮助，用 capability list、show 和 verify 核对 stock.read。对比 capability impact stock.read 和加 --strict 的结果，报告范围、退出码和遗漏。快照过期时只打印新候选，不覆盖快照、不运行报表、不改业务。
+同事加了报表，我想把库存返回的 available 改名。请只读检查声明、代码和测试。
+列出使用这个字段的位置、不确定的地方和复查命令。等我确认，不要改文件。
 ```
 
-**你来验收**　普通查询仍显示 `matched`。严格重扫 `src` 发现两处直接引用，返回 `stale` 并以 3 退出。此时暂停改名。用 `capability snapshot` 打印的候选核对 `src/report.js` 和 `src/stock.skill.js`。报表只有导入，尚不能证明它读了该字段。
+检查计划是否覆盖 stock.read、返回字段的 src/stock.js 和测试 check.js。缺声明或快照时先列出缺口。
 
-让助手再查范围外的文件。根目录的 `check.js` 断言了 `available`，`agent.js` 还用它生成回答。只执行 `verify` 时，`acceptance: not-run` 表示业务测试尚未运行。
+#### 确认后，对比两次查询
+
+```text
+确认只用本地 Elpis CLI。先看帮助，用 capability list、show 和 verify 核对 stock.read。
+对比 capability impact stock.read 和加 --strict 的结果，报告范围、退出码和遗漏。
+只打印新快照候选，不覆盖快照、不运行报表、不改业务。
+```
+
+#### 核对调用范围
+
+- **普通查询**　沿用旧记录，仍显示 matched。
+- **严格重扫**　发现两处直接引用，返回 stale，退出码为 3。先暂停改名。
+- **检查候选**　核对 src/report.js 和 src/stock.skill.js。报表只有导入，尚不能证明它读取了 available。
+
+别漏掉 src 目录以外的 check.js 和 agent.js。前者断言该字段，后者用它生成回答。看到 acceptance: not-run 表示业务测试尚未运行。
 
 ### 给应用增加 Agent
 
-用[普通服务副本](#guide/ai-maintenance.md#从普通服务接入-agent)练习。先完成第一段命令，看到 `stock.read OK` 后，在 `service/` 打开助手。这里只用合成数据和固定模型，允许它读取上一级已安装包的 `examples/stock/`。
+**准备**　按[普通服务副本](#guide/ai-maintenance.md#从普通服务接入-agent)完成第一段命令。看到 stock.read OK 后，在 service 目录打开 Codex。练习只用合成数据和固定模型。
 
-**你先问**
-
-```text
-我想让应用里的 clerk 回答“A1 还有多少库存？”先只读检查普通服务和上一级已安装包的 examples/stock 示例，说明 read-stock 怎样复用授权和返回字段。列出新增文件，以及如何证明无权时零读取、有权时只读一次、回答与结果一致。等我确认再接入。
-```
-
-**助手**　“我会把示例中的 `src/stock.skill.js` 和 `agent.js` 加进来。Skill 带上服务端身份调用 `stock.invoke`。我会用临时 Job 分别跑拒绝和允许的情况，核对读取次数、返回字段和回答。可以只加这两个文件吗？”
-
-先按规则定下预期。只有获准读取北仓的调用者能查 A1，服务只返回 `sku` 和 `available`，正确回答是 `A1 库存 7`。若方案相信模型传入的权限、暴露成本或用待测回答当标准，先停下。
-
-**确认后再发**
+#### 先说明谁能查库存
 
 ```text
-我确认只在这个练习副本增加随包的 src/stock.skill.js 和 agent.js，不改普通服务和预期。运行 node check.js 和 node agent.js。按运行记录分别报告拒绝、获准但答错、修复后的读取次数、返回字段和回答。发现不一致就指出哪一步失败，不接外部模型或真实数据。
+让应用里的 clerk 回答“A1 还有多少库存？”请只读检查普通服务和上一级已安装包的 examples/stock。
+说明 read-stock 如何复用服务端授权，怎样验证无权时零读取、有权时只读一次。等我确认再接入。
 ```
 
-**你来验收**　让助手指出 `agent.js` 中核对读取次数、工具结果和最终回答的断言。第一版无权时读取 0 次，有权时读取 1 次，两次都说“已完成”。修复版获准后才回答 `A1 库存 7`。`failed -> succeeded` 只说明调用从失败变成成功，还要看到 `answer-mismatch -> passed (fixed)`。若只有回答文本，继续查[运行记录](#guide/observe.md)和[业务判据](#guide/eval.md)。
+核对规则。只有获准访问北仓的人能查 A1。身份取自服务端，结果只含 sku 和 available，不能泄露成本。
+
+#### 确认后，接入并运行测试
+
+```text
+确认只在练习副本中增加随包的 src/stock.skill.js 和 agent.js，保留原服务和预期。
+运行 node check.js 和 node agent.js。分别报告拒绝、获准但答错、修复后的读取次数、返回字段和回答。
+不接外部模型或真实数据。
+```
+
+#### 核对读取次数和回答
+
+- **无权查询**　读取 0 次，不返回库存数据。
+- **获准但答错**　读取 1 次，第一版只说“已完成”。此时应能看到 answer-mismatch。
+- **修复后**　获准时回答“A1 库存 7”，并出现 passed (fixed)。
+
+如果只看到 failed → succeeded，还要检查[运行记录](#guide/observe.md)和[回答判据](#guide/eval.md)。工具调用成功后，回答仍可能出错。
 
 ## 换成自己的项目
 
-把示例里的目录、业务名称、受信身份和独立预期换成你已确认的内容。按[业务能力](#guide/capability.md)查找实际入口。真实应用需要另行核对[登录与授权](#ai/api.md#接入受信身份)，示例里的模拟审核不能替代业务负责人的决定。交接时让助手留下改过的文件、运行过的命令、实际结果、失败和仍然未知的部分。
+[用一句需求开发员工管理系统](#guide/assistant.md) · [试用 3.1.0 模板](#guide/codex-3.1.md) · [核对登录与授权](#ai/api.md#接入受信身份)
+
+请只提供获准使用的测试数据。让 Codex 留下改动、命令和实际结果，标明因缺少权限而未验证的步骤。

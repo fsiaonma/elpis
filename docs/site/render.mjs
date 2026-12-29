@@ -82,7 +82,9 @@ function hero(version, {guide,tr}) {
   return `<section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
-    <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
+    <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
+      <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('3.1.0 预览','3.1.0 preview')} ${icon('arrow')}</a>
+    </div>
     <h1>Elpis</h1>
     <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
@@ -165,6 +167,18 @@ ${header(ctx)}
 <div data-sky-src="${root}site/sky.js?v=${sky}">
 <div role="main">
 ${hero(version,ctx)}
+<section class="wrap version-preview">
+  <div>
+    <p class="kicker">${tr('3.1.0 预览 · 尚未发布到 npm','3.1.0 preview · Not yet on npm')}</p>
+    <h2>${tr('从创建项目到下一次接手','Start a project and hand it off')}</h2>
+    <a href="${ctx.guide}#guide/codex-3.1.md">${tr('查看试用步骤','Try the starters')} ${icon('arrow')}</a>
+  </div>
+  <dl>
+    <dt>${tr('创建项目','Start')}</dt><dd>${tr('用 Web 模板生成带签名接口的页面，或用 Agent 模板离线跑通库存查询。','Generate a Web page with a signed API or run an offline inventory agent.')}</dd>
+    <dt>${tr('交给新会话','Hand off')}</dt><dd>${tr('两套模板都生成 AGENTS.md、业务声明和测试。新会话可以从文件找到规则和验证命令。','Both starters include AGENTS.md, a capability manifest and tests so the next session can find the rules and run checks.')}</dd>
+    <dt>${tr('指导 Codex','Guide Codex')}</dt><dd>${tr('可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。','The optional elpis-dev skill guides Codex through version checks, template selection and verification.')}</dd>
+  </dl>
+</section>
 ${scenarios(ctx)}
 <section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2><a href="${gallery}">${tr('查看全部','View all')} ${icon('arrow')}</a></div>

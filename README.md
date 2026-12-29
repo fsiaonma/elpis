@@ -21,11 +21,22 @@ Open an empty folder in Codex. You’ll need Node.js 22.12+, npm 9+ and permissi
 Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
 ```
 
-**Check the result.** Ask Codex to start the app and share the local URL. Add a test employee, refresh and move them to another department. Try deleting them as a read-only user. Check that the server rejects the request and the record is still there. This app can run with the AI runtime off and needs no model key.
+**Try it.** Ask Codex for the local URL. Add an employee, refresh and transfer them. A read-only user’s delete request should fail on the server and leave the record intact.
 
-If Codex can’t find Elpis, share the install command `npm install --save-exact @fsiaonma/elpis@3.0.0` and the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md). In an existing project, check the lockfile and keep the installed version.
+## What’s new in the 3.1.0 preview
 
-### Build, hand off and debug
+**3.0.0 is still the npm release.** It already lets Codex inspect business rules, callers and tests in an existing app. The preview gives Codex a starting project and the next session a written handoff.
+
+- **Start a Web app** — The `web` starter builds a Vue page and a signed NestJS endpoint with AI off. Enter Mina. Both the page and the API return Hello, Mina.
+- **Try an agent offline** — The `agent` starter runs an inventory Job with a fixed model and sample data. Denied requests read nothing. The test catches a wrong answer.
+- **Continue in a new session** — Both starters generate `AGENTS.md`, `elpis.capabilities.json` and `check.js`. Ask Codex to locate the rule, implementation and test without the previous chat.
+- **Guide Codex** — The [development guide](./DEVELOPMENT.md) and optional [elpis-dev skill](./skills/elpis-dev/SKILL.md) explain how to check the version and choose a starter. Once installed, invoke `$elpis-dev` in Codex.
+
+**Try the preview from source** · Run `node starter/start.cjs web my-web` at the Elpis repository root to list files without writing. [Create a Web or agent project](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). The starters provide small examples. Codex still needs to build your employee directory.
+
+**Use the published package** · If Codex needs help finding Elpis, share `npm install --save-exact @fsiaonma/elpis@3.0.0` and the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md). Keep the locked version in existing apps. The released package does not include the starters or development skill.
+
+## More tasks to try in Codex
 
 **Build an AI app** in a separate empty folder.
 
@@ -48,8 +59,6 @@ The assistant reported the wrong interview stage. Reproduce it in a failing test
 ```
 
 **What we found in 18 independent trials.** Both résumé apps built with the 3.1.0 candidate answered questions but discarded their traces. Use Elpis Trace to look up the same `runId` and verify which record the app read. See the [walkthrough and handoff checklist](https://fsiaonma.github.io/elpis/en/#guide/assistant.md).
-
-The [development guide](./DEVELOPMENT.md) covers this branch’s starters and optional [elpis-dev skill](./skills/elpis-dev/SKILL.md). Neither ships in 3.0.0. You can try these prompts without installing a skill.
 
 ## Apps built with Elpis
 

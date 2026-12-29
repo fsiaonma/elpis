@@ -4,6 +4,8 @@ Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统
 
 [快速开始](#guide/quick-start.md) · [如何与 AI 协作](#guide/collaboration.md) · [框架架构与运行流程](#index.md#fig-architecture) · [GitHub](https://github.com/fsiaonma/elpis)
 
+[3.1.0 预览](#guide/codex-3.1.md) · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和可选的 elpis-dev 开发 Skill。npm 正式版仍为 3.0.0。
+
 ## 从哪里开始
 
 想让 Codex 直接动手？在空目录试试“请使用 Elpis 帮我开发一个员工管理系统”。[复制完整需求，查看如何验收、接手和排错](#guide/assistant.md)。

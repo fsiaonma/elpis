@@ -8,6 +8,7 @@
       label: '开始使用', open: true,
       items: [
         { path: 'index.md', label: '框架总览' },
+        { path: 'guide/codex-3.1.md', label: '3.1.0 预览 · Codex', keywords: '模板 starter AGENTS.md elpis-dev 开发 Skill 交接' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
         { path: 'guide/collaboration.md', label: '如何与 AI 协作', keywords: '编程助手 对话 如何提问' },
         { path: 'guide/assistant.md', label: '接入编程助手' },
@@ -408,6 +409,7 @@
           </a>
         </section>
         <div class="home-content">
+          <a class="preview-link" href="#guide/codex-3.1.md"><strong>3.1.0 预览</strong> 试用 Web 和离线 Agent 模板，了解项目交接和 elpis-dev 开发 Skill →</a>
           <section aria-labelledby="path-title">
             <h2 id="path-title">你想从哪里开始？</h2>
             <div class="paths">
@@ -483,7 +485,7 @@
       const btn = document.createElement('button');
       btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = '复制';
       btn.dataset.copy = code.textContent;
-      if (['guide/collaboration.md', 'guide/assistant.md'].includes(currentDocPath) && lang === 'text') {
+      if (['guide/collaboration.md', 'guide/assistant.md', 'guide/codex-3.1.md'].includes(currentDocPath) && lang === 'text') {
         pre.classList.add('prompt');
         btn.textContent = '复制这段话';
         btn.dataset.copy = code.textContent.trimEnd();
@@ -504,6 +506,36 @@
         a.target = '_blank'; a.rel = 'noopener';
       }
     });
+  }
+
+  // The static reader keeps all exercises. In the app the URL selects one.
+  function showExercise(md, anchor) {
+    const menu = md.querySelector('ul');
+    const headings = [...md.querySelectorAll('h3')];
+    const selected = headings.find(h => h.id === anchor) || headings[0];
+    md.classList.add('practice');
+    menu.classList.add('exercise-menu');
+    for (const link of menu.querySelectorAll('a')) {
+      if (decodeURIComponent(link.hash).endsWith('#' + selected.id)) link.setAttribute('aria-current', 'location');
+    }
+    for (const heading of headings) {
+      const lesson = document.createElement('section');
+      lesson.className = 'lesson';
+      lesson.setAttribute('aria-labelledby', heading.id);
+      lesson.hidden = heading !== selected;
+      heading.before(lesson);
+      lesson.append(heading);
+      while (lesson.nextElementSibling && !lesson.nextElementSibling.matches('h2,h3')) {
+        lesson.append(lesson.nextElementSibling);
+      }
+      for (const step of lesson.querySelectorAll('h4')) {
+        const copy = step.nextElementSibling?.querySelector('.copy-btn');
+        if (!copy) continue;
+        copy.setAttribute('aria-label', '复制提示词 · ' + step.textContent);
+        copy.textContent = '复制提示词';
+        step.append(copy);
+      }
+    }
   }
 
   function renderToc(container, tocEl) {
@@ -647,7 +679,10 @@
         document.getElementById(anchor).after(note);
       }
     }
-    renderToc(md, document.getElementById('toc'));
+    if (path === 'guide/collaboration.md') {
+      showExercise(md, anchor);
+      document.getElementById('toc').hidden = true;
+    } else renderToc(md, document.getElementById('toc'));
     document.title = `${meta?.label ?? path} · Elpis`;
     scrollToAnchor(anchor);
   }

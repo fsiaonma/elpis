@@ -376,7 +376,7 @@ describe('DX-04 编程助手协作', () => {
 
 	for (const [title, target, evidence] of paths) {
 		it(title + '的提问和确认分开复制，能找到练习和判断依据', () => {
-			const section = guide.split('### ' + title + '\n')[1]?.split(/\n##+ /)[0];
+			const section = guide.split('### ' + title + '\n')[1]?.split(/\n#{2,3} /)[0];
 			assert.ok(section, title);
 			const turns = [...section.matchAll(/^```text\n([\s\S]*?)\n```$/gm)];
 			assert.equal(turns.length, 2);

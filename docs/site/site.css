@@ -343,3 +343,26 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site .intro .request {padding:14px;gap:10px}
   .site .intro .go {margin-top:18px}
 }
+
+.versions, .site .preview-link, .site .version-preview a {display:flex;align-items:center;gap:8px}
+.versions {gap:18px;flex-wrap:wrap}
+.site .preview-link, .site .version-preview a {width:fit-content;color:#aaccff;font-weight:550}
+.site .preview-link {font-size:14px;min-height:34px}
+.site .preview-link:hover, .site .version-preview a:hover {color:white}
+.site .version-preview {display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:clamp(36px,4.5vw,80px) 0;border-bottom:1px solid var(--rule)}
+.site .version-preview h2 {margin:12px 0 22px;line-height:1.25;font-size:clamp(25px,2.1vw,40px);text-wrap:balance}
+.site .version-preview dl {display:grid;grid-template-columns:auto 1fr;align-content:center;gap:18px 24px;margin:0;line-height:1.7}
+.site .version-preview dt {font-weight:600}
+.site .version-preview dd {color:#c2cee3;margin:0}
+@media(max-width:930px) {
+  .site .version-preview {grid-template-columns:1fr;gap:24px}
+  .site .version-preview h2 {margin:8px 0 12px}
+  .site .version-preview dl {font-size:15px;gap:14px}
+}
+@media(max-width:500px) {
+  .site .version-preview dl {grid-template-columns:1fr;gap:5px}
+  .site .version-preview dd + dt {margin-top:12px}
+  .versions {gap:8px}
+  .site .preview-link {font-size:13px;gap:3px}
+  .site .new-version {padding:6px 8px;gap:5px;font-size:12px}
+}

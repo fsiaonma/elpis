@@ -4,7 +4,7 @@
 <title>Elpis 中文指南 · 静态阅读</title>
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../site/site.css?v=3.0.0-b53ad41399a4">
+<link rel="stylesheet" href="../site/site.css?v=3.0.0-a922ade70bda">
 <style>
 :root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
 html { scroll-padding-top: var(--site-nav-height); }
@@ -53,6 +53,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
 <p>以下核心教程可在浏览器中直接查找。按 Ctrl+F 或 ⌘F 搜索命令和错误码。</p>
 <ul class="index"><li><a href="#index.md">Elpis 3.0</a></li>
+<li><a href="#guide/codex-3.1.md">3.1.0 预览 · 用 Codex 创建和接手应用</a></li>
 <li><a href="#guide/quick-start.md">快速开始</a></li>
 <li><a href="#guide/crud.md">第一个清单应用</a></li>
 <li><a href="#guide/first-agent.md">第一个离线 Agent</a></li>
@@ -72,6 +73,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <article id="index.md"><a href="#contents">返回目录</a> · <a href="../index.md">Markdown 原文</a><h1 id="index.md#elpis-30">Elpis 3.0</h1>
 <p>Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。</p>
 <p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">如何与 AI 协作</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
+<p><a href="#guide/codex-3.1.md">3.1.0 预览</a> · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和可选的 elpis-dev 开发 Skill。npm 正式版仍为 3.0.0。</p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
 <p>想让 Codex 直接动手？在空目录试试“请使用 Elpis 帮我开发一个员工管理系统”。<a href="#guide/assistant.md">复制完整需求，查看如何验收、接手和排错</a>。</p>
 <table>
@@ -123,6 +125,45 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
   <source media="(max-width: 700px)" srcset="../assets/core-compact.svg">
   <img src="../assets/core.svg" alt="普通服务与 Agent Skill 共用业务规则" loading="lazy">
 </picture></article>
+<article id="guide/codex-3.1.md"><a href="#contents">返回目录</a> · <a href="../guide/codex-3.1.md">Markdown 原文</a><h1 id="guide/codex-3.1.md#310-预览--用-codex-创建和接手应用">3.1.0 预览 · 用 Codex 创建和接手应用</h1>
+<p><strong>npm 正式版仍为 3.0.0。</strong> 已经可以在 Codex 里<a href="#guide/assistant.md">描述业务需求</a>，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。</p>
+<h2 id="guide/codex-3.1.md#这次新增了什么">这次新增了什么</h2>
+<ul>
+<li><strong>两个起步模板</strong>　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。</li>
+<li><strong>随项目交接</strong>　两个模板都生成 AGENTS.md、elpis.capabilities.json 和 check.js。新会话能从项目中查到业务规则、实现入口和验证命令。</li>
+<li><strong>可选的开发 Skill</strong>　Codex 可以按 DEVELOPMENT.md 核实版本、选择模板、检查改动。安装开发 Skill 后可用 $elpis-dev 显式调用。应用运行时不会加载它。</li>
+</ul>
+<h2 id="guide/codex-3.1.md#1-先预览文件">1. 先预览文件</h2>
+<p>使用 Node.js 22.12+、npm 9+。在包含 starter/start.cjs 的 <a href="https://github.com/fsiaonma/elpis">Elpis 源码</a>根目录运行。正式 3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
+<pre><code class="language-sh">node starter/start.cjs web my-web
+node starter/start.cjs agent my-agent
+</code></pre>
+<h2 id="guide/codex-3.1.md#2-选一个模板创建">2. 选一个模板创建</h2>
+<p>确认文件清单后，只运行需要的那条。目标目录必须不存在。脚本不会覆盖旧项目、安装依赖或启动服务。</p>
+<h3 id="guide/codex-3.1.md#web-问候页面">Web 问候页面</h3>
+<pre><code class="language-sh">node starter/start.cjs web my-web --write
+</code></pre>
+<p>在 Codex 中打开 my-web。业务 ID 是 hello.read。安装后运行 npm test 检查问候函数，再按 AGENTS.md 启动。输入 Mina 后，页面和接口都应显示 Hello, Mina。无签名请求应返回业务码 445。</p>
+<h3 id="guide/codex-3.1.md#离线-agent">离线 Agent</h3>
+<pre><code class="language-sh">node starter/start.cjs agent my-agent --write
+</code></pre>
+<p>在 Codex 中打开 my-agent。业务 ID 是 stock.read。安装后运行 npm test，检查无权时读取 0 次，获准时读取 1 次。第一版回答错误，修复后应出现 answer-mismatch → passed (fixed)。任务完成后自动退出。</p>
+<h2 id="guide/codex-3.1.md#3-核对版本并安装">3. 核对版本并安装</h2>
+<ol>
+<li>进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，目前也写作 3.0.0。</li>
+<li>默认安装会取正式包。若要复验候选包，先按<a href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">开发指南</a>把依赖指向已审核的同一份本地归档。</li>
+<li>在新应用目录运行下面的命令，保留生成的锁文件。已有项目保留原锁文件和指令，不要重新生成。</li>
+</ol>
+<pre><code class="language-sh">npm install
+npm test
+</code></pre>
+<h2 id="guide/codex-3.1.md#4-在新会话接手">4. 在新会话接手</h2>
+<p>如果想启用开发 Skill，先审阅<a href="https://github.com/fsiaonma/elpis/blob/main/skills/elpis-dev/SKILL.md">开发指令</a>，放到应用的 <code>.agents/skills/elpis-dev/SKILL.md</code>。保留已有文件，重开会话检查发现结果。未安装时也可以直接发下面的需求。</p>
+<pre><code class="language-text">请先只读查看 AGENTS.md、elpis.capabilities.json 和 check.js。
+指出业务入口、权限规则和测试命令。列出改动会影响的调用方，标明还无法确认的部分。
+</code></pre>
+<p><strong>验证边界</strong>　独立试验中，两份候选简历应用都能回答问题，但未能按 runId 回读 Trace。遇到同样情况，应把取数过程标为未验证。<a href="#guide/ai-maintenance.md">查看如何核验回答</a>。</p>
+</article>
 <article id="guide/quick-start.md"><a href="#contents">返回目录</a> · <a href="../guide/quick-start.md">Markdown 原文</a><h1 id="guide/quick-start.md#快速开始">快速开始</h1>
 <p>从空目录做一个会打招呼的页面。打开首页会看到 <strong>Hello, Elpis</strong>。把名字改成 <code>Mina</code>，点击「打招呼」，页面会显示接口返回的 <strong>Hello, Mina</strong>。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。</p>
 <p>也可以把本页交给编程助手。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
@@ -1657,52 +1698,74 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 </blockquote>
 </article>
 <article id="guide/collaboration.md"><a href="#contents">返回目录</a> · <a href="../guide/collaboration.md">Markdown 原文</a><h1 id="guide/collaboration.md#如何与-ai-协作">如何与 AI 协作</h1>
-<p>把任务发给你在项目里使用的<strong>编程助手</strong>。你决定要做什么、它能改哪里、怎样算做对。助手找依据、实现和验证。<strong>应用内 Agent</strong> 在程序运行时处理用户请求，只有第三个任务需要它。</p>
+<p>选一个练习，复制第一条消息给 Codex。核对计划后再发第二条。三个练习都无需模型密钥。</p>
 <h2 id="guide/collaboration.md#先选一个任务">先选一个任务</h2>
 <ul>
-<li><a href="#guide/collaboration.md#创建传统应用">创建传统应用</a>　做一个能从接口拿到问候的页面。</li>
-<li><a href="#guide/collaboration.md#分析已有变更">分析已有变更</a>　同事加了报表，原来的调用清单还可信吗？</li>
-<li><a href="#guide/collaboration.md#给应用增加-agent">给应用增加 Agent</a>　让应用内 Agent 调用已有服务，核对它读了什么、回答了什么。</li>
+<li><a href="#guide/collaboration.md#创建传统应用">创建传统应用</a></li>
+<li><a href="#guide/collaboration.md#分析已有变更">分析已有变更</a></li>
+<li><a href="#guide/collaboration.md#给应用增加-agent">接入 Agent</a></li>
 </ul>
 <h2 id="guide/collaboration.md#第一次对话">第一次对话</h2>
-<p>三个练习互相独立。打开相应目录，把练习指南提供给助手。<strong>先复制第一段，核对回复后，再决定是否发送第二段。</strong> 下面是示例对话，实际路径、命令和结果以你的环境为准。</p>
-<p>安装 Elpis 不会授予编辑器文件、终端或浏览器权限。缺少权限时，让助手列出没做的检查。不要粘贴密钥、签名值或真实用户数据。</p>
 <h3 id="guide/collaboration.md#创建传统应用">创建传统应用</h3>
-<p>准备一个空目录和<a href="#guide/quick-start.md">快速开始</a>。需要 Node.js 22.12.0 及以上、npm 9 及以上、联网安装和本机浏览器。无需模型密钥。</p>
-<p><strong>你先问</strong></p>
-<pre><code class="language-text">请按我提供的 Elpis 快速开始做一个问候页面，改名字后从接口更新问候。先只读检查目录和环境，列出要创建的文件、安装和启动命令、占用的端口。等我确认再动手。
+<p><strong>准备</strong>　用 Codex 打开空目录，附上<a href="#guide/quick-start.md">快速开始</a>。需要 Node.js 22.12+、npm 9+、联网安装权限和浏览器。</p>
+<h4>请 Codex 先列计划</h4>
+<pre><code class="language-text">请按 Elpis 快速开始做一个问候页面。用户改名后，页面从接口获取新的问候。
+先只读检查环境，列出文件、安装命令和端口，等我确认再动手。
 </code></pre>
-<p><strong>助手</strong>　“我会新建 <code>my-app/</code>，用 <code>entry.project-list.js</code> 加载页面，用 <code>GET /api/hello</code> 提供问候。两个终端分别执行 <code>npm run build:dev</code> 和 <code>npm run dev</code>。可以按清单安装依赖并启动吗？”</p>
-<p>先核对安装来源和脚本。目录已存在或 9002、8080 被占用就停下，不覆盖文件或关闭别人的服务。</p>
-<p><strong>确认后再发</strong></p>
-<pre><code class="language-text">我确认只在新建的 my-app 里按指南安装和开发。设置 aiRuntime: false，保留接口签名。启动后用浏览器把名字改成 Mina，给我看请求路径、响应和页面文字。再验证无签名请求被拒、正常提交能恢复。最后停止你启动的服务，列出未验证项。
+<p>核对依赖来源和脚本。确认 my-app 目录还不存在，9002 和 8080 端口都空闲。</p>
+<h4>确认后，创建并启动页面</h4>
+<pre><code class="language-text">确认在新的 my-app 里安装和开发。设置 aiRuntime: false，保留接口签名。
+启动后用浏览器把名字改为 Mina，对比接口和页面，再测试无签名请求和正常重试。
+给我本地地址、验证结果和停止命令。我确认验收后再停止服务。
 </code></pre>
-<p><strong>你来验收</strong>　先看助手交回的浏览器记录。首页先显示 <code>Hello, Elpis</code>。改名并点击「打招呼」后，<code>GET /api/hello?name=Mina</code> 的 <code>data.text</code> 和页面都应是 <code>Hello, Mina</code>。直接访问同一接口即使返回 HTTP 200，正文也应是 <code>success: false</code>、<code>code: 445</code>。回到页面重新提交应成功。只有启动日志或固定文案时，按<a href="#guide/quick-start.md#7-启动">启动步骤</a>重开两个终端，亲自验证。</p>
+<h4>核对页面和接口</h4>
+<ul>
+<li><strong>打开首页</strong>　初次显示 Hello, Elpis。</li>
+<li><strong>输入 Mina，点「打招呼」</strong>　页面和接口返回的 data.text 都是 Hello, Mina。</li>
+<li><strong>直接访问接口</strong>　打开 <code>/api/hello?name=Mina</code>，即使 HTTP 状态为 200，响应也应为 success: false、code: 445。回到页面正常提交仍能成功。</li>
+</ul>
+<p>只看到启动日志？按<a href="#guide/quick-start.md#7-启动">启动步骤</a>重开两个终端，分别运行 <code>npm run build:dev</code> 和 <code>npm run dev</code>，再用浏览器检查。</p>
 <h3 id="guide/collaboration.md#分析已有变更">分析已有变更</h3>
-<p>用合成数据练习时，按<a href="#guide/ai-maintenance.md#从库存例子开始">库存示例</a>做到 <code>cd stock</code> 即可。再按<a href="#guide/repomap.md">调用影响</a>建好快照，新增 <code>src/report.js</code> 后停下，保留原快照。在 <code>stock/</code> 打开助手。</p>
-<p><strong>你先问</strong></p>
-<pre><code class="language-text">同事加了报表，我想把库存返回的 available 改名。先以只读方式检查工作区、业务约定、声明和现有测试。指出哪些地方依赖这个字段，哪些还不能确定。给我文件位置和准备运行的命令，等我确认再执行。不要改文件。
+<p><strong>准备</strong>　按<a href="#guide/ai-maintenance.md#从库存例子开始">库存示例</a>做到 cd stock。按<a href="#guide/repomap.md">调用影响</a>建立快照，新增 src/report.js 后保留旧快照。在 stock 目录打开 Codex。</p>
+<h4>找到依赖库存字段的代码</h4>
+<pre><code class="language-text">同事加了报表，我想把库存返回的 available 改名。请只读检查声明、代码和测试。
+列出使用这个字段的位置、不确定的地方和复查命令。等我确认，不要改文件。
 </code></pre>
-<p><strong>助手</strong>　“<code>elpis.capabilities.json</code> 把查询关联到 <code>stock.read</code>。<code>src/stock.js</code> 返回 <code>available</code>，<code>check.js</code> 也断言了这个字段。报表里有导入，还没看到字段读取。我能用 <code>../node_modules/.bin/elpis</code> 复查调用范围吗？”</p>
-<p>对照 <code>README.md</code> 的规则，核对拟执行的命令。缺声明、规则或快照时，先让它列出缺口和可人工核对的位置。</p>
-<p><strong>确认后再发</strong></p>
-<pre><code class="language-text">我确认可以用本地 Elpis CLI 只读查询。先看帮助，用 capability list、show 和 verify 核对 stock.read。对比 capability impact stock.read 和加 --strict 的结果，报告范围、退出码和遗漏。快照过期时只打印新候选，不覆盖快照、不运行报表、不改业务。
+<p>检查计划是否覆盖 stock.read、返回字段的 src/stock.js 和测试 check.js。缺声明或快照时先列出缺口。</p>
+<h4>确认后，对比两次查询</h4>
+<pre><code class="language-text">确认只用本地 Elpis CLI。先看帮助，用 capability list、show 和 verify 核对 stock.read。
+对比 capability impact stock.read 和加 --strict 的结果，报告范围、退出码和遗漏。
+只打印新快照候选，不覆盖快照、不运行报表、不改业务。
 </code></pre>
-<p><strong>你来验收</strong>　普通查询仍显示 <code>matched</code>。严格重扫 <code>src</code> 发现两处直接引用，返回 <code>stale</code> 并以 3 退出。此时暂停改名。用 <code>capability snapshot</code> 打印的候选核对 <code>src/report.js</code> 和 <code>src/stock.skill.js</code>。报表只有导入，尚不能证明它读了该字段。</p>
-<p>让助手再查范围外的文件。根目录的 <code>check.js</code> 断言了 <code>available</code>，<code>agent.js</code> 还用它生成回答。只执行 <code>verify</code> 时，<code>acceptance: not-run</code> 表示业务测试尚未运行。</p>
+<h4>核对调用范围</h4>
+<ul>
+<li><strong>普通查询</strong>　沿用旧记录，仍显示 matched。</li>
+<li><strong>严格重扫</strong>　发现两处直接引用，返回 stale，退出码为 3。先暂停改名。</li>
+<li><strong>检查候选</strong>　核对 src/report.js 和 src/stock.skill.js。报表只有导入，尚不能证明它读取了 available。</li>
+</ul>
+<p>别漏掉 src 目录以外的 check.js 和 agent.js。前者断言该字段，后者用它生成回答。看到 acceptance: not-run 表示业务测试尚未运行。</p>
 <h3 id="guide/collaboration.md#给应用增加-agent">给应用增加 Agent</h3>
-<p>用<a href="#guide/ai-maintenance.md#从普通服务接入-agent">普通服务副本</a>练习。先完成第一段命令，看到 <code>stock.read OK</code> 后，在 <code>service/</code> 打开助手。这里只用合成数据和固定模型，允许它读取上一级已安装包的 <code>examples/stock/</code>。</p>
-<p><strong>你先问</strong></p>
-<pre><code class="language-text">我想让应用里的 clerk 回答“A1 还有多少库存？”先只读检查普通服务和上一级已安装包的 examples/stock 示例，说明 read-stock 怎样复用授权和返回字段。列出新增文件，以及如何证明无权时零读取、有权时只读一次、回答与结果一致。等我确认再接入。
+<p><strong>准备</strong>　按<a href="#guide/ai-maintenance.md#从普通服务接入-agent">普通服务副本</a>完成第一段命令。看到 stock.read OK 后，在 service 目录打开 Codex。练习只用合成数据和固定模型。</p>
+<h4>先说明谁能查库存</h4>
+<pre><code class="language-text">让应用里的 clerk 回答“A1 还有多少库存？”请只读检查普通服务和上一级已安装包的 examples/stock。
+说明 read-stock 如何复用服务端授权，怎样验证无权时零读取、有权时只读一次。等我确认再接入。
 </code></pre>
-<p><strong>助手</strong>　“我会把示例中的 <code>src/stock.skill.js</code> 和 <code>agent.js</code> 加进来。Skill 带上服务端身份调用 <code>stock.invoke</code>。我会用临时 Job 分别跑拒绝和允许的情况，核对读取次数、返回字段和回答。可以只加这两个文件吗？”</p>
-<p>先按规则定下预期。只有获准读取北仓的调用者能查 A1，服务只返回 <code>sku</code> 和 <code>available</code>，正确回答是 <code>A1 库存 7</code>。若方案相信模型传入的权限、暴露成本或用待测回答当标准，先停下。</p>
-<p><strong>确认后再发</strong></p>
-<pre><code class="language-text">我确认只在这个练习副本增加随包的 src/stock.skill.js 和 agent.js，不改普通服务和预期。运行 node check.js 和 node agent.js。按运行记录分别报告拒绝、获准但答错、修复后的读取次数、返回字段和回答。发现不一致就指出哪一步失败，不接外部模型或真实数据。
+<p>核对规则。只有获准访问北仓的人能查 A1。身份取自服务端，结果只含 sku 和 available，不能泄露成本。</p>
+<h4>确认后，接入并运行测试</h4>
+<pre><code class="language-text">确认只在练习副本中增加随包的 src/stock.skill.js 和 agent.js，保留原服务和预期。
+运行 node check.js 和 node agent.js。分别报告拒绝、获准但答错、修复后的读取次数、返回字段和回答。
+不接外部模型或真实数据。
 </code></pre>
-<p><strong>你来验收</strong>　让助手指出 <code>agent.js</code> 中核对读取次数、工具结果和最终回答的断言。第一版无权时读取 0 次，有权时读取 1 次，两次都说“已完成”。修复版获准后才回答 <code>A1 库存 7</code>。<code>failed -&gt; succeeded</code> 只说明调用从失败变成成功，还要看到 <code>answer-mismatch -&gt; passed (fixed)</code>。若只有回答文本，继续查<a href="#guide/observe.md">运行记录</a>和<a href="#guide/eval.md">业务判据</a>。</p>
+<h4>核对读取次数和回答</h4>
+<ul>
+<li><strong>无权查询</strong>　读取 0 次，不返回库存数据。</li>
+<li><strong>获准但答错</strong>　读取 1 次，第一版只说“已完成”。此时应能看到 answer-mismatch。</li>
+<li><strong>修复后</strong>　获准时回答“A1 库存 7”，并出现 passed (fixed)。</li>
+</ul>
+<p>如果只看到 failed → succeeded，还要检查<a href="#guide/observe.md">运行记录</a>和<a href="#guide/eval.md">回答判据</a>。工具调用成功后，回答仍可能出错。</p>
 <h2 id="guide/collaboration.md#换成自己的项目">换成自己的项目</h2>
-<p>把示例里的目录、业务名称、受信身份和独立预期换成你已确认的内容。按<a href="#guide/capability.md">业务能力</a>查找实际入口。真实应用需要另行核对<a href="../ai/api.md">登录与授权</a>，示例里的模拟审核不能替代业务负责人的决定。交接时让助手留下改过的文件、运行过的命令、实际结果、失败和仍然未知的部分。</p>
+<p><a href="#guide/assistant.md">用一句需求开发员工管理系统</a> · <a href="#guide/codex-3.1.md">试用 3.1.0 模板</a> · <a href="../ai/api.md">核对登录与授权</a></p>
+<p>请只提供获准使用的测试数据。让 Codex 留下改动、命令和实际结果，标明因缺少权限而未验证的步骤。</p>
 </article>
 <article id="guide/capability-reference.md"><a href="#contents">返回目录</a> · <a href="../guide/capability-reference.md">Markdown 原文</a><h1 id="guide/capability-reference.md#capability-声明与核验">Capability 声明与核验</h1>
 <p>初次使用先看<a href="#guide/capability.md">业务能力</a>。本页说明三个离线命令分别读取什么，以及如何在运行中的应用核对 Skill。</p>
