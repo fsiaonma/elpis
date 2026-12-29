@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 8/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 9/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@
 | APP-06 | FitRoom 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-07 | Wayplay 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-08 | Careermap 正式版 | 安装、锁、构建和原业务测试 | 通过 |
-| APP-09 | Playlab 正式版 | 安装、锁、构建和原业务测试 | 待办 |
+| APP-09 | Playlab 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-10 | Elpis RAG 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 待办 |
@@ -60,3 +60,7 @@ elpis-wayplay d9ae834。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒
 ### APP-08 · Careermap 正式版
 
 elpis-careermap d218a7c。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test:world 通过。改用 @fsiaonma/elpis/nest 的 TraceService。2 张模板，世界与只读分享 47 项通过。node scripts/check-trace.cjs 验证旧记录形状和非法编号零读取。未接入真实模型和用户世界。
+
+### APP-09 · Playlab 正式版
+
+elpis-playlab 685a71b。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test:lab 通过。2 张模板，公式、6 个种子、参数修复、模拟 SSE 和离线场景校验通过。使用项目既有验证逻辑，未执行外部输入或付费生成，未把应用自身的校验当成框架 Docker 验收。
