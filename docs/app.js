@@ -840,5 +840,5 @@
   window.addEventListener('hashchange', handleRoute);
 
   renderSidebar();
-  handleRoute();
+  document.getElementById('guide-shell').addEventListener('guide-ready', handleRoute, { once: true });
 })();

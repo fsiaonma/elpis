@@ -26,9 +26,21 @@
   <script src="./docs.bundle.js?v=3.0.0-6e1bf85dd87b"></script>
   <!-- @elpis-docs-build end -->
   <link rel="stylesheet" href="./styles.css?v=3.0.0-987e47c1fedf" />
-  <script src="./app.js?v=3.0.0-52b85b03ec09"></script>
+  <script src="./app.js?v=3.0.0-8640bf6e52d4"></script>
   </template>
-  <style>body{margin:0;background:#050811} [hidden]{display:none!important}</style>
+  <style>
+    body{margin:0;background:#050811} [hidden]{display:none!important}
+    #loading-guide, .guide-pending .site {display:none}
+    .guide-pending #loading-guide {
+      display:grid; place-content:center; gap:10px; min-height:100svh; text-align:center;
+      background:#090d16; color:#dae5fa; font:15px/1.6 system-ui,sans-serif;
+    }
+    #loading-guide a {color:#9bc8ff; text-underline-offset:3px}
+  </style>
+  <script>
+    // Direct chapter links can paint before the landing script has downloaded.
+    if (location.hash && location.hash !== '#applications') document.documentElement.classList.add('guide-pending');
+  </script>
 </head>
 <body>
 <noscript>
@@ -37,6 +49,10 @@
     <details><summary>安装命令</summary><code>npm install --save-exact @fsiaonma/elpis@3.0.0</code></details>
   </div>
 </noscript>
+<div id="loading-guide">
+  <span role="status">正在加载 Elpis 文档…</span>
+  <a href="./read/index.html">阅读静态指南</a>
+</div>
 <div id="guide-shell" hidden>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -59,9 +75,7 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
-    <main class="main" id="main">
-      <p id="loading-guide"><a href="./read/index.html">无需脚本阅读指南</a></p>
-    </main>
+    <main class="main" id="main"></main>
   </div>
 
   <!-- Diagram Lightbox -->
@@ -215,7 +229,7 @@
 </dialog>
 <script src="./site/viewer.js?v=3.0.0-4e2d074e9e73"></script>
 </div>
-<script src="./site/site.js?v=3.0.0-757a7f8b0040"></script>
+<script src="./site/site.js?v=3.0.0-b8f5dd245530"></script>
 <!-- /landing -->
 </body>
 </html>

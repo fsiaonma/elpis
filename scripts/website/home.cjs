@@ -1,7 +1,66 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
 
+// Hold one response until after the browser has had an opportunity to paint.
+async function firstPaint(open, base, asset, width) {
+  const p = await open({viewport:{width,height:900}});
+  const held = Promise.withResolvers();
+  const pattern = base + asset + '?*';
+  await p.route(pattern, async route => {
+    await held.promise;
+    await route.fallback();
+  });
+  const request = p.waitForRequest(pattern);
+  try {
+    if (width === 390) {
+      await p.goto(base);
+      await p.click('.site-nav a[href="#index.md"]');
+    } else {
+      await p.goto(base+'index.html#index.md#fig-runtime', {waitUntil:'commit'});
+    }
+    await request;
+    await p.waitForSelector('#guide-shell', {state:'attached'});
+    await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    assert.ok(await p.locator('.site').isHidden(), asset+' pending: exposed homepage');
+    assert.ok(await p.locator('#guide-shell').isHidden(), asset+' pending: exposed guide');
+    assert.ok(await p.locator('#loading-guide a[href*="read/"]').isVisible(), asset+' pending: no reader link');
+    if (width === 390) {
+      await p.goBack({waitUntil:'commit'});
+      await p.waitForSelector('.cosmos');
+      assert.ok(await p.locator('#loading-guide').isHidden());
+    }
+  } finally {
+    held.resolve();
+  }
+  if (width === 390) {
+    await p.locator('.go a').first().click();
+    await p.waitForSelector('#md h1');
+    assert.match(await p.innerText('#md'),/Hello, Mina/);
+  } else {
+    await p.waitForSelector('#fig-runtime');
+    const box = await p.locator('#fig-runtime').boundingBox();
+    assert.ok(box.y >= 0 && box.y < 100, 'initial diagram position '+box.y);
+  }
+  assert.ok(await p.locator('#loading-guide').isHidden());
+  await p.close();
+  console.log(width, 'delayed',asset,'OK');
+}
+
 run(async (open,base) => {
+  await firstPaint(open,base,'site/site.js',1728);
+  await firstPaint(open,base,'styles.css',1728);
+  await firstPaint(open,base,'styles.css',390);
+  await firstPaint(open,base,'docs.bundle.js',390);
+  await firstPaint(open,base,'app.js',1440);
+  const failed = await open();
+  await failed.route(base+'styles.css?*', route => route.abort());
+  await failed.goto(base+'#index.md');
+  await failed.waitForSelector('#loading-guide a[href*="read/"]');
+  assert.match(await failed.innerText('#loading-guide [role=status]'), /加载失败/);
+  assert.ok(await failed.locator('#guide-shell').isHidden());
+  await failed.locator('#loading-guide a[href*="read/"]').click();
+  await failed.waitForSelector('article');
+  await failed.close();
   for (const width of [1440,390]) {
     const p = await open({viewport:{width,height:900}, reducedMotion:'no-preference'});
     const resources = new Set();

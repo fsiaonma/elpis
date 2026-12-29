@@ -105,6 +105,15 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - `npm run build`、`npm run docs:build` 重复生成、`npm run verify:content`、`npm run lint`、`node --check docs/app.js`、文档与应用专项 50 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 467 项通过。
 - `node scripts/website/routes.cjs` 在 1440、390、320 宽度各复核 56 页、771 个链接和 401 个锚点。另验搜索横竖屏、静态表格、14 个英文章节及 70 个历史视图。gallery、harness、home、mobile 均通过。Chrome 另查 8 种宽度，中文 278 个代码块未检测到遮挡。模拟剪贴板核对中英文复制内容，抽查明暗主题。未测实体手机及其他浏览器，长代码和宽表格仍需在各自区域横向滚动。
 
+### WEB-03 与 WEB-10 补充 · 文档首次显示
+
+- [x] 复现并修复首次打开文档时的无样式闪屏，复验慢加载、失败、路由切换、图解与内页排版。
+
+旧版在 Chrome 延迟样式时触发 `styles.css pending: exposed guide`。直达章节先显示内联加载提示，必要脚本和样式到齐后按当前地址打开文档。外部字体和高亮仍可选，资源失败时保留静态指南。核对三个原冲突文件无未合并项，图解与前次排版提交均已进入基线。
+
+- `npm run build`、`npm run docs:build` 两次生成一致、`npm run lint`、`npm run verify:content`、两份入口脚本的 `node --check` 和 `git diff --check` 通过。文档与应用专项 51 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 468 项通过。
+- `node scripts/website/home.cjs` 复验入口脚本、样式、正文包及渲染脚本延迟，加载中后退、再选章节、深链定位和样式失败。routes、mobile、gallery、harness 通过，含 1440、390、320 宽度各 56 页、759 个链接、401 个锚点、12 张连续图和放大操作。使用 Chrome 模拟视口，未在实体手机上复测。
+
 ### WEB-09 补充 · 文档概览图解
 
 - [x] 取消图解二级菜单，按顺序连续展示 12 张图，复核桌面、手机、深链与放大。
