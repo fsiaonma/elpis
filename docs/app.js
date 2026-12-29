@@ -67,6 +67,7 @@
       label: '实践教程',
       items: [
         { path: 'guide/crud.md', label: '第一个清单应用' },
+        { path: 'guide/first-agent.md', label: '第一个离线 Agent' },
         { path: 'guide/ai-maintenance.md', label: '无密钥库存示例', keywords: 'stock.read' },
         { path: 'guide/examples.md', label: '表格与 Agent 回放' },
       ],
