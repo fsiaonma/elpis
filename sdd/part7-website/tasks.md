@@ -210,9 +210,17 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 首次远端检查 52587276428 在中文文档回到首页后的第一次文档点击超出 9 秒。该点击沿用首页 WebGL 首帧等待上限 45 秒，保留可见性、路由和历史记录断言。复跑本地 home.cjs、官网 13 项与 lint 通过。
 - 同步主分支 #18 的文档插图和同一处等待修正后，保留主分支 home.cjs。再次生成首页并通过全量构建、471 项测试、lint、内容检查、5 组浏览器检查和首尾逐像素对比。
 
+### WEB-02 四段航程
+
+- [x] 移除旋涡星系镜头与双语切段，验证自动播放和手动切换。
+
+- 新回归首先在旧脚本的旋涡绘制上失败。移除后，npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。
+- Chrome 的 home.cjs、mobile.cjs 和双语四段切换通过。额外检查第 28 至 36 秒的黑洞至双星过渡与终章，实播从 67.975 秒衔接至 0.008 秒。1440×900 和 390×844 的第 68 秒与首帧逐像素一致。手机使用模拟视口，未测实体机。
+
 ### WEB-02 宽屏两侧留白
 
 - [x] 增加桌面两侧留白，复核导航、正文、星空控件及移动端。
 
 - 新增边距回归在旧版 1440 px 视口测得 96 px，未达到预期。调整后 1440、1720、1920 px 的单侧留白分别为 120、162、192 px。1720 px 下原为 103 px。390 px 下仍约 21 px。临时截图脚本首次误用正文选择器等待文档总览，改用总览标题后复核通过。
-- npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、文档及官网专项 54 项、npm test 471 项均通过。Chrome 运行 scripts/website 下 mobile、home、routes、gallery、harness 通过，覆盖 104 组布局和 56 个文档页。手机使用模拟视口，未测实体机和其他浏览器。本次为本地调整，未部署。
+- npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、文档及官网专项 54 项、npm test 471 项均通过。Chrome 运行 scripts/website 下 mobile、home、routes、gallery、harness 通过，覆盖 104 组布局和 56 个文档页。手机使用模拟视口，未测实体机和其他浏览器。
+- PR #21 同步主分支 #20，保留四段航程与两侧留白，解决三份网站开发记录的追加冲突。重新构建并验证文档产物、54 项专项测试、Chrome 的 mobile.cjs 和 home.cjs，通过 104 组布局和四段动画切换检查。
