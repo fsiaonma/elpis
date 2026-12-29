@@ -137,6 +137,32 @@
 .app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:pretty}
 .app-card .app-title {padding-bottom:13px}
 
+html:has(.app-viewer[open]) {overflow:hidden}
+.app-viewer {
+  position:fixed; inset:0; margin:0; padding:0; border:0;
+  width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  background:var(--ink); color:var(--paper); overflow:hidden;
+}
+.app-viewer[open] {display:grid; grid-template-rows:auto minmax(0,1fr)}
+.viewer-bar {display:flex; align-items:center; gap:16px; padding:4px 12px 4px 20px; background:#0d121f; border-bottom:1px solid var(--rule)}
+.viewer-bar a {display:flex; align-items:center; gap:7px; font-weight:600; min-height:44px}
+.viewer-bar [data-project] {margin-right:auto}
+.viewer-bar [data-project] svg {color:var(--hint)}
+.viewer-bar [data-open] {color:#aecbff; font-size:14px; font-weight:500}
+.viewer-bar a:hover {color:#fff}
+.site .viewer-bar button {width:44px; height:44px; background:#1c2536; border-radius:50%; font-size:18px}
+.site .viewer-bar button:hover {background:#2b3952}
+.viewer-bar :focus-visible {outline-offset:0}
+.viewer-body {display:grid; place-items:center; color:var(--hint)}
+.viewer-body iframe {grid-area:1/1; display:block; width:100%; height:100%; border:0}
+.viewer-body [role=status] {grid-area:1/1}
+.viewer-body [role=status]:not([hidden]) + iframe {visibility:hidden}
+@media(max-width:440px) {
+  .viewer-bar {gap:10px; padding:2px 6px 2px 12px}
+  .viewer-bar a, .viewer-bar [data-open] {font-size:13px; gap:4px}
+  .viewer-bar [data-project] svg {display:none}
+}
+
 .site .section-head a, .site .detail-links a {display:inline-flex; align-items:center; gap:7px; color:#aecbff; font-size:15px}
 .site .section-head a:hover,.site .detail-links a:hover {color:white}
 .collection {margin:0; background:radial-gradient(ellipse 65% 550px at 85% 0%,#152645,transparent),var(--ink)}

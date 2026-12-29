@@ -5,6 +5,7 @@ run(async (open, base) => {
   const page = await open({ javaScriptEnabled: false });
   for (const lang of ['', 'en/']) {
     await page.goto(base + lang + 'applications/');
+    assert.equal(await page.locator('.app-card[href^="https://fsiaonma.github.io/elpis-"][target="_blank"]').count(), 8);
     const panels = page.locator('.architecture');
     assert.equal(await panels.count(), 8);
     for (const panel of await panels.all()) {
@@ -18,4 +19,61 @@ run(async (open, base) => {
   }
   await page.close();
   console.log('16 architecture summaries, 48 links, keyboard and no scripts');
+
+  const viewer = await open();
+  // Exercise iframe navigation without depending on external sites in CI.
+  await viewer.route('https://fsiaonma.github.io/elpis-*/**', route =>
+    route.fulfill({ contentType: 'text/html', body: '<button>Demo</button>' }));
+  for (const path of ['', 'en/home/', 'applications/', 'en/applications/']) {
+    const width = path.startsWith('en/') ? 320 : 1440;
+    await viewer.setViewportSize({ width, height: 800 });
+    await viewer.goto(base + path);
+    const dialog = viewer.getByRole('dialog');
+    const frame = viewer.locator('.app-viewer iframe');
+    assert.equal(await frame.count(), 0);
+    const cards = await viewer.locator('.app-card').all();
+    assert.equal(cards.length, 8);
+    for (const [i, card] of cards.entries()) {
+      const name = await card.locator('h3').innerText();
+      const demo = await card.getAttribute('data-demo');
+      await card.scrollIntoViewIfNeeded();
+      const y = await viewer.evaluate(() => scrollY);
+      if (i % 2) await card.press('Enter');
+      else await card.click();
+      await dialog.waitFor();
+      assert.deepEqual(await dialog.boundingBox(), { x: 0, y: 0, width, height: 800 });
+      assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
+      assert.equal(await dialog.getByRole('link', { name }).getAttribute('href'), await card.getAttribute('href'));
+      assert.equal(await dialog.locator('a[data-open][target="_blank"]').getAttribute('href'), demo);
+      assert.equal(await frame.getAttribute('title'), name);
+      await frame.waitFor({ state: 'visible' });
+      const rect = await frame.boundingBox();
+      assert.ok(rect.width === width && rect.height >= 740 && rect.y + rect.height === 800);
+      const button = viewer.frameLocator('.app-viewer iframe').getByRole('button');
+      assert.equal(await button.evaluate(() => location.href), demo);
+      if (i === 0) {
+        // On Pages, the demos share the parent origin. Test Escape after
+        // navigating inside the frame, with keyboard focus in the demo.
+        await frame.evaluate(el => { el.srcdoc = '<button>Next page</button><dialog>Demo settings</dialog>'; });
+        const next = viewer.frameLocator('.app-viewer iframe').getByText('Next page');
+        await next.click();
+        await next.evaluate(el => el.nextElementSibling.showModal());
+        await viewer.keyboard.press('Escape');
+        await viewer.frameLocator('.app-viewer iframe').getByRole('dialog').waitFor({ state: 'hidden' });
+        await next.press('Escape');
+      } else if (i % 2) {
+        assert.ok(await dialog.getByRole('button').evaluate(el => el === document.activeElement));
+        await viewer.keyboard.press('Escape');
+      } else {
+        await button.click();
+        await dialog.getByRole('button').click();
+      }
+      await frame.waitFor({ state: 'detached' });
+      assert.ok(await card.evaluate(el => document.activeElement === el));
+      assert.equal(await viewer.evaluate(() => scrollY), y);
+      assert.equal(viewer.url(), base + path);
+    }
+  }
+  await viewer.close();
+  console.log('32 full-screen demos, external links, Escape, close, scroll and focus restoration');
 });

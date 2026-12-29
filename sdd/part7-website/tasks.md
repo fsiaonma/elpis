@@ -76,3 +76,13 @@
 - [x] 核对双语首页标语、浏览器标题和「AI 全栈」在不同宽度的高亮与折行。
 
 旧标语首先未通过新增的双语静态检查。更新标语及标题，亮蓝色强调「AI 全栈」。Chrome 在 1728 宽度中文单行，320、390 宽度中文分两行，两种语言的高亮均未被拆开。npm run build、lint、重复 docs:build、verify:content、文档专项 48 项、npm test 465 项和 scripts/website 下的 mobile、home、gallery、harness、routes 均通过。手机验证使用模拟视口。
+
+### WEB-04 与 WEB-06 补充 · 全屏示例
+
+- [x] 核对中英文首页和应用页的 8 张卡片、全屏示例、返回及无脚本访问。
+
+旧卡片没有示例地址，Chrome 点击后未出现对话框。改为按需创建全屏 iframe，顶部保留项目官网、新标签页和关闭入口。关闭时移除 iframe 并恢复卡片焦点。禁用脚本时沿用原官网链接。复验发现焦点进入示例后 Esc 无法关闭外层，已补同源键盘处理与内层弹窗优先的回归测试。
+
+- `npm run build`、两次 `npm run docs:build` 产物一致性、`npm run lint`、`npm run verify:content`、文档相关 49 项、`node --test sdd/part8-apps/*.test.cjs` 6 项及 `npm test` 466 项均通过。
+- `node scripts/website/gallery.cjs` 离线验证双语四页共 32 次打开和关闭、地址、尺寸、滚动位置与焦点。home、mobile、harness、routes 四组 Chrome 回归通过。
+- Chrome 在本地生成的官网页面按 Pages 同源路径加载 [8 个公开示例](../part8-apps/apps.json)。桌面点击、示例内 Esc 退出及 390 × 844 模拟触屏开关各通过 8/8。部分示例自身的窄屏布局仍拥挤，尤其是 RAG 的侧栏和正文。本次未修改示例仓库，未验收真机和合并后的主站部署。

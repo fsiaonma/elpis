@@ -5,6 +5,7 @@ import { applications, examples, renderProjectLogo } from './apps.mjs';
 
 // Static markup also serves browsers without JS. Paths are relative for file:// previews.
 const icons = {
+  close: 'M6 6l12 12M18 6 6 18',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   out: 'M5 19 19 5M6 5h13v13',
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z',
@@ -66,7 +67,7 @@ function cards({en,root,tr,full}) {
   return applications.map(app => {
     const example = examples[app.id];
     const preview = root+'site/previews/'+app.id+'.webp';
-    const card = `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
+    const card = `<a class="app-card" href="${app.href}" data-demo="${app.href}${example.demo}" target="_blank" rel="noopener noreferrer">
     <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
     <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>
     <p class="purpose">${tr(app.purpose,app.summary)}</p>
@@ -86,6 +87,18 @@ function cards({en,root,tr,full}) {
   }).join('\n');
 }
 
+function viewer({root,tr}, version) {
+  return `<dialog class="app-viewer" aria-labelledby="app-name">
+  <div class="viewer-bar">
+    <a data-project target="_blank" rel="noopener noreferrer" title="${tr('项目官网','Project website')}">${icon('globe')}<span id="app-name"></span></a>
+    <a data-open target="_blank" rel="noopener noreferrer">${tr('新标签页打开','Open in new tab')} ${icon('out')}</a>
+    <button type="button" autofocus aria-label="${tr('关闭示例','Close demo')}">${icon('close')}</button>
+  </div>
+  <div class="viewer-body"><span role="status">${tr('正在加载示例…','Loading demo…')}</span></div>
+</dialog>
+<script src="${root}site/viewer.js?v=${version}"></script>`;
+}
+
 function context(en, full) {
   const root = en ? '../../' : full ? '../' : './';
   const home = root+(en ? 'en/home/' : '')+'index.html';
@@ -96,7 +109,7 @@ function context(en, full) {
   };
 }
 
-function landing(ctx, version, {style, sky, script}) {
+function landing(ctx, version, {style, sky, script, viewerScript}) {
   const {root, tr, gallery} = ctx;
   return `<link rel="stylesheet" href="${root}site/site.css?v=${style}">
 <div class="site" data-sky-src="${root}site/sky.js?v=${sky}">
@@ -110,6 +123,7 @@ ${hero(version,ctx)}
 ${workflow(icon('arrow'),ctx)}
 </div>
 <footer class="wrap">Elpis · MIT <a href="${tr('./read/index.html','../index.html')}">${tr('静态指南','Developer guide')}</a></footer>
+${viewer(ctx,viewerScript)}
 </div>
 <script src="${root}site/site.js?v=${script}"></script>`;
 }
@@ -143,10 +157,11 @@ ${full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
-  <p>${tr('八个独立应用，均使用 Elpis 3.0.0。点击卡片访问官网，展开业务能力查看调用路径、规则和源码。','Eight independent apps built with Elpis 3.0.0. Visit a project or expand its capability to see the code path, rule and source.')}</p>
+  <p>${tr('八个独立应用，均使用 Elpis 3.0.0。点击卡片全屏体验示例，展开业务能力查看调用路径、规则和源码。','Eight independent apps built with Elpis 3.0.0. Select a card to try the demo in full screen or expand a capability to see the code path, rule and source.')}</p>
   <div class="app-grid">${cards(ctx)}</div>
 </main>
-<footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>` : '<body>\n'+landing(ctx, version, assets)}
+<footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>
+${viewer(ctx,assets.viewerScript)}` : '<body>\n'+landing(ctx, version, assets)}
 </body>
 </html>
 `;
@@ -160,6 +175,7 @@ export async function renderSite(html, version, assetVersion, base) {
     base,
     style: await assetVersion('site/site.css'),
     script: await assetVersion('site/site.js'),
+    viewerScript: await assetVersion('site/viewer.js'),
     sky: await assetVersion('site/sky.js'),
   };
   for (const en of [false, true]) {

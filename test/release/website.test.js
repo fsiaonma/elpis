@@ -74,7 +74,24 @@ it('WEB-06 独立应用页可以直接打开，和首页共用八个目标', () 
 	assert.equal((html.match(/<article id="elpis-/g) || []).length, 8);
 	assert.ok(html.includes('href="../index.html"') && html.includes('href="../index.html#index.md"'));
 	assert.ok(read('index.html').includes('href="./applications/index.html"'));
-	assert.doesNotMatch(html, /<script/);
+	assert.equal(html.match(/<script\b/g)?.length, 1);
+});
+
+it('WEB-04/06 双语首页和应用页按需打开八个对应的公开示例', () => {
+	const apps = require('../../sdd/part8-apps/apps.json');
+	for (const dir of ['', 'en/home/', 'applications/', 'en/applications/']) {
+		const html = read(dir + 'index.html');
+		const cards = html.match(/<a class="app-card"[^>]+>/g);
+		assert.equal(cards.length, 8);
+		for (const {id, example} of apps) {
+			const url = 'https://fsiaonma.github.io/elpis-' + id + '/';
+			const card = cards.find(tag => tag.includes('href="' + url + '"'));
+			assert.ok(card?.includes('data-demo="' + url + example + '"'), dir + id);
+		}
+		assert.equal((html.match(/<dialog class="app-viewer"/g) || []).length, 1);
+		assert.match(html, /<script src="[^"]*site\/viewer\.js\?v=/);
+		assert.doesNotMatch(html, /<iframe\b/);
+	}
 });
 
 it('WEB-07 库存示例与交付规则一致，框架能力有指南可查', () => {
@@ -121,7 +138,7 @@ it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
 			assert.ok(page.includes(src+'?v='+require('../../package.json').version+'-'+hash),src);
 		}
 	}
-	const bytes = ['index.html','site/site.css','site/site.js','site/sky.js','site/galaxy.webp','assets/favicon.svg']
+	const bytes = ['index.html','site/site.css','site/site.js','site/viewer.js','site/sky.js','site/galaxy.webp','assets/favicon.svg']
 		.map(file => fs.statSync(path.resolve(__dirname,'../../docs',file)).size);
 	assert.ok(bytes.reduce((a,b)=>a+b) <= 500*1024);
 });
