@@ -1,0 +1,236 @@
+{
+  "stage": "V3-23",
+  "date": "2026-12-29",
+  "testedRevision": "91c22a47888dad191b89000148b78ef33db7a7c6",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "filename": "fsiaonma-elpis-3.0.0.tgz",
+    "size": 663727,
+    "entryCount": 518,
+    "unpackedSize": 1536314,
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "sha512": "361532446c20c7136369c8d82101fdcfec8ffb3383cc2927d4f45e59ba2904125d70d8e337096ef59740018f822bc8c23f11d263e74871b412bce1ea68657c8b"
+  },
+  "sourceLockSha256": "9df9134a4b5a855d0628ec05914a19dab35b8d2335da69e8dfd0b5bdb352602d",
+  "consumerLockSha256": "b41e17ca5c3a00b594a9ca002505935f4368f64d4b05eb4d3ac639da7d5b9bb3",
+  "npmBulk": {
+    "endpoint": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+    "timestamp": "2026-12-29T03:28:01Z",
+    "status": 200,
+    "publicProductionOnly": true,
+    "requestBytes": 9256,
+    "source": {
+      "entries": 352,
+      "names": 331,
+      "pairs": 349
+    },
+    "consumer": {
+      "entries": 335,
+      "names": 317,
+      "pairs": 333
+    },
+    "merged": {
+      "entries": 687,
+      "names": 331,
+      "pairs": 393
+    },
+    "sha256": "556ae4c80feb168f27b815dcec221868c23d34fa861eca60c7088e86220871e2",
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "hits": {
+      "source": [],
+      "consumer": []
+    }
+  },
+  "osv": {
+    "lastModified": "2026-12-29T01:04:01Z",
+    "sha256": "e1225b90e837e8060b3d215a45fdba880efa2c54af1b7adf435d30f378ab74b4",
+    "records": 234932,
+    "productionHits": [
+      0,
+      0
+    ],
+    "developmentPathMatches": 20,
+    "distinctDevelopmentAdvisories": 18,
+    "severityById": {
+      "GHSA-23c5-xmqv-rm74": "HIGH",
+      "GHSA-2883-xcg3-v3hh": "HIGH",
+      "GHSA-3ppc-4f35-3m26": "HIGH",
+      "GHSA-44c6-4v22-4mhx": "HIGH",
+      "GHSA-4x5v-gmq8-25ch": "LOW",
+      "GHSA-52cp-r559-cp3m": "HIGH",
+      "GHSA-5p4m-2wfm-xmqj": "HIGH",
+      "GHSA-67xj-gfww-g738": "MODERATE",
+      "GHSA-73rr-hh4g-fpgx": "LOW",
+      "GHSA-7r86-cg39-jmmj": "HIGH",
+      "GHSA-c859-jr93-m5j4": "MODERATE",
+      "GHSA-f8q6-p94x-37v3": "HIGH",
+      "GHSA-g3hv-75wg-m249": "MODERATE",
+      "GHSA-gxpj-cx7g-858c": "LOW",
+      "GHSA-h67p-54hq-rp68": "MODERATE",
+      "GHSA-mh29-5h37-fv8m": "MODERATE",
+      "GHSA-rfgr-cjwv-66j6": "MODERATE",
+      "GHSA-rj75-hqrm-r3gf": "MODERATE"
+    },
+    "versionMapping": "v3-23-results.json#/audit/osv/developmentAfter/advisoriesByVersion"
+  },
+  "developmentCoverageNode24": {
+    "build": [
+      "minimatch@10.2.6"
+    ],
+    "lint": [
+      "postcss-selector-parser@6.1.4"
+    ],
+    "hook": [
+      "semver-regex@1.0.0"
+    ],
+    "test": [
+      "debug@3.2.6",
+      "diff@3.5.0",
+      "minimatch@3.0.4"
+    ],
+    "stock": []
+  },
+  "httpIncident": {
+    "originalFailureLogSha256": "648e5401d0cb04d6f36f6d9ab4731859d10fc275cbdd538a21ba49d714ffa65c",
+    "originalSourceIdentified": false,
+    "rootCause": null,
+    "originalRevision": "d75167c",
+    "expectedStatus": 201,
+    "observedStatus": 405
+  },
+  "platform": "macOS 26.5.1 arm64",
+  "npm": "10.9.4",
+  "nodes": [
+    "v22.22.0",
+    "v24.24.0"
+  ],
+  "sourceInstallNode": "24.24.0",
+  "recoveryInventories": {
+    "v22.22.0": {
+      "original": {
+        "files": 10,
+        "sha256": "e9c14dbd01d818c84202bd2b22202ff4e4f0c63b03820060c5fbe3d18d9a6e0a"
+      },
+      "updated": {
+        "files": 13,
+        "sha256": "9f32873f822f89dbba5c1d46ad6433fe7dd4312db01125157b4cafdde052f10d"
+      }
+    },
+    "v24.24.0": {
+      "original": {
+        "files": 10,
+        "sha256": "9edd5e135ccb5bd726191b33b9277a00361006d7c33b8514a5b8e9b2ff92c1b4"
+      },
+      "updated": {
+        "files": 13,
+        "sha256": "d7f46b87147aafca9816b952dc378f0a0976a6b974095f75eeb6f279e8f5d3b5"
+      }
+    }
+  },
+  "resultsPerNode": {
+    "sourcePackages": 767,
+    "consumerPackages": 310,
+    "buildAndDocsMatch": true,
+    "lintPassed": true,
+    "snapshotAndImpactMatched": true,
+    "packIdentical": true,
+    "fullPassed": 402,
+    "fullSkipped": 0,
+    "fullFailed": 0,
+    "queryPassed": 19,
+    "targetedPassed": 126,
+    "auditChecksPassed": 5,
+    "installedAiPassed": 39,
+    "installedQuery": {
+      "processes": 25,
+      "passedPerProcess": 19,
+      "instanceAndPortMatched": 25,
+      "http201": 25,
+      "skillDeniedAndNoReads": 25,
+      "negativeControlsRejected": [
+        "other201",
+        "other405",
+        "own405"
+      ]
+    },
+    "sandboxCasesPassed": 5,
+    "sandboxResidualContainers": 0,
+    "http": [
+      {
+        "name": "direct",
+        "rounds": 100,
+        "status": {
+          "200": 302,
+          "201": 502
+        },
+        "success": 600,
+        "codes": {
+          "445": 1,
+          "40301": 2,
+          "40401": 200
+        },
+        "saved": 500,
+        "cancelled": 2
+      },
+      {
+        "name": "proxy",
+        "rounds": 100,
+        "status": {
+          "200": 302,
+          "201": 502
+        },
+        "success": 600,
+        "codes": {
+          "445": 1,
+          "40301": 2,
+          "40401": 200
+        },
+        "saved": 500,
+        "cancelled": 2
+      }
+    ],
+    "nginx": "nginx/1.29.0",
+    "database": {
+      "mysql": "9.6.0",
+      "knex": "3.3.0",
+      "driver": "3.27.0",
+      "committed": true,
+      "rollback": true,
+      "rows": [
+        [
+          "north",
+          6
+        ],
+        [
+          "south",
+          7
+        ]
+      ],
+      "ddlDenied": true,
+      "sessionsAfterClose": 0
+    },
+    "recovery": {
+      "legacyHttpCode": 40401,
+      "retainedTraces": 3,
+      "rollback": {
+        "version": "2.2.0",
+        "trusted": "before|restored",
+        "traces": 2
+      },
+      "forward": {
+        "version": "3.0.0",
+        "trusted": "before|candidate|forward",
+        "scoped": "scoped|continued",
+        "traces": 5
+      }
+    }
+  },
+  "decision": {
+    "recommendation": "go-for-pinned-archive",
+    "published": false,
+    "pushed": false,
+    "merged": false,
+    "localOnly": true
+  }
+}
