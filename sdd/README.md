@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**当前版本为 [3.0.0](part5-elpis-3/v3-23-npm.md)**，框架以单个 npm 包交付。开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part5-elpis-3/tasks.md)。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
+**Elpis 3.0.0 研发周期已于 2026-12-29 [正式结束](part5-elpis-3/README.md#线上验收与结项)。** 框架以单个 [npm 包](part5-elpis-3/v3-23-npm.md)交付。开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part5-elpis-3/tasks.md)。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
 
 | 阶段 | 需求 | 方案 | 任务与验收 | 相关记录 |
 | --- | --- | --- | --- | --- |

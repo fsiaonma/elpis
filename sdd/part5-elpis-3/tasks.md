@@ -4,6 +4,8 @@
 
 ## 任务板
 
+**3.0.0 已结项。** [线上验收记录](README.md#线上验收与结项)汇总最终交付。以下各行保留实施当时的状态和风险判断。
+
 一次只执行用户指定的编号。Part 4 的 T01–T07 和五项目联动专项各自保留历史结论。
 
 | 编号 | 状态 | 范围 | 完成证据 |
@@ -716,9 +718,17 @@ macOS arm64、Node 22.22.0、npm 10.9.4。最终运行各组有重叠，计数�
 
 - [x] 快进推送已验文档并核对 GitHub 中英文 README 和 CHANGELOG。
 - [x] 按提交确认 Pages 部署、线上站点及 npm 版本。
-- [ ] 完成 3.0 新能力的可发现性和示例复验，更新线上验收结果并结项。
+- [x] 完成 3.0 新能力的可发现性和示例复验，更新线上验收结果并结项。
 
 **2026-12-29 · 首轮部署。** [工作流 #52473623034](https://github.com/fsiaonma/elpis/actions/runs/52473623034) 对应 `3d0e190`。官网原 41 页在两种宽度下通过 82 次路由检查。用户复核发现侧栏仍优先介绍旧版全栈模块，3.0 新增能力难以找到。首轮只证实部署和已测交互正常，产品介绍验收重新打开。
 
 - 在文档提交 `3d0e190` 上用 Node.js 22.22.0 执行 `npm run build`、`npm run docs:build`、`npm run lint`。站点构建无差异。`_ENV=local node_modules/.bin/mocha test/release/docs.test.js` 通过 11 项，已包含在 `npm test` 的 404 项中。`node --test examples/harness-integration/ui-test/harness-demo.test.mjs` 另通过 21 项。
 - 核对 `git ls-remote`、GitHub 公开文件、页面与工作流提交，回读线上产物并用浏览器验收。未发现新增失败。未再次开展数据库、容器实机、依赖审计、付费模型对照或外部应用上线验收。保留[发布复验](v3-23-npm.md)和[已知风险](v3-23-final.md)。
+
+**2026-12-29 · 修正后复验并结项。** [`2284cd8`](https://github.com/fsiaonma/elpis/commit/2284cd8702ff027e2406eb38e0a2006defbcb72f) 已部署。对照 `v2.2.0`、`v3.0.0` 和正式包，保留原有技术参考与深链。首页、侧栏和双语 README 增加版本差异、库存实验和按开发步骤组织的入口。新增版本对照及 Context、RepoMap、Core、Observe、Eval 五篇指南，沿用 Sandbox 专页。
+
+- **回归与修正**。先加两项测试，旧内容因缺少顶部导航和双语能力入口而失败。浏览器复查发现三栏布局负边距导致内容超出 10 像素，修正后通过。`_ENV=local node_modules/.bin/mocha test/release/docs.test.js` 通过 13 项。
+- **正式包实验**。解开已核验的 npm 归档，使用锁定依赖。手工解包后临时 CLI 缺少执行权限，补齐后重跑。`capability show` 的注册状态为 `unknown`，`verify` 的验收状态为 `not-run`。新增 `src/report.js`，普通 `impact` 仍为 `matched`，`impact stock.read --strict` 发现新增调用方并返回 `stale`（退出码 3）。核对两处引用并更新快照后恢复 `matched`。
+- **执行与回答**。运行 Core 指南代码和 `node check.js`，未授权时 `CAPABILITY_FORBIDDEN` 且读取 0 次，授权后仅返回商品编号和数量。`node agent.js` 验证绑定、Trace 保存和 `failed -> succeeded`。相同授权下，两版应用都查到 A1 库存 7，回答从遗漏数量到正确，Eval 从 `answer-mismatch` 变为 `passed`。Observe 和 Eval 的服务端片段单做语法检查，实际行为由随包脚本验证。
+- **构建与测试**。Node.js 22.22.0 和 24.24.0 分别运行 `npm run build`、`npm run docs:build`、`npm run lint`、`npm test`。后者使用隔离副本和 `npm ci --offline --ignore-scripts --engine-strict`。两边各通过 406 项，包含文档用例。站点构建一致。历史演示独立套件 21 项通过，`node dist/cli.js capability snapshot --check` 为 `matched`。保留原有 i18n 文件的模块类型提示。
+- **浏览器与交付**。本地首页测 9 种宽度，47 页在 320、390、1440 像素共检查 141 次。按 [Pages 部署提交](https://github.com/fsiaonma/elpis/actions/runs/52475773919)回读资源后，无登录状态访问正式站点，桌面和手机共检查 94 次。验证六项能力的导航和搜索、主题、三种库存回放、升级入口、日志折叠及中英历史演示，未发现加载失败或页面横向溢出。[结项记录](README.md#线上验收与结项)列出 GitHub 和 npm 结果。沿用首轮的实机与外部验证范围，未改运行时代码。

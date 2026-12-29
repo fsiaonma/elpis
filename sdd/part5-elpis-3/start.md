@@ -1,8 +1,12 @@
-# Part 5 · Elpis 3.0 · 后续会话启动词
+# Part 5 · Elpis 3.0 · 结项与后续交接
 
 [产品决策](product.md) · [规格](spec.md) · [方案](plan.md) · [任务板](tasks.md) · [后续会话](start.md)
 
-**当前状态 · 2026-12-29**　[V3-23 正式发布与回装验收](v3-23-npm.md)完成。`@fsiaonma/elpis@3.0.0` 已在 npm 发布，发布时 latest 为 3.0.0。安装使用 `npm install --save-exact @fsiaonma/elpis@3.0.0`。正式标签 `refs/tags/v3.0.0` 指向 `8f68df0`，主分支后续更新为文档与 SDD。复验请对照[原件登记](v3-23-results.json)、[发布实测](v3-23-npm-results.json)和[已知风险](v3-23-final.md)。继续冻结功能，保留单项目边界，不自动启动新阶段、移动标签或重复发布。
+**2026-12-29 · 3.0.0 研发周期已结束。** [正式发布与回装](v3-23-npm.md)及[官网与 GitHub 线上验收](README.md#线上验收与结项)通过。发布时 npm latest 为 3.0.0。安装使用 `npm install --save-exact @fsiaonma/elpis@3.0.0`。正式标签 `refs/tags/v3.0.0` 指向 `8f68df0`，主分支后续更新为文档、站点、测试与 SDD。复验请对照[原件登记](v3-23-results.json)、[发布实测](v3-23-npm-results.json)和[已知风险](v3-23-final.md)。继续冻结功能，保留单项目边界，不自动启动新阶段、移动标签或重复发布。
+
+## 研发期间的会话启动词
+
+以下指令和候选版判断按当时的开发阶段保留。后续任务以用户新指定的范围为准。
 
 > 继续 Elpis 3.0。在 elpis 仓库读取 AGENTS.md、sdd/README.md 和 Part 5 的 spec、plan、tasks。根据任务板核对已完成证据，本轮只执行我指定的 V3-XX。保持 AI 作为第一使用者、传统应用零模型可用、业务规则与验收标准可追溯。按仓库流程实现并验证，更新任务状态，说明哪些结论仍未验证。
 
