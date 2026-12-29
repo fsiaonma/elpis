@@ -167,3 +167,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 旧版在 1622 px 下标识距左侧 97.31 px，目录搜索距左侧 18 px。共用导航宽度后，1622、1440、1024 和 861 px 下搜索框与分组左侧和标识相差不到 1 px。手机目录增加关闭按钮，验证点击与 Escape 收起和焦点返回。
 - 沿用前 3 张图解的明暗色板和组件重绘其余 11 张，补齐窄屏版。保留图解锚点、章节入口及图片占位。861–1010 px 的正文用竖版，放大用横版。Chrome 逐张测量 28 个 SVG，未检出文字相互覆盖或超出画布。
 - `npm run build`、两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项通过。Chrome 执行 `scripts/website/{home,routes,mobile,gallery,harness}.cjs` 通过，覆盖慢加载、切换宽度、键盘、92 组响应式布局和 1440、390、320 px 各 56 页、761 条链接、405 个锚点。未测其他浏览器和实体手机。
+
+### WEB-02 补充 · 连续星空
+
+- [x] 验证四段航程、左侧星光、双语及移动端回归，保留原有产品定位。
+
+旧模板缺少双星与星系，更新前 WEB-02 失败。更新后四段共享一条 64 秒航线，双语标签及暂停切段保持一致。桌面和窄屏静图取自同一渲染器。脚本 31,796 字节，含两张备用图的首屏资源合计 433,613 字节，未放宽原体积上限。
+
+- 本地 npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、官网专项 12 项与 npm test 469 项通过。
+- Chrome 运行 scripts/website 下 mobile、home、gallery、harness、routes 通过。覆盖 92 组布局、56 页路由、四段切换与静态降级。另用 1050 × 695 视口实跑一轮，记录 1,922 帧，人物、引路星和镜头中心均在横向 59% 至 87% 区间。检查上下文恢复及文档往返。未测实体手机和其他浏览器。

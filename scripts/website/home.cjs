@@ -119,7 +119,8 @@ run(async (open,base) => {
     await p.click('.wordmark');
     await p.waitForSelector('html[lang="en"] .cosmos');
     const english = await navigation(p,'Home');
-    await p.locator('.go a').first().click();
+    // The English home starts a fresh canvas. Its first interaction also waits for WebGL.
+    await p.locator('.go a').first().click(firstFrame);
     await p.waitForSelector('article[id="guide/quick-start.md"]:visible');
     assert.deepEqual(await navigation(p,'Docs'),english);
     assert.equal(await p.locator('#chapters a').count(),14);
