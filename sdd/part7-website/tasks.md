@@ -199,3 +199,4 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 旧版缺少图号，新增回归失败。首轮浏览器检查发现窄屏总览标题越界 21 px，缩短标题后重测 28 个 SVG，无文字越界或重叠。新增 Chrome 画布边界检查。
 - `npm run build`、连续两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档和网站专项 54 项及 `npm test` 471 项通过。
 - Chrome 跑通 `scripts/website/{routes,home,mobile,gallery,harness}.cjs`，覆盖 92 组布局及 3 种宽度各 56 页、761 条链接、405 个锚点。另测 1622、390、320 px 的侧栏滚动、主题和位置保持。未用实体手机或其他浏览器。
+- PR #18 首次 CI 在从文档回到首页、再次点击文档时超过普通点击的 9 秒限制。该路径创建新画布，复用原有 WebGL 首次交互等待，保留点击和导航位置断言。修改后本地重跑 home.cjs 通过。
