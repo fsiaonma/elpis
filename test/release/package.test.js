@@ -371,6 +371,27 @@ describe('本地 npm 归档', function() {
 			{ cwd: consumer, stdio: 'inherit' });
 	});
 
+	it('快速开始中的首页入口能生成对应模板，页面通过 $curl 调用示例接口', () => {
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
+		const dir = path.join(consumer, 'quick-start');
+		const write = writer(dir);
+		const files = new Map([...guide.matchAll(/^`([\w./-]+)`[^\n]*\n\n```(?:js|vue)\n([\s\S]*?)```/gm)]
+			.map(([, name, code]) => [name, code]));
+		assert.match(files.get('server.js'), /homePage:\s*['"]\/view\/project-list['"]/);
+		for (const file of ['build.js', 'app/pages/project-list/entry.project-list.js', 'app/pages/project-list/project-list.vue']) {
+			assert.ok(files.has(file), '快速开始缺少 ' + file);
+			write(file, files.get(file));
+		}
+		const page = files.get('app/pages/project-list/project-list.vue');
+		assert.match(page, /import \$curl from ['"]\$elpisCurl['"]/);
+		assert.match(page, /\$curl\(\{[^}]*url:\s*['"]\/api\/hello['"]/);
+		execFileSync(process.execPath, ['build.js'], {
+			cwd: dir, env: { ...process.env, _ENV: 'production' }, timeout: 45000,
+		});
+		const tpl = fs.readFileSync(path.join(dir, 'app/public/dist/entry.project-list.tpl'), 'utf8');
+		assert.match(tpl, /<script type="module" src="\/dist\/prod\/[^"]+\.js"/);
+	});
+
 	it('README 的 Job 和 Agent 使用文档中的 MockProvider 即可离线运行', () => {
 		const dir = path.join(consumer, 'mock-example');
 		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');

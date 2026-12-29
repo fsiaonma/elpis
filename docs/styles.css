@@ -771,6 +771,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   background: var(--code-bg); border: 1px solid rgba(148, 163, 184, 0.14);
   font-size: 12.5px; line-height: 1.6; color: #e2e8f0; overflow-x: auto;
 }
+.step-card pre + pre { margin-top: 8px; }
 .step-card pre .copy-btn { opacity: 0.7; }
 .step-card pre:hover .copy-btn { opacity: 1; }
 

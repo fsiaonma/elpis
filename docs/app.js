@@ -619,31 +619,28 @@
         <section class="section">
           <div class="section-head reveal">
             <span class="eyebrow">GET STARTED</span>
-            <h2>三步<em>跑起来</em></h2>
+            <h2>让第一个页面<em>调用真实接口</em></h2>
+            <p>从空目录创建一个 Vue 页面和 NestJS 接口，无需模型密钥或数据库。</p>
           </div>
           <div class="steps">
             <div class="spot-card step-card reveal">
               <span class="step-num">1</span>
-              <h3>安装框架</h3>
-              <p>以下命令安装 npm 稳定版。${window.ELPIS_PREVIEW && !legacyGuide ? '请按升级指南试装 3.0。' : ''}</p>
-              <pre>${installCommand}<button class="copy-btn" type="button" data-copy="${installCommand}">复制</button></pre>
+              <h3>创建应用</h3>
+              <p>按指南安装框架，创建页面入口和问候接口，配置启动脚本。</p>
+              <a class="btn btn-primary" href="#guide/quick-start.md">跟着快速开始做 →</a>
             </div>
             <div class="spot-card step-card reveal">
               <span class="step-num">2</span>
-              <h3>写入口与模块</h3>
-              <p>server.js 启动服务，app/modules 下写 Nest 模块。</p>
-              <pre>const { serverStart } = require('@fsiaonma/elpis');
-serverStart({
-  name: 'MyApp',
-  homePage: '/view/project-list',
-});<button class="copy-btn" type="button" data-copy="const { serverStart } = require('@fsiaonma/elpis');&#10;serverStart({&#10;  name: 'MyApp',&#10;  homePage: '/view/project-list',&#10;});">复制</button></pre>
+              <h3>启动前端和服务端</h3>
+              <p>在应用目录打开两个终端。第一个启动 Vite，等 9002 就绪后在第二个启动服务。</p>
+              <pre>npm run build:dev<button class="copy-btn" type="button" data-copy="npm run build:dev">复制</button></pre>
+              <pre>npm run dev<button class="copy-btn" type="button" data-copy="npm run dev">复制</button></pre>
             </div>
             <div class="spot-card step-card reveal">
               <span class="step-num">3</span>
-              <h3>启动开发</h3>
-              <p>按快速开始配置脚本，在两个终端分别启动前端和服务端。</p>
-              <pre>npm run build:dev
-npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#10;npm run dev">复制</button></pre>
+              <h3>验证问候来自接口</h3>
+              <p>打开本机首页，把名字改为 Mina，点击「打招呼」。页面和接口应同时返回 Hello, Mina。</p>
+              <pre>http://127.0.0.1:8080/<button class="copy-btn" type="button" data-copy="http://127.0.0.1:8080/">复制</button></pre>
             </div>
           </div>
         </section>
