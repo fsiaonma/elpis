@@ -53,7 +53,7 @@
 .site .new-version svg {width:12px}
 .site .intro h1 {
   width:fit-content; font-size:clamp(110px,10.7vw,170px); line-height:1.04; margin:20px 0 23px -.06em;
-  letter-spacing:-.07em; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:650;
+  letter-spacing:-.055em; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:650;
   color:#fff; background:linear-gradient(162deg,#fff 46%,#d5e6ff 70%,#82aaff 99%);
   background-clip:text; -webkit-text-fill-color:transparent; padding:0 .13em .1em 0;
 }
@@ -122,10 +122,35 @@
   .app-grid {grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:365px) {
-  .site-nav nav [href="#applications"] {display:none}
+  .site-nav nav [href$="applications/index.html"] {display:none}
   .site .go a {padding:0 12px}
 }
 
 .app-card .preview {display:block; width:100%; height:auto; background:#18233b; border-bottom:1px solid var(--rule)}
 .app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:pretty}
 .app-card .app-title {padding-bottom:13px}
+
+.site .section-head a, .site .detail-links a {display:inline-flex; align-items:center; gap:7px; color:#aecbff; font-size:15px}
+.site .section-head a:hover,.site .detail-links a:hover {color:white}
+.collection {margin:0; background:radial-gradient(ellipse 65% 550px at 85% 0%,#152645,transparent),var(--ink)}
+.collection main {padding:74px 0}
+.collection h1 {font-size:clamp(40px,6vw,90px); letter-spacing:-.06em; line-height:1.2}
+.collection main>p {font-size:17px; color:var(--hint); margin:16px 0 42px}
+.collection .app-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px}
+.collection article {display:flex; flex-direction:column; scroll-margin:26px}
+.collection article:target .app-card {border-color:#8ab3ff; box-shadow:0 0 0 4px #73a6ff30}
+.collection .app-card {flex:1}
+.collection .app-title {padding:26px 26px 14px}
+.collection .app-title h3 {font-size:22px}
+.collection .purpose {padding:0 26px 26px; font-size:16px}
+.collection .detail-links {display:flex; justify-content:space-between; padding:12px 4px 0}
+.collection .detail-links a {font-size:14px}
+.collection .detail-links a:first-child {font-family:ui-monospace,monospace; color:var(--hint)}
+@media(max-width:760px) {
+  .collection main {padding:38px 0}
+  .collection .app-grid {grid-template-columns:minmax(0,1fr); gap:32px}
+  .collection .app-title {padding:16px 16px 10px}
+  .collection .purpose {padding:0 16px 16px}
+  .site .section-head {gap:10px}
+  .site .section-head a {font-size:13px}
+}

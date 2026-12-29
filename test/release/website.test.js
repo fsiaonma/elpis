@@ -53,3 +53,13 @@ it('WEB-05 应用预览是各自的本地 WebP，有用途说明和预留尺寸'
 	}
 	assert.equal(images.size, 8);
 });
+
+it('WEB-06 独立应用页可以直接打开，和首页共用八个目标', () => {
+	const html = read('applications/index.html');
+	const targets = page => [...page.matchAll(/class="app-card" href="([^"]+)"/g)].map(m => m[1]);
+	assert.deepEqual(targets(html), targets(read('index.html')));
+	assert.equal((html.match(/<article id="elpis-/g) || []).length, 8);
+	assert.ok(html.includes('href="../index.html"') && html.includes('href="../index.html#index.md"'));
+	assert.ok(read('index.html').includes('href="./applications/index.html"'));
+	assert.doesNotMatch(html, /<script/);
+});
