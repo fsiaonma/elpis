@@ -41,12 +41,12 @@ export function renderProjectLogo(key) {
 }
 
 export const applications = [
-  { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-  { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
-  { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
-  { logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
-  { logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
-  { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-  { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
-  { logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
+  { id: 'demo', purpose: '从简历里提取技能证据，对照岗位查看匹配度。', logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+  { id: 'fitroom', purpose: '按户型、尺寸和预算摆放家具，检查通行空间。', logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+  { id: 'wayplay', purpose: '按天串起目的地，在地图上调整路线和预算。', logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+  { id: 'careermap', purpose: '试走不同的职业路径，比较每次选择带来的变化。', logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
+  { id: 'playlab', purpose: '把一个抽象原理变成可调参数的互动动画。', logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
+  { id: 'rag', purpose: '围绕上传的文档提问，沿引用回到原文核对答案。', logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
+  { id: 'radar', purpose: '浏览每日 AI 资讯，追踪就业趋势和开源项目。', logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
+  { id: 'lens', purpose: '让智能体在浏览器里试用产品，回看遇到的问题。', logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
 ];

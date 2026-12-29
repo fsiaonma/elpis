@@ -37,3 +37,19 @@ it('WEB-04 八个公开应用各出现一次，不进入文档运行时', () => 
 	}
 	assert.equal((page.match(/class="app-card"/g) || []).length, 8);
 });
+
+it('WEB-05 应用预览是各自的本地 WebP，有用途说明和预留尺寸', () => {
+	const cards = read('index.html').split('<a class="app-card"').slice(1);
+	const images = new Set();
+	for (const raw of cards) {
+		const card = raw.split('</a>')[0];
+		assert.match(card, /<p class="purpose">[^<]{12,}<\/p>/);
+		assert.match(card, /width="800" height="500" loading="lazy"/);
+		const src = card.match(/src="\.\/(site\/previews\/[\w-]+\.webp)"/)[1];
+		images.add(src);
+		const bytes = fs.readFileSync(path.resolve(__dirname, '../../docs', src));
+		assert.equal(bytes.toString('ascii',8,12), 'WEBP');
+		assert.ok(bytes.length < 180*1024);
+	}
+	assert.equal(images.size, 8);
+});

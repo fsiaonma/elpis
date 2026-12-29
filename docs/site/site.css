@@ -125,3 +125,7 @@
   .site-nav nav [href="#applications"] {display:none}
   .site .go a {padding:0 12px}
 }
+
+.app-card .preview {display:block; width:100%; height:auto; background:#18233b; border-bottom:1px solid var(--rule)}
+.app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:pretty}
+.app-card .app-title {padding-bottom:13px}

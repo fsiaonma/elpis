@@ -55,7 +55,9 @@ function hero(version) {
 
 function gallery() {
   const cards = applications.map(app => `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
+    <img class="preview" src="./site/previews/${app.id}.webp" width="800" height="500" loading="lazy" decoding="async" alt="">
     <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${app.name}</p></div>${icon('out')}</div>
+    <p class="purpose">${app.purpose}</p>
   </a>`);
   return `<section class="wrap showcase" id="applications">
   <div class="section-head"><h2>Applications</h2></div>
