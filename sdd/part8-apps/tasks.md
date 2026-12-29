@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 12/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 13/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@
 | APP-10 | Elpis RAG 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 通过 |
-| APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 待办 |
+| APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 通过 |
 | APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 待办 |
 | APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 待办 |
 | APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 待办 |
@@ -76,3 +76,7 @@ elpis-lens 6ca26b8。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝
 ### APP-12 · 八项业务声明与规则
 
 radar ce9222b、demo 9f60171、fitroom 12806d3、wayplay a00084a、careermap 1491141、playlab cd3c415、rag 2eadedc、lens 9d2e4be。原 CLI 均报 MANIFEST_NOT_FOUND。用应用内 elpis capability list、show、verify 逐项核对实现、规则、证据、验收引用。npm run verify:business 对合成输入实调业务函数并检查反例，通过。尚未验证运行时注册。八项分别为 radar.rank、resume.owner、fitroom.evaluate、trip.constraints、careermap.share、playlab.repair、rag.chunk、lens.redact。
+
+### APP-13 · 编程助手接手与影响分析
+
+radar 25c66ed、demo 85320e2、fitroom f511cd6、wayplay 3be4550、careermap 35d1da4、playlab 38e6cd2、rag 8bcaafe、lens 1fef0a4。npm run verify:impact 通过。核对真实入口及规则行，重扫声明目录内的直接引用。隔离副本新增调用方后，快速检查仍 matched、严格扫描 stale（退出 3），移除后恢复 matched。别名、包、目录外及间接引用需另查。合计 23 处。初扫 7 项缺口，补齐契约和服务端依赖目录。Lens 原测试动态加载造成严格检查不可用，改用静态依赖，保留原启动入口。npm run build、npm test 42/42 通过。
