@@ -440,10 +440,16 @@ describe('本地 npm 归档', function() {
 
 	it('两个 README 的相对链接在归档内可访问，站点链接有对应文档', () => {
 		const missing = [];
+		const guide = fs.readFileSync(path.join(root, 'docs/en/index.html'), 'utf8');
 		for (const name of ['README.md', 'README.zh-CN.md']) {
 			const md = fs.readFileSync(path.join(installed, name), 'utf8');
 			for (const [, url] of md.matchAll(/\]\(([^)]+)\)/g)) {
 				const base = require('../../package.json').homepage;
+				if (url.startsWith(base + 'en/#')) {
+					const chapter = new URL(url).hash.slice(1);
+					if (!guide.includes('<article id="' + chapter + '"')) missing.push(url);
+					continue;
+				}
 				if (url.startsWith(base)) {
 					const file = url.slice(base.length).replace(/^#/, '');
 					const target = file.endsWith('/') ? file + 'index.html' : file;

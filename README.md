@@ -2,42 +2,86 @@
 
 <img src="./docs/assets/favicon.svg" width="68" height="68" alt="Elpis" />
 
-# Elpis 3.0
+# Elpis
 
-**A full-stack framework for AI coding assistants to build and maintain traditional systems and AI applications.**
+**A full-stack TypeScript framework for developers and AI coding assistants**
 
 [![npm](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-**English** · [简体中文](./README.zh-CN.md) · [English guide](https://fsiaonma.github.io/elpis/en/) · [Website](https://fsiaonma.github.io/elpis/) · [What's new in 3.0](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Upgrade from 2.2](./docs/guide/upgrade-3.0.md) · [Changelog](./CHANGELOG.md)
+**English** · [简体中文](./README.zh-CN.md) · [Website](https://fsiaonma.github.io/elpis/en/home/) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [Example apps](https://fsiaonma.github.io/elpis/en/applications/)
 
 </div>
 
-Give your coding assistant the rules and callers behind a change. Check what the application actually read and what the user heard. You can run a web app with the agent runtime disabled, or share authorization and field selection between an endpoint and an agent.
+Elpis brings **Vue and Vite** for the UI, **NestJS** for APIs and background jobs, and **LangGraph** for AI agents into one project. You can start with a web app and let an agent call your existing services when you need a conversational interface.
 
-| Goal | First step |
+Take an inventory app. A store clerk can look up a product in a table or ask “How many units of A1 are left?” Both paths can call the same function. You decide in one place which warehouses the clerk can access and which fields to return. The clerk sees the quantity. The purchase cost stays on the server.
+
+During development, document the rule and point to its implementation and tests in your project’s capability manifest. Your [coding assistant](https://fsiaonma.github.io/elpis/en/#guide/assistant.md) can then use the Elpis CLI to find them and check which callers a change could affect. This works even if the table is the only interface you ship.
+
+## Where to start
+
+| Your goal | First step |
 | --- | --- |
-| Try it without an API key | [Run the inventory example](./examples/stock/README.md) and catch a wrong answer after a successful lookup. |
-| Maintain an existing system | [Describe one operation](https://fsiaonma.github.io/elpis/#guide/adopt.md) and give your [coding assistant](https://fsiaonma.github.io/elpis/#guide/assistant.md) a checklist. Keep your current framework. |
-| Create an app | Build a [CRUD list](https://fsiaonma.github.io/elpis/#guide/crud.md) with `aiRuntime: false` or [run an offline agent](https://fsiaonma.github.io/elpis/#guide/first-agent.md) that calls a real Skill. |
+| Build a web app | [Create a page and an API](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md), then turn them into [a list you can edit](https://fsiaonma.github.io/elpis/en/#guide/crud.md). For a web-only app, set `aiRuntime: false` to disable the built-in agent runtime. |
+| Add an AI assistant | Run the [inventory example](./examples/stock/README.md) below, then [build your first offline agent](https://fsiaonma.github.io/elpis/en/#guide/first-agent.md) and connect it to the lookup function. No model key required. |
+| Maintain an existing system | [Start with one function](https://fsiaonma.github.io/elpis/en/#guide/adopt.md), document its rules and find the callers a change could affect. Keep your current web framework. |
 
-## Try it without a model key
+Want to see a complete application first? Explore furniture layouts and walkway clearances in [FitRoom](https://fsiaonma.github.io/elpis-fitroom/) or follow an answer’s citations back to the source text in [Elpis RAG](https://fsiaonma.github.io/elpis-rag/).
 
-Start in an empty directory with Node.js **22.12.0+**, npm and a POSIX shell. The [inventory example](./examples/stock/README.md) uses synthetic data and a fixed model. The local agent loop runs without a database or Docker.
+## How an Elpis app fits together
+
+For the inventory app, start with the page and API. Add the other directories as you need them. The detailed module references in this section are in Chinese.
+
+| Directory | What you write | What Elpis provides |
+| --- | --- | --- |
+| `app/pages/` | A product list, search box and detail view | [Vue page entry points](https://fsiaonma.github.io/elpis/#frontend/entry.md), Vite builds and optional [field definitions](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) shared across tables, filters and forms. |
+| `app/modules/` | Inventory endpoints, permission checks and queries | Discovery of compiled NestJS modules, [controller helpers](https://fsiaonma.github.io/elpis/#server/controller.md) and [database access](https://fsiaonma.github.io/elpis/#server/service.md). |
+| `app/skills/` | A function the agent can call (a Skill) that wraps the inventory lookup | [Skill registration](https://fsiaonma.github.io/elpis/#ai/skill.md) and dispatch with input arguments and request context. |
+| `app/agents/` | Instructions and available tools for the store assistant | A [runtime](https://fsiaonma.github.io/elpis/#ai/overview.md) that calls models and tools, records each step and [streams answers](https://fsiaonma.github.io/elpis/#ai/api.md). |
+| `app/jobs/` | A daily inventory report triggered by your scheduler | [One-off jobs](https://fsiaonma.github.io/elpis/#server/job.md) that reuse server dependencies without starting an HTTP server. |
+
+You choose the model. Add [retrieval (RAG)](https://fsiaonma.github.io/elpis/#ai/rag.md) to search documents, [memory](https://fsiaonma.github.io/elpis/#ai/memory.md) for follow-up questions or [MCP](https://fsiaonma.github.io/elpis/#ai/mcp.md) to connect external tools.
+
+## Build your first page
+
+With Node.js **22.12.0+** and npm **9+**, follow the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) for all the files and commands. A small greeting page shows how the browser and server work together without a database or model.
+
+Here’s the server entry point from the tutorial, `server.js`.
+
+```js
+const { serverStart } = require('@fsiaonma/elpis');
+
+serverStart({
+  name: 'MyApp',
+  homePage: '/view/project-list',
+  aiRuntime: false,
+});
+```
+
+1. `homePage` sets the landing page. Elpis maps the filename `app/pages/project-list/entry.project-list.js` to `/view/project-list`.
+2. The Vue page uses [`$curl`](https://fsiaonma.github.io/elpis/#frontend/curl.md) to send a signed `GET /api/hello?name=Mina` request. A NestJS controller returns the greeting.
+3. After setting up the tutorial files, run `npm run build:dev` and `npm run dev` in separate terminals. Open `http://127.0.0.1:8080/`, enter `Mina` and click the greeting button. The page should display **Hello, Mina**.
+
+## Try an inventory lookup without a model key
+
+This standalone terminal example runs the inventory service, agent and Skill with synthetic data and a scripted local model. Start in a fresh directory on macOS, Linux or WSL.
 
 ```sh
 npm init -y
 npm install --save-exact @fsiaonma/elpis@3.0.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
-../node_modules/.bin/elpis capability show stock.read
+node -e "require('./src/stock').stock.invoke({ sku: 'A1' }, { warehouse: 'north', canRead: true }).then(console.log)"
 ../node_modules/.bin/elpis capability verify stock.read
 node check.js
 node agent.js
 ```
 
-Look for these lines in the terminal.
+The first query prints `{ sku: 'A1', available: 7 }`. Open the [inventory service](./examples/stock/src/stock.js) and the [Skill](./examples/stock/src/stock.skill.js) to see how they share authorization and field selection through [Core](https://fsiaonma.github.io/elpis/en/#guide/core.md). The command simulates a clerk’s identity. In your app, get permissions from a session verified by the server.
+
+The CLI checks file references. `check.js` verifies that a denied request performs zero reads. `agent.js` checks what the assistant tells the clerk. Look for these lines in the output.
 
 ```text
 stock.read OK
@@ -47,60 +91,41 @@ stock.read failed -> succeeded
 stock.read answer-mismatch -> passed (fixed)
 ```
 
-| Output | What the example verifies |
-| --- | --- |
-| `stock.read OK` | Unauthorized requests cause zero reads. An authorized read returns the SKU and quantity, keeping cost private. |
-| `stock.read failed -> succeeded` | The first agent reports completion twice. The server denied the first request and allowed the second. |
-| `stock.read answer-mismatch -> passed (fixed)` | Both versions could read A1. Only the fix reported the expected quantity of 7. |
+- `failed -> succeeded` compares two requests. The server denied the first lookup and allowed the second. The assistant said “Done” both times.
+- `answer-mismatch -> passed` compares two versions of the assistant with the same permissions. The fixed version uses the lookup result to tell the clerk that 7 units of A1 are available.
 
-`failed -> succeeded` compares two permission levels. `answer-mismatch -> passed` compares two implementations with the same permission. Both run on Elpis 3.0.0. The CLI checks file references. The scripts exercise the behavior.
+<details>
+<summary>Ask a coding assistant what a new inventory report would affect</summary>
 
-## What changed in 3.0?
+Open your copy of `stock/` in a coding assistant and try this prompt.
 
-Elpis 2.2 could already run agents, record traces and check tool calls. **3.0 gives coding assistants a way to investigate a change across the codebase and verify its business outcome.** The maintenance workflow ships in the same npm package.
+> I want to add an inventory report. Find the rule that keeps purchase costs private. Which callers can you confirm? What falls outside the scan? Show how to test that a denied request performs zero reads.
 
-| When | What you can do |
-| --- | --- |
-| Before editing | Find the decision behind a field restriction with [Context](https://fsiaonma.github.io/elpis/#guide/context.md). Rescan the declared source directories for new callers with [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md). |
-| When executing | Share authorization and output fields through [Core](https://fsiaonma.github.io/elpis/#guide/core.md). For a task that requires isolation, register it with [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md). |
-| After a change | Use [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) to identify the Skill and deployed revision that ran. Use [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) to check the actual object, access scope, returned fields and answer. |
-
-## Let a coding assistant investigate the next change
-
-Try this prompt in a coding assistant with access to the example directory.
-
-> Before adding a stock report, find the rule that keeps cost private. Which callers can you verify? What falls outside the scan? Show how to test that a rejected request performs zero reads.
-
-From `stock/`, generate a candidate snapshot. Review its references before using it as the baseline. Only create the first baseline in your fresh example copy.
+Use [Context](https://fsiaonma.github.io/elpis/en/#guide/context.md) to inspect the rule and implementation, then generate a candidate snapshot for [RepoMap](https://fsiaonma.github.io/elpis/en/#guide/repomap.md).
 
 ```sh
+../node_modules/.bin/elpis capability show stock.read
 ../node_modules/.bin/elpis capability snapshot > candidate.json
 cat candidate.json
 ```
+
+Review the references before saving the first baseline in this fresh copy and rescanning.
 
 ```sh
 cp candidate.json elpis.impact.json
 ../node_modules/.bin/elpis capability impact stock.read --strict
 ```
 
-Expect `matched` and a direct import from `src/stock.skill.js`. The declared scope is `src/`, so check the root-level `check.js` separately. [Add a new caller](https://fsiaonma.github.io/elpis/#guide/repomap.md) to see the check return `stale` and exit with code 3. The [maintenance guide](./docs/guide/ai-maintenance.md) covers runtime bindings and independent regression checks.
+Expect `matched` and a direct import from `src/stock.skill.js`. The scan covers `src/`, so check the root-level `check.js` separately.
 
-## Choose where to start
+To investigate an incorrect answer, use [Observe](https://fsiaonma.github.io/elpis/en/#guide/observe.md) to identify the Skill that ran and [Eval](https://fsiaonma.github.io/elpis/en/#guide/eval.md) to check the data and the answer. See the [maintenance guide](https://fsiaonma.github.io/elpis/en/#guide/ai-maintenance.md) or the [offline reference in Chinese](./docs/guide/ai-maintenance.md).
 
-| Your goal | Start here |
-| --- | --- |
-| Build a web application | [Create an endpoint](https://fsiaonma.github.io/elpis/#guide/quick-start.md) with NestJS and TypeScript. Add [Vue pages](https://fsiaonma.github.io/elpis/#frontend/entry.md) with Vite. |
-| Share one business rule | Import `loadCapabilityDefinition` and `bindCapability` from `@fsiaonma/elpis/core`. Supply the trusted identity, authorization and allowed fields in your application. |
-| Run a service or job without agents | AI is on by default. Pass `aiRuntime: false` to `serverStart` or set `bootstrap.aiRuntime: false` in Job options to skip the built-in runtime. The installed dependencies stay the same. |
-| Add an agent | Expose an authorized operation as a [Skill](https://fsiaonma.github.io/elpis/#ai/skill.md). The built-in LangGraph runtime handles tool calls and records each run. |
-
-The built-in Sandbox executor requires local Docker and an approved image. It runs registered tasks only on explicit request and never falls back to host execution.
+</details>
 
 <details>
-<summary>Optional example · Run an agent from a job</summary>
+<summary>Run a minimal agent from a Job in a TypeScript app</summary>
 
-
-In a [TypeScript application](https://fsiaonma.github.io/elpis/#guide/quick-start.md), configure the [MockProvider](https://fsiaonma.github.io/elpis/#ai/llm.md) for an offline test. Keep the AI runtime enabled. This minimal agent has no tools.
+Use the TypeScript settings from the quick start and configure [MockProvider](https://fsiaonma.github.io/elpis/#ai/llm.md) (Chinese reference). The agent runtime is enabled by default. This Job uses that default and the agent needs no tools.
 
 `app/agents/assistant.agent.ts`
 
@@ -140,11 +165,10 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 
 </details>
 
-## Upgrade and verify
+## Deployment, upgrades and contributions
 
-- **Coming from 2.2.0?** Check [what changed](./CHANGELOG.md) and the [migration and rollback guide](./docs/guide/upgrade-3.0.md). Configure `ai.access` before exposing the built-in AI endpoints outside local mode. For an offline install, verify `fsiaonma-elpis-3.0.0.tgz` against the published integrity value.
-- **Evaluating Elpis?** Read the [engineering benchmarks and limitations](./docs/guide/benchmark-3.0.md). The current experiments leave the effect of stronger models open.
-- **Working on the framework?** Use Node.js 22.22.3+ on the 22.x line or 24.15.0+ on 24.x. Run `npm ci`, `npm run build` and `npm test`. See the [repository map](https://fsiaonma.github.io/elpis/#guide/structure.md) and [development records](https://github.com/fsiaonma/elpis/tree/main/sdd).
-- **Maintaining an older installation?** See the [2.2 upgrade guide](./docs/guide/upgrade-2.2.md).
+- Before exposing the [built-in AI endpoints](https://fsiaonma.github.io/elpis/#ai/api.md), configure `ai.access` to verify identity, authorize actions and filter responses. The built-in [Sandbox](https://fsiaonma.github.io/elpis/en/#ai/sandbox.md) requires local Docker and an approved image only when you explicitly run a registered task. It never falls back to host execution.
+- Release references in Chinese include [what changed](https://fsiaonma.github.io/elpis/#guide/whats-new.md), the [changelog](./CHANGELOG.md), [upgrade and rollback from 2.2](./docs/guide/upgrade-3.0.md), [upgrading to 2.2](./docs/guide/upgrade-2.2.md) and [benchmarks](./docs/guide/benchmark-3.0.md). For offline installation, verify the integrity of `fsiaonma-elpis-3.0.0.tgz` first.
+- To work on the framework itself, use Node.js 22.22.3+ on the 22.x line or 24.15.0+ on 24.x. Run `npm ci`, `npm run build` and `npm test` from the repository root.
 
-[Contributing](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [Report a security concern privately](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)
+[Contributing](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [Report a security issue privately](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md) · [MIT license](./LICENSE)

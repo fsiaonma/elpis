@@ -26,7 +26,8 @@ describe('文档发布产物', () => {
 		for (const [name, file] of Object.entries(docsByName)) {
 			assert.ok(start.some(item => item.file === file && item.label.includes(name)), name);
 			for (const lang of ['../README.md', '../README.zh-CN.md']) {
-				assert.ok(read(lang).includes(require('../../package.json').homepage + '#' + file), lang + ' → ' + name);
+				const prefix = lang === '../README.md' && file !== 'guide/whats-new.md' ? 'en/' : '';
+				assert.ok(read(lang).includes(require('../../package.json').homepage + prefix + '#' + file), lang + ' → ' + name);
 			}
 			assert.ok(read('index.md').includes('](#' + file + ')'), file);
 		}
@@ -47,8 +48,22 @@ describe('文档发布产物', () => {
 		}
 	});
 
-	it('双语 README 的库存示例、Agent 和 Job 使用同一套可执行代码', () => {
-		const examples = name => [...read('../' + name).matchAll(/```(sh|ts)\n([\s\S]*?)```/g)]
+	it('双语 README 先介绍全栈框架，页面入口与快速开始一致', () => {
+		const { parseGuide } = require('../../scripts/quick-start/guide');
+		const server = parseGuide(read('guide/quick-start.md')).files.get('server.js');
+		for (const [file, prefix] of [['../README.md', 'en/'], ['../README.zh-CN.md', '']]) {
+			const body = read(file);
+			const intro = body.split('## ')[0];
+			assert.match(intro, /^# Elpis$/m, file);
+			for (const term of ['TypeScript', 'Vue', 'Vite', 'NestJS', 'LangGraph', prefix + '#guide/quick-start.md']) {
+				assert.ok(intro.includes(term), file + ' → ' + term);
+			}
+			assert.ok(body.includes('```js\n' + server + '```'), file + ' → server.js');
+		}
+	});
+
+	it('双语 README 的页面、库存示例、Agent 和 Job 使用同一套可执行代码', () => {
+		const examples = name => [...read('../' + name).matchAll(/```(sh|ts|js)\n([\s\S]*?)```/g)]
 			.map(match => match[2]);
 		const en = examples('README.md');
 		assert.deepEqual(examples('README.zh-CN.md'), en);

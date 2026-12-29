@@ -2,42 +2,86 @@
 
 <img src="./docs/assets/favicon.svg" width="68" height="68" alt="Elpis" />
 
-# Elpis 3.0
+# Elpis
 
-**面向 AI 编程助手的全栈框架，让 AI 开发和维护传统系统与 AI 应用。**
+**为开发者和 AI 编程助手打造的 TypeScript 全栈框架**
 
 [![npm](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-[English](./README.md) · **简体中文** · [官网](https://fsiaonma.github.io/elpis/) · [3.0 新能力](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [从 2.2 升级](./docs/guide/upgrade-3.0.md) · [更新日志](./CHANGELOG.md)
+[English](./README.md) · **简体中文** · [官网](https://fsiaonma.github.io/elpis/) · [快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [应用案例](https://fsiaonma.github.io/elpis/applications/)
 
 </div>
 
-让编程助手在改代码前找到业务规则和调用方，改完后检查实际读取的数据和最终回答。传统应用可以关闭内置 Agent。需要 Agent 时，让它和 Web 接口共用同一份授权与字段规则。
+Elpis 把前端页面、服务端接口和 AI 助手放在同一个项目里。你可以用 **Vue 和 Vite** 做页面，用 **NestJS** 写接口和后台任务，再按需接入基于 **LangGraph** 的智能体（Agent），让它调用已有的业务服务。
 
-| 你要做什么 | 从这里开始 |
+比如在库存系统里，店员可以在表格里搜索商品，也可以直接问助手「A1 还剩几件？」两种入口共用一个查询函数，就能在一处规定谁能查哪个仓库、哪些字段可以返回。店员能看到库存数量，进货成本留在服务端。
+
+开发时，把这条规则、实现和测试写进项目的业务声明，[编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md)就能通过 Elpis 命令行查到它们，分析改动会影响哪些调用方。即使应用只提供表格查询，也能用这套方式维护代码。
+
+## 从哪里开始
+
+| 你的目标 | 第一步 |
 | --- | --- |
-| 无密钥体验 | [运行库存示例](./examples/stock/README.md)，亲眼看一次“调用成功，回答却错了”的修复 |
-| 接手已有系统 | [登记一个业务操作](https://fsiaonma.github.io/elpis/#guide/adopt.md)，给[编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md)一份可核对的说明。无需迁移框架 |
-| 创建应用 | 用 `aiRuntime: false` 做[可增删改查的清单](https://fsiaonma.github.io/elpis/#guide/crud.md)，或让[离线 Agent](https://fsiaonma.github.io/elpis/#guide/first-agent.md)实际调用 Skill |
+| 开发 Web 应用 | [从空目录做一个页面和接口](https://fsiaonma.github.io/elpis/#guide/quick-start.md)，再把它改成[可增删改查的清单](https://fsiaonma.github.io/elpis/#guide/crud.md)。只做 Web 功能时可用 `aiRuntime: false` 关闭内置 Agent。 |
+| 给应用加 AI 助手 | 先跑下方的[库存示例](./examples/stock/README.md)，再跟着[第一个离线 Agent](https://fsiaonma.github.io/elpis/#guide/first-agent.md)自己接入查询函数。无需模型密钥。 |
+| 维护已有系统 | [选一个现有函数](https://fsiaonma.github.io/elpis/#guide/adopt.md)，记录业务规则，查找受改动影响的调用方。可以沿用原来的 Web 框架。 |
 
-## 不用模型密钥，先跑一次库存验收
+想先看完整应用？试试[小屋沙盘](https://fsiaonma.github.io/elpis-fitroom/)里的家具布局和通道检查，或在[智能知识问答](https://fsiaonma.github.io/elpis-rag/)中沿着回答的引用查阅原文。
 
-准备 Node.js **22.12.0+**、npm 和 POSIX Shell，在空目录执行。随包的[库存示例](./examples/stock/README.md)使用合成数据和固定模型，在本机运行普通服务和真实的 Agent 调度流程，无需数据库或 Docker。
+## 一个 Elpis 应用是怎么组织的？
+
+以库存应用为例，你可以从页面和接口开始，按需添加其余目录。
+
+| 应用目录 | 你在这里写什么 | Elpis 提供什么 |
+| --- | --- | --- |
+| `app/pages/` | 商品列表、搜索框和详情页 | [Vue 页面入口](https://fsiaonma.github.io/elpis/#frontend/entry.md)、Vite 构建，也可以用[一份字段配置](https://fsiaonma.github.io/elpis/#frontend/schema-view.md)生成表格、搜索栏和表单。 |
+| `app/modules/` | 库存接口、权限判断和数据查询 | 加载编译后的 NestJS 模块，提供[控制器](https://fsiaonma.github.io/elpis/#server/controller.md)和[数据库访问](https://fsiaonma.github.io/elpis/#server/service.md)支持。 |
+| `app/skills/` | 把已有的库存查询封装成 Agent 可以调用的函数（Skill） | [注册 Skill](https://fsiaonma.github.io/elpis/#ai/skill.md)，将调用参数和本次请求的上下文传给它。 |
+| `app/agents/` | 指定店员助手的职责和可用工具 | [调度模型和工具](https://fsiaonma.github.io/elpis/#ai/overview.md)，记录执行过程，支持[流式回答](https://fsiaonma.github.io/elpis/#ai/api.md)。 |
+| `app/jobs/` | 每天由外部调度器触发的库存报表 | [独立运行一次任务](https://fsiaonma.github.io/elpis/#server/job.md)，复用服务端依赖，无需启动 HTTP 服务。 |
+
+模型由应用选择。需要让助手查阅文档、记住上下文或使用外部工具时，可以接入[知识检索（RAG）](https://fsiaonma.github.io/elpis/#ai/rag.md)、[多轮记忆](https://fsiaonma.github.io/elpis/#ai/memory.md)和 [MCP](https://fsiaonma.github.io/elpis/#ai/mcp.md)。
+
+## 做出第一个页面
+
+准备 Node.js **22.12.0+** 和 npm **9+**。[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)给出了从空目录安装到启动的全部文件和命令。先做一个问候页就能看清前后端如何配合，无需数据库或模型。
+
+这是教程里的服务入口 `server.js`。
+
+```js
+const { serverStart } = require('@fsiaonma/elpis');
+
+serverStart({
+  name: 'MyApp',
+  homePage: '/view/project-list',
+  aiRuntime: false,
+});
+```
+
+1. `homePage` 指向首页。Elpis 根据 `app/pages/project-list/entry.project-list.js` 的文件名生成页面入口 `/view/project-list`。
+2. Vue 页面通过框架的 [`$curl`](https://fsiaonma.github.io/elpis/#frontend/curl.md) 发送带签名的 `GET /api/hello?name=Mina`，NestJS 控制器返回问候语。
+3. 按教程在两个终端分别运行 `npm run build:dev` 和 `npm run dev`。打开 `http://127.0.0.1:8080/`，把名字改成 `Mina`，点击「打招呼」，页面就会显示 **Hello, Mina**。
+
+## 不用模型密钥，跑一次库存查询
+
+下面是独立的命令行示例。它用模拟数据和固定回复的本地模型，实际运行库存服务、Agent 和 Skill。在另一个空目录执行以下命令（macOS、Linux 或 WSL）。
 
 ```sh
 npm init -y
 npm install --save-exact @fsiaonma/elpis@3.0.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
-../node_modules/.bin/elpis capability show stock.read
+node -e "require('./src/stock').stock.invoke({ sku: 'A1' }, { warehouse: 'north', canRead: true }).then(console.log)"
 ../node_modules/.bin/elpis capability verify stock.read
 node check.js
 node agent.js
 ```
 
-终端中的关键输出如下。
+第一条查询会打印 `{ sku: 'A1', available: 7 }`。打开[库存服务](./examples/stock/src/stock.js)和 [Skill](./examples/stock/src/stock.skill.js) 可以看到，两者共用 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 绑定的授权和字段筛选逻辑。示例在命令里模拟店员身份，实际应用应从服务端已验证的会话获取权限。
+
+CLI 检查文件引用。`check.js` 验证无权时不会读取库存，`agent.js` 再检查助手如何回答。留意这几行输出。
 
 ```text
 stock.read OK
@@ -47,60 +91,41 @@ stock.read failed -> succeeded
 stock.read answer-mismatch -> passed (fixed)
 ```
 
-| 关键输出 | 验证了什么 |
-| --- | --- |
-| `stock.read OK` | 拒绝访问时读取次数为零。授权后只返回商品编号和数量，成本留在服务端。 |
-| `stock.read failed -> succeeded` | 第一版助手两次都说“已完成”。实际第一次被拒绝，第二次才获准读取。 |
-| `stock.read answer-mismatch -> passed (fixed)` | 两个版本都查到了 A1，只有修复版正确回答了库存数量 7。 |
+- `failed -> succeeded` 比较两次请求。第一次没有权限，第二次获准读取，但助手两次都说「已完成」。
+- `answer-mismatch -> passed` 比较同样有权限的两版助手。修复后，助手根据查询结果回答「A1 库存 7」。
 
-`failed -> succeeded` 比较两种权限，`answer-mismatch -> passed` 比较相同权限下的两版实现。两者都运行在 Elpis 3.0.0 上。CLI 核对文件引用，脚本验证业务行为。
+<details>
+<summary>让编程助手查清新增库存报表会影响哪些代码</summary>
 
-## 3.0 新增了什么？
+在复制出的 `stock/` 目录里试试这条指令。
 
-Elpis 2.2 已能运行 Agent、记录 Trace 和检查工具调用。**3.0 让编程助手从一项业务出发，查清改动影响，再验证改动后的业务结果。** 所需能力随一个 npm 包交付。
+> 我想新增库存报表。请找出不能返回成本的依据，列出已确认的调用方和扫描遗漏的范围，再说明如何验证未授权的请求没有读取库存。
 
-| 什么时候用 | 能做什么 |
-| --- | --- |
-| 改动前 | 用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 找到禁止返回成本的依据，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 重扫声明范围，发现新加的报表调用方。 |
-| 执行时 | 通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 复用授权和字段筛选。需要隔离运行的任务可以登记到 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。 |
-| 改动后 | 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 追到实际运行的 Skill 和部署版本，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 核对读取对象、权限范围、返回字段和回答。 |
-
-## 把下一次改动交给编程助手
-
-让编程助手打开样例目录，试着给它这条任务。
-
-> 准备新增库存报表。先找出成本不能返回给用户的依据。哪些调用方已经查到？哪些不在扫描范围里？怎样验证拒绝请求后没有发生读取？
-
-在 `stock/` 下生成候选快照。先查看其中的引用，确认后只在新复制的样例目录中建立第一份基线。
+用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 查看规则和实现，再为 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 生成候选快照。
 
 ```sh
+../node_modules/.bin/elpis capability show stock.read
 ../node_modules/.bin/elpis capability snapshot > candidate.json
 cat candidate.json
 ```
+
+核对引用后，只在这个新副本里保存第一份基线并重新扫描。
 
 ```sh
 cp candidate.json elpis.impact.json
 ../node_modules/.bin/elpis capability impact stock.read --strict
 ```
 
-预期为 `matched`，并找到 `src/stock.skill.js` 的直接引用。声明范围只有 `src/`，根目录的 `check.js` 仍需单独核对。试着[新增报表调用方](https://fsiaonma.github.io/elpis/#guide/repomap.md)，观察检查变为 `stale` 并返回退出码 3。运行时绑定和独立回归步骤见 [AI 接手指南](./docs/guide/ai-maintenance.md)。
+预期状态为 `matched`，可找到 `src/stock.skill.js` 的直接引用。扫描范围只有 `src/`，根目录的 `check.js` 需要另查。
 
-## 根据你的项目选择入口
+要追查一次错误回答，可以用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 确认执行过哪个 Skill，再用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 核对取数和回答。完整步骤见[维护指南](./docs/guide/ai-maintenance.md)。
 
-| 想做什么 | 从哪里开始 |
-| --- | --- |
-| 开发 Web 应用 | 用 NestJS 和 TypeScript [写第一个接口](https://fsiaonma.github.io/elpis/#guide/quick-start.md)，再用 Vite 接入 [Vue 页面](https://fsiaonma.github.io/elpis/#frontend/entry.md)。 |
-| 复用一条业务规则 | 从 `@fsiaonma/elpis/core` 导入 `loadCapabilityDefinition` 和 `bindCapability`。应用提供可信身份、授权逻辑和允许返回的字段。 |
-| 运行普通服务或 Job | 内置 AI 默认开启。给 `serverStart` 传入 `aiRuntime: false`，或在 Job 选项里设置 `bootstrap.aiRuntime: false`，即可跳过内置运行时。安装依赖保持不变。 |
-| 接入业务 Agent | 将已授权的操作封装为 [Skill](https://fsiaonma.github.io/elpis/#ai/skill.md)。内置 LangGraph 运行时负责调度工具和记录执行过程。 |
-
-仅在显式调用内置 Sandbox 执行登记任务时，才需要本机 Docker 和已审核的镜像。失败时禁止回退到宿主机执行。
+</details>
 
 <details>
-<summary>可选示例 · 从 Job 运行一个 Agent</summary>
+<summary>在 TypeScript 应用中用 Job 运行一个最小 Agent</summary>
 
-
-在[已配置 TypeScript 的应用](https://fsiaonma.github.io/elpis/#guide/quick-start.md)中，按指南配置 [MockProvider](https://fsiaonma.github.io/elpis/#ai/llm.md)，保留内置 AI 运行时。下面的最小 Agent 不调用工具，可以离线验证。
+沿用快速开始的 TypeScript 配置，按[模型接入指南](https://fsiaonma.github.io/elpis/#ai/llm.md)配置 `MockProvider`。内置 AI 运行时默认开启。这个 Job 使用默认设置，Agent 无需工具。
 
 `app/agents/assistant.agent.ts`
 
@@ -140,11 +165,10 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 
 </details>
 
-## 升级与验证
+## 部署、升级与贡献
 
-- **从 2.2.0 升级**时，先看[版本差异](./CHANGELOG.md)和[迁移与回退指南](./docs/guide/upgrade-3.0.md)。非本地环境开放内置 AI 接口前需配置 `ai.access`。使用离线包 `fsiaonma-elpis-3.0.0.tgz` 时，请先核对正式版完整性摘要。
-- **评估是否采用**时，参考[工程基准与适用范围](./docs/guide/benchmark-3.0.md)。现有实验尚未证实更强的模型能带来更大的收益。
-- **参与框架开发**时，建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。依次执行 `npm ci`、`npm run build`、`npm test`。参阅[仓库结构](https://fsiaonma.github.io/elpis/#guide/structure.md)和[开发记录](https://github.com/fsiaonma/elpis/tree/main/sdd)。
-- **维护更早的版本**可查阅 [2.2 升级指南](./docs/guide/upgrade-2.2.md)。
+- 对外开放[内置 AI 接口](https://fsiaonma.github.io/elpis/#ai/api.md)前，用 `ai.access` 配置身份识别、授权和回答过滤。只有显式调用内置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md) 执行已登记任务时才需要本机 Docker 和已审核的镜像，失败时不会回退到宿主机执行。
+- [版本变化](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [更新日志](./CHANGELOG.md) · [从 2.2 升级与回退](./docs/guide/upgrade-3.0.md) · [更早版本升级到 2.2](./docs/guide/upgrade-2.2.md) · [工程基准](./docs/guide/benchmark-3.0.md)。离线安装 `fsiaonma-elpis-3.0.0.tgz` 前请核对完整性摘要。
+- 开发框架源码建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。在仓库根目录依次运行 `npm ci`、`npm run build` 和 `npm test`。
 
-[参与贡献](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [私下报告安全问题](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md)
+[参与贡献](https://github.com/fsiaonma/elpis/blob/main/CONTRIBUTING.md) · [私下报告安全问题](https://github.com/fsiaonma/elpis/blob/main/SECURITY.md) · [MIT 许可证](./LICENSE)

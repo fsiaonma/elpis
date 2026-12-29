@@ -208,6 +208,8 @@
 
 2026-12-29 · [复验与限制](dx-19.md)。双语首屏提供三条路径，正式包输出逐行一致。 专项 65 项，全量 440 项通过。下一项为 DX-20 官网国际化。
 
+2026-12-30 · 双语 README 改为从项目用途、页面与接口、业务 Agent 和编程助手讲起。补测首屏、快速开始入口代码和英文指南章节。两份空应用分别安装正式包，库存查询、五行关键输出和严格扫描均符合示例。首次离线安装缺少缓存，改用 npm 官方源。沙箱限制回环监听，允许本机监听后，`_ENV=local node_modules/.bin/mocha test/release/{docs,standalone,candidate,package}.test.js` 75 项、`npm test` 467 项通过。另通过 `npm run build`、`npm run verify:content`、`npm run verify:quick-start`（开发和生产模式、桌面和移动宽度）、`npm run lint`、`node dist/cli.js capability snapshot --check` 和 `git diff --check`。链接按本地归档和站点核对，未验证外部站点和 GitHub 线上渲染。未发布 npm 包。
+
 ## DX-20 施工单
 
 - [x] 中英文可切换并保留原中文地址。英文可搜索并完成问候、清单、离线 Agent、已有应用和维护核心任务，代码与中文同源。标明未译的深度参考。
