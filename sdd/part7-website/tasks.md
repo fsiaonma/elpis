@@ -200,3 +200,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - `npm run build`、连续两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档和网站专项 54 项及 `npm test` 471 项通过。
 - Chrome 跑通 `scripts/website/{routes,home,mobile,gallery,harness}.cjs`，覆盖 92 组布局及 3 种宽度各 56 页、761 条链接、405 个锚点。另测 1622、390、320 px 的侧栏滚动、主题和位置保持。未用实体手机或其他浏览器。
 - PR #18 首次 CI 在从文档回到首页、再次点击文档时超过普通点击的 9 秒限制。该路径创建新画布，复用原有 WebGL 首次交互等待，保留点击和导航位置断言。修改后本地重跑 home.cjs 通过。
+
+### WEB-02 星光汇聚终章
+
+- [x] 先增加正式版起点、五段切换和预览入口隔离的回归用例，再接入确认过的终章，验证中英文页面、完整回环与静态降级。
+
+- 新增 WEB-02 回归在旧版 64 秒时钟上首先失败。接入 80 秒终章后，npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。首页预算内资源共 444572 字节，星空脚本 gzip 后 16936 字节。
+- Chrome 执行 scripts/website/ 的 home、mobile、routes、gallery、harness 脚本通过。双语五段标签、首帧为 0、终章粒子、暂停与降级正常。另用临时脚本记录到自然播放从 79.9795 秒回到 0.0128 秒。1440×900 和 390×844 的 WebGL 第 0、80 秒画面逐像素一致。移动端使用模拟视口，实体机性能未测。
+- 首次远端检查 52587276428 在中文文档回到首页后的第一次文档点击超出 9 秒。该点击沿用首页 WebGL 首帧等待上限 45 秒，保留可见性、路由和历史记录断言。复跑本地 home.cjs、官网 13 项与 lint 通过。
+- 同步主分支 #18 的文档插图和同一处等待修正后，保留主分支 home.cjs。再次生成首页并通过全量构建、471 项测试、lint、内容检查、5 组浏览器检查和首尾逐像素对比。

@@ -104,6 +104,7 @@ run(async (open, base) => {
 
   for (const mode of ['missing','shader','motion']) {
     const sky = await open({...phone,reducedMotion:'no-preference'});
+    if (mode === 'motion') sky.setDefaultTimeout(45000);
     await sky.addInitScript(mode => {
       window.framesDrawn = 0;
       if (mode === 'missing') {
@@ -115,7 +116,13 @@ run(async (open, base) => {
       const draw = gl.drawArrays;
       gl.drawArrays=function(...args) {
         if (args[0]===this.TRIANGLES) {
+          if (!window.framesDrawn) {
+            const program = this.getParameter(this.CURRENT_PROGRAM);
+            window.firstSecond = this.getUniform(program, this.getUniformLocation(program,'seconds'));
+          }
           window.framesDrawn++;
+        } else if (args[0]===this.POINTS) {
+          window.particles = args[2];
         }
         return draw.apply(this,args);
       };
@@ -124,6 +131,7 @@ run(async (open, base) => {
     await sky.goto(base);
     if (mode === 'motion') {
       await sky.waitForFunction(()=>window.framesDrawn>=2);
+      assert.equal(await sky.evaluate(()=>window.firstSecond),0);
       assert.ok(await sky.evaluate(()=>document.querySelector('canvas').width*document.querySelector('canvas').height<=380000));
       assert.equal(await sky.locator('[data-next] span').innerText(),'星环彼岸');
       async function stopped() {
@@ -134,9 +142,10 @@ run(async (open, base) => {
       }
       await sky.click('[data-pause]');
       await stopped();
-      for (const name of ['引力之眼', '星河深处', '双星黎明', '星环彼岸']) {
+      for (const name of ['引力之眼', '星河深处', '双星黎明', '星光汇聚', '星环彼岸']) {
         await sky.locator('[data-next]').press('Enter');
         assert.equal(await sky.locator('[data-next] span').innerText(), name);
+        if (name === '星光汇聚') assert.ok(await sky.evaluate(()=>window.particles>0));
         assert.equal(await sky.locator('[data-pause]').getAttribute('aria-label'), '播放星空');
       }
       await stopped();

@@ -10,7 +10,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const intro = box.querySelector('.intro');
 // Translation key, arrival time and paused preview time (seconds).
 const stops = [
-  ['rings',0,0], ['hole',12,21], ['spiral',29,36], ['binary',44,50]
+  ['rings',0,0], ['hole',12,21], ['spiral',29,36], ['binary',44,50], ['hope',56,65.5]
 ];
 let still = false, scene = 0;
 
@@ -115,7 +115,8 @@ precision highp float;
 #define PI 3.14159265
 uniform vec2 res, focus, traveller, drift, beacon;
 uniform float time, radius, scaleSuit, tilt, motion, epoch, portrait, phase, seconds;
-uniform vec2 hole, border;
+uniform vec2 hole, border, mark;
+uniform float reach, side, lock;
 uniform float horizon, roll, transit, iris, clockSuit, approach;
 uniform vec3 centre, axisRing;
 const float lens=3.614208;
@@ -195,7 +196,7 @@ void part(inout vec2 best,float dist,float material){
   if(dist<best.x)best=vec2(dist,material);
 }
 vec2 suit(vec3 p){
-  p.yz=turn(.36+motion*.32)*p.yz;
+  p.yz=turn(mix(.36+motion*.32,.09,reach))*p.yz;
   float s=sign(p.x);
   p.x=abs(p.x);
   vec2 m=vec2(3.,.0);
@@ -213,10 +214,17 @@ vec2 suit(vec3 p){
   vec3 shoulder=vec3(.247,.33,0.);
   vec3 elbow=vec3(.436+.03*phase,.105-.207*s,.04);
   vec3 wrist=vec3(.537+.028*phase+.104*s,.23+.062*phase-.424*s,.146);
+  float extension=s>0.?reach:0.;
+  elbow=mix(elbow,vec3(.515,.533,-.025),extension);
+  wrist=mix(wrist,vec3(.612,.821,-.06),extension);
+  if(s<0.){
+    elbow=mix(elbow,vec3(.41,.075,.06),reach);
+    wrist=mix(wrist,vec3(.674,.062,.11),reach);
+  }
   part(m,capsule(p,shoulder,elbow,.091),1.);
   part(m,capsule(p,shoulder,mix(shoulder,elbow,.27),.1),5.);
   part(m,capsule(p,elbow,wrist,.074),1.);
-  part(m,capsule(p,wrist,wrist+vec3(.055,-.085*s,.034),.068),2.);
+  part(m,capsule(p,wrist,wrist+mix(vec3(.055,-.085*s,.034),vec3(.039,.094,.0),extension),.068),2.);
   vec3 knee=vec3(.165+.056*phase,-.53,-.085+.14*phase);
   vec3 heel=vec3(.235+.082*phase,-.865+.07*phase,-.29+.16*phase);
   part(m,capsule(p,vec3(.107,-.176,.01),knee,.116),1.);
@@ -252,6 +260,9 @@ vec3 figure(vec2 uv,vec3 bg){
   vec3 outCol=surface*(vec3(.18,.28,.395)+vec3(1.46,1.18,.86)*lambert);
   outCol+=vec3(.35,.67,.95)*fringe+vec3(.98,.76,.43)*fringe*max(0.,N.y);
   if(hit.y==4.)outCol=vec3(1.42,1.1,.45);
+  vec2 offset=(uv-beacon)*res/res.y/scaleSuit;
+  float reflection=reach*exp(-.95*length(offset));
+  outCol+=reflection*vec3(1.,.56,.172)*(.34+1.94*fringe+1.27*max(dot(N,normalize(vec3(.68,.82,-.07))),.0));
   return outCol;
 }
 vec3 spark(vec2 p){
@@ -446,6 +457,66 @@ vec3 sun(vec3 sky,vec2 p,vec3 tint){
   return mix(disk*(.49+.58*z)+glow*.23,sky+glow,S(.993,1.009,r));
 }
 
+float rectD(vec2 p,vec2 b){
+  vec2 q=abs(p)-b;
+  return length(max(q,0.))+min(max(q.x,q.y),0.);
+}
+float monogram(vec2 a){
+  vec2 p=vec2(32.)+a*vec2(64.,-64.);
+  float stem=rectD(p-vec2(22.,33.),vec2(4.,15.));
+  float outside=rectD(vec2(p.x-32.,abs(p.y-33.)-11.5),vec2(14.,3.5));
+  float crossbar=rectD(p-vec2(34.,33.),vec2(8.,3.));
+  return min(stem,min(outside,crossbar))/64.;
+}
+// Light scattered by the halo of the arriving stars, behind the point cloud.
+vec3 arrival(vec2 p,vec2 star){
+  float a=seconds-59.35;
+  float contact=bell(a*2.75);
+  float wake=S(-4.,-.35,a)*(1.-S(.1,1.8,a));
+  float radius=length(star);
+  float wave=max(a,0.)*(.85-.11*clamp(a,0.,3.));
+  vec3 warm=vec3(1.,.56,.17);
+  vec3 glow=warm*((.79*wake+2.2*contact)*exp(-radius*6.)+contact*.62*exp(-radius*1.47));
+  glow+=vec3(1.,.86,.61)*contact*(exp(-abs(star.y)*450.)*1.78+exp(-abs(star.x)*650.))*exp(-radius*2.52);
+  float rim=abs(radius-wave);
+  glow+=mix(warm,vec3(.41,.74,1.),S(.1,.8,a))*S(.0,.18,a)*exp(-max(a,0.)*1.32)*(.49*exp(-165.*rim)+.28*exp(-13.*rim));
+  float cloud=S(-1.7,2.3,a)*(1.-S(10.,15.,a));
+  float r=length(p);
+  vec2 w=turn(1.6*log(r+.35)+.042*a)*p;
+  float dust=fbm(w*3.2+fbm(w*5.1+seconds*.06));
+  float filament=fbm(w*11.+dust);
+  float fog=pow(max(.0,dust*.97+filament*.66-.31),3.);
+  vec3 spectrum=mix(vec3(.08,.31,.84),vec3(.69,.39,.77),S(.35,.78,filament));
+  float strip=bell((w.y+.17*(filament-.44))*5.5);
+  float shadeCore=S(1.8,4.4,a)*(1.-S(8.,10.35,a))*(1.-S(.30,.71,r));
+  glow+=spectrum*cloud*(.125+fog*(1.0+strip*1.19))*exp(-r*1.65)*(1.-shadeCore*.92);
+  float flight=S(7.95,8.9,a)*(1.-S(8.9,11.,a));
+  glow+=vec3(.39,.65,1.)*flight*(.48*exp(-r*3.)+.16*bell((r-.3-.47*(a-8.))*4.));
+  float settle=S(2.55,5.45,a)*(1.-S(8.2,9.72,a));
+  float spread=S(7.86,9.9,a);
+  float e=monogram(p);
+  float edge=rectD(p,vec2(.25))-.25;
+  float halo=exp(-abs(edge)*31.);
+  vec3 blue=mix(vec3(.038,.164,.71),vec3(.14,.49,1.),clamp(.55+.63*(p.x-p.y),0.,1.));
+  float grain=n(gl_FragCoord.xy*.9);
+  float shade=dust*.44+filament*.68+.19*grain;
+  float blur=.009+spread*.18;
+  vec3 base=blue*(.47*shade*(1.-S(-blur,blur,edge))+.42*halo*shade);
+  base+=vec3(.31,.65,1.)*exp(-abs(edge)*148.)*(.16+.4*filament)*(1.-spread);
+  base+=vec3(.53,.79,1.)*(.18*exp(-abs(e)*28.)+.12*exp(-abs(e)*9.));
+  base+=vec3(.65,.85,1.)*(.26+grain*.29)*(1.-S(-blur,blur,e));
+  // The golden beacon is the four-unit orange accent of the original E.
+  float gold=1.-S(.054,.063,radius);
+  base*=1.-.85*gold;
+  base+=vec3(1.,.38,.026)*(.53*exp(-radius*22.)+.135*exp(-radius*7.)+gold*.64);
+  base+=vec3(1.,.64,.1)*.51*exp(-radius*46.);
+  float sweep=bell((p.x-.5*p.y-.58*(a-6.8))*11.);
+  base+=vec3(.39,.68,1.)*sweep*(.78*exp(-abs(edge)*112.)+.41*exp(-abs(e)*21.));
+  float flare=bell((a-8.72)*2.62);
+  glow+=vec3(1.,.68,.32)*flare*(.77*exp(-radius*4.1)+1.54*exp(-abs(star.y)*623.-abs(star.x)*2.7));
+  return glow+base*settle;
+}
+
 vec3 drive(vec2 uv){
   vec2 p=turn(-tilt)*((uv-traveller)*res/res.y)/scaleSuit;
   float y=-p.y-.28;
@@ -484,7 +555,7 @@ void main(){
     c+=spiral(warped)*reveal*(1.-S(40.,49.,seconds));
   }
   // The next ring system rises behind the binary before the stars pass us.
-  if(seconds>47.)c=mix(c,planet(xy,c),S(47.,56.,seconds));
+  if(seconds>69.)c=mix(c,planet(xy,c),S(69.,76.5,seconds));
   if(seconds>40.&&seconds<60.){
     float t=seconds-50., z=exp(.18*t);
     vec2 u=turn(.51+.14*t)*vec2(.69+.064*max(t,0.),0.);
@@ -504,6 +575,9 @@ void main(){
   c+=stardust(xy-(beacon-focus)*pixelScale/radius);
   vec2 light=(uv-beacon)*pixelScale;
   float len=length(light);
+  if(seconds>54.5&&seconds<76.)
+    c+=arrival((uv-mark)*pixelScale/side,light/side);
+  vec3 nebula=c;
   // Keep the beacon readable when it crosses the sunlit ring or disk.
   float glare=max(0.,dot(c,vec3(.27,.66,.07))-.34);
   c*=1.-.75*S(29.,34.,seconds)*(1.-S(56.,61.,seconds))*S(.29,.8,glare)*exp(-len*20.);
@@ -513,11 +587,20 @@ void main(){
   c+=vec3(1.,.526,.188)*(.54*exp(-len*13.)+.093*exp(-len*4.))*starDepth;
   c+=spark(light*(.98-.16*cos(phase)))*pulse;
   c+=vec3(.65,.75,1.)*(exp(-abs(light.y)*844.-abs(light.x)*5.)*.45+.19*exp(-abs(light.y)*147.-abs(light.x)*6.));
+  float quiet=S(55.7,58.65,seconds)*(1.-S(58.95,59.32,seconds));
+  float held=S(61.6,64.5,seconds)*(1.-S(67.1,68.95,seconds));
+  c=mix(nebula,c,(1.-.59*quiet)*(1.-.885*held));
+  if(seconds>56.&&seconds<74.){
+    vec2 u=light/side;
+    float contact=bell((seconds-59.35)*3.25);
+    c+=vec3(1.,.46,.09)*(.57+1.7*contact)*(1.-.97*held)*exp(-dot(u,u)*840.)*S(56.,58.8,seconds)*(1.-S(70.,74.,seconds));
+  }
   c+=vec3(.24,.38,.57)*exp(-length((uv-traveller)*pixelScale)*12.)*.52;
   float backLight=length((uv-traveller)*pixelScale)/scaleSuit;
   c*=1.-.33*exp(-backLight*backLight*.57);
-  c+=drive(uv);
+  c+=drive(uv)*(1.-.86*reach);
   c=figure(uv,c);
+  c+=vec3(1.,.7,.25)*reach*(.77+bell((seconds-59.35)*4.1))*exp(-len/side*55.);
   float fall=mix(S(border.x,border.y,uv.x),1.-S(border.x,border.y,uv.y),portrait);
   // Keep pinpoints visible across the title, masking only the bright objects.
   vec2 field=base.xy/base.z+drift*.009;
@@ -539,6 +622,140 @@ void main(){
   compile(gl.FRAGMENT_SHADER,fragmentIce);
   gl.linkProgram(ice);
   if(!gl.getProgramParameter(ice,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(ice));
+  const grains=gl.createProgram();
+  program=grains;
+  compile(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 res, mark, border, beacon, traveller;
+uniform float seconds, side, portrait, scaleSuit, density;
+out vec3 tint;
+out vec2 direction;
+out float streak;
+out float gleam;
+#define S smoothstep
+const float tau=6.2831853;
+uint seed;
+float rand1(){
+  seed=seed*747796405u+2891336453u;
+  uint x=((seed>>((seed>>28u)+4u))^seed)*277803737u;
+  return float((x>>22u)^x)/4294967296.;
+}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+vec2 circle(float a){return vec2(cos(a),sin(a));}
+float bell(float a){return exp(-a*a);}
+// The exact rectilinear strokes of the Elpis mark, in its 64-unit viewBox.
+vec2 letter(vec2 uv,float m){
+  vec2 p;
+  if(m<240.) p=vec2(18)+uv*vec2(8,30);
+  else if(m<380.) p=vec2(26,18)+uv*vec2(20,7);
+  else if(m<476.) p=vec2(26,30)+uv*vec2(16,6);
+  else p=vec2(26,41)+uv*vec2(20,7);
+  return (p-32.)*vec2(1.,-1.)/64.;
+}
+void main(){
+  seed=uint(gl_VertexID)+3921u;
+  vec2 uv=vec2(rand1(),rand1());
+  float m=rand1(), l=rand1(), z=rand1(), f=rand1(), b=rand1();
+  float angle=tau*rand1();
+  vec2 target=uv-.5;
+  vec2 corner=max(abs(target)-.25,0.);
+  float d=length(corner)+min(max(abs(target.x),abs(target.y))-.25,0.);
+  bool ink=m<.34, rim=m>=.34&&m<.48, gold=m>.965;
+  float bright=pow(l,6.);
+  if(ink){
+    target=letter(uv,616.*rand1());
+  }else if(rim){
+    vec2 core=clamp(target,vec2(-.25),vec2(.25));
+    vec2 n=target-core;
+    if(length(n)<.001)n=normalize(target+1.e-6);
+    target=core+normalize(n)*(.244+.022*(z+f-1.));
+  }else if(gold){
+    target=vec2(14.,-1.)/64.+circle(angle)*sqrt(f)*.0625;
+  }else if(d>.25){
+    gl_Position=vec4(3.,3.,0.,1.);gl_PointSize=1.;return;
+  }
+  // A particle cloud with a shallow depth of field, individual arrival times
+  // and transverse motion around the island of illuminated grains.
+  float t=seconds;
+  float a=t-59.35;
+  float phase=a*(1.3+z)+30.*b;
+  float arrival=a-1.84*rand1();
+  float lock=S(-.24,3.95,arrival);
+  float free=1.-lock;
+  float away=max(0.,t-67.35-1.68*rand1()-.65*length(target));
+  float burst=1.-exp(-away*away*.91);
+  float orbit=angle+(z-.5)*.42;
+  float lens=1.+.021*sin(a*.64+angle)*(z-.5);
+  target+=circle(phase)*(.002+.023*pow(b,12.));
+  vec2 p=target*lens;
+  // Arm-like stellar currents meet at the glove, then separate into strokes.
+  float arm=floor(rand1()*7.);
+  float spiral=arm*tau/7.+(z-.5)*.43+free*(1.84+1.43*f)+.21*a;
+  float depth=free*(.22+f*.7);
+  vec2 flow=rot(.35)*vec2(1.,.62)*circle(spiral);
+  vec2 where=flow*depth*(1.1+1.22*f)/(1.15-.41*free*b);
+  vec2 source=(beacon-mark)*res/res.y/side;
+  float expansion=S(-.08,2.5,arrival);
+  vec2 gather=rot(-free*1.65)*p+where;
+  float fromOutside=step(.28,rand1());
+  p=mix(source+circle(orbit)*.031,gather,mix(expansion,1.,fromOutside));
+  // The distant stars expand more slowly than grains passing the lens.
+  vec2 ray=normalize(target+circle(orbit)*(.055+.48*z));
+  float dist=(.22+1.36*pow(f,2.))*(away-.36*(1.-exp(-away*2.8)));
+  float flight=dist/(1.+.35*dist*(1.-b));
+  p+=rot(.44*burst*(z-.18))*ray*flight;
+  p=rot(-.083*burst)*p;
+  vec2 pos=mark+p*side*res.y/res;
+  gl_Position=vec4(pos*2.-1.,0.,1.);
+  float flicker=.77+.23*sin(phase*2.34);
+  float star=pow(l,46.);
+  float size=1.04+1.9*bright+1.86*star+2.1*star*(free+burst);
+  float pixel=clamp(side*res.y/410.,.67,1.85);
+  float tail=burst*(1.-S(1.,3.3,away));
+  streak=1.+tail*pow(f,3.)*6.;
+  direction=rot(.44*burst*(z-.18)-.083*burst)*ray;
+  gleam=pow(l,90.)*flicker;
+  gl_PointSize=min(29.,max(1.25,size*pixel)*(streak+1.45*gleam));
+  vec3 ice=mix(vec3(.13,.36,1.),vec3(.58,.84,1.),b*b);
+  vec3 white=mix(vec3(.53,.77,1.),vec3(1.,.98,.93),z);
+  vec3 amber=mix(vec3(1.,.27,.025),vec3(1.,.84,.37),f);
+  vec3 col=gold?amber:ink?white:ice;
+  float energy=gold?.27:ink?.46:rim?.37:.22;
+  col=mix(mix(ice,amber,step(.695,b)),col,lock);
+  col=mix(col,mix(white,amber,step(.78,b)),burst*.84);
+  float appear=mix(S(.05,.57,arrival),S(-1.4,1.7,arrival),fromOutside);
+  float fade=1.-S(1.4+1.8*z,4.6+1.2*z,away);
+  float intro=mix(.019+.205*expansion,.29,fromOutside);
+  energy=mix(intro,energy,lock);
+  energy=mix(energy,.195+.42*bright,burst);
+  float inFrame=mix(S(border.x-.24,border.y-.07,pos.x),1.-S(border.x,border.y,pos.y),portrait);
+  float suit=length((pos-traveller)*res/res.y)/scaleSuit;
+  energy*=mix(inFrame,.092*(1.-S(.26,.7,away))+max(.31,inFrame),burst);
+  energy*=S(.76,1.85,suit)*S(.03,.17,pos.y)*(1.-S(.84,.985,pos.y));
+  tint=col*energy*(.48+1.75*bright+star+1.1*star*(free+burst))*flicker*appear*fade*density;
+}
+`);
+  compile(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 tint;
+in vec2 direction;
+in float streak;
+in float gleam;
+out vec4 color;
+void main(){
+  vec2 d=gl_PointCoord*2.-1.;
+  d.y=-d.y;
+  vec2 q=vec2(dot(d,direction),dot(d,vec2(direction.y,-direction.x)));
+  q*=vec2(1.,streak)*(1.+1.45*gleam/streak);
+  float r2=dot(q,q);
+  float psf=exp(-r2*5.6)+.095*exp(-r2*1.72);
+  float spikes=exp(-min(abs(d.x),abs(d.y))*42.)*(1.-smoothstep(.0,1.,length(d)));
+  color=vec4(tint*(psf+gleam*spikes*.76),1.);
+}
+`);
+  gl.linkProgram(grains);
+  if(!gl.getProgramParameter(grains,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(grains));
   program=space;
   gl.useProgram(space);
   let seed=7921;
@@ -550,7 +767,7 @@ void main(){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,512,512,0,gl.RG,gl.UNSIGNED_BYTE,pixels);
-  const locations=new Map([[space,{}],[ice,{}]]);
+  const locations=new Map([[space,{}],[ice,{}],[grains,{}]]);
   function set(key,a,b,c){
     const u=locations.get(program)[key]??=gl.getUniformLocation(program,key);
     if(b===undefined)gl.uniform1f(u,a);
@@ -559,7 +776,7 @@ void main(){
   }
   const portrait=matchMedia('(max-aspect-ratio:11/10), (max-width:850px)');
   let W,H,aspect,isTall,extent,baseY,border;
-  const period=64,TAU=2*Math.PI;
+  const period=80,TAU=2*Math.PI;
   // Screen coordinates in units of the planet's initial apparent radius.
   // End tangents are shared with the start and the guide always leads the pilot.
   const path=[
@@ -584,10 +801,20 @@ void main(){
     [45,-.08,-.31,.23,.36,.069],
     [48,.21,-.68,.04,.58,.086],
     [51,-.08,-.84,-.8,.3,.11],
-    [54,-.33,-.48,-.1,.13,.084],
-    [57,-.06,-.27,.23,.22,.068],
-    [60,.04,-.53,-.36,.43,.081],
-    [63,-.524,-1.024,-.938,.53,.118]
+    [54,-.33,-.55,-.01,.20,.108],
+    [55.8,-.48,-.62,.14,.31,.145],
+    [57.45,-.405,-.45,.152,.22,.187],
+    [59.34,-.059,-.089,.124,.096,.235],
+    [59.92,-.057,-.095,.13,.106,.225],
+    [61.34,-.31,-.48,.24,.095,.167],
+    [63.85,-.53,-.914,.32,.03,.10],
+    [66.6,-.415,-.985,.35,.05,.096],
+    [68.45,-.39,-.966,.35,.05,.099],
+    [70.2,-.45,-.84,.36,.13,.104],
+    [72.55,-.26,-.63,.21,.341,.088],
+    [75.1,-.138,-.505,-.352,.48,.08],
+    [77,-.33,-.81,-.85,.56,.101],
+    [79,-.524,-1.024,-.938,.53,.118]
   ];
   function smooth(a,b,v){
     const f=clamp((v-a)/(b-a),0,1);
@@ -632,7 +859,7 @@ void main(){
   function draw(){
     const sec=t%period,ang=TAU*sec/period;
     const [ux,uy,bx,by,size]=pose(sec);
-    const shot=sec>=59?0:stops.findLastIndex(stop=>stop[1]<=sec);
+    const shot=sec>=74?0:stops.findLastIndex(stop=>stop[1]<=sec);
     if(shot!==scene){scene=shot;labels()}
     const wake=smooth(5,10.9,sec)*(1-smooth(11.1,15,sec));
     const sling=smooth(22,29.6,sec)*(1-smooth(30,34.2,sec));
@@ -640,11 +867,22 @@ void main(){
     const dx=.008*Math.sin(ang*2)+.006*x+subX*.013;
     const dy=.015*Math.sin(ang*3)+.012*y+subY*.015;
     const r=extent*(1+.064*zoom);
-    const px=(isTall?.643:.793)+dx,py=baseY+dy*r/.34;
-    const humanX=px+r/aspect*(ux+.032*x+.041*subX);
-    const humanY=py+r*(uy+.029*y+.036*subY)*(isTall ? .92 : 1);
-    const hx=px+r/aspect*bx,hy=py+r*by;
-    const heading=Math.atan2((humanX-hx)*aspect,hy-humanY);
+    const sceneLift=smooth(53.1,59,sec)*(1-smooth(70,78,sec));
+    const px=(isTall?.643:.793)+dx-(isTall?.10:.038)*sceneLift;
+    const py=baseY+dy*r/.34;
+    const side=r*(1.52+.045*Math.sin((sec-63)*.73));
+    const signX=px,signY=py+.055*r;
+    const lock=smooth(59.85,62.65,sec)*(1-smooth(69.65,73.8,sec));
+    const reach=smooth(56.1,58.96,sec)*(1-smooth(60.25,62.88,sec));
+    const grip=smooth(57.15,59.32,sec)*(1-smooth(59.85,61.86,sec));
+    const scale=Math.max(8/H,r*size);
+    const hx=px+(r*bx*(1-lock)+side*14/64*lock)/aspect;
+    const hy=(py+r*by)*(1-lock)+(signY-side/64)*lock;
+    const aimX=px+r/aspect*(ux+(.032*x+.041*subX)*(1-grip));
+    const aimY=py+r*(uy+.029*y+.036*subY)*(isTall ? .905 : 1);
+    const humanX=aimX*(1-grip)+(hx-.785*scale/aspect)*grip;
+    const humanY=aimY*(1-grip)+(hy-.818*scale)*grip;
+    const heading=Math.atan2((humanX-hx)*aspect,hy-humanY)+.624*reach;
     const local=sec>21?sec-period:sec;
     const approach=smooth(0,11,local);
     // Fly through the dark lane between the two principal ring bands.
@@ -676,8 +914,22 @@ void main(){
     set('iris',iris);set('motion',.34+.72*rush);
     set('tilt',heading+.037*Math.sin(ang*7));
     set('beacon',hx,hy);set('drift',x*.18+Math.sin(ang),y*.18+.87*Math.cos(ang));
-    set('scaleSuit',Math.max(8/H,r*size));
+    set('scaleSuit',scale);
+    set('side',side);set('mark',signX,signY);set('lock',lock);set('reach',reach);
     gl.drawArrays(gl.TRIANGLES,0,3);
+    if(sec>57.8&&sec<76.2){
+      program=grains;gl.useProgram(grains);shared();
+      set('side',side);set('mark',signX,signY);
+      set('beacon',hx,hy);set('scaleSuit',scale);
+      const pixels=side*canvas.height;
+      const count=Math.floor(clamp(pixels*pixels*.55,18500,144000));
+      set('density',clamp(pixels*pixels*.55/count,.48,1.12));
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE,gl.ONE);
+      gl.drawArrays(gl.POINTS,0,count);
+      gl.disable(gl.BLEND);
+      program=space;gl.useProgram(space);
+    }
     if(sec>3&&sec<16){
       program=ice;gl.useProgram(ice);shared();
       gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
