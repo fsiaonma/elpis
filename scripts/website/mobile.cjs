@@ -58,8 +58,9 @@ run(async (open, base) => {
   await checkHomepage(p, 'Back from guide');
   await p.setViewportSize(phone.viewport);
   await checkHomepage(p, 'Back from guide');
-  const widths = [320,360,375,390,480,481,560,561,600,601,760,761,820,860,861,1024,1190,1191,1280,1440,1687,1728,1920];
+  const widths = [320,360,375,390,480,481,560,561,600,601,760,761,820,860,861,1024,1190,1191,1200,1280,1440,1687,1720,1728,1920,2560];
   const margins = new Map();
+  const expectedMargins = new Map([[390,21.45],[1200,84],[1440,120],[1720,162],[1920,192],[2560,256]]);
   const views = ['', 'applications/', 'en/home/', 'en/applications/'];
   for (const view of views) {
     await p.goto(base+view);
@@ -78,7 +79,9 @@ run(async (open, base) => {
       if (!margins.has(width)) margins.set(width, margin);
       assert.ok(edges.flat().every(x => Math.abs(x - margins.get(width)) < 1),
         view+' '+width+' expected margin '+margins.get(width)+' got '+JSON.stringify(edges));
-      if (width >= 1687) assert.ok(Math.abs(margin - width * .06) < 1, view+' '+width+' margin '+margin);
+      if (expectedMargins.has(width)) {
+        assert.ok(Math.abs(margin - expectedMargins.get(width)) < 1, view+' '+width+' margin '+margin);
+      }
       const bad = await p.evaluate(() => {
         const elements = document.querySelectorAll('.site-nav a,.motto,.pitch,.go a,.app-card,.section-head a,.command,.receipt');
         return [...elements].filter(e => {
