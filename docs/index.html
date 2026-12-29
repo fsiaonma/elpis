@@ -7,12 +7,13 @@
   <meta name="description" content="让 AI 编程助手开发和维护传统系统与 AI 应用。Elpis 提供可查的业务规则、受权调用、运行记录与复验工具。" />
   <meta name="theme-color" content="#090d16" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate" hreflang="en" href="./en/">
+  <link rel="alternate" type="text/markdown" href="./index.md">
+  <template id="guide-assets">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link media="print" onload="this.media='all'" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/tokyo-night-dark.min.css" />
-  <link rel="alternate" hreflang="en" href="./en/">
-  <link rel="alternate" type="text/markdown" href="./index.md">
   <script src="./vendor/marked-17.0.1.js"></script>
   <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
@@ -20,8 +21,17 @@
   <script src="./docs.bundle.js?v=3.0.0-6e1bf85dd87b"></script>
   <!-- @elpis-docs-build end -->
   <link rel="stylesheet" href="./styles.css?v=3.0.0-bbacbeaebc9e" />
+  <script src="./app.js?v=3.0.0-8d27cce0c9fe"></script>
+  </template>
+  <style>body{margin:0;background:#050811} [hidden]{display:none!important}</style>
 </head>
 <body>
+<noscript>
+        <h1>Elpis 全栈开发框架</h1>
+        <p><a href="./read/index.html">阅读完整入门教程</a> · <a href="./en/index.html">English guide</a> · <a href="./index.md">Markdown</a></p>
+        <p>从空目录安装 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>。开发步骤见<a href="./read/index.html#guide/quick-start.md">快速开始</a>。</p>
+      </noscript>
+<div id="guide-shell" hidden>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Mobile-only topbar -->
@@ -29,7 +39,7 @@
     <button type="button" class="topbar-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="打开菜单">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="topbar-brand" href="#index.md">
+    <a class="topbar-brand" href="./index.html">
       <img src="assets/favicon.svg" alt="Elpis" width="24" height="24" />
       <strong>Elpis</strong>
     </a>
@@ -44,11 +54,6 @@
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
     <main class="main" id="main">
-      <noscript>
-        <h1>Elpis 全栈开发框架</h1>
-        <p><a href="./read/index.html">阅读完整入门教程</a> · <a href="./en/index.html">English guide</a> · <a href="./index.md">Markdown</a></p>
-        <p>从空目录安装 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>。开发步骤见<a href="./read/index.html#guide/quick-start.md">快速开始</a>。</p>
-      </noscript>
       <p id="loading-guide"><a href="./read/index.html">无需脚本阅读指南</a></p>
     </main>
   </div>
@@ -84,7 +89,44 @@
       </div>
     </div>
   </div>
-
-  <script src="./app.js?v=3.0.0-c530b0150f4c"></script>
+</div>
+<!-- landing -->
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-3b76965a7223">
+<div class="site" data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
+<header class="site-nav wrap">
+  <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
+  <nav aria-label="主导航">
+    <a aria-current="page" href="./index.html">首页</a>
+    <a href="#index.md">文档</a>
+  </nav>
+  <div class="site-tools">
+    <a href="./en/index.html" lang="en" aria-label="English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg> EN</a>
+    <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<div role="main">
+<section class="cosmos">
+  <canvas data-sky hidden aria-hidden="true"></canvas>
+  <div class="intro wrap">
+    <a class="new-version" href="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <h1>Elpis</h1>
+    <p class="pitch">面向 AI 编程助手的全栈框架</p>
+    <p class="explain">用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。</p>
+    <div class="go">
+      <a href="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="#index.md"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg> 阅读文档</a>
+    </div>
+    <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="复制安装命令"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span></div>
+  </div>
+  <div class="orbit wrap" data-sky-controls hidden>
+    <button type="button" data-next data-galaxy="旋涡星系" data-nebula="初生星云" aria-label="切换星空"><span aria-live="polite">旋涡星系</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" data-pause="暂停星空" data-play="播放星空" aria-label="暂停星空"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8z"/></svg></button>
+  </div>
+</section>
+</div>
+<footer class="wrap">Elpis · MIT <a href="./read/index.html">静态指南</a></footer>
+</div>
+<script src="./site/site.js?v=3.0.0-aba77226cb1c"></script>
+<!-- /landing -->
 </body>
 </html>

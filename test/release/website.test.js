@@ -18,3 +18,12 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
 	assert.ok(Buffer.byteLength(sky) < 24000);
 });
+
+it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => {
+	const html = read('index.html');
+	const landing = html.split('<div class="site"')[1]?.split('<!-- /landing -->')[0];
+	assert.ok(landing && landing.includes('<h1>Elpis</h1>'));
+	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('href="'+hash+'"'));
+	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
+	assert.doesNotMatch(landing, /class="sidebar"/);
+});

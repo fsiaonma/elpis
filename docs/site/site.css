@@ -1,0 +1,98 @@
+/* The brand surface shares a URL with the guide but keeps its own palette. */
+.site {
+  --paper: #f7f9ff;
+  --hint: #a7b4ce;
+  --rule: #b1c9ff26;
+  --ink: #060911;
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.site *, .site *::before, .site *::after {box-sizing:border-box}
+.site [hidden] {display:none!important}
+.site :is(a,button) {color:inherit; text-decoration:none; transition:color .2s,background .2s,border-color .2s}
+.site button {display:inline-flex; background:none; border:0; font:inherit; padding:0; align-items:center; justify-content:center; cursor:pointer}
+.site :focus-visible {outline:3px solid #99c5ff; outline-offset:5px}
+.site :is(h1,h2,h3,p) {margin:0}
+.site svg {width:1.18em; height:1.18em; flex:none}
+.site .wrap {width:min(86%,1280px); margin-inline:auto}
+.site-nav, .site-nav :is(nav, a, div) {display:flex; align-items:center}
+.site-nav {height:84px; position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
+.site-nav a {gap:8px; min-height:42px; color:#c5cfe2}
+.site-nav .wordmark {gap:11px; font-size:27px; letter-spacing:-1px; font-weight:700; color:white}
+.site-nav nav {gap:36px}
+.site-nav :is(a:hover,[aria-current]) {color:white}
+.site-nav [aria-current] {position:relative}
+.site-nav [aria-current]::after {content:""; position:absolute; bottom:0; left:20%; right:20%; height:2px; background:#86afff; box-shadow:0 0 10px #7eaaffaa}
+.site-tools {margin-left:auto; gap:28px}
+.site-tools a:last-child {padding:0 16px; border:1px solid #ffffff40; border-radius:999px; background:#0d152885; color:white}
+.site-tools a:last-child:hover,.site .go a:nth-child(2):hover {background:#223554}
+.site-tools a svg:last-child {width:14px}
+.site .cosmos {
+  margin-top:-84px;
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  min-height:clamp(700px,87svh,900px); padding:134px 0 112px;
+  background:#050714 url(./galaxy.webp) 71.6% center / cover no-repeat;
+}
+.cosmos canvas,.cosmos::after {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none;
+}
+.cosmos::after {
+  content:""; z-index:-1;
+  background:linear-gradient(0deg,var(--ink),transparent 18%,transparent 83%,#05071288),
+             linear-gradient(90deg,#04081488 0%,#04081470 32%,transparent 59%);
+}
+.site .intro {position:relative; padding-top:10px}
+.site .intro a {display:inline-flex; align-items:center; font-weight:550}
+.site .new-version {border:1px solid #8db2ff40; border-radius:40px; padding:6px 13px; font-size:13px; color:#c2d8ff; background:#192a4e55; gap:10px}
+.site .new-version:hover {border-color:#a3c8ff}
+.site .new-version i {width:6px; height:6px; border-radius:50%; background:#88bdff; box-shadow:0 0 10px #598dff}
+.new-version span {border-left:1px solid #a8c4ff40; padding-left:10px; color:#dae5f9}
+.site .new-version svg {width:12px}
+.site .intro h1 {
+  width:fit-content; font-size:clamp(110px,10.7vw,170px); line-height:1.04; margin:20px 0 23px -.06em;
+  letter-spacing:-.07em; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:650;
+  color:#fff; background:linear-gradient(162deg,#fff 46%,#d5e6ff 70%,#82aaff 99%);
+  background-clip:text; -webkit-text-fill-color:transparent; padding:0 .13em .1em 0;
+}
+.site .pitch {font-size:clamp(25px,2.25vw,37px); letter-spacing:-.035em; font-weight:600; line-height:1.3}
+.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:pretty}
+.site .go {display:flex; gap:14px; margin:34px 0 21px}
+.site .go a {gap:11px; height:52px; padding:0 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}
+.site .go a:first-child {background:#f4f8ff; color:#0b1431; box-shadow:0 6px 32px #629bff30}
+.site .go a:first-child:hover {background:#cde0ff}
+.command {display:flex; align-items:center; gap:9px; font-size:14px; color:#becbe3}
+.site .command code {font:14px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace}
+.command code::before {content:"$ "; color:#81b4ff}
+.command button {width:34px; height:34px}
+.command button:hover {color:white}
+.command button:not(.copied) svg:last-child,.command button.copied svg:first-child {display:none}
+.orbit {position:absolute; inset:auto 0 44px; display:flex; align-items:center; justify-content:end; gap:16px; color:#c4cfe5; font-size:13px; letter-spacing:.08em}
+.orbit button {min-height:40px; gap:10px}
+.orbit button:hover {color:white}
+.orbit [data-pause] {height:40px; width:40px; border:1px solid #d1e0ff50; border-radius:50%; background:#0b163255}
+.orbit [data-pause]:not(.paused) svg:last-child,.orbit [data-pause].paused svg:first-child {display:none}
+.site footer {border-top:1px solid var(--rule); display:flex; gap:26px; padding:36px 0; color:var(--hint); font-size:14px}
+.site footer a:hover {color:white}
+@media(max-width:760px) {
+  .site .wrap {width:89%}
+  .site-nav {height:68px; gap:24px; font-size:14px}
+  .site-nav .wordmark {font-size:22px; gap:7px}
+  .site-nav .wordmark img {width:27px;height:27px}
+  .site-nav nav {gap:18px}
+  .site-nav [aria-current],.site-tools a span,.site-tools a svg:last-child {display:none}
+  .site-tools {gap:12px}
+  .site-tools a:last-child {padding:0; border:none; background:none}
+  .site .cosmos {margin-top:-68px; padding:116px 0 295px; background-size:auto 360px; background-position:71.6% bottom}
+  .cosmos canvas {top:auto; height:355px}
+  .cosmos::after {top:auto; height:360px; background:linear-gradient(#050714 0%,transparent 35%,transparent 72%,var(--ink))}
+  .site .intro {padding:0}
+  .site .intro h1 {font-size:clamp(84px,23vw,110px); margin:18px 0 12px -.06em}
+  .site .pitch {font-size:clamp(20px,5.8vw,29px)}
+  .site .explain {max-width:460px; font-size:15px; line-height:1.7; margin-top:12px}
+  .site .go {gap:10px; margin:24px 0 12px}
+  .site .go a {padding:0 17px; height:48px; font-size:15px; gap:8px}
+  .orbit {bottom:16px}
+}

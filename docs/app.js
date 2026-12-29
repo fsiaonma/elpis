@@ -209,7 +209,7 @@
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
-        <a class="brand" href="#${HOME}" data-path="${HOME}">
+        <a class="brand" href="./index.html" title="返回官网首页">
           <img class="brand-logo" src="assets/favicon.svg" alt="Elpis" width="34" height="34" />
           <div class="brand-text"><strong>Elpis</strong><span>全栈开发框架</span></div>
           ${ver ? `<span class="brand-version">${ver}</span>` : ''}
@@ -639,6 +639,12 @@
   }
 
   function handleRoute() {
+    if (!location.hash) {
+      toggleMenu(false);
+      closeSearch();
+      closeLightbox();
+      return;
+    }
     let raw;
     try { raw = decodeURIComponent(location.hash.slice(1)); }
     catch { raw = ''; }
@@ -767,6 +773,7 @@
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
 
   document.addEventListener('keydown', (e) => {
+    if (!location.hash) return;
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
       toggleMenu(false);
       document.getElementById('menu-btn').focus();
