@@ -118,7 +118,7 @@ Add candidate recommendations to this project. Rank résumés for a job using th
 The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
 ```
 
-**What we found in 18 independent trials.** Both résumé apps built with the 3.1.0 candidate answered questions but discarded their traces. Use Elpis Trace to look up the same `runId` and verify which record the app read. See the [walkthrough and handoff checklist](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md).
+**How to check a résumé answer.** Both candidate apps in the original 18 independent trials discarded their traces. The 3.1.0 preview now offers [execution summaries](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). Use the same runId to verify which Skill ran, then check trusted access records and the answer separately. Keep résumé text out of Trace.
 
 </details>
 

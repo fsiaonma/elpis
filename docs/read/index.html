@@ -342,7 +342,19 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 <li><strong>两个起步模板</strong>　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。</li>
 <li><strong>随项目交接</strong>　两个模板都生成 AGENTS.md、elpis.capabilities.json 和 check.js。新会话能从项目中查到业务规则、实现入口和验证命令。</li>
 <li><strong>四个 Codex Skill</strong>　<a href="#guide/assistant.md">创建项目、查慢请求、检查权限、验证修复</a>。按需安装，应用运行时不会加载它们。</li>
+<li><strong>保护简历隐私</strong>　允许留存执行记录时，可以只保存调用了哪项业务、哪个版本、是否成功。摘要不保存简历和问答原文。</li>
 </ul>
+<details>
+<summary>怎样启用和检查执行摘要？</summary>
+
+<p>仅适用于支持此选项的 3.1.0 候选归档。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。</p>
+<ol>
+<li>在服务端将 ai.store.trace 设为 { mode: &#39;summary&#39;, path: &#39;.elpis/audit&#39; }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。</li>
+<li>运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 <a href="#guide/observe.md">实际分派</a>。写后回读不一致会报保存失败。</li>
+<li>对照受信数据访问记录和本次回答验收。摘要不包含原文，也无法通过浏览器 Trace 接口查看。另行设置日志、记忆和文件清理期限。</li>
+</ol>
+</details>
+
 <h2 id="guide/codex-3.1.md#1-先预览文件">1. 先预览文件</h2>
 <p>使用 Node.js 22.12+、npm 9+。在包含 starter/start.cjs 的 <a href="https://github.com/fsiaonma/elpis">Elpis 源码</a>根目录运行。正式 3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
 <pre><code class="language-sh">node starter/start.cjs web my-web
@@ -372,7 +384,7 @@ npm test
 <pre><code class="language-text">请先只读查看 AGENTS.md、elpis.capabilities.json 和 check.js。
 指出业务入口、权限规则和测试命令。列出改动会影响的调用方，标明还无法确认的部分。
 </code></pre>
-<p><strong>验证边界</strong>　独立试验中，两份候选简历应用都能回答问题，但未能按 runId 回读 Trace。遇到同样情况，应把取数过程标为未验证。<a href="#guide/ai-maintenance.md">查看如何核验回答</a>。</p>
+<p><strong>验收提醒</strong>　最初两份简历应用都把运行记录丢弃了。启用摘要后，仍需分别核对实际读了哪份简历、返回了什么、回答是否正确。缺少证据时标为未验证。<a href="#guide/ai-maintenance.md">查看如何核验回答</a>。</p>
 </article>
 <article id="guide/quick-start.md"><a href="#contents">返回目录</a> · <a href="../guide/quick-start.md">Markdown 原文</a><h1 id="guide/quick-start.md#快速开始">快速开始</h1>
 <p>从空目录做一个会打招呼的页面。打开首页会看到 <strong>Hello, Elpis</strong>。把名字改成 <code>Mina</code>，点击「打招呼」，页面会显示接口返回的 <strong>Hello, Mina</strong>。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。</p>

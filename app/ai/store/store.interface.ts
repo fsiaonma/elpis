@@ -7,6 +7,8 @@ export interface TraceRun {
   output?: string;
   steps: unknown[];
   createdAt?: string;
+  /** 仅摘要模式。无输入、输出、身份或业务结果。 */
+  summary?: { execution: 'running' | 'completed' | 'cancelled' | 'failed' };
 }
 
 export interface TraceStore {
@@ -15,6 +17,8 @@ export interface TraceStore {
 }
 
 export interface TraceStoreOptions {
+  /** 默认 full。summary 只写服务端执行摘要，终态必须能从 Store 立即回读。 */
+  mode?: 'full' | 'summary';
   path?: string;
   use?: new (config: import('../../config/config.service').ConfigService) => TraceStore;
   timeoutMs?: number;

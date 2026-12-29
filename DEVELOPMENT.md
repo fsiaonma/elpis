@@ -24,6 +24,12 @@ cd my-app
 
 第一条只列出文件。第二条只在当前目录创建一个全新子目录，遇冲突停止。检查生成的 AGENTS.md 和 package.json。模板默认固定包清单版本。**本地试装时**，先将生成的依赖改为已审核的同一份归档（例如 `file:../candidate.tgz`），避免装到同号正式包。随后执行 `npm install`，保留锁文件，按项目指令验收。模板不会安装依赖、覆盖旧项目或自动部署。中断后保留现场，检查未完成目录，改用新名称重试。
 
+## 敏感应用怎样保留执行证据
+
+仅在确认候选归档支持摘要且允许留存时，在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。正式 3.0.0 会忽略新选项，可能保存原文。升级和回退前先隔离数据，使用虚构内容检查实际文件。不要让空存储代替验收。
+
+授权操作者先核对同一 runId 的 TraceService.flush 和 load，检查 summary.execution、observeCapabilityRun 返回的能力版本和执行结果。用受信访问记录核对对象和次数，另查本次响应与独立预期。摘要只保留执行元数据，HTTP 不提供回读。存储期限、目录权限、Memory 与日志由应用分别管理。
+
 ## 在应用目录启用 Codex Skills
 
 [创建项目](skills/elpis-dev/SKILL.md) · [运行核查](skills/elpis-observe/SKILL.md) · [权限检查](skills/elpis-security/SKILL.md) · [质量回归](skills/elpis-eval/SKILL.md)

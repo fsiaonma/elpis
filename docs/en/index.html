@@ -215,7 +215,12 @@ Review scripts before authorized use. Never read secrets or unapproved traces.</
 <li><b>Two starters.</b> Choose a Web page with a signed API or an offline inventory agent. Neither needs a model key. Codex builds your business features on top.</li>
 <li><b>Project instructions.</b> Both starters create AGENTS.md, elpis.capabilities.json and check.js. A fresh session can follow the rule to its implementation and test.</li>
 <li><b>Four optional Codex skills.</b> <a href="#guide/assistant.md">Build, investigate slow requests, review permissions and verify fixes.</a> Application agents use separate business Skills.</li>
+<li><b>Protect résumé data.</b> Keep a server-side record of which business Skill ran, its version and outcome. Omit résumés, questions and answers.</li>
 </ul>
+<details><summary>How do I enable execution summaries?</summary>
+<p>Check the candidate archive first. The published 3.0.0 ignores this option and may store full content. Use synthetic data to test. Restore your privacy settings before rolling back.</p>
+<p>If retention is permitted, set ai.store.trace to { mode: 'summary', path: '.elpis/audit' } on the server. Restrict directory access. Use fixed, non-sensitive names and register the Skill binding and revision.</p>
+<p>As an authorized operator, flush and load the same runId after completion. A read-back mismatch fails the save. Check dispatch with Observe and compare trusted data access records and the live answer separately. Summaries are unavailable through the browser Trace endpoint. Manage memory, logs and expiration separately.</p></details>
 <h2>1. Preview the files</h2>
 <p>From the <a href="https://github.com/fsiaonma/elpis">Elpis source root</a> with Node.js 22.12+ and npm 9+, run these commands. Both should show <code>write: false</code>. The script is absent from the published 3.0.0 package.</p>
 <pre><code>node starter/start.cjs web my-web
@@ -235,7 +240,7 @@ npm test</code></pre>
 <h2>4. Continue in a new session</h2>
 <p><a href="#guide/assistant.md">Set up the project skills</a> and start with $elpis-dev, or just send this request.</p>
 <pre class="request"><code>Read AGENTS.md, elpis.capabilities.json and check.js without editing. Find the entry point, access rules, tests and callers. Flag anything you cannot verify.</code></pre>
-<p><b>Known limitation.</b> In the trials, neither résumé app built with the candidate retained a readable Trace. If you cannot retrieve it by runId, mark the data access check as unverified.</p>
+<p><b>Check the answer separately.</b> Both original résumé apps discarded their traces. Even with summaries enabled, verify the actual record, returned fields and answer. Mark missing evidence as unverified.</p>
 </article>
 <article id="guide/quick-start.md" data-title="Quick start · Web app">
 <h1>Serve a signed greeting</h1>

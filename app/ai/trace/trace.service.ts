@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from 'node:util';
+import { isSummary, summarize } from './summary';
 import { Inject, Injectable, Logger, OnModuleDestroy, Optional } from '@nestjs/common';
 import { ConfigService } from '../../config/config.service';
 import type { Step } from '../contracts';
@@ -25,7 +27,11 @@ function limits(options: TraceStoreOptions = {}) {
     }
     return n;
   }
+  if (options.mode !== undefined && options.mode !== 'full' && options.mode !== 'summary') {
+    throw new TypeError('Invalid ai.store.trace.mode');
+  }
   return {
+    summary: options.mode === 'summary',
     timeoutMs: value('timeoutMs', 5000, 1, 300000),
     shutdownMs: value('shutdownMs', 2000, 1, 300000),
     retries: value('retries', 1, 0, 3),
@@ -61,8 +67,8 @@ export class TraceService implements OnModuleDestroy {
     if (this.closing) throw new Error('Trace service closed');
     const runId = crypto.randomUUID();
     this.activeRuns.set(runId, {
-      runId, agentName: meta.agentName, input: meta.input, steps: [],
-      ...(meta.owner ? { owner: meta.owner } : {}),
+      runId, agentName: meta.agentName, steps: [],
+      ...(!this.config.summary ? { input: meta.input, ...(meta.owner ? { owner: meta.owner } : {}) } : {}),
       createdAt: new Date().toISOString(),
     });
     this.states.set(runId, { execution: 'running', persistence: 'pending' });
@@ -73,7 +79,8 @@ export class TraceService implements OnModuleDestroy {
     const run = this.activeRuns.get(runId);
     if (!run || this.states.get(runId)?.execution !== 'running') return;
     run.steps.push(step);
-    this.persist(run);
+    // 委派步骤会在运行中继续更新。摘要只提交收尾后的最终快照。
+    if (!this.config.summary) this.persist(run);
   }
 
   finalize(runId: string, output: string, execution: 'completed' | 'cancelled' = 'completed'): void {
@@ -87,7 +94,7 @@ export class TraceService implements OnModuleDestroy {
   private end(runId: string, execution: Execution, output?: string): void {
     const run = this.activeRuns.get(runId);
     if (!run || this.states.get(runId)?.execution !== 'running') return;
-    if (output !== undefined) run.output = output;
+    if (!this.config.summary && output !== undefined) run.output = output;
     this.states.set(runId, { execution, persistence: 'pending' });
     this.persist(run);
   }
@@ -106,6 +113,7 @@ export class TraceService implements OnModuleDestroy {
   async load(runId: string, signal?: AbortSignal): Promise<TraceRun | null> {
     signal?.throwIfAborted();
     const active = this.activeRuns.get(runId);
+    if (active && this.config.summary) return summarize(active, this.states.get(runId)!.execution);
     if (active) return JSON.parse(JSON.stringify(active)) as TraceRun;
     // 最终快照已知失败且已淘汰时，磁盘上可能只有更早的中间文件。
     if (this.states.get(runId)?.persistence === 'failed') return null;
@@ -126,7 +134,8 @@ export class TraceService implements OnModuleDestroy {
     const timer = setTimeout(() => controller.abort(Error('Trace read timeout')), this.config.timeoutMs);
     try {
       const saved = await Promise.race([reading, stopped]);
-      return saved?.runId === runId ? saved : null;
+      if (saved?.runId !== runId) return null;
+      return !this.config.summary || isSummary(saved) ? saved : null;
     } finally {
       clearTimeout(timer);
       signal?.removeEventListener('abort', cancel);
@@ -154,7 +163,7 @@ export class TraceService implements OnModuleDestroy {
       writer.dirty = false;
       const terminal = this.states.get(runId)?.execution !== 'running';
       try {
-        snapshot = JSON.stringify(run);
+        snapshot = JSON.stringify(this.config.summary ? summarize(run, this.states.get(runId)!.execution) : run);
         bytes = Buffer.byteLength(snapshot);
         if (bytes > this.config.maxBytes) {
           reason = 'size';
@@ -181,7 +190,7 @@ export class TraceService implements OnModuleDestroy {
       : { execution: state.execution, persistence: 'saved' });
     this.recent.add(runId);
     this.activeRuns.delete(runId);
-    if (reason && reason !== 'size' && reason !== 'serialization' && !this.closing) {
+    if (!this.config.summary && reason && reason !== 'size' && reason !== 'serialization' && !this.closing) {
       this.activeRuns.set(runId, JSON.parse(snapshot));
       this.retained.set(runId, bytes);
       this.retainedBytes += bytes;
@@ -211,7 +220,15 @@ export class TraceService implements OnModuleDestroy {
     const controller = new AbortController();
     this.busy.add(runId);
     // 适配器可能忽略取消。在它真正结束前不能重用名额或并发写同一运行。
-    const saving = Promise.resolve().then(() => this.traceStore.save(JSON.parse(snapshot), controller.signal))
+    const saving = Promise.resolve().then(async () => {
+      await this.traceStore.save(JSON.parse(snapshot), controller.signal);
+      if (this.config.summary) {
+        // 不走 load 的活动缓存。用提交前快照比较，防止适配器原地修改对象。
+        controller.signal.throwIfAborted();
+        const stored = await this.traceStore.load(runId, controller.signal);
+        if (!isDeepStrictEqual(stored, JSON.parse(snapshot))) throw Error('Trace summary mismatch');
+      }
+    })
       .then(() => undefined, () => 'store' as const)
       .finally(() => this.busy.delete(runId));
     let timer: NodeJS.Timeout | undefined;
