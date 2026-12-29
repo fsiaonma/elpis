@@ -27,10 +27,11 @@
 </head>
 <body>
 <noscript>
-        <h1>Elpis 全栈开发框架</h1>
-        <p><a href="./read/index.html">阅读完整入门教程</a> · <a href="./en/index.html">English guide</a> · <a href="./index.md">Markdown</a></p>
-        <p>从空目录安装 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>。开发步骤见<a href="./read/index.html#guide/quick-start.md">快速开始</a>。</p>
-      </noscript>
+  <div class="static-notice">
+    <a href="./read/index.html">阅读完整入门教程</a> · <a href="./en/index.html">English guide</a> · <a href="./index.md">Markdown</a>
+    <details><summary>安装命令</summary><code>npm install --save-exact @fsiaonma/elpis@3.0.0</code></details>
+  </div>
+</noscript>
 <div id="guide-shell" hidden>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -91,13 +92,13 @@
   </div>
 </div>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-dbbdc8fc0d63">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-391666f95a6c">
 <div class="site" data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="主导航">
     <a aria-current="page" href="./index.html">首页</a>
-    <a href="#index.md">文档</a>
+    <a href="./read/index.html#index.md" data-route="#index.md">文档</a>
     <a href="./applications/index.html">Applications</a>
   </nav>
   <div class="site-tools">
@@ -109,12 +110,12 @@
 <section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
-    <a class="new-version" href="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="new-version" href="./read/index.html#changelog.md" data-route="#changelog.md"><i></i>v3.0.0 <span>更新日志</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
     <h1>Elpis</h1>
     <p class="pitch">面向 AI 编程助手的全栈框架</p>
     <p class="explain">用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。</p>
     <div class="go">
-      <a href="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#applications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="复制安装命令"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span></div>
@@ -172,8 +173,8 @@
     <p class="kicker">AI WORKFLOW</p>
     <h2>“已完成”就算查到了吗？</h2>
     <p class="lead">让编程助手检查一次库存查询。先找出谁有权读取，再对照服务端记录和最终回答，看看改动修复了什么。</p>
-    <a class="read-on" href="#guide/ai-maintenance.md">复现库存示例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="read-on" href="#guide/collaboration.md">查看协作对话 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="./read/index.html#guide/ai-maintenance.md" data-route="#guide/ai-maintenance.md">复现库存示例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="./read/index.html#guide/collaboration.md" data-route="#guide/collaboration.md">查看协作对话 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
   <div class="receipt">
     <div><strong>stock.read</strong><span>合成数据 · 预期结果</span></div>
@@ -187,20 +188,20 @@
 <section class="wrap layers">
   <p class="kicker">FRAMEWORK</p>
   <h2>从一个业务操作到完整应用</h2>
-  <div class="layer-list"><a href="#guide/core.md"><span>Core <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>业务规则</h3><p>把授权与返回字段写在同一个业务操作里，让接口和 Skill 复用它。</p></a>
-<a href="#index.md#fig-architecture"><span>Application Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>全栈应用</h3><p>用 Vite 和 Vue 构建页面，用 NestJS 组织接口与后台任务。</p></a>
-<a href="#ai/overview.md"><span>Agent Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>应用内 Agent</h3><p>按需配置模型和工具，在服务端检查每次调用的权限。</p></a></div>
-  <div class="tools"><strong>开发与维护</strong><a href="#guide/context.md">Context</a><a href="#guide/repomap.md">RepoMap</a><a href="#guide/observe.md">Observe</a><a href="#guide/eval.md">Eval</a><a href="#ai/sandbox.md">Sandbox</a></div>
+  <div class="layer-list"><a href="./read/index.html#guide/core.md" data-route="#guide/core.md"><span>Core <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>业务规则</h3><p>把授权与返回字段写在同一个业务操作里，让接口和 Skill 复用它。</p></a>
+<a href="./read/index.html#index.md" data-route="#index.md#fig-architecture"><span>Application Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>全栈应用</h3><p>用 Vite 和 Vue 构建页面，用 NestJS 组织接口与后台任务。</p></a>
+<a href="./ai/overview.md" data-route="#ai/overview.md"><span>Agent Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>应用内 Agent</h3><p>按需配置模型和工具，在服务端检查每次调用的权限。</p></a></div>
+  <div class="tools"><strong>开发与维护</strong><a href="./read/index.html#guide/context.md" data-route="#guide/context.md">Context</a><a href="./read/index.html#guide/repomap.md" data-route="#guide/repomap.md">RepoMap</a><a href="./read/index.html#guide/observe.md" data-route="#guide/observe.md">Observe</a><a href="./read/index.html#guide/eval.md" data-route="#guide/eval.md">Eval</a><a href="./read/index.html#ai/sandbox.md" data-route="#ai/sandbox.md">Sandbox</a></div>
 </section>
 <section class="wrap start">
   <h2>构建第一个页面</h2>
   <p>准备 Node.js 22.12+ 和一个空目录。问候示例无需模型密钥或数据库。</p>
-  <div class="go"><a href="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#guide/adopt.md">接入已有项目</a></div>
+  <div class="go"><a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./read/index.html#guide/adopt.md" data-route="#guide/adopt.md">接入已有项目</a></div>
 </section>
 </div>
 <footer class="wrap">Elpis · MIT <a href="./read/index.html">静态指南</a></footer>
 </div>
-<script src="./site/site.js?v=3.0.0-6596e0472798"></script>
+<script src="./site/site.js?v=3.0.0-757a7f8b0040"></script>
 <!-- /landing -->
 </body>
 </html>

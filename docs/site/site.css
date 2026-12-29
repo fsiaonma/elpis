@@ -200,3 +200,15 @@
 @media(max-width:370px) {
   html[lang="en"] .go a svg {display:none}
 }
+
+.static-notice {padding:12px 6%; color:#d2def2; font:14px/1.7 system-ui,sans-serif; overflow-wrap:anywhere}
+.static-notice a {color:#bbd5ff}
+.static-notice summary {cursor:pointer}
+.site .intro .go,.site .start .go {flex-wrap:wrap}
+.site .command [role=status] {font-size:12px}
+@media(prefers-reduced-motion:reduce) {
+  .site :is(a,button) {transition:none}
+}
+@media(forced-colors:active) {
+  .site .intro h1 {-webkit-text-fill-color:CanvasText}
+}

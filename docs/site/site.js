@@ -2,6 +2,7 @@
   const site = document.querySelector('.site');
   const guide = document.getElementById('guide-shell');
   const title = document.title;
+  for (const link of site.querySelectorAll('[data-route]')) link.href = link.dataset.route;
   const copy = site.querySelector('[data-clip]');
   copy.hidden = false;
   copy.onclick = async () => {

@@ -143,6 +143,12 @@ export async function renderSite(html, version, assetVersion) {
   for (const ctx of [context(false,true), context(true,true), context(true,false)]) {
     await standalone(ctx, assets, version);
   }
-  const markup = landing(context(false,false),version,assets);
+  // Plain links remain usable if scripts are disabled or blocked.
+  const markup = landing(context(false,false),version,assets)
+    .replace(/href="(#[^"]+\.md(?:#[^"]+)?)"/g, (_, route) => {
+      const chapter = route.split('#')[1];
+      const fallback = chapter === 'ai/overview.md' ? './ai/overview.md' : './read/index.html#'+chapter;
+      return `href="${fallback}" data-route="${route}"`;
+    });
   return html.replace(/<!-- landing -->[\s\S]*?<!-- \/landing -->/, () => `<!-- landing -->\n${markup}\n<!-- /landing -->`);
 }

@@ -23,7 +23,7 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	const html = read('index.html');
 	const landing = html.split('<div class="site"')[1]?.split('<!-- /landing -->')[0];
 	assert.ok(landing && landing.includes('<h1>Elpis</h1>'));
-	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('href="'+hash+'"'));
+	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('data-route="'+hash+'"'));
 	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
@@ -70,7 +70,7 @@ it('WEB-07 库存示例与交付规则一致，框架能力有指南可查', () 
 		assert.ok(read('../examples/stock/README.md').includes(term) && page.includes(term),term);
 	}
 	for (const path of ['guide/collaboration','guide/ai-maintenance','guide/core','guide/repomap','guide/eval','guide/context','guide/observe','ai/sandbox','ai/overview']) {
-		assert.ok(page.includes('href="#'+path+'.md"') && read(path+'.md').startsWith('#'),path);
+		assert.ok(page.includes('data-route="#'+path+'.md"') && read(path+'.md').startsWith('#'),path);
 	}
 });
 
@@ -84,4 +84,14 @@ it('WEB-08 英文首页与英文指南分离，两种语言可以往返', () => 
 	assert.doesNotMatch(en,/[\u4e00-\u9fff]/);
 	for (const [,file] of en.matchAll(/href="\.\.\/index\.html#([^"]+)"/g)) assert.ok(chapters.includes('id="'+file+'"'),file);
 	assert.ok(en.includes('href="../index.html#guide/quick-start.md"'));
+});
+
+it('WEB-09 无脚本导航直接到静态正文，增强后保留原哈希', () => {
+	const page = read('index.html');
+	assert.ok(page.includes('href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md"'));
+	const reader = read('read/index.html');
+	for (const [,id] of page.matchAll(/href="\.\/read\/index.html#([^"]+)"/g)) {
+		assert.ok(reader.includes('id="'+id+'"'), id);
+	}
+	assert.ok(read('site/sky.js').includes('prefers-reduced-motion'));
 });
