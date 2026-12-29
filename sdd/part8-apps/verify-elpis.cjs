@@ -22,8 +22,10 @@ function installed() {
   const root = path.join(fs.realpathSync('.'),'node_modules',name);
   assert.equal(fs.realpathSync(root),root);
   assert.equal(read(path.join(root,'package.json')).version,pin.version);
+  // Resolve from the consumer even when this checker is inside the framework repository.
+  const fromApp = require('node:module').createRequire(path.resolve('package.json'));
   for (const subpath of ['', '/nest', '/core']) {
-    const file = require.resolve(name+subpath,{paths:[process.cwd()]});
+    const file = fromApp.resolve(name+subpath);
     assert.ok(fs.realpathSync(file).startsWith(root+path.sep),file);
   }
   console.log(name, pin.version,'local package and lock OK');

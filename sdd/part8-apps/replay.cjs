@@ -14,6 +14,16 @@ function plan(id, revision) {
   const commands = row.commands.filter(name=>!(old && id==='demo' && name==='test'));
   return {sha,old,commands};
 }
+function checks(id, old) {
+  if (old) return [];
+  const dir = id === 'rag' ? 'dist-demo' : id === 'radar' ? 'site-fixture' : 'docs';
+  const steps = [['npm','run','verify:elpis'], ['npm','run','verify:impact'], ['npm','run','verify:business']];
+  if (['lens','careermap'].includes(id)) steps.push(['node','scripts/check-trace.cjs']);
+  if (id === 'rag') steps.push(['npm','run','build:demo']);
+  if (id === 'radar') steps.push(['node',path.join(__dirname,'radar-fixture.cjs')]);
+  steps.push(['node','scripts/check-site.cjs',dir], ['node',path.join(__dirname,'browser.cjs'),id,dir]);
+  return steps;
+}
 function replay(id,repo,revision) {
   const {sha,old,commands} = plan(id,revision);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'elpis-replay-'));
@@ -42,11 +52,11 @@ function replay(id,repo,revision) {
       assert.ok(entries.length, 'Missing production template');
       console.log('templates',entries.length);
     }
-    if (!old && pkg.scripts['verify:business']) run('npm',['run','verify:business']);
+    for (const [cmd,...args] of checks(id,old)) run(cmd,args);
     console.log('REPLAY OK',id,sha,version);
   } finally {
     fs.rmSync(dir,{recursive:true,force:true});
   }
 }
 if (require.main === module) replay(...process.argv.slice(2));
-module.exports = {plan};
+module.exports = {plan,checks};

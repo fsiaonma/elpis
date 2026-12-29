@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 18/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 19/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -24,7 +24,7 @@
 | APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 通过 |
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 通过 |
 | APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 通过 |
-| APP-19 | 独立安装与浏览器回归 | 全新检出、页面与回归 | 待办 |
+| APP-19 | 独立安装与浏览器回归 | 全新检出、页面与回归 | 通过 |
 | APP-20 | 公开 CI、部署与线上验收 | 逐仓检查、部署与实测 | 待办 |
 
 ## 验收记录
@@ -100,3 +100,7 @@ radar 89bfdaf、demo 642ae08、fitroom 6d2ab0f、wayplay 0958253、careermap 830
 ### APP-18 · Applications 架构与能力入口
 
 先复现中英文缺少业务入口。保留 8 个原官网、锚点和预览，新增可展开的调用路径、规则和示例、源码、声明链接。npm run docs:build、npm run lint、文档专项 47/47、npm test 464/464。Chrome gallery、mobile、home 通过。键盘展开双语 16 项，检查 48 个链接控件。外部页面内容待公开部署核对。
+
+### APP-19 · 独立安装与浏览器回归
+
+radar a2255e0、demo 07c83d3、fitroom 78fdd6a、wayplay fb9a40d、careermap a914c16、playlab 652005e、rag edb9d9b、lens 7feef85。APP-17 的应用提交在独立临时目录通过离线 npm ci --ignore-scripts、完整构建、原业务测试、verify:impact、verify:business、站点检查。Chrome 从首页进入业务页，检查 320、390、761、1366 宽度并打开原示例。中央检查器原先错误解析到框架自身，改为从应用清单解析并补缺失入口反例。同步检查器后各仓再跑 npm run verify:elpis 和 node scripts/check-site.cjs 通过。主仓 node --test sdd/part8-apps/*.test.cjs 6/6。用 npm_config_offline=true node sdd/part8-apps/replay.cjs 传入各应用名、绝对路径、APP-17 完整提交，8/8 REPLAY OK。Radar 使用合成存档，RAG 使用 dist-demo，未启动生产服务。

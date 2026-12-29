@@ -6,7 +6,9 @@
     "commands": [
       "build",
       "test"
-    ]
+    ],
+    "capability": "radar.rank",
+    "example": "index.html"
   },
   {
     "id": "demo",
@@ -16,7 +18,9 @@
       "build:modules",
       "build:prod",
       "test"
-    ]
+    ],
+    "capability": "resume.owner",
+    "example": "resume-studio/"
   },
   {
     "id": "fitroom",
@@ -25,7 +29,9 @@
     "commands": [
       "build",
       "test:fitroom"
-    ]
+    ],
+    "capability": "fitroom.evaluate",
+    "example": "demo/?example=bedroom-edit"
   },
   {
     "id": "wayplay",
@@ -35,7 +41,9 @@
       "build:modules",
       "build:prod",
       "test:engine"
-    ]
+    ],
+    "capability": "trip.constraints",
+    "example": "demo/?example=cq-classic-4d"
   },
   {
     "id": "careermap",
@@ -44,7 +52,9 @@
     "commands": [
       "build",
       "test:world"
-    ]
+    ],
+    "capability": "careermap.share",
+    "example": "demo/?s=sdemo-offer"
   },
   {
     "id": "playlab",
@@ -53,7 +63,9 @@
     "commands": [
       "build",
       "test:lab"
-    ]
+    ],
+    "capability": "playlab.repair",
+    "example": "demo/?id=exp-977aec3c"
   },
   {
     "id": "rag",
@@ -62,7 +74,9 @@
     "commands": [
       "build",
       "test"
-    ]
+    ],
+    "capability": "rag.chunk",
+    "example": "demo/"
   },
   {
     "id": "lens",
@@ -71,6 +85,8 @@
     "commands": [
       "build",
       "test"
-    ]
+    ],
+    "capability": "lens.redact",
+    "example": "demo/#/s/demo-replay"
   }
 ]
