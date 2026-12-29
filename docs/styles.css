@@ -122,9 +122,9 @@ code, pre, kbd { font-family: var(--font-mono); }
   padding: 0 10px 24px 3px; margin: 0 -10px 0 -3px;
   scroll-padding-bottom: 24px;
   mask-image: linear-gradient(black calc(100% - 24px), transparent);
-  scrollbar-width: thin; scrollbar-color: transparent transparent;
+  scrollbar-width: none;
 }
-.sidebar-nav:hover { scrollbar-color: var(--border-strong) transparent; }
+.sidebar-nav::-webkit-scrollbar { display: none; }
 .nav-group { margin: 8px 0; }
 .sidebar-nav summary {
   display: flex; align-items: center; gap: 10px; padding: 9px 4px 9px 0; cursor: pointer;

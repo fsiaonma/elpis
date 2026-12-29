@@ -158,7 +158,8 @@ run(async (open,base) => {
     await p.click('.site-nav .wordmark');
     await p.waitForSelector('.cosmos');
     const home = await navigation(p,'首页');
-    await p.locator('.site-nav a[href="#index.md"]').click();
+    // Returning via the wordmark creates a new canvas on the Chinese home too.
+    await p.locator('.site-nav a[href="#index.md"]').click(firstFrame);
     await p.waitForSelector('.hero');
     assert.deepEqual(await navigation(p,'文档'),home);
     await p.goBack();

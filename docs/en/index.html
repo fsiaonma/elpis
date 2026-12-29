@@ -18,7 +18,8 @@ small { color: var(--muted); font-size: .75rem; }
 a { text-decoration: none; color: var(--accent); }
 a:hover { text-decoration: underline; }
 .layout { margin: 2rem auto 4rem; width: var(--site-width); display: grid; gap: 2.2rem; grid-template-columns: 15rem minmax(0,1fr); }
-aside { position: sticky; top: calc(var(--site-nav-height) + 1rem); align-self: start; max-height: calc(100dvh - var(--site-nav-height) - 2rem); overflow: auto; padding: .25rem 0; font-size: .9rem; }
+aside { position: sticky; top: calc(var(--site-nav-height) + 1rem); align-self: start; max-height: calc(100dvh - var(--site-nav-height) - 2rem); overflow: auto; overscroll-behavior-y: contain; scrollbar-width: none; padding: .25rem 0; font-size: .9rem; }
+aside::-webkit-scrollbar { display: none; }
 label, .eyebrow { font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: .72rem; letter-spacing: .1em; }
 input, button { color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem; }
 input { width: 100%; font: inherit; margin: .45rem 0 1rem; }
