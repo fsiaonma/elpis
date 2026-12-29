@@ -1,0 +1,7 @@
+{
+  "description": "Elpis is a TypeScript full-stack framework for building and maintaining web apps with AI coding assistants. Share business rules across HTTP endpoints and optional agents.",
+  "homepage": "https://fsiaonma.github.io/elpis/",
+  "topics": ["typescript", "nestjs", "vite", "vue", "full-stack", "ai-agents", "langgraph", "ai-assisted-development"],
+  "tag": "v3.0.0",
+  "title": "Elpis 3.0.0 · Shared business rules for web apps and agents"
+}

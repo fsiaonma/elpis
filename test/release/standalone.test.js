@@ -93,3 +93,17 @@ describe('V3-23 单项目交付', () => {
 		} finally { fs.rmSync(dir, { recursive: true, force: true }); }
 	});
 });
+
+it('DX-18 GitHub 文案只引用已归档 3.0.0 的正式标签与安装方法', () => {
+	const plan = require('../../sdd/part6-dx/github.json');
+	const { sourceTag, publish } = require('../../sdd/part5-elpis-3/v3-23-npm-results.json');
+	assert.equal(plan.homepage, pkg.homepage);
+	assert.equal(plan.tag, sourceTag.split('/').pop());
+	assert.ok(plan.description.includes('AI') && plan.description.includes('full-stack'));
+	assert.equal(new Set(plan.topics).size, plan.topics.length);
+	assert.ok(plan.topics.length && plan.topics.every(name => /^[a-z0-9-]+$/.test(name)));
+	const notes = fs.readFileSync(path.join(root, 'sdd/part6-dx/release-3.0.0.md'), 'utf8');
+	assert.ok(notes.includes('npm install --save-exact ' + publish.name + '@' + publish.version));
+	assert.ok(notes.includes('/blob/' + plan.tag + '/docs/guide/upgrade-3.0.md'));
+	assert.doesNotMatch(notes, /\/main\/|--preview|@latest/);
+});
