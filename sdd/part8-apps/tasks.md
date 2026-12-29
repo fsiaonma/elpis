@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 11/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 12/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@
 | APP-09 | Playlab 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-10 | Elpis RAG 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 通过 |
-| APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 待办 |
+| APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 通过 |
 | APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 待办 |
 | APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 待办 |
 | APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 待办 |
@@ -72,3 +72,7 @@ elpis-rag 1fe3830。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝�
 ### APP-11 · Elpis Lens 正式版
 
 elpis-lens 6ca26b8。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。2 张模板，真实 Chromium 本地页面和模拟策略等 42/42 通过。node scripts/check-trace.cjs 核对本会话读取及越界 runId 零读取。未访问真实目标或付费模型。
+
+### APP-12 · 八项业务声明与规则
+
+radar ce9222b、demo 9f60171、fitroom 12806d3、wayplay a00084a、careermap 1491141、playlab cd3c415、rag 2eadedc、lens 9d2e4be。原 CLI 均报 MANIFEST_NOT_FOUND。用应用内 elpis capability list、show、verify 逐项核对实现、规则、证据、验收引用。npm run verify:business 对合成输入实调业务函数并检查反例，通过。尚未验证运行时注册。八项分别为 radar.rank、resume.owner、fitroom.evaluate、trip.constraints、careermap.share、playlab.repair、rag.chunk、lens.redact。
