@@ -14,9 +14,13 @@ it('WEB-01 文档覆盖既有路由与历史链接基线', () => {
 
 it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () => {
 	const sky = read('site/sky.js');
-	for (const term of ['webgl2', 'nebula', 'particleVertex', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
+	for (const term of ['webgl2', 'traveller', 'axisRing', 'beacon', 'horizon', 'drawArraysInstanced', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
 	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
-	assert.ok(Buffer.byteLength(sky) < 24000);
+	assert.ok(Buffer.byteLength(sky) < 32 * 1024);
+	for (const [file, rings, hole] of [['index.html','星环彼岸','引力之眼'], ['en/home/index.html','Beyond the rings','Event horizon']]) {
+		const html = read(file);
+		assert.ok(html.includes('data-rings="'+rings+'"') && html.includes('data-hole="'+hole+'"'), file);
+	}
 });
 
 it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => {
@@ -140,7 +144,7 @@ it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
 			assert.ok(page.includes(src+'?v='+require('../../package.json').version+'-'+hash),src);
 		}
 	}
-	const bytes = ['index.html','site/site.css','site/site.js','site/viewer.js','site/sky.js','site/galaxy.webp','assets/favicon.svg']
+	const bytes = ['index.html','site/site.css','site/site.js','site/viewer.js','site/sky.js','site/rings.webp','site/rings-tall.webp','assets/favicon.svg']
 		.map(file => fs.statSync(path.resolve(__dirname,'../../docs',file)).size);
 	assert.ok(bytes.reduce((a,b)=>a+b) <= 500*1024);
 });
