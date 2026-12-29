@@ -283,6 +283,20 @@ describe('DX-03 官网阅读路径', () => {
 		}
 	});
 
+	it('总览所有流程图共用明暗主题，并提供独立的窄屏布局', () => {
+		const diagrams = vm.runInNewContext(read('app.js').match(/const DIAGRAMS = (\[[\s\S]*?\n  \]);/)[1]);
+		const palette = read('assets/architecture.svg').match(/<style>[\s\S]*?<\/style>/)[0];
+		for (const item of diagrams) {
+			assert.ok(item.compact, item.src);
+			for (const { src, size } of [item, item.compact]) {
+				const svg = read(src);
+				assert.ok(svg.includes(palette), src);
+				assert.ok(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'), src);
+				assert.doesNotMatch(svg, /<linearGradient|<feDropShadow/);
+			}
+		}
+	});
+
 	it('八个栏目按用途排列，业务声明与执行绑定独立于五项维护工具', () => {
 		const { DOC_SECTIONS: nav } = siteNavigation();
 		assert.deepEqual(Array.from(nav, s => s.label), [

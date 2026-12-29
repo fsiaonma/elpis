@@ -1,5 +1,5 @@
 /* The brand surface shares a URL with the guide but keeps its own palette. */
-:root {--site-nav-height:84px}
+:root {--site-nav-height:84px; --site-width:clamp(86%, 100% - 192px, 88%)}
 .guide-open .site, .reader-nav {
   position:sticky; top:0; z-index:50;
   box-shadow:0 1px 0 #889ac633;
@@ -22,7 +22,7 @@
 .site :focus-visible {outline:3px solid #99c5ff; outline-offset:5px}
 .site :is(h1,h2,h3,p) {margin:0}
 .site svg {width:1.18em; height:1.18em; flex:none}
-.site .wrap {width:clamp(86%, 100% - 192px, 88%); margin-inline:auto}
+.site .wrap {width:var(--site-width); margin-inline:auto}
 .site-nav, .site-nav :is(nav, a, div) {display:flex; align-items:center}
 .site-nav {height:var(--site-nav-height); position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
 .site-nav a {gap:8px; min-height:42px; color:#c5cfe2}
@@ -86,8 +86,7 @@
 .site footer {border-top:1px solid var(--rule); display:flex; gap:26px; padding:36px 0; color:var(--hint); font-size:14px}
 .site footer a:hover {color:white}
 @media(max-width:760px) {
-  .site .wrap {width:89%}
-  :root {--site-nav-height:68px}
+  :root {--site-nav-height:68px; --site-width:89%}
   .site-nav {gap:24px; font-size:14px}
   .site-nav .wordmark {font-size:22px; gap:7px}
   .site-nav .wordmark img {width:27px;height:27px}
