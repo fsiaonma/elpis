@@ -1,9 +1,10 @@
+import { readerHeader } from '../site/render.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const load = file => readFile(new URL(file, import.meta.url), 'utf8');
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-export async function buildEnglish(bundle, version, preview) {
+export async function buildEnglish(bundle, version, preview, siteStyle) {
   const style = await load('guide.css');
   const script = await load('guide.js');
   const template = await load('guide.html.in');
@@ -14,6 +15,8 @@ export async function buildEnglish(bundle, version, preview) {
   }
   const nav = chapters.map(([, id, title]) => `<a href="#${id}">${escape(title)}</a>`).join('\n');
   const html = template.replace('{{version}}', version + (preview ? ' preview' : ''))
+    .replace('{{siteStyle}}', siteStyle)
+    .replace('{{header}}', () => readerHeader(true))
     .replace('{{nav}}', nav)
     .replace(/\{\{([\w/-]+):(\d+):(\w+)\}\}/g, (_, path, index, lang) => {
       const source = bundle[path + '.md'];

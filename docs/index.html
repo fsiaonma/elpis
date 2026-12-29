@@ -25,21 +25,21 @@
   <script>window.ELPIS_VERSION="3.0.0";</script>
   <script src="./docs.bundle.js?v=3.0.0-2066207dd46f"></script>
   <!-- @elpis-docs-build end -->
-  <link rel="stylesheet" href="./styles.css?v=3.0.0-d07b350d1b16" />
-  <script src="./app.js?v=3.0.0-c300a634e898"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.0.0-ee549087ec68" />
+  <script src="./app.js?v=3.0.0-20fce6747796"></script>
   </template>
   <style>
     body{margin:0;background:#050811} [hidden]{display:none!important}
-    #loading-guide, .guide-pending .site {display:none}
+    #loading-guide, .guide-pending [data-sky-src] {display:none}
     .guide-pending #loading-guide {
-      display:grid; place-content:center; gap:10px; min-height:100svh; text-align:center;
+      display:grid; place-content:center; gap:10px; min-height:calc(100svh - var(--site-nav-height)); text-align:center;
       background:#090d16; color:#dae5fa; font:15px/1.6 system-ui,sans-serif;
     }
     #loading-guide a {color:#9bc8ff; text-underline-offset:3px}
   </style>
   <script>
     // Direct chapter links can paint before the landing script has downloaded.
-    if (location.hash && location.hash !== '#applications') document.documentElement.classList.add('guide-pending');
+    if (location.hash && location.hash !== '#applications') document.documentElement.classList.add('guide-open', 'guide-pending');
   </script>
 </head>
 <body>
@@ -49,70 +49,9 @@
     <details><summary>安装命令</summary><code>npm install --save-exact @fsiaonma/elpis@3.0.0</code></details>
   </div>
 </noscript>
-<div id="loading-guide">
-  <span role="status">正在加载 Elpis 文档…</span>
-  <a href="./read/index.html">阅读静态指南</a>
-</div>
-<div id="guide-shell" hidden>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Mobile-only topbar -->
-  <header class="topbar">
-    <button type="button" class="topbar-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="打开菜单">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <a class="topbar-brand" href="./index.html">
-      <img src="assets/favicon.svg" alt="Elpis" width="24" height="24" />
-      <strong>Elpis</strong>
-    </a>
-    <a data-english lang="en" href="./en/index.html">English</a>
-    <button type="button" class="topbar-btn topbar-search" id="mobile-search-btn" aria-label="搜索文档">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    </button>
-  </header>
-
-  <div class="backdrop" id="backdrop"></div>
-
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
-    <main class="main" id="main"></main>
-  </div>
-
-  <!-- Diagram Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图解放大查看">
-    <div class="lightbox-bar">
-      <span class="lightbox-count" id="lb-count"></span>
-      <strong id="lb-title"></strong>
-      <a class="lightbox-doc" id="lb-doc" href="#">查看文档 →</a>
-      <button type="button" class="lightbox-close" id="lb-close" aria-label="关闭">×</button>
-    </div>
-    <div class="lightbox-stage">
-      <button type="button" class="lightbox-nav" id="lb-prev" aria-label="上一张">‹</button>
-      <div class="lightbox-frame" id="lb-frame"><img id="lb-img" alt="" /></div>
-      <button type="button" class="lightbox-nav" id="lb-next" aria-label="下一张">›</button>
-    </div>
-  </div>
-
-  <!-- Command-K Search Modal -->
-  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
-    <div class="search-panel">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" id="search-input" placeholder="搜索文档标题、配置项、API、Agent…" autocomplete="off" spellcheck="false" />
-        <button type="button" class="search-close" aria-label="关闭搜索"><kbd>ESC</kbd><span>取消</span></button>
-      </div>
-      <div class="search-results" id="search-results"></div>
-      <div class="search-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
-        <span><kbd>↵</kbd> 打开</span>
-        <span><kbd>ESC</kbd> 关闭</span>
-      </div>
-    </div>
-  </div>
-</div>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-0700a7597997">
-<div class="site" data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-2d7eca8d4281">
+<div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="主导航">
@@ -125,6 +64,7 @@
     <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
 </header>
+<div data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
 <div role="main">
 <section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
@@ -227,9 +167,73 @@
   </div>
   <div class="viewer-body"><span role="status">正在加载示例…</span></div>
 </dialog>
-<script src="./site/viewer.js?v=3.0.0-4e2d074e9e73"></script>
+<script src="./site/viewer.js?v=3.0.0-4e2d074e9e73" defer></script>
 </div>
-<script src="./site/site.js?v=3.0.0-b8f5dd245530"></script>
+</div>
+<script defer src="./site/site.js?v=3.0.0-ffc18c9f42e5"></script>
 <!-- /landing -->
+<script>
+  // Mark a direct guide link before the deferred landing script is ready.
+  if (document.documentElement.classList.contains('guide-open')) {
+    document.querySelector('.site-nav [aria-current]').removeAttribute('aria-current');
+    document.querySelector('.site-nav [data-route]').setAttribute('aria-current', 'page');
+  }
+</script>
+<div id="loading-guide">
+  <span role="status">正在加载 Elpis 文档…</span>
+  <a href="./read/index.html">阅读静态指南</a>
+</div>
+<div id="guide-shell" hidden>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Mobile-only topbar -->
+  <header class="topbar">
+    <button type="button" class="topbar-btn" id="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="打开文档目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg> 目录
+    </button>
+    <button type="button" class="topbar-btn topbar-search" id="mobile-search-btn" aria-label="搜索文档">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> 搜索文档
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <!-- Diagram Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图解放大查看">
+    <div class="lightbox-bar">
+      <span class="lightbox-count" id="lb-count"></span>
+      <strong id="lb-title"></strong>
+      <a class="lightbox-doc" id="lb-doc" href="#">查看文档 →</a>
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="关闭">×</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav" id="lb-prev" aria-label="上一张">‹</button>
+      <div class="lightbox-frame" id="lb-frame"><img id="lb-img" alt="" /></div>
+      <button type="button" class="lightbox-nav" id="lb-next" aria-label="下一张">›</button>
+    </div>
+  </div>
+
+  <!-- Command-K Search Modal -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="search-input" placeholder="搜索文档标题、配置项、API、Agent…" autocomplete="off" spellcheck="false" />
+        <button type="button" class="search-close" aria-label="关闭搜索"><kbd>ESC</kbd><span>取消</span></button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>

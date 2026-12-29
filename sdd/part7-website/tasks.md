@@ -140,3 +140,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - `npm run build`、`npm run docs:build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。隔离副本连续构建两次，入口、正文包、静态阅读和 SVG 一致。`npm test` 469 项通过。并行导航改动合入工作区后复跑文档和网站专项 48 项通过。
 - `node scripts/website/routes.cjs` 在 Chrome 1440、390、320 px 逐一核对 56 页、761 条链接、405 次锚点，放大切换、静态图解及 70 个历史视图通过。另查明暗主题、文字边界及 1720、390、320 px 的顶部导航遮挡。未测其他浏览器及实体手机，未部署线上。
+
+### WEB-03 补充 · 文档主导航
+
+- [x] 保留官网顶部菜单，核对加载过程、主导航切换、章节定位、目录与搜索。
+
+旧版在延迟加载时触发 `missing site navigation on 文档`。现在只切换首页正文和文档，保留同一主导航。静态指南及英文指南复用导航模板，手机目录与搜索另放在下方。复核首帧时还检出减少动态效果模式下标题短暂变黑，已关闭该模式下的过渡并加回归检查。
+
+- `npm run build`、两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与应用专项 52 项、`npm test` 469 项通过。
+- Chrome 执行 `scripts/website/{home,mobile,gallery,harness,routes}.cjs` 通过。1440 和 390 px 从首页和应用页进入文档，逐项核对菜单位置、选中态、前进后退与切换语言。另测 8 种视口的定位、92 组响应式布局、三种宽度各 56 页、761 条链接、405 个锚点。保留工作区中的图解更新。未测实体手机和其他浏览器，未推送或部署。

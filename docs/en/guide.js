@@ -1,6 +1,6 @@
 (() => {
   const articles = [...document.querySelectorAll('article')];
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('#chapters a')];
   const search = document.querySelector('#search');
   const status = document.querySelector('#status');
 
