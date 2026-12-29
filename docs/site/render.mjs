@@ -1,3 +1,4 @@
+import { workflow } from './workflow.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { applications, renderProjectLogo } from './apps.mjs';
 
@@ -115,6 +116,7 @@ ${header()}
 <div role="main">
 ${hero(version)}
 ${gallery()}
+${workflow(icon('arrow'))}
 </div>
 <footer class="wrap">Elpis · MIT <a href="./read/index.html">静态指南</a></footer>
 </div>

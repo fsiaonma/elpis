@@ -154,3 +154,40 @@
   .site .section-head {gap:10px}
   .site .section-head a {font-size:13px}
 }
+
+.workflow, .layers, .start {padding-block:clamp(62px,7vw,112px); border-top:1px solid var(--rule)}
+.site .kicker {font:600 12px/1.6 ui-monospace,monospace; color:#95baff; letter-spacing:.16em; margin-bottom:18px}
+.site h2 {font-size:clamp(30px,2.8vw,44px); line-height:1.3; letter-spacing:-.045em; text-wrap:balance}
+.workflow {display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center}
+.site .lead, .site .start p {font-size:17px; color:#b6c3da; margin-top:18px; line-height:1.85; max-width:48ch}
+.site .read-on {display:inline-flex; gap:8px; align-items:center; margin:24px 22px 0 0; color:#adcbff}
+.site .read-on:hover,.site .layer-list a:hover span,.site .tools a:hover {color:white}
+.receipt {background:linear-gradient(140deg,#101b33,#090e1a); border:1px solid #aecbff40; border-radius:20px; padding-inline:6%; box-shadow:0 18px 90px #2d70ff12}
+.receipt>div {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:24px}
+.receipt strong,.receipt code {font-family:ui-monospace,monospace}
+.receipt span {font-size:13px; color:var(--hint)}
+.receipt dl,.receipt dd {margin:0}
+.receipt dl div {display:grid; grid-template-columns:26% auto; padding:18px 0; border-top:1px solid var(--rule); gap:12px}
+.receipt dt {color:var(--hint)}
+.receipt code {display:block; margin-top:5px; font-size:14px; color:#ffbf80; overflow-wrap:anywhere}
+.receipt dl div:last-child code {color:#71e4c5}
+.layer-list {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin:52px 0}
+.layer-list a {border-top:1px solid #7099e65e; padding-top:24px}
+.layer-list a:hover {border-color:#97bcff}
+.layer-list span {color:#a4c3ff; display:flex; justify-content:space-between}
+.site .layer-list h3 {font-size:23px; margin:24px 0 10px}
+.layer-list p {color:#b6c3da; line-height:1.75}
+.tools {display:flex; gap:14px 36px; flex-wrap:wrap; padding-top:28px; border-top:1px solid var(--rule)}
+.tools a {color:#a4c3ff}
+.start {text-align:center; background:radial-gradient(ellipse at center bottom,#182f62,transparent 68%)}
+.site .start p {margin:18px auto 0}
+.start .go {justify-content:center}
+@media(max-width:860px) {
+  .workflow, .layer-list {grid-template-columns:1fr; gap:32px}
+  .site .layer-list h3 {margin-top:14px}
+  .receipt {font-size:14px}
+  .site .lead,.site .start p {font-size:16px}
+  .site .read-on {font-size:14px; margin-right:12px}
+  .tools {gap:16px 24px}
+  .tools strong {width:100%}
+}

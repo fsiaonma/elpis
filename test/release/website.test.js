@@ -63,3 +63,13 @@ it('WEB-06 独立应用页可以直接打开，和首页共用八个目标', () 
 	assert.ok(read('index.html').includes('href="./applications/index.html"'));
 	assert.doesNotMatch(html, /<script/);
 });
+
+it('WEB-07 库存示例与交付规则一致，框架能力有指南可查', () => {
+	const page = read('index.html');
+	for (const term of ['stock.read','answer-mismatch','passed (fixed)','A1 库存 7']) {
+		assert.ok(read('../examples/stock/README.md').includes(term) && page.includes(term),term);
+	}
+	for (const path of ['guide/collaboration','guide/ai-maintenance','guide/core','guide/repomap','guide/eval','guide/context','guide/observe','ai/sandbox','ai/overview']) {
+		assert.ok(page.includes('href="#'+path+'.md"') && read(path+'.md').startsWith('#'),path);
+	}
+});

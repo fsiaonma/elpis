@@ -91,7 +91,7 @@
   </div>
 </div>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.0.0-53a00472b202">
+<link rel="stylesheet" href="./site/site.css?v=3.0.0-dfc31a825884">
 <div class="site" data-sky-src="./site/sky.js?v=3.0.0-fa936a2c8696">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -166,6 +166,36 @@
     <div class="app-title"><svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:rgba(65,224,214,0.32)"><defs><linearGradient id="plogo-elpis-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#41e0d6"/><stop offset="1" stop-color="#8f7bff"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#plogo-elpis-lens)"/><ellipse cx="32" cy="47" rx="21" ry="6.5" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.28"/><ellipse cx="32" cy="42.5" rx="17" ry="5.2" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/><circle cx="32" cy="28" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="28" r="5.5" fill="#fff"/><path d="M44.5 15.5 50 10M19.5 15.5 14 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/><circle cx="51.5" cy="8.5" r="2.6" fill="#ffe066"/><circle cx="12.5" cy="8.5" r="2.6" fill="#fff"/></svg><div><h3>Elpis Lens</h3><p>体验之镜</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></div>
     <p class="purpose">让智能体在浏览器里试用产品，回看遇到的问题。</p>
   </a></div>
+</section>
+<section class="wrap workflow">
+  <div>
+    <p class="kicker">AI WORKFLOW</p>
+    <h2>“已完成”就算查到了吗？</h2>
+    <p class="lead">让编程助手检查一次库存查询。先找出谁有权读取，再对照服务端记录和最终回答，看看改动修复了什么。</p>
+    <a class="read-on" href="#guide/ai-maintenance.md">复现库存示例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="#guide/collaboration.md">查看协作对话 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="receipt">
+    <div><strong>stock.read</strong><span>合成数据 · 预期结果</span></div>
+    <dl>
+      <div><dt>无权限</dt><dd>拒绝请求，读取 0 次</dd></div>
+      <div><dt>授权后</dt><dd>读到 7 件，回答“已完成”<code>answer-mismatch</code></dd></div>
+      <div><dt>修复后</dt><dd>按工具结果回答“A1 库存 7”<code>passed (fixed)</code></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="wrap layers">
+  <p class="kicker">FRAMEWORK</p>
+  <h2>从一个业务操作到完整应用</h2>
+  <div class="layer-list"><a href="#guide/core.md"><span>Core <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>业务规则</h3><p>把授权与返回字段写在同一个业务操作里，让接口和 Skill 复用它。</p></a>
+<a href="#index.md#fig-architecture"><span>Application Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>全栈应用</h3><p>用 Vite 和 Vue 构建页面，用 NestJS 组织接口与后台任务。</p></a>
+<a href="#ai/overview.md"><span>Agent Runtime <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span><h3>应用内 Agent</h3><p>按需配置模型和工具，在服务端检查每次调用的权限。</p></a></div>
+  <div class="tools"><strong>开发与维护</strong><a href="#guide/context.md">Context</a><a href="#guide/repomap.md">RepoMap</a><a href="#guide/observe.md">Observe</a><a href="#guide/eval.md">Eval</a><a href="#ai/sandbox.md">Sandbox</a></div>
+</section>
+<section class="wrap start">
+  <h2>构建第一个页面</h2>
+  <p>准备 Node.js 22.12+ 和一个空目录。问候示例无需模型密钥或数据库。</p>
+  <div class="go"><a href="#guide/quick-start.md">快速开始 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#guide/adopt.md">接入已有项目</a></div>
 </section>
 </div>
 <footer class="wrap">Elpis · MIT <a href="./read/index.html">静态指南</a></footer>
