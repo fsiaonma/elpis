@@ -1,6 +1,17 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
 
+async function navigation(page, active) {
+  const bar = page.locator('.site-nav');
+  assert.equal(await bar.count(), 1);
+  assert.ok(await bar.isVisible(), 'missing site navigation on '+active);
+  assert.deepEqual(await bar.locator('nav a[aria-current="page"]').allTextContents(), [active]);
+  return bar.locator('a').evaluateAll(links => links.map(link => {
+    const {x,y,width,height} = link.getBoundingClientRect();
+    return [link.textContent.trim(),x,y,width,height];
+  }));
+}
+
 // Hold one response until after the browser has had an opportunity to paint.
 async function firstPaint(open, base, asset, width) {
   const p = await open({viewport:{width,height:900}});
@@ -21,7 +32,8 @@ async function firstPaint(open, base, asset, width) {
     await request;
     await p.waitForSelector('#guide-shell', {state:'attached'});
     await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
-    assert.ok(await p.locator('.site').isHidden(), asset+' pending: exposed homepage');
+    await navigation(p,'文档');
+    assert.ok(await p.locator('.cosmos').isHidden(), asset+' pending: exposed homepage');
     assert.ok(await p.locator('#guide-shell').isHidden(), asset+' pending: exposed guide');
     assert.ok(await p.locator('#loading-guide a[href*="read/"]').isVisible(), asset+' pending: no reader link');
     if (width === 390) {
@@ -38,8 +50,11 @@ async function firstPaint(open, base, asset, width) {
     assert.match(await p.innerText('#md'),/Hello, Mina/);
   } else {
     await p.waitForSelector('#fig-runtime');
+    const text = await p.locator('.hero h1').evaluate(el => getComputedStyle(el).color);
+    assert.notEqual(text, 'rgb(0, 0, 0)', 'dark text on dark overview');
     const box = await p.locator('#fig-runtime').boundingBox();
-    assert.ok(box.y >= 0 && box.y < 100, 'initial diagram position '+box.y);
+    const header = await p.locator('.site-nav').boundingBox();
+    assert.ok(box.y >= header.height && box.y < header.height + 35, 'initial diagram position '+box.y);
   }
   assert.ok(await p.locator('#loading-guide').isHidden());
   await p.close();
@@ -57,9 +72,11 @@ run(async (open,base) => {
   await failed.goto(base+'#index.md');
   await failed.waitForSelector('#loading-guide a[href*="read/"]');
   assert.match(await failed.innerText('#loading-guide [role=status]'), /加载失败/);
+  await navigation(failed,'文档');
   assert.ok(await failed.locator('#guide-shell').isHidden());
   await failed.locator('#loading-guide a[href*="read/"]').click();
   await failed.waitForSelector('article');
+  await navigation(failed,'文档');
   await failed.close();
   for (const width of [1440,390]) {
     const p = await open({viewport:{width,height:900}, reducedMotion:'no-preference'});
@@ -98,26 +115,55 @@ run(async (open,base) => {
     await p.waitForSelector('html[lang="en"] .collection');
     await p.click('.wordmark');
     await p.waitForSelector('html[lang="en"] .cosmos');
+    const english = await navigation(p,'Home');
     await p.locator('.go a').first().click();
     await p.waitForSelector('article[id="guide/quick-start.md"]:visible');
+    assert.deepEqual(await navigation(p,'Docs'),english);
     assert.equal(await p.locator('#chapters a').count(),14);
     await p.click('#language');
     await p.waitForSelector('#md h1');
     assert.match(await p.innerText('#md'),/Hello, Mina/);
+    assert.equal(await p.locator('.site-tools [lang]').getAttribute('href'),'./en/index.html#guide/quick-start.md');
+    const chapter = await navigation(p,'文档');
+    const heading = p.locator('#md h2[id]').first();
+    const id = await heading.getAttribute('id');
+    await p.goto(base+'index.html#guide/quick-start.md#'+id);
+    await p.waitForFunction(id => {
+      const top = document.getElementById(id)?.getBoundingClientRect().top;
+      const bottom = Math.max(...['.site-nav','.topbar'].map(s=>document.querySelector(s).getBoundingClientRect().bottom));
+      return top >= bottom && top < bottom + 32;
+    },id);
+    assert.deepEqual(await navigation(p,'文档'),chapter);
+    if (width === 390) {
+      await p.click('#menu-btn');
+      await p.waitForSelector('.nav-open .sidebar');
+      await p.keyboard.press('Escape');
+      assert.equal(await p.getAttribute('#menu-btn','aria-expanded'),'false');
+    }
     await p.click(width===390 ? '#mobile-search-btn' : '#side-search-btn');
     await p.fill('#search-input','RepoMap');
     await p.locator('.search-item[href="#guide/repomap.md"]').first().click();
     await p.waitForSelector('.nav-link.active[data-path="guide/repomap.md"]',{state:'attached'});
     await p.goBack();
     await p.waitForSelector('.nav-link.active[data-path="guide/quick-start.md"]',{state:'attached'});
-    await p.click(width===390 ? '.topbar-brand' : '.brand');
+    await p.click('.site-nav .wordmark');
     await p.waitForSelector('.cosmos');
+    const home = await navigation(p,'首页');
     await p.locator('.site-nav a[href="#index.md"]').click();
     await p.waitForSelector('.hero');
+    assert.deepEqual(await navigation(p,'文档'),home);
     await p.goBack();
     await p.waitForSelector('.cosmos');
+    assert.deepEqual(await navigation(p,'首页'),home);
     await p.goForward();
     await p.waitForSelector('.hero');
+    assert.deepEqual(await navigation(p,'文档'),home);
+    await p.locator('.site-nav nav a').last().click();
+    await p.waitForSelector('.collection');
+    assert.deepEqual(await navigation(p,'Applications'),home);
+    await p.locator('.site-nav nav').getByText('文档',{exact:true}).click();
+    await p.waitForSelector('.hero');
+    assert.deepEqual(await navigation(p,'文档'),home);
     await p.close();
     console.log(width,'home, gallery, language, docs, search and history OK');
   }

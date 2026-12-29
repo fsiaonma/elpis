@@ -1,5 +1,8 @@
 (() => {
   const site = document.querySelector('.site');
+  const landing = site.querySelector('[data-sky-src]');
+  const language = site.querySelector('.site-tools [lang]');
+  const homeLanguage = language.href;
   const guide = document.getElementById('guide-shell');
   const title = document.title;
   for (const link of site.querySelectorAll('[data-route]')) link.href = link.dataset.route;
@@ -23,8 +26,13 @@
   let sky = false;
   function route() {
     const docs = guide && !!location.hash && location.hash !== '#applications';
-    site.hidden = !!docs;
+    landing.hidden = !!docs;
     if (guide) {
+      document.documentElement.classList.toggle('guide-open', docs);
+      const active = site.querySelector(docs ? 'nav [data-route]' : 'nav a:first-child');
+      site.querySelector('nav [aria-current]')?.removeAttribute('aria-current');
+      active.setAttribute('aria-current', 'page');
+      language.href = docs ? './en/index.html' : homeLanguage;
       guide.hidden = !docs || guideState !== 'ready';
       document.documentElement.classList.toggle('guide-pending', docs && guide.hidden);
     }
@@ -32,7 +40,7 @@
       document.title = title;
       if (!sky) {
         const script = document.createElement('script');
-        script.src = site.dataset.skySrc;
+        script.src = landing.dataset.skySrc;
         document.body.append(script);
         sky = true;
       }
