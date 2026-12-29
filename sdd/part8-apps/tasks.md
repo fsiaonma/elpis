@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 6/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 7/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@
 | APP-04 | AI Radar 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-05 | Resume Studio 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-06 | FitRoom 正式版 | 安装、锁、构建和原业务测试 | 通过 |
-| APP-07 | Wayplay 正式版 | 安装、锁、构建和原业务测试 | 待办 |
+| APP-07 | Wayplay 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-08 | Careermap 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-09 | Playlab 正式版 | 安装、锁、构建和原业务测试 | 待办 |
 | APP-10 | Elpis RAG 正式版 | 安装、锁、构建和原业务测试 | 待办 |
@@ -52,3 +52,7 @@ elpis-demo d52a8e3。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝
 ### APP-06 · FitRoom 正式版
 
 elpis-fitroom 1d6e4b3。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test:fitroom 通过。2 张生产模板，8 组布局、通行、碰撞、预算与模拟模型编排通过。未执行真实装修和付费接口。
+
+### APP-07 · Wayplay 正式版
+
+elpis-wayplay d9ae834。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build:modules、npm run build:prod、npm run test:engine 通过。2 张模板，约束解析、降雨重排、预算缩减和路线引擎通过。固定路线节省 495 元，未调用真实地图与模型。
