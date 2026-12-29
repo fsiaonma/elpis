@@ -186,6 +186,46 @@ describe('本地 npm 归档', function() {
 		}
 	});
 
+	it('DX-05 对照文档最小声明与随包完整声明，文件核对永远不代跑业务', () => {
+		const cwd = path.join(consumer, 'declarations');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const manifest = path.join(cwd, 'elpis.capabilities.json');
+		const [full] = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+		const reference = fs.readFileSync(path.join(root, 'docs/guide/capability-reference.md'), 'utf8');
+		const minimal = JSON.parse(reference.match(/```json\n([\s\S]*?)```/)[1]);
+		const { id, purpose, contract, implementation } = full;
+		assert.deepEqual(minimal, [{ id, purpose, contract, implementation }]);
+		function cli(args, status) {
+			const result = spawnSync(process.execPath, [path.join(installed, 'dist/cli.js'), 'capability', ...args],
+				{ cwd, encoding: 'utf8', timeout: 5000 });
+			assert.equal(result.status, status, result.stdout + result.stderr);
+			return JSON.parse(result.stdout || result.stderr);
+		}
+		const complete = cli(['verify', id], 0);
+		assert.equal(complete.acceptance, 'not-run');
+		assert.deepEqual(complete.checks, { implementation: 'present', rules: 'present', evidence: 'present', verify: 'present' });
+		fs.writeFileSync(manifest, JSON.stringify(minimal));
+		assert.equal(cli(['show', id], 0).view.contract, contract);
+		const partial = cli(['verify', id], 3);
+		assert.equal(partial.error, 'INCOMPLETE_REFERENCES');
+		assert.equal(partial.acceptance, 'not-run');
+		assert.deepEqual(partial.checks, { implementation: 'present', rules: 'undeclared', evidence: 'undeclared', verify: 'undeclared' });
+		fs.writeFileSync(manifest, JSON.stringify([{ id, purpose }]));
+		assert.deepEqual(cli(['list'], 0).capabilities, [{ id, purpose }]);
+		assert.equal(cli(['show', id], 1).error, 'INVALID_CAPABILITY');
+	});
+
+	it('DX-05 在独立消费端运行 Core 指南的拒绝和双入口断言', () => {
+		const cwd = path.join(consumer, 'shared-core');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const guide = fs.readFileSync(path.join(root, 'docs/guide/core.md'), 'utf8');
+		const check = guide.match(/```js\n(\/\/ check-core\.cjs\n[\s\S]*?)```/);
+		assert.ok(check, '需要可执行的双入口用例');
+		writer(cwd)('check-core.cjs', check[1]);
+		const output = execFileSync(process.execPath, ['check-core.cjs'], { cwd, encoding: 'utf8', timeout: 5000 });
+		assert.match(output, /stock\.read OK.*0.*2/);
+	});
+
 	it('V3-08 两种语言的入口和试装资料随包交付，不打包工作区或试用数据', () => {
 		for (const file of ['docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
 			'docs/guide/benchmark-3.0.md', 'examples/stock/README.md', 'docs/assets/favicon.svg']) {
@@ -382,7 +422,7 @@ describe('本地 npm 归档', function() {
 		assert.deepEqual(missing, []);
 	});
 
-	it('快速开始中的 tsconfig 可直接编译示例模块、README 中的 Agent 及内置 Sandbox 示例', () => {
+	it('快速开始中的 tsconfig 可直接编译示例模块、Agent、Skill 及内置 Sandbox 示例', () => {
 		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
 		const readme = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
 		const write = writer(consumer);
@@ -393,6 +433,11 @@ describe('本地 npm 归档', function() {
 		assert.ok(fs.existsSync(path.join(consumer, 'app/modules/hello/hello.module.ts')));
 		const sandbox = fs.readFileSync(path.join(root, 'docs/ai/sandbox.md'), 'utf8');
 		write('app/latency.ts', sandbox.split('// app/latency.ts\n')[1].split('```')[0]);
+		const skill = fs.readFileSync(path.join(root, 'docs/ai/skill.md'), 'utf8');
+		const skillFile = 'app/skills/project-query.skill.ts';
+		const example = skill.split('// ' + skillFile + '\n')[1].split('```')[0];
+		assert.equal(example.trim(), fs.readFileSync(path.join(root, 'examples/project-query', skillFile), 'utf8').trim());
+		write(skillFile, example);
 		write('app/agents/assistant.agent.ts', readme.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
 		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '-p', '.'],
 			{ cwd: consumer, stdio: 'inherit' });

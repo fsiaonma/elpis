@@ -2,6 +2,8 @@
 
 Service 是标准的 Nest `@Injectable()` Provider，用来放业务逻辑、访问数据库与外部服务。
 
+需要让 Controller 和 Skill 共用同一条查询时，可以在 Service 中保存 [Core 执行绑定](#guide/core.md#接入-controller-和-service)。每次调用单独传入用户身份，避免在单例里保留上次请求的权限。
+
 ## 基础 Service
 
 ```ts

@@ -2,6 +2,8 @@
 
 业务后端就是标准的 NestJS 模块，Elpis 负责发现并加载它们。
 
+同一项查询也供 Agent 使用时，Controller 从已认证请求取身份，单独传入业务参数。让 [Service 和 Skill 共用 Core 执行绑定](#guide/core.md#接入-controller-和-service)，避免只在 HTTP 入口检查权限。
+
 ## 模块发现规则
 
 框架启动时扫描 `dist/modules/**/*.module.js`：

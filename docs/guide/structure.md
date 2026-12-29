@@ -53,9 +53,12 @@ my-app/
 │   └── eval/
 ├── config/
 ├── model/
+├── elpis.capabilities.json      # 可选，应用公开的业务能力声明
 ├── server.js
 └── build.js
 ```
+
+使用 [Capability 声明](#guide/capability-reference.md)时，从含有该文件的目录运行 CLI 或加载声明。它不会随模块扫描自动生效。
 
 ## 框架仓库结构
 

@@ -311,3 +311,31 @@ describe('DX-04 编程助手协作', () => {
 		}
 	});
 });
+
+describe('DX-05 业务能力', () => {
+	it('从业务问题到核验命令、共享执行和验收，细节可以在参考手册单独查找', () => {
+		const reference = 'guide/capability-reference.md';
+		const nav = siteNavigation().DOC_SECTIONS;
+		assert.ok(nav.find(section => section.label === '参考手册').items.some(item => item.path === reference));
+		const guide = read('guide/capability.md');
+		for (const file of [reference, 'guide/core.md', 'guide/ai-maintenance.md']) {
+			assert.ok(guide.includes('](#' + file + ')'), file);
+		}
+		for (const command of ['capability list', 'capability show stock.read', 'capability verify stock.read', 'node check.js', 'node agent.js']) {
+			assert.ok(guide.includes(command), command);
+		}
+		assert.ok(guide.includes('not-run'));
+		for (const name of ['queryCapability', 'expectedRevision', 'unmarked', 'matched', 'INCOMPLETE_REFERENCES']) {
+			assert.ok(read(reference).includes(name), name);
+		}
+	});
+
+	it('HTTP 与 Skill 的接入点指回共用执行规则，身份由服务端提供', () => {
+		for (const page of ['server/controller.md', 'server/service.md', 'server/auth.md', 'ai/skill.md']) {
+			assert.ok(read(page).includes('](#guide/core.md'), page);
+		}
+		const skill = read('ai/skill.md');
+		assert.match(skill, /ai\.access/);
+		assert.doesNotMatch(skill, /经 HTTP 接口运行时为空对象|node_modules\/@fsiaonma\/elpis\/dist/);
+	});
+});

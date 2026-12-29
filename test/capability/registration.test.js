@@ -250,7 +250,9 @@ it('重复注册保留实际胜者并定位两端，覆盖掉的消费者仍有�
 		const first = await run(app);
 		assert.deepEqual(binding(app).verification, { state: 'mismatch', fields: ['revision'] });
 		delete entry.capability;
-		assert.deepEqual(binding(app).verification, { state: 'unmarked' });
+		const unmarked = binding(app);
+		assert.equal(unmarked.registration, 'registered');
+		assert.deepEqual(unmarked.verification, { state: 'unmarked' });
 		const old = await run(app, true);
 		assert.ok(old.steps.some(step => step.type === 'skill' && step.name === name));
 		entry.capability = marked().capability;
