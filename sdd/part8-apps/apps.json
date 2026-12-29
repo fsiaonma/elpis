@@ -1,0 +1,76 @@
+[
+  {
+    "id": "radar",
+    "base": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test"
+    ]
+  },
+  {
+    "id": "demo",
+    "base": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+    "from": "2.2.0",
+    "commands": [
+      "build:modules",
+      "build:prod",
+      "test"
+    ]
+  },
+  {
+    "id": "fitroom",
+    "base": "2ed58695e2b24d3cba382c2f69d15e6e3e46066e",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test:fitroom"
+    ]
+  },
+  {
+    "id": "wayplay",
+    "base": "a1824802a2979a92ac95644dd79ae6d8774b7e05",
+    "from": "2.2.0",
+    "commands": [
+      "build:modules",
+      "build:prod",
+      "test:engine"
+    ]
+  },
+  {
+    "id": "careermap",
+    "base": "98bf5a8884310dbad198fc327051fdb619d9b7c2",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test:world"
+    ]
+  },
+  {
+    "id": "playlab",
+    "base": "32b049a0af31643a118002fa6a0eca83845a9510",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test:lab"
+    ]
+  },
+  {
+    "id": "rag",
+    "base": "fd6341b48c692cc35155fbd0846af6b88e6a993c",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test"
+    ]
+  },
+  {
+    "id": "lens",
+    "base": "32e14cf8efa36d37f55cdbb9d586d0ceb84fe81c",
+    "from": "2.2.0",
+    "commands": [
+      "build",
+      "test"
+    ]
+  }
+]
