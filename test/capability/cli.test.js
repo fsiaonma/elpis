@@ -37,6 +37,48 @@ describe('V3-03 CLI', function() {
 	beforeEach(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-cli-')); });
 	afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
+	it('DX-13 仅在交互终端解释范围和恢复，保持管道 JSON、状态和隐私', () => {
+		const check = (args, exit, hint) => {
+			const baseline = run(dir, ['capability', ...args], exit);
+			const tty = spawnSync(process.execPath, ['-e', [
+				"for (const stream of [process.stdout, process.stderr]) Object.defineProperty(stream, 'isTTY', { value: true });",
+				'require(process.argv[1]);'
+			].join('\n'), path.join(root, 'dist/cli.js'), 'capability', ...args], { cwd: dir, encoding: 'utf8', timeout: 5000 });
+			assert.equal(tty.status, exit);
+			const interactive = JSON.parse(tty.stdout);
+			// 两个进程的重扫耗时允许不同。
+			if (args.includes('--strict')) {
+				assert.equal(typeof interactive.coverage.elapsedMs, 'number');
+				baseline.coverage.elapsedMs = interactive.coverage.elapsedMs;
+			}
+			assert.equal(tty.stdout, JSON.stringify(baseline) + '\n');
+			assert.match(tty.stderr, hint);
+			assert.doesNotMatch(tty.stderr, /private-|fixture-secret/);
+		};
+		check(['list'], 1, /elpis\.capabilities\.json/);
+		write([{ id: stock.id, purpose: 'private-name' }]);
+		check(['show', stock.id], 1, /contract.*implementation/);
+		check(['show', 'private-query'], 1, /capability list/);
+		fs.cpSync(path.join(root, 'examples/stock'), dir, { recursive: true });
+		const save = () => fs.writeFileSync(path.join(dir, 'elpis.impact.json'),
+			JSON.stringify(run(dir, ['capability', 'snapshot'])));
+		check(['verify', stock.id], 0, /not-run/);
+		check(['impact', stock.id], 0, /snapshot/);
+		save();
+		fs.writeFileSync(path.join(dir, 'src/new.js'), "require('./stock');");
+		check(['impact', stock.id], 0, /--strict/);
+		check(['impact', stock.id, '--strict'], 3, /snapshot.*--check/);
+		check(['snapshot', '--check'], 3, /snapshot.*--check/);
+		save();
+		check(['impact', stock.id, '--strict'], 0, /coverage/);
+		const [definition] = JSON.parse(fs.readFileSync(path.join(dir, manifest)));
+		write([{ ...definition, entries: ['private-file.js'] }]);
+		save();
+		check(['impact', stock.id, '--strict'], 3, /uncoveredEntries/);
+		fs.unlinkSync(path.join(dir, 'check.js'));
+		check(['verify', stock.id], 3, /verify.*missing/);
+	});
+
 	it('V3-06A 只复制 CLI 与能力目录即可离线查询，不需要 Nest、Agent 或源码解析器', () => {
 		write([stock]);
 		fs.copyFileSync(path.join(root, 'dist/cli.js'), path.join(dir, 'cli.js'));

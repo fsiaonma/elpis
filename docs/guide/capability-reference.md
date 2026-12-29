@@ -74,3 +74,11 @@ function inspectStock(definitions, ctx, expectedRevision) {
 - 传入第四个参数才会返回 `verification`。例如旧 Skill 可同时是 `registered` 和 `unmarked`，因为缺少 `capability` 标记。版本不符时 `state` 为 `mismatch`，检查 `fields`。遇到 `conflict` 先查重名来源。其余状态见[装配状态表](#guide/ai-maintenance.md#核对当前应用实际装配)。
 
 即使 `matched`，也只确认查询时的 ID、实现引用和版本标记一致。继续检查[入口是否实际调用绑定](#guide/core.md)，再用运行记录和独立预期[验证结果](#guide/ai-maintenance.md#核对实际访问和回答)。
+
+## 终端里怎样恢复
+
+以下排查步骤适用于 3.0.0。开发分支在标准输出和标准错误都是终端时，还会向标准错误写入中文提示。已发布的 3.0.0 只需看 JSON。脚本按原有字段及退出码判断，不能依赖提示文字。
+
+1. 缺少声明先核对工作目录。能列出却不能查看时，检查目标条目的 `contract` 和 `implementation` 及可选字段类型。
+2. 引用不完整时按 `checks` 找字段。例如 `verify=missing` 需要确认文件是否随当前版本交付。未知的历史决定保留缺口。
+3. 快照过期时先看 `elpis capability snapshot` 的候选，核对源码变更和分析范围，确认后再写入 `elpis.impact.json`。用 `snapshot --check` 检查一致性，再用严格模式查覆盖范围。即使快照一致仍可能遗漏入口，见[范围外调用的例子](#guide/adopt.md#补齐遗漏的入口)。
