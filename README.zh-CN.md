@@ -2,9 +2,9 @@
 
 # <img src="./docs/assets/favicon.svg" width="36" height="36" align="absmiddle" alt=""> Elpis
 
-**Web 与 AI 应用的 TypeScript 全栈框架**
+**为 Coding Agent 打造的 AI 全栈开发框架**
 
-用同一套后端服务开发网站和 AI 助手。<br>
+用 TypeScript 构建 Web 和 AI 应用。<br>
 让编程助手按业务规则找到代码和测试。
 
 **[官网](https://fsiaonma.github.io/elpis/)** · [文档](https://fsiaonma.github.io/elpis/#index.md) · [快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [应用案例](https://fsiaonma.github.io/elpis/applications/)
@@ -21,21 +21,35 @@
 
 ## 用 Elpis 可以做什么？
 
+假设你要做一套商品管理系统。开发时，**编程助手（Coding Agent）** 帮你找代码、改功能、跑测试。店员需要用自然语言查库存时，你可以再给系统加一个 **AI 助手**。如果只做管理后台，应用本身无需接入模型。
+
 ### 开发网站和管理后台
 
-在同一个项目里写 Vue 页面和 NestJS 接口。Elpis 用 Vite 构建前端，自动加载编译后的后端模块。做管理后台时，一份字段配置就能生成搜索栏、表格和编辑表单。
+在 `app/pages/` 里写 Vue 页面，在 `app/modules/` 里写 NestJS 接口和业务逻辑。Elpis 用 Vite 构建前端，自动加载编译后的后端模块。
+
+例如，定义一次「商品名称」字段，就能配置它在搜索栏、表格和编辑表单里的显示方式。你负责实现商品查询、保存和权限检查。需要定制交互时，也可以直接写 Vue 组件。
 
 [页面与接口](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [清单教程](https://fsiaonma.github.io/elpis/#guide/crud.md) · [管理后台](https://fsiaonma.github.io/elpis/#frontend/schema-view.md)
 
 ### 让 AI 助手调用已有服务
 
-顾客问「A1 还有几件？」时，助手可以调用商品页已有的库存查询函数，沿用同一套权限检查。Elpis 内置的 LangGraph 运行时负责调用模型和工具，记录每一步的执行结果。
+把商品页已有的库存查询函数封装成 **Skill**，就能让助手把它当作工具使用。你选择模型和可用工具，Elpis 内置的 LangGraph 运行时负责调度，并记录每一步的执行结果。
+
+店员问「A1 还有几件？」时，模型只需给出商品编号。服务端根据店员身份判断能查哪个仓库，只返回商品编号和可用数量。商品页和对话窗口共用一套权限规则，进货成本留在服务端。
 
 [首个智能体](https://fsiaonma.github.io/elpis/#guide/first-agent.md) · [复用服务](https://fsiaonma.github.io/elpis/#guide/core.md) · [知识库](https://fsiaonma.github.io/elpis/#ai/rag.md) · [MCP](https://fsiaonma.github.io/elpis/#ai/mcp.md)
 
 ### 和编程助手一起维护已有项目
 
-改一个价格字段，购物车和报表会受影响吗？在项目中关联业务规则、代码和测试后，编程助手可以用 Elpis 命令行查找指定目录里的调用方，并找到相应的回归测试。已有项目可以保留原来的技术栈。
+保留原来的技术栈，先选一个业务操作。库存示例在 [elpis.capabilities.json](./examples/stock/elpis.capabilities.json) 里把查询库存登记为 `stock.read`。用这个名字就能找到下面三份文件。
+
+[业务规则](./examples/stock/README.md) · [查询函数](./examples/stock/src/stock.js) · [回归测试](./examples/stock/check.js)
+
+试着把这段话交给编程助手。
+
+> 新增库存报表前，先查清哪些地方在用库存查询。报表能显示进货成本吗？请引用项目里的规则，列出需要复跑的测试和扫描范围之外的代码。
+
+编程助手可以用 Elpis 命令行查找指定目录里的调用方。改完后，再运行测试，确认无权访问时没有读取库存，授权后也只返回允许的字段。
 
 [已有项目](https://fsiaonma.github.io/elpis/#guide/adopt.md) · [编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md) · [排错实验](https://fsiaonma.github.io/elpis/harness-lab/)
 
@@ -50,7 +64,9 @@ npm install --save-exact @fsiaonma/elpis@3.0.0
 
 **做一个网页**　按 [全栈入门教程](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 安装开发工具，创建页面和接口。输入 `Mina`，页面会显示后端返回的 **Hello, Mina**。
 
-**试用智能体**　运行 [库存示例](./examples/stock/README.md)，看看为什么查到了正确的库存，助手却答错了。
+**试用智能体**　展开下方的 AI 示例，无需模型密钥就能复现一次「库存查对了，回答却错了」的情况。
+
+**接入已有项目**　跟着 [渐进接入教程](https://fsiaonma.github.io/elpis/#guide/adopt.md) 给一个现有函数补充业务声明，检查哪些代码依赖它。无需启动 Elpis 服务。
 
 <details>
 <summary>Web 示例 · 如何连接页面和接口</summary>
@@ -103,11 +119,7 @@ stock.read answer-mismatch -> passed (fixed)
 <details>
 <summary>维护示例 · 查找库存查询的调用方</summary>
 
-在上面复制出的 `stock/` 目录里，试着把这条任务交给编程助手。
-
-> 我要新增库存报表。请找出不能返回成本的依据，列出已确认的调用方和扫描遗漏的范围，再说明如何验证未授权的请求没有读取库存。
-
-用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 查规则和实现，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 生成候选快照。
+在上面复制出的 `stock/` 目录里，复核编程助手对库存报表的分析。用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 查规则和实现，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 生成候选快照。
 
 ```sh
 ../node_modules/.bin/elpis capability show stock.read

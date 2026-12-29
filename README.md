@@ -2,9 +2,9 @@
 
 # <img src="./docs/assets/favicon.svg" width="36" height="36" align="absmiddle" alt=""> Elpis
 
-**A full-stack TypeScript framework for web and AI apps**
+**A full-stack AI framework built for coding agents**
 
-Build web apps and AI assistants that share a backend.<br>
+Build web and AI apps in TypeScript.<br>
 Help your coding assistant find the code and tests behind each business rule.
 
 **[Website](https://fsiaonma.github.io/elpis/en/home/)** · [Docs](https://fsiaonma.github.io/elpis/en/#index.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [Apps](https://fsiaonma.github.io/elpis/en/applications/)
@@ -21,21 +21,35 @@ English · [简体中文](./README.zh-CN.md)
 
 ## What Elpis does
 
+When you build a product catalog, a **coding agent** can help you edit code and run tests. Store staff can use an **in-app assistant** to check inventory. If they only need a dashboard, the app can run without a model.
+
 ### Build websites and admin dashboards
 
-Write Vue pages and NestJS endpoints in one project. Elpis builds your pages with Vite and loads your compiled server modules. For admin screens, define the fields once to generate search filters, tables and edit forms.
+Write Vue pages in `app/pages/` and NestJS endpoints and services in `app/modules/`. Elpis builds the frontend with Vite and loads your compiled server modules.
+
+For a catalog dashboard, define the product name once and configure how it appears in the search box, table and edit form. You write the queries, save changes and enforce permissions. For custom interactions, you can write your own Vue components.
 
 [First page](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [CRUD list](https://fsiaonma.github.io/elpis/en/#guide/crud.md) · [Admin UI (ZH)](https://fsiaonma.github.io/elpis/#frontend/schema-view.md)
 
 ### Connect AI to your services
 
-Turn an inventory lookup into a tool so customers can ask “How many units of A1 are left?” The product page and the assistant share the same query and permission checks. The built-in LangGraph runtime calls the model, runs tools and records each step.
+Wrap the product page’s inventory lookup in a **Skill**, a tool your assistant can call. You choose the model and tools. The built-in LangGraph runtime coordinates the calls and records each step.
+
+When a clerk asks “How many units of A1 are left?”, the model supplies the product ID. The server checks warehouse access and returns only the ID and quantity. The product page and chat share the same permission checks. Purchase costs stay on the server.
 
 [Agent](https://fsiaonma.github.io/elpis/en/#guide/first-agent.md) · [Core](https://fsiaonma.github.io/elpis/en/#guide/core.md) · [RAG (ZH)](https://fsiaonma.github.io/elpis/#ai/rag.md) · [MCP (ZH)](https://fsiaonma.github.io/elpis/#ai/mcp.md)
 
 ### Work with a coding assistant
 
-Would changing a price field break the cart or a sales report? Link the rule to its implementation and tests. Your coding assistant can then use the Elpis CLI to find callers in the directories you specify and identify the relevant tests. You can keep your existing stack.
+Keep your existing stack and start with one operation. The inventory example names the lookup `stock.read` in [elpis.capabilities.json](./examples/stock/elpis.capabilities.json). Use that name to find these three files.
+
+[Rules](./examples/stock/README.md) · [Lookup function](./examples/stock/src/stock.js) · [Tests](./examples/stock/check.js)
+
+Before adding a report, try this prompt with your coding assistant.
+
+> Find the callers of the inventory lookup. Can the new report show purchase costs? Cite the project rule, list the tests to rerun and flag any code outside the scan.
+
+The assistant can use the Elpis CLI to locate the files and check callers in the directories you specify. After the change, run the tests to verify that a denied request reads nothing and an authorized request returns only the allowed fields.
 
 [Adoption](https://fsiaonma.github.io/elpis/en/#guide/adopt.md) · [Assistant setup](https://fsiaonma.github.io/elpis/en/#guide/assistant.md) · [Try the lab](https://fsiaonma.github.io/elpis/en/harness-lab/)
 
@@ -50,7 +64,9 @@ npm install --save-exact @fsiaonma/elpis@3.0.0
 
 **[Build a web page](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)** with a Vue form and a NestJS endpoint. Enter `Mina` to see **Hello, Mina** returned by the server.
 
-**[Try an agent](./examples/stock/README.md)** with the included inventory example. See how the assistant can look up the right quantity and still give the wrong answer.
+**Try an agent.** Expand the AI example below to see how an assistant can look up the right quantity and still give the wrong answer. No model key required.
+
+**[Start with existing code](https://fsiaonma.github.io/elpis/en/#guide/adopt.md)** by documenting one function and finding the code that depends on it. You can do this without starting an Elpis server.
 
 <details>
 <summary>Web app · Connect a page to an API</summary>
@@ -103,11 +119,7 @@ The first assistant says “Done” whether the server denies the request or ret
 <details>
 <summary>Maintenance · Find callers</summary>
 
-Open the `stock/` copy from the example in your coding assistant and try this prompt.
-
-> I’m adding an inventory report. Find the rule that keeps purchase costs private. Which callers can you confirm? What falls outside the scan? Show how to test that a denied request performs zero reads.
-
-Use [Context](https://fsiaonma.github.io/elpis/en/#guide/context.md) to inspect the rule and implementation, then generate a candidate snapshot for [RepoMap](https://fsiaonma.github.io/elpis/en/#guide/repomap.md).
+From the `stock/` copy above, check your coding assistant’s findings about the new report. Use [Context](https://fsiaonma.github.io/elpis/en/#guide/context.md) to inspect the rule and implementation, then generate a candidate snapshot for [RepoMap](https://fsiaonma.github.io/elpis/en/#guide/repomap.md).
 
 ```sh
 ../node_modules/.bin/elpis capability show stock.read

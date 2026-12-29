@@ -136,6 +136,29 @@ run(async (open, url) => {
   await p.evaluate(()=>document.fonts.ready);
   for (const width of [1440,390,320]) {
     await p.setViewportSize({width,height:960});
+    await p.goto(url+'#index.md#fig-runtime');
+    await p.waitForSelector('#fig-runtime');
+    const gallery = p.locator('.gallery');
+    const figures = gallery.locator('figure:visible');
+    assert.deepEqual(await figures.evaluateAll(items => items.map(item => item.id)),
+      base['index.md'].filter(id => id.startsWith('fig-')));
+    assert.equal(await gallery.locator('nav, select').count(),0);
+    const bounds = await gallery.boundingBox();
+    let bottom = bounds.y;
+    for (const figure of await figures.all()) {
+      const box = await figure.boundingBox();
+      const image = figure.locator('[data-zoom] img');
+      const rect = await image.boundingBox();
+      const ratio = await image.evaluate(img => img.getAttribute('width') / img.getAttribute('height'));
+      assert.ok(box.y >= bottom && Math.abs(rect.width - bounds.width) < 1);
+      assert.ok(Math.abs(rect.height - rect.width / ratio) < 1);
+      assert.equal(await figure.locator('figcaption a[href]').first().isVisible(),true);
+      bottom = box.y + box.height;
+    }
+    await p.click('#fig-runtime [data-zoom]');
+    assert.equal(await p.locator('#lightbox.open #lb-title').innerText(),'AI 运行时分层');
+    await p.keyboard.press('Escape');
+    assert.equal(await p.locator('#lightbox.open').count(),0);
     console.log(width,await p.evaluate(docs,{base,legacy}));
   }
   await p.setViewportSize({width:320,height:640});

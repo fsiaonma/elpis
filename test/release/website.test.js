@@ -36,6 +36,8 @@ it('WEB-03/08 双语首页标语和标题一致，只强调 AI 全栈', () => {
 		const html = read(file);
 		const pitch = html.match(/<p class="pitch">(.+?)<\/p>/)[1];
 		assert.equal(pitch.replace(/<[^>]*>/g, ''), slogan);
+		const readme = read(file === 'index.html' ? '../README.zh-CN.md' : '../README.md');
+		assert.equal(readme.match(/^\*\*(.+)\*\*$/m)?.[1], slogan);
 		assert.ok(html.includes(slogan + '</title>'));
 		assert.ok(pitch.includes('<strong>' + accent + '</strong>'));
 	}

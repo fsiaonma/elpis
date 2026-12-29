@@ -338,36 +338,19 @@
   }
 
   function renderGallery() {
-    const labels = DIAGRAMS.map((d, i) => `<a href="#index.md#fig-${d.id}" data-fig="${d.id}"><span>${diagramNo(i)}</span>${d.title}</a>`);
     return `<section class="gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title">框架架构与运行流程</h2>
-      <div class="gallery-body">
-        <nav aria-label="选择架构图">${labels.join('')}</nav>
-        <select aria-label="选择架构图">${DIAGRAMS.map((d, i) => `<option value="${d.id}">${diagramNo(i)}　${d.title}</option>`).join('')}</select>
-        <div class="figures">
-          ${DIAGRAMS.map(d => `<figure id="fig-${d.id}" hidden>
-            <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看${d.title}">
-              <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
-            </button>
-            <figcaption>
-              <a href="#${d.doc}">${d.title} →</a>
-              ${d.demo ? `<a href="#guide/examples.md#${d.demo}">查看交互示例 →</a>` : ''}
-              <p>${d.desc}</p>
-            </figcaption>
-          </figure>`).join('')}
-        </div>
-      </div>
+      ${DIAGRAMS.map((d, i) => `<figure id="fig-${d.id}">
+        <figcaption>
+          <a href="#${d.doc}">${diagramNo(i)} · ${d.title} →</a>
+          ${d.demo ? `<a href="#guide/examples.md#${d.demo}">查看交互示例 →</a>` : ''}
+          <p>${d.desc}</p>
+        </figcaption>
+        <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看${d.title}">
+          <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
+        </button>
+      </figure>`).join('')}
     </section>`;
-  }
-
-  function selectDiagram(anchor) {
-    const selected = DIAGRAMS.find(d => 'fig-' + d.id === anchor) || DIAGRAMS[0];
-    mainEl.querySelectorAll('.figures figure').forEach(fig => { fig.hidden = fig.id !== 'fig-' + selected.id; });
-    mainEl.querySelectorAll('[data-fig]').forEach(link => {
-      if (link.dataset.fig === selected.id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    mainEl.querySelector('.gallery select').value = selected.id;
   }
 
   function renderHome() {
@@ -442,9 +425,6 @@
           </footer>
         </div>
       </div>`;
-    mainEl.querySelector('.gallery select').addEventListener('change', e => {
-      location.hash = HOME + '#fig-' + e.target.value;
-    });
   }
 
   /* ---------- Markdown Docs ---------- */
@@ -591,7 +571,6 @@
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
       document.title = 'Elpis 3.0 · 面向 AI 编程助手的全栈框架';
-      selectDiagram(anchor);
       scrollToAnchor(anchor);
       return;
     }

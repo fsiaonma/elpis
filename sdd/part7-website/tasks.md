@@ -104,3 +104,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - `npm run build`、`npm run docs:build` 重复生成、`npm run verify:content`、`npm run lint`、`node --check docs/app.js`、文档与应用专项 50 项、`node --test sdd/part8-apps/*.test.cjs` 6 项、`npm test` 467 项通过。
 - `node scripts/website/routes.cjs` 在 1440、390、320 宽度各复核 56 页、771 个链接和 401 个锚点。另验搜索横竖屏、静态表格、14 个英文章节及 70 个历史视图。gallery、harness、home、mobile 均通过。Chrome 另查 8 种宽度，中文 278 个代码块未检测到遮挡。模拟剪贴板核对中英文复制内容，抽查明暗主题。未测实体手机及其他浏览器，长代码和宽表格仍需在各自区域横向滚动。
+
+### WEB-09 补充 · 文档概览图解
+
+- [x] 取消图解二级菜单，按顺序连续展示 12 张图，复核桌面、手机、深链与放大。
+
+原来直达第 8 张时仅该图可见。移除桌面导航、手机下拉框和单图选择逻辑，保留编号、说明、原图比例、懒加载和链接。双语 README 标语与官网统一。
+
+- `node scripts/website/routes.cjs` 在 Chrome 1440 和 390 宽度核对 12 张图的顺序、宽高、放大和退出，各 56 页、759 条站内链接、401 次锚点及 70 个历史视图通过。站内链接减少的 12 条为已移除的二级菜单。
+- `npm run build`、两次 `npm run docs:build` 入口比对、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 和 `npm test` 467 项通过。微调标语下方说明后重新运行 `_ENV=local node_modules/.bin/mocha test/release/{docs,website}.test.js` 46 项通过。README 使用 GitHub 风格本地预览，中文标语在 390 宽度一行，320 宽度自然折行。未做真机和线上部署验收。

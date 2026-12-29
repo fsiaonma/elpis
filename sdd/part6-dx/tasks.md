@@ -212,6 +212,8 @@
 
 2026-12-30 · 双语 README 首屏重写。去掉两张宽表，首屏直达官网、文档、快速开始和案例，三张应用预览链接到对应介绍。示例和发布信息按需展开。先复现旧版窄列换行，再用 Marked、GitHub Markdown CSS 和 Chrome 检查中英文、深浅主题、320 / 390 / 760 / 1010 像素宽度及折叠状态。核对官网 46 个页面或章节及 3 张预览图。两份独立安装副本复跑库存例子，关键输出一致。首次专项中安装命令缩写导致版本错配未被拦截，统一为一条标准安装命令后，`_ENV=local node_modules/.bin/mocha test/release/{docs,package,standalone,candidate}.test.js` 75 项和 `npm test` 467 项通过。`npm run build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。未发布，未在 GitHub 线上渲染新稿，未做用户阅读计时。
 
+2026-12-30 · 保留首屏和单栏布局，以商品管理系统补充 Web 开发、应用内助手和已有项目维护。新增双语用例，先复现折叠区域外缺少库存声明入口，再核对声明、规则、实现及测试链接。`npm run build`、`_ENV=local node_modules/.bin/mocha test/release/{docs,package,website}.test.js` 76 项、`npm test` 468 项、Lint、内容检查、快照复核和差异检查通过。最后精简文案并单列示例链接，再跑文档与官网 47 项和 `npm run verify:content` 通过。Chrome 本地预览 320、390、760、1010 宽度及深浅主题，无整页横向溢出。未推送，未验 GitHub 线上渲染。
+
 ## DX-20 施工单
 
 - [x] 中英文可切换并保留原中文地址。英文可搜索并完成问候、清单、离线 Agent、已有应用和维护核心任务，代码与中文同源。标明未译的深度参考。

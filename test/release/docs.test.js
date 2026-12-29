@@ -71,6 +71,19 @@ describe('文档发布产物', () => {
 		}
 	});
 
+	it('双语 README 在展开示例前能直接查到库存规则、实现和测试', () => {
+		const dir = './examples/stock/';
+		const manifest = dir + 'elpis.capabilities.json';
+		const [stock] = JSON.parse(read('../' + manifest));
+		for (const file of ['../README.md', '../README.zh-CN.md']) {
+			const overview = read(file).split('<details>')[0];
+			assert.ok(overview.includes(stock.id), file);
+			for (const target of [manifest, dir + stock.rules, dir + stock.implementation.split('#')[0], dir + stock.verify]) {
+				assert.ok(overview.includes('](' + target + ')'), file + ' → ' + target);
+			}
+		}
+	});
+
 	it('双语 README 的页面、库存示例、Agent 和 Job 使用同一套可执行代码', () => {
 		const examples = name => [...read('../' + name).matchAll(/```(bash|sh|ts|js)\n([\s\S]*?)```/g)]
 			.map(match => match[2]);
