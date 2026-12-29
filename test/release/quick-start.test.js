@@ -114,6 +114,10 @@ describe('DX-08 快速开始验收', () => {
 it('DX-23 PR 检查拒绝把意外成功、端口失败或未清理当作缺页', () => {
 	const workflow = fs.readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8');
 	assert.match(workflow, /\n  pull_request:/);
+	const actions = [...workflow.matchAll(/^\s*- uses: (actions\/[\w-]+)@(\S+)/gm)];
+	assert.deepEqual(actions.map(m => m[1]).sort(), ['actions/checkout', 'actions/checkout', 'actions/setup-node', 'actions/setup-node']);
+	for (const [, action, ref] of actions) assert.match(ref, /^[a-f0-9]{40}$/, action);
+	assert.equal(workflow.match(/persist-credentials: false/g)?.length, 2);
 	assert.doesNotMatch(workflow, /pull_request_target|secrets\.|: write|npm publish|continue-on-error/);
 	for (const command of ['npm ci', 'npm run build', 'npm test', 'npm run lint', 'npm run docs:build',
 		'git diff --exit-code -- docs', 'npm run verify:content', 'npm run verify:quick-start\n']) {
