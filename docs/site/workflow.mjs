@@ -1,9 +1,9 @@
 // A worked example, with links to the runnable guide for independent checks.
 export function workflow(arrow, {guide,tr}) {
   const layers = [
-    ['guide/core','Core',tr('业务规则','Business rules'),tr('把授权与返回字段写在同一个业务操作里，让接口和 Skill 复用它。','Share authorization and result filtering between an endpoint and an agent skill.')],
-    [tr('index.md#fig-architecture','index'),'Application Runtime',tr('全栈应用','Web apps'),tr('用 Vite 和 Vue 构建页面，用 NestJS 组织接口与后台任务。','Build pages with Vite and Vue. Run endpoints and background jobs with NestJS.')],
-    [tr('ai/overview','guide/first-agent'),'Agent Runtime',tr('应用内 Agent','In-app agents'),tr('按需配置模型和工具，在服务端检查每次调用的权限。','Choose a model and tools when needed. Check access on the server at every call.')],
+    ['guide/core','Core',tr('业务规则','Business rules'),tr('把授权与返回字段写在同一个业务操作里，<span>让接口和 Skill 复用它。</span>','Share authorization and result filtering between an endpoint and an agent skill.')],
+    [tr('index.md#fig-architecture','index'),'Application Runtime',tr('全栈应用','Web apps'),tr('用 Vite 和 Vue 构建页面，<span>用 NestJS 组织接口与后台任务。</span>','Build pages with Vite and Vue. Run endpoints and background jobs with NestJS.')],
+    [tr('ai/overview','guide/first-agent'),'Agent Runtime',tr('应用内 Agent','In-app agents'),tr('按需配置模型和工具，<span>在服务端检查每次调用的权限。</span>','Choose a model and tools when needed. Check access on the server at every call.')],
   ];
   const tools = [['context','Context'],['repomap','RepoMap'],['observe','Observe'],['eval','Eval'],['sandbox','Sandbox']];
   return `<section class="wrap workflow">
@@ -27,7 +27,7 @@ export function workflow(arrow, {guide,tr}) {
   <p class="kicker">FRAMEWORK</p>
   <h2>${tr('从一个业务操作到完整应用','From one operation to a full app')}</h2>
   <div class="layer-list">${layers.map(([path,name,label,text]) => `<a href="${guide}#${path.includes('#') ? path : path+'.md'}"><span>${name} ${arrow}</span><h3>${label}</h3><p>${text}</p></a>`).join('\n')}</div>
-  <div class="tools"><strong>${tr('开发与维护','Development tools')}</strong>${tools.map(([id,name]) => `<a href="${guide}#${id === 'sandbox' ? 'ai' : 'guide'}/${id}.md">${name}</a>`).join('')}</div>
+  <div class="framework-tools"><strong>${tr('开发与维护','Development tools')}</strong>${tools.map(([id,name]) => `<a href="${guide}#${id === 'sandbox' ? 'ai' : 'guide'}/${id}.md">${name}</a>`).join('')}</div>
 </section>
 <section class="wrap start">
   <h2>${tr('构建第一个页面','Build your first page')}</h2>
