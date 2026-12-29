@@ -73,3 +73,15 @@ it('WEB-07 库存示例与交付规则一致，框架能力有指南可查', () 
 		assert.ok(page.includes('href="#'+path+'.md"') && read(path+'.md').startsWith('#'),path);
 	}
 });
+
+it('WEB-08 英文首页与英文指南分离，两种语言可以往返', () => {
+	const en = read('en/home/index.html');
+	const chapters = read('en/index.html');
+	assert.match(en, /<html lang="en"/);
+	assert.ok(en.includes('href="../../index.html"') && read('index.html').includes('href="./en/home/index.html"'));
+	assert.ok(chapters.includes('href="./home/index.html"'));
+	assert.equal((en.match(/class="app-card"/g) || []).length,8);
+	assert.doesNotMatch(en,/[\u4e00-\u9fff]/);
+	for (const [,file] of en.matchAll(/href="\.\.\/index\.html#([^"]+)"/g)) assert.ok(chapters.includes('id="'+file+'"'),file);
+	assert.ok(en.includes('href="../index.html#guide/quick-start.md"'));
+});

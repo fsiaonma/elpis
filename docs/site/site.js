@@ -10,10 +10,10 @@
     try {
       await navigator.clipboard.writeText(code.textContent);
       copy.classList.add('copied');
-      status.textContent = '已复制';
+      status.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
     } catch {
       getSelection().selectAllChildren(code);
-      status.textContent = '已选中';
+      status.textContent = document.documentElement.lang === 'en' ? 'Selected' : '已选中';
     }
     setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 1800);
   };

@@ -191,3 +191,12 @@
   .tools {gap:16px 24px}
   .tools strong {width:100%}
 }
+
+:lang(en) .intro .pitch {max-width:24ch; text-wrap:balance}
+@media(max-width:450px) {
+  html[lang="en"] .site .go a {font-size:14px; padding:0 12px; gap:6px}
+  html[lang="en"] .site .go {flex-wrap:wrap}
+}
+@media(max-width:370px) {
+  html[lang="en"] .go a svg {display:none}
+}

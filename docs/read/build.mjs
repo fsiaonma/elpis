@@ -43,7 +43,7 @@ pre{line-height:1.55}table{border-collapse:collapse}td,th{padding:.5rem;text-ali
 @media(min-width:720px){ul.index{columns:2}}li{break-inside:avoid}h1,h2{line-height:1.35}
 </style></head>
 <body><main id="contents"><h1>Elpis 中文指南</h1>
-<p><a href="../index.html">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
+<p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
 <p>以下核心教程可在浏览器中直接查找。按 Ctrl+F 或 ⌘F 搜索命令和错误码。</p>
 <ul class="index">${links.join('\n')}</ul>
 ${body}
