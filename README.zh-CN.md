@@ -36,21 +36,23 @@ AI 可以查到业务规则、追踪调用方，并用真实执行记录和独�
 
 ---
 
-## 试用 Elpis 3.0
+## 安装 Elpis 3.0
 
-**Elpis 3.0.0** 在一个包内提供业务规则查询、执行记录和回归验证。发布到 npm 前，请使用下方已核验的本地归档。常规安装命令获取 npm 当前已发布版本。升级前阅读[迁移与回退](./docs/guide/upgrade-3.0.md)。
+**Elpis 3.0.0** 在一个包内提供业务规则查询、执行记录和回归验证。以下命令从 [npm](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 安装并固定版本。升级前阅读[迁移与回退](./docs/guide/upgrade-3.0.md)。
 
-在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
+请在空目录运行以下示例。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
 
 ```sh
 npm init -y
-npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
+npm install --save-exact @fsiaonma/elpis@3.0.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
 node check.js
 node agent.js
 ```
+
+离线安装时，请先按[升级指南](./docs/guide/upgrade-3.0.md)核对 `fsiaonma-elpis-3.0.0.tgz` 的 SHA-512。
 
 普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。第一版在读取被拒和成功时都说“已完成”。第二版依据工具结果回答，示例会核对两轮实际访问、完整数据和回答。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
 

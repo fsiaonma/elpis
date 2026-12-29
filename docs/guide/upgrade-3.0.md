@@ -2,26 +2,41 @@
 
 **3.0.0 通过单个 `@fsiaonma/elpis` 包交付。** RepoMap、Context、Observe、Eval 和 Sandbox 均已内置。独立 Harness 项目停止维护，历史演示无需安装。显式执行内置任务时需要受信的本机 Docker 和已审核镜像，执行失败不会回退到宿主。
 
-版本号本身不能证明已经发布。发布前按下文试装本地归档。发布后先核对 npm 指定版本的 `dist.integrity` 与验收清单，再用 `npm install --save-exact @fsiaonma/elpis@3.0.0` 并检查实际安装路径及应用锁。升级前保存 2.2.0 的源码、配置、清单、锁、数据备份与可运行构建。应用的身份、业务授权、真实数据迁移与部署环境需单独验收。
+## 从 npm 安装
+
+升级前保存 2.2.0 的源码、配置、清单、锁、数据备份与可运行构建。先在应用副本中检查身份、业务授权、数据迁移和回退。正式版已于 2026-12-29 [发布到 npm](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0)。
+
+```sh
+npm view @fsiaonma/elpis@3.0.0 dist.integrity --registry=https://registry.npmjs.org/
+npm install --save-exact @fsiaonma/elpis@3.0.0
+npm ls @fsiaonma/elpis
+```
+
+核对安装路径、应用锁的 `resolved` 和 `integrity`。npm 返回的 `dist.integrity` 应与[正式标签](https://github.com/fsiaonma/elpis/tree/v3.0.0)登记的 SHA-512 一致。
+
+```text
+sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==
+```
+
+发布使用了验收时封存的同一归档。包内 README、升级指南和更新日志保留打包时的试装说明。发布状态以 npm 指定版本和本页为准。
+
+3.0 的应用最低版本为 Node.js 22.12.0。生产锁中 `file-type` 已要求 Node 22，Vite 在 Node 22 上要求至少 22.12.0。使用 Rolldown 的可选 WASM 绑定时另查其版本要求。框架开发工具要求更高的补丁版本，建议使用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。复验使用 npm 10.9.4。先在目标平台检查应用锁及引擎限制。
 
 ## 发布前试装
 
-从维护者取得已核验的归档，或在可信的 Elpis 3.0.0 源码根目录使用 npm 和仓库锁文件生成。以下命令适用于 macOS 和 Linux。3.0 的应用最低版本为 Node.js 22.12.0。生产锁中 `file-type` 已要求 Node 22，Vite 在 Node 22 上要求至少 22.12.0。使用 Rolldown 的可选 WASM 绑定时另查其版本要求。框架开发工具要求更高的补丁版本，建议使用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。复验使用 npm 10.9.4。先在目标平台检查应用锁及引擎限制。
+应用上线前如需用归档在独立环境试装，可从 npm 取得固定版本。在空目录运行以下命令，先将输出的 SHA-512 与上方值核对，一致后再继续。已安装该版本的应用可直接执行下方的版本检查和库存示例。
 
 ```sh
-npm ci --ignore-scripts
-npm run build
-npm test
-mkdir -p outputs
-npm pack --pack-destination outputs
-shasum -a 512 outputs/fsiaonma-elpis-3.0.0.tgz
+npm pack @fsiaonma/elpis@3.0.0 --ignore-scripts
+node -e "const b=require('node:fs').readFileSync('fsiaonma-elpis-3.0.0.tgz'); console.log('sha512-'+require('node:crypto').createHash('sha512').update(b).digest('base64'))"
 ```
-
-先对照提供者的 SHA-512。只在空目录或可丢弃的应用副本试装，路径换成实际文件。先审查归档和示例再执行。
 
 ```sh
 npm init -y
-npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
+npm install --save-exact ./fsiaonma-elpis-3.0.0.tgz
+```
+
+```sh
 node -p "require('./node_modules/@fsiaonma/elpis/package.json').version"
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock

@@ -1,8 +1,8 @@
 # Elpis 更新日志
 
-## 3.0.0 · 待发布
+## 3.0.0 · 2026-12-29
 
-Elpis 3.0 面向 AI 编程助手开发和维护传统系统与 AI 应用。归档中的状态记录打包时点。实际发布须核对 npm 版本和完整性。
+[Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 已在 npm 发布。使用 `npm install --save-exact @fsiaonma/elpis@3.0.0` 安装。该版本让 AI 编程助手可以查询业务规则、跟踪调用方，并用真实执行记录与独立测试验收改动。
 
 - 一个包内提供 RepoMap、Context、Observe、Eval 与 Sandbox。独立 Harness 项目停止维护。内置 Sandbox 显式执行时使用本机 Docker，不允许宿主回退。
 - 普通服务和 Job 可通过 `aiRuntime: false` 关闭内置 AI。应用可从 `@fsiaonma/elpis/core` 复用业务能力。CLI 支持定位、影响分析和证据复核。

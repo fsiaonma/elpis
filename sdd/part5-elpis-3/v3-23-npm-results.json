@@ -1,0 +1,141 @@
+{
+  "stage": "V3-23",
+  "date": "2026-12-29",
+  "previousLatest": "2.2.0",
+  "publish": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "latest": "3.0.0",
+    "publishedAt": "2026-12-29T06:48:02.008Z",
+    "tarball": "https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-3.0.0.tgz",
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "shasum": "8500632e3f43f40dd8d02283a0bacbdf13d4e923",
+    "fileCount": 518,
+    "unpackedSize": 1536314
+  },
+  "sourceTag": "refs/tags/v3.0.0",
+  "tagObject": "0b9d86b82aa16efc4b2dc68cdc1c1d0ad13bf155",
+  "sourceCommit": "8f68df072d04f851d6a6269cdeb856368f2e8fcd",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "filename": "fsiaonma-elpis-3.0.0.tgz",
+    "size": 663727,
+    "entryCount": 518,
+    "unpackedSize": 1536314,
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "sha512": "361532446c20c7136369c8d82101fdcfec8ffb3383cc2927d4f45e59ba2904125d70d8e337096ef59740018f822bc8c23f11d263e74871b412bce1ea68657c8b"
+  },
+  "sourceLockSha256": "9df9134a4b5a855d0628ec05914a19dab35b8d2335da69e8dfd0b5bdb352602d",
+  "preReleaseAppLockSha256": "b41e17ca5c3a00b594a9ca002505935f4368f64d4b05eb4d3ac639da7d5b9bb3",
+  "newAppLockSha256": "985a94f744d0741f6240239f7d18d6b9d171d3a428755bed2233dafc6731d0d8",
+  "preReleaseAudit": {
+    "at": "2026-12-29T06:40:32Z",
+    "endpoint": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+    "status": 200,
+    "source": {
+      "entries": 352,
+      "names": 331,
+      "pairs": 349
+    },
+    "consumer": {
+      "entries": 335,
+      "names": 317,
+      "pairs": 333
+    },
+    "merged": {
+      "entries": 687,
+      "names": 331,
+      "pairs": 393
+    },
+    "sha256": "556ae4c80feb168f27b815dcec221868c23d34fa861eca60c7088e86220871e2",
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "hits": {
+      "source": [],
+      "consumer": []
+    }
+  },
+  "postInstallDeltaAudit": {
+    "at": "2026-12-29T06:52:00Z",
+    "status": 200,
+    "extraNames": 10,
+    "extraPairs": 12,
+    "requestSha256": "30078a842e742c6fce2bfb236c96ca7584ee5274dbe52cf8efc0fa97318cd552",
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "hits": []
+  },
+  "osv": {
+    "modified": "2026-12-29T04:03:56Z",
+    "records": 234933,
+    "sha256": "5ed1f05ff92258b0a37d94e3c036cb9fa260f7ada5d7ab6f927e52fca7c3145f",
+    "productionHits": 0,
+    "unchangedDevAdvisories": 18
+  },
+  "download": {
+    "initialHttp": 404,
+    "confirmedAt": "2026-12-29T06:50:50Z",
+    "http": 200,
+    "identicalDirectAndNpmPack": true,
+    "installedFilesComparedPerNode": 518
+  },
+  "platform": "macOS 26.5.1 arm64",
+  "npm": "10.9.4",
+  "runs": [
+    {
+      "node": "v22.22.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "f6fa371f5ebce2e40a71eb04fb48b8a0f04b90085f7647f9f8c3856164e2dba1"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "8a08311bb9de837dc1c17aac6869193dcf07ee835550985af04146900fc6f959"
+      },
+      "rollback": "2.2.0",
+      "forward": "3.0.0"
+    },
+    {
+      "node": "v24.24.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "dfa302b2ab560c18bf67f51e75001ff8c495077f517d0416e9acc7a1d78d6419"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "6fde6ee8ff8dbe3cf1d8db4e9eb617a00eaa1fa6ec5305e47cbc1a9007e370b5"
+      },
+      "rollback": "2.2.0",
+      "forward": "3.0.0"
+    }
+  ],
+  "perNode": {
+    "tagFullPassed": 402,
+    "fullFailed": 0,
+    "fullSkipped": 0,
+    "targetedPassed": 126,
+    "queryPassed": 19,
+    "auditChecksPassed": 5,
+    "installedPackages": 313,
+    "installedAiPassed": 39,
+    "installedQueryProcesses": 25,
+    "testsPerProcess": 19,
+    "negativeControlsRejected": 3,
+    "directRounds": 100,
+    "nginxRounds": 100,
+    "mysqlPassed": true,
+    "sandboxPassed": 5,
+    "sandboxResidualContainers": 0
+  },
+  "site": {
+    "preview": false,
+    "pages": 41,
+    "chromeCases": 15,
+    "node24ReleaseTestsPassed": 45,
+    "node24FullPassed": 402,
+    "sha256": {
+      "docs/index.html": "515bf69b5bb6310a51f87490ae604fe3f0349981adb6443d46ddadae5411ce3c",
+      "docs/app.js": "cba9966245f874c4e5d15625119847563dca27379c230bae82713a56d225cbdd",
+      "docs/docs.bundle.js": "131df6b50272143470355edfd397e7546f1ecdd27d046145be94e42728161357"
+    }
+  }
+}

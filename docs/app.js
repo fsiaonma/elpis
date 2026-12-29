@@ -72,7 +72,7 @@
       label: '版本',
       items: [
         { path: 'changelog.md', label: '更新日志' },
-        { path: 'guide/upgrade-3.0.md', label: '3.0 试装与回退' },
+        { path: 'guide/upgrade-3.0.md', label: '3.0 升级与回退' },
         { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
       ],
     },

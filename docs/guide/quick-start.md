@@ -2,18 +2,18 @@
 
 本页从零搭一个业务仓库，编译并启动一个接口。文末提供页面与 Agent 接入指南。
 
-> 3.0 发布前请先按[归档试装指南](#guide/upgrade-3.0.md)安装。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
+> [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 已在 npm 发布。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
 
 > 3.0 应用使用 Node.js 22.12.0 及以上，搭配 npm 9 或更高版本。构建框架源码建议用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。不用数据库可以不配 `db`。
 
 ## 1. 安装框架
 
-以下命令安装 npm 上的默认版本。从旧项目升级、固定 2.2.0 版本或回退时，请参阅[升级指南](#guide/upgrade-2.2.md)。
+以下命令固定安装 3.0.0。从 2.2 升级前请先阅读[兼容与回退指南](#guide/upgrade-3.0.md)。
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
-npm install @fsiaonma/elpis
+npm install --save-exact @fsiaonma/elpis@3.0.0
 npm install -D typescript@6 @types/node@22 @types/express@5 nodemon concurrently
 ```
 
