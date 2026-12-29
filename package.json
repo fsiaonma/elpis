@@ -56,7 +56,8 @@
   "scripts": {
     "build": "nest build",
     "build:watch": "nest build --watch",
-    "prepack": "npm run build",
+    "prepack": "node scripts/release-content.js && npm run build",
+    "verify:content": "node scripts/release-content.js",
     "compat": "node scripts/compat",
     "lint": "eslint --quiet --ext js,vue .",
     "test": "_ENV='local' mocha 'test/**/*.js'",
