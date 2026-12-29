@@ -1,0 +1,476 @@
+{
+  "changelog.md": [
+    "elpis-更新日志",
+    "300--2026-12-29",
+    "220--300",
+    "升级前必须核对",
+    "按需采用的新能力",
+    "220--2026-12-22",
+    "升级后需要留意的行为",
+    "新增的可选能力",
+    "运行与工程修复"
+  ],
+  "ai/agent.md": [
+    "agent",
+    "定义",
+    "注册规则",
+    "prompt-组织",
+    "prompt-写作建议",
+    "调用",
+    "查看"
+  ],
+  "ai/api.md": [
+    "http-与流式接口",
+    "接入受信身份",
+    "接口列表",
+    "同步运行",
+    "流式运行sse",
+    "连接与终态",
+    "前端消费",
+    "服务端调用",
+    "运行参数",
+    "取消运行",
+    "模型用量",
+    "类型"
+  ],
+  "ai/guardrail.md": [
+    "guardrail-输入检查与执行前参数校验",
+    "规划前检查输入",
+    "拦截结果",
+    "生效范围",
+    "执行前校验参数",
+    "评测"
+  ],
+  "ai/llm.md": [
+    "llm-接入",
+    "openai-兼容模型",
+    "按-agent-选择模型",
+    "自定义-provider",
+    "支持工具调用",
+    "用量与取消",
+    "类型",
+    "运行参数",
+    "embedding-模型"
+  ],
+  "ai/mcp.md": [
+    "mcp-接入",
+    "配置",
+    "在-agent-中使用",
+    "自己写一个-mcp-server",
+    "工具结果",
+    "排查"
+  ],
+  "ai/memory.md": [
+    "记忆与多轮对话",
+    "使用",
+    "存储",
+    "替换会话存储",
+    "threadenabled",
+    "新建会话"
+  ],
+  "ai/multi-agent.md": [
+    "多-agent-协作",
+    "定义-supervisor",
+    "定义-worker",
+    "invoke_agent",
+    "观测",
+    "建议"
+  ],
+  "ai/overview.md": [
+    "ai-agent-总览",
+    "运行流程",
+    "step-类型",
+    "五分钟跑通",
+    "运行前的准备"
+  ],
+  "ai/rag.md": [
+    "rag-知识库",
+    "1-配置-embedding",
+    "2-配置向量库",
+    "3-切分与检索参数",
+    "自定义-chunker",
+    "4-导入文档",
+    "5-在-agent-中使用"
+  ],
+  "ai/sandbox.md": [
+    "sandbox-受控执行",
+    "内置任务示例",
+    "核对内置任务的回执",
+    "兼容-22-的外部适配器",
+    "在-skill-中使用适配器",
+    "适配器职责",
+    "适配器的超时取消和清理"
+  ],
+  "ai/skill.md": [
+    "skill",
+    "定义",
+    "运行上下文-ctx",
+    "注册规则",
+    "错误处理",
+    "在-skill-中访问业务能力",
+    "skill-还是-tool",
+    "设计建议"
+  ],
+  "ai/tool.md": [
+    "tool",
+    "内置工具",
+    "tooldefinition",
+    "结果回填规则",
+    "业务注册工具",
+    "包装已有工具",
+    "查看工具"
+  ],
+  "ai/trace-eval.md": [
+    "trace-与-eval",
+    "服务端记录和公开摘要",
+    "确认保存",
+    "eval回归评测",
+    "写用例",
+    "断言",
+    "从失败-trace-生成候选用例",
+    "人工确认后导出",
+    "按业务标准比较两个部署",
+    "运行"
+  ],
+  "frontend/components.md": [
+    "动态组件",
+    "内置组件",
+    "自定义动态组件",
+    "1-注册",
+    "2-组件契约",
+    "示例-1上传抽屉",
+    "示例-2行按钮跳转页面"
+  ],
+  "frontend/curl.md": [
+    "$curl-请求封装",
+    "参数",
+    "返回值",
+    "自动处理",
+    "常用写法",
+    "不使用-$curl-时"
+  ],
+  "frontend/entry.md": [
+    "页面入口与-boot",
+    "新增一个页面",
+    "入口扫描规则",
+    "bootpagecomponent--routes-libs-",
+    "带路由的页面",
+    "注入第三方插件",
+    "页面上的全局变量",
+    "界面语言",
+    "别名",
+    "静态资源"
+  ],
+  "frontend/extension.md": [
+    "扩展点总览",
+    "routerjs",
+    "component-configjs",
+    "form-item-configjs",
+    "search-item-configjs",
+    "header-configjs用户面板",
+    "覆盖内置实现"
+  ],
+  "frontend/menu.md": [
+    "菜单与视图类型",
+    "菜单项字段",
+    "moduletype",
+    "示例",
+    "custom接入业务页面",
+    "在自定义页面读取菜单配置"
+  ],
+  "frontend/model.md": [
+    "model-与-project",
+    "目录",
+    "modeljs",
+    "projectjdjs",
+    "继承规则",
+    "homepage",
+    "读取配置",
+    "projectmainjs"
+  ],
+  "frontend/schema-form.md": [
+    "schema-form",
+    "内置控件",
+    "字段-option",
+    "校验",
+    "单独使用",
+    "自定义表单控件"
+  ],
+  "frontend/schema-search-bar.md": [
+    "schema-search-bar",
+    "内置控件",
+    "配置示例",
+    "dynamicselect-接口",
+    "默认值",
+    "单独使用",
+    "自定义搜索控件"
+  ],
+  "frontend/schema-table.md": [
+    "schema-table",
+    "单独使用",
+    "props",
+    "字段-option",
+    "请求与响应",
+    "events",
+    "暴露方法"
+  ],
+  "frontend/schema-view.md": [
+    "schema-view配置即页面",
+    "结构",
+    "字段一个字段多处使用",
+    "接口约定",
+    "完整示例",
+    "按钮事件",
+    "通过-url-预设搜索条件",
+    "运行流程"
+  ],
+  "guide/ai-maintenance.md": [
+    "让-ai-接手一项业务",
+    "从库存例子开始",
+    "让编程助手查清依据",
+    "变更前查影响",
+    "按-sdd-交付",
+    "核对当前应用实际装配",
+    "确认运行记录",
+    "排查助手说成功但没有结果",
+    "核对实际访问和回答",
+    "可交给下一次会话的任务",
+    "stock-question",
+    "从普通服务接入-agent"
+  ],
+  "guide/benchmark-3.0.md": [
+    "30-工程基准与适用范围",
+    "业务判据",
+    "同一次干净环境记录",
+    "复现与持续验证",
+    "单轮开发实验--2026-12-29"
+  ],
+  "guide/config.md": [
+    "配置",
+    "合并顺序",
+    "选择启动哪些模块",
+    "读取配置",
+    "完整配置参考",
+    "环境变量"
+  ],
+  "guide/context.md": [
+    "context--给编程助手一份可以核对的业务说明",
+    "从一个业务-id-开始",
+    "把约定关联到可复查的原文",
+    "接入自己的项目"
+  ],
+  "guide/core.md": [
+    "core--普通服务与-agent-共用业务规则",
+    "先写一个拒绝用例",
+    "绑定一次两处调用",
+    "四类失败如何区分",
+    "传统应用关闭内置-ai"
+  ],
+  "guide/dev-deploy.md": [
+    "开发与部署",
+    "本地开发",
+    "联调框架源码",
+    "生产构建与启动",
+    "预发环境",
+    "常见问题"
+  ],
+  "guide/eval.md": [
+    "eval--验证查到的数据和最终回答",
+    "复现一次修复",
+    "独立写下验收标准",
+    "读懂结果"
+  ],
+  "guide/harness-integration.md": [
+    "22-历史演示--五项目联动",
+    "五个项目各做什么",
+    "一个例子讲清楚",
+    "两种体验方式",
+    "本地运行",
+    "第一步准备环境",
+    "第二步建一个实验室并自检",
+    "第三步跑完整条链路",
+    "第四步读结果",
+    "第五步清理",
+    "出问题时会怎样",
+    "名词解释",
+    "现在如何验证"
+  ],
+  "guide/observe.md": [
+    "observe--从业务-id-追到一次真实执行",
+    "第一步--检查当前部署",
+    "第二步--确认保存再读取记录",
+    "第三步--关联实际取数"
+  ],
+  "guide/quick-start.md": [
+    "快速开始",
+    "1-安装框架",
+    "2-最小目录",
+    "3-入口文件",
+    "4-typescript-配置",
+    "5-scripts",
+    "6-写第一个接口",
+    "创建第一个页面",
+    "7-启动",
+    "验证结果",
+    "如果没看到问候",
+    "下一步"
+  ],
+  "guide/repomap.md": [
+    "repomap--改动前找出受影响的调用方",
+    "建立一份可核对的基线",
+    "增加一个原记录里没有的调用方",
+    "审查新引用再恢复通过",
+    "如何判断覆盖范围"
+  ],
+  "guide/structure.md": [
+    "项目结构与扫描约定",
+    "自动扫描清单",
+    "业务仓库推荐结构",
+    "框架仓库结构",
+    "从仓库根目录找文件",
+    "30-的能力模块",
+    "公共导出"
+  ],
+  "guide/upgrade-2.2.md": [
+    "从-216-升级到-220",
+    "1-确认当前安装方式",
+    "2-选择一种安装方式",
+    "从-npm-安装正式版",
+    "发布前试装",
+    "3-先验证原有功能",
+    "4-按需开启新功能",
+    "5-回退"
+  ],
+  "guide/upgrade-3.0.md": [
+    "从-220-升级到-300",
+    "从-npm-安装",
+    "发布前试装",
+    "v3-12-迁移前检查",
+    "迁移前检查-ai-接口授权",
+    "v3-19-连接与存储检查",
+    "连接与存储检查",
+    "v3-13-可选启动方式",
+    "选择是否启动内置-ai",
+    "v3-14-复核调用方",
+    "复核调用方",
+    "按需安装",
+    "兼容性清单",
+    "ai-依赖迁移",
+    "数据库迁移",
+    "回退"
+  ],
+  "guide/whats-new.md": [
+    "elpis-30-新能力",
+    "从-22-到-30",
+    "两次实验看出区别",
+    "根据项目选择接入范围"
+  ],
+  "index.md": [
+    "hero-canvas",
+    "stock-question",
+    "stock-evidence",
+    "maintenance-title",
+    "fig-architecture",
+    "fig-boot",
+    "fig-pipeline",
+    "schema-demo-body",
+    "fig-schema",
+    "fig-inherit",
+    "fig-render",
+    "replay-trace",
+    "agent-demo-body",
+    "fig-loop",
+    "fig-runtime",
+    "fig-tools",
+    "fig-rag",
+    "fig-multi",
+    "fig-stream",
+    "plogo-resume-studio",
+    "plogo-elpis-fitroom",
+    "plogo-elpis-wayplay",
+    "plogo-elpis-careermap",
+    "plogo-elpis-playlab",
+    "plogo-elpis-rag",
+    "plogo-ai-radar",
+    "plogo-elpis-lens"
+  ],
+  "server/auth.md": [
+    "鉴权与-guard",
+    "1-public-装饰器",
+    "2-全局-guard",
+    "3-注册为全局-guard",
+    "4-登录接口",
+    "其他场景"
+  ],
+  "server/builtin-api.md": [
+    "内置接口",
+    "页面渲染",
+    "项目接口-apiproject",
+    "ai-接口-apiai",
+    "兜底路由"
+  ],
+  "server/controller.md": [
+    "module-与-controller",
+    "模块发现规则",
+    "basecontroller",
+    "一个完整的-crud-controller",
+    "路由前缀约定",
+    "获取-request--response"
+  ],
+  "server/dto.md": [
+    "dto-与参数校验",
+    "声明-dto",
+    "使用",
+    "全局行为",
+    "失败响应",
+    "嵌套对象",
+    "与前端-schema-对齐"
+  ],
+  "server/job.md": [
+    "一次性任务-job",
+    "从一个可运行的任务开始",
+    "调用约定",
+    "只运行传统业务",
+    "在任务中调用-agent",
+    "结束与取消"
+  ],
+  "server/pipeline.md": [
+    "请求链路与错误码",
+    "接口签名",
+    "签名白名单",
+    "多项目proj_key",
+    "参数校验",
+    "异常处理",
+    "错误码一览"
+  ],
+  "server/service.md": [
+    "service-与-provider",
+    "基础-service",
+    "访问数据库databaseprovider",
+    "从-knex-019-迁移查询过滤器",
+    "读取配置configservice",
+    "自定义-provider",
+    "跨模块复用",
+    "日志",
+    "生命周期钩子"
+  ],
+  "guide/capability.md": [
+    "业务能力--capability",
+    "维护已有项目",
+    "选择接入深度"
+  ],
+  "guide/collaboration.md": [
+    "如何与-ai-协作",
+    "先选一个任务",
+    "第一次对话",
+    "创建传统应用",
+    "分析已有变更",
+    "给应用增加-agent",
+    "换成自己的项目"
+  ],
+  "guide/examples.md": [
+    "表格与-agent-回放",
+    "配置如何影响表格",
+    "agent-如何调用工具"
+  ]
+}
