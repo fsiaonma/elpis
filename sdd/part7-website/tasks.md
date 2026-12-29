@@ -168,6 +168,13 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 沿用前 3 张图解的明暗色板和组件重绘其余 11 张，补齐窄屏版。保留图解锚点、章节入口及图片占位。861–1010 px 的正文用竖版，放大用横版。Chrome 逐张测量 28 个 SVG，未检出文字相互覆盖或超出画布。
 - `npm run build`、两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项通过。Chrome 执行 `scripts/website/{home,routes,mobile,gallery,harness}.cjs` 通过，覆盖慢加载、切换宽度、键盘、92 组响应式布局和 1440、390、320 px 各 56 页、761 条链接、405 个锚点。未测其他浏览器和实体手机。
 
+### WEB-03 与 WEB-09 补充 · 目录滚动和运行时样稿
+
+- [x] 隐藏目录滚动条并保留滚动操作，提供一张独立运行时样稿供确认。
+- 原版悬停时目录的滚动条宽度为 `thin`。限定中英文侧栏隐藏滚动条，保留代码、表格和正文原有滚动行为。Chrome 短视口滚轮可到达目录底部，另测桌面键盘和 390 px 模拟触屏，滚动期间正文位置不变。
+- `npm run build`、`npm run docs:build`、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项、`scripts/website/{routes,home,mobile}.cjs` 通过。未测其他浏览器及实体手机。
+- 运行时分层样稿按四层拆解，在本地预览第 05 张图的替换效果。等待样式确认，未替换站点图解或部署。
+
 ### WEB-02 补充 · 连续星空
 
 - [x] 验证四段航程、左侧星光、双语及移动端回归，保留原有产品定位。
@@ -184,6 +191,16 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 新增口号回归在旧模板失败。双语模板更新后，官网 13 项、本地 npm test 470 项、npm run build、npm run docs:build、npm run lint、npm run verify:content 及 git diff --check 通过。
 - 合入文档侧栏样式后复跑 scripts/website/home.cjs 和 mobile.cjs。Chrome 在 320 至 1920 px 的 92 组页面布局上验证两行口号、技术定位、应用与指南跳转。未在实体手机验证。未调整星空脚本、README 和文档标题。
 
+### WEB-09 · 全套架构插图
+
+- [x] 生成 14 组等轴测插图，核实内容、移动端、路由和侧栏回归。
+
+- 采用确认的第 05 张分层设计。14 张图分别按层次、汇合、分支、循环、时序和字段映射编排。每张生成横版和窄屏版，保留深浅主题、锚点、放大和原生尺寸占位。保留中英文侧栏滚动修复和最新首页。
+- 旧版缺少图号，新增回归失败。首轮浏览器检查发现窄屏总览标题越界 21 px，缩短标题后重测 28 个 SVG，无文字越界或重叠。新增 Chrome 画布边界检查。
+- `npm run build`、连续两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档和网站专项 54 项及 `npm test` 471 项通过。
+- Chrome 跑通 `scripts/website/{routes,home,mobile,gallery,harness}.cjs`，覆盖 92 组布局及 3 种宽度各 56 页、761 条链接、405 个锚点。另测 1622、390、320 px 的侧栏滚动、主题和位置保持。未用实体手机或其他浏览器。
+- PR #18 首次 CI 在从文档回到首页、再次点击文档时超过普通点击的 9 秒限制。该路径创建新画布，复用原有 WebGL 首次交互等待，保留点击和导航位置断言。修改后本地重跑 home.cjs 通过。
+
 ### WEB-02 星光汇聚终章
 
 - [x] 先增加正式版起点、五段切换和预览入口隔离的回归用例，再接入确认过的终章，验证中英文页面、完整回环与静态降级。
@@ -191,3 +208,4 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 新增 WEB-02 回归在旧版 64 秒时钟上首先失败。接入 80 秒终章后，npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。首页预算内资源共 444572 字节，星空脚本 gzip 后 16936 字节。
 - Chrome 执行 scripts/website/ 的 home、mobile、routes、gallery、harness 脚本通过。双语五段标签、首帧为 0、终章粒子、暂停与降级正常。另用临时脚本记录到自然播放从 79.9795 秒回到 0.0128 秒。1440×900 和 390×844 的 WebGL 第 0、80 秒画面逐像素一致。移动端使用模拟视口，实体机性能未测。
 - 首次远端检查 52587276428 在中文文档回到首页后的第一次文档点击超出 9 秒。该点击沿用首页 WebGL 首帧等待上限 45 秒，保留可见性、路由和历史记录断言。复跑本地 home.cjs、官网 13 项与 lint 通过。
+- 同步主分支 #18 的文档插图和同一处等待修正后，保留主分支 home.cjs。再次生成首页并通过全量构建、471 项测试、lint、内容检查、5 组浏览器检查和首尾逐像素对比。
