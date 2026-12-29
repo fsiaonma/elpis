@@ -19,12 +19,15 @@
     setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 1800);
   };
 
-  let loaded = false;
+  let guideState = 'idle';
   let sky = false;
   function route() {
     const docs = guide && !!location.hash && location.hash !== '#applications';
     site.hidden = !!docs;
-    if (guide) guide.hidden = !docs;
+    if (guide) {
+      guide.hidden = !docs || guideState !== 'ready';
+      document.documentElement.classList.toggle('guide-pending', docs && guide.hidden);
+    }
     if (!docs) {
       document.title = title;
       if (!sky) {
@@ -35,15 +38,30 @@
       }
       return;
     }
-    if (loaded) return;
-    loaded = true;
-    // Insert in dependency order, without fetching any of these on the landing page.
-    const assets = document.getElementById('guide-assets').content;
-    for (const element of assets.children) {
+    if (guideState !== 'idle') return;
+    guideState = 'loading';
+    const required = [];
+    // Load in parallel, keeping local scripts in order. Fonts and highlighting are optional.
+    for (const element of document.getElementById('guide-assets').content.children) {
       const resource = element.cloneNode(true);
-      if (resource.tagName === 'SCRIPT' && !resource.hasAttribute('async')) resource.async = false;
+      if (resource.matches('script[src]:not([async]), link[rel="stylesheet"]:not([media])')) {
+        if (resource.tagName === 'SCRIPT') resource.async = false;
+        required.push(new Promise((resolve, reject) => {
+          resource.onload = resolve;
+          resource.onerror = reject;
+        }));
+      }
       document.head.append(resource);
     }
+    Promise.all(required).then(() => {
+      guideState = 'ready';
+      // Recheck the current hash before measuring the sidebar or scrolling to an anchor.
+      route();
+      guide.dispatchEvent(new Event('guide-ready'));
+    }, () => {
+      guideState = 'failed';
+      document.querySelector('#loading-guide [role="status"]').textContent = '文档加载失败，请刷新重试。';
+    });
   }
   window.addEventListener('hashchange', route);
   route();
