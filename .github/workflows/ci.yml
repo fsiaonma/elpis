@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm test
+      - run: node --test sdd/part8-apps/*.test.cjs
       - run: npm run lint
       - name: Check generated documentation
         run: |
@@ -31,6 +32,8 @@ jobs:
           git diff --exit-code -- docs
       - name: Check homepage, motion fallbacks and legacy routes in Chrome
         run: |
+          node scripts/website/gallery.cjs
+          node scripts/website/harness.cjs
           node scripts/website/home.cjs
           node scripts/website/mobile.cjs
           node scripts/website/routes.cjs
