@@ -363,7 +363,7 @@
           <p>${d.desc}</p>
         </figcaption>
         <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看${d.title}">
-          <picture>
+          <picture${d.compact ? ` style="--wide-ratio:${d.size.join('/')};--compact-ratio:${d.compact.size.join('/')}"` : ''}>
             ${d.compact ? `<source media="${narrowDiagram.media}" srcset="${d.compact.src}" width="${d.compact.size[0]}" height="${d.compact.size[1]}" />` : ''}
             <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
           </picture>
