@@ -53,3 +53,8 @@ pre code { display: block; overflow-x: auto; padding: .9rem 1rem; color: var(--t
 }
 
 pre.request code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }
+article details { border-top:1px solid var(--line); padding-block:1rem; }
+article summary { color:var(--accent); font-weight:600; cursor:pointer; }
+
+.project-steps > button { background:var(--accent); color:var(--bg); font-weight:650; padding:.65rem 1rem; cursor:pointer; }
+.project-steps .request { border-left:3px solid var(--accent); }

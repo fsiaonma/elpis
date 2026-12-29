@@ -45,9 +45,9 @@ run(async (open, base) => {
   assert.match(await plain.locator('article:target').innerText(),/Hello, Mina/);
   await plain.goto(base+'en/home/');
   await plain.locator('.go a').first().click();
-  assert.equal(await plain.locator('article:visible').count(),15);
+  assert.equal(await plain.locator('article:visible').count(),16);
   await plain.close();
-  console.log('Static guides 18 + 15');
+  console.log('Static guides 18 + 16');
 
   const p = await open();
   await p.goto(base);

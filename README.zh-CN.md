@@ -5,7 +5,7 @@
 **为 Coding Agent 打造的 AI 全栈开发框架**
 
 把业务需求交给 Codex，用 Elpis 和 TypeScript 构建 Web 与 AI 应用。<br>
-新建系统、增加功能或排查错误，都可以从一句业务需求开始。
+创建项目 · 监控请求 · 验证权限 · 质量回归
 
 **[官网](https://fsiaonma.github.io/elpis/)** · [文档](https://fsiaonma.github.io/elpis/#index.md) · [快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [应用案例](https://fsiaonma.github.io/elpis/applications/)
 
@@ -13,15 +13,29 @@
 
 </div>
 
-## 在 Codex 里说出你想做的应用
+## 在 Codex 里做一个项目
 
-用 Codex 打开一个空目录，准备好 Node.js 22.12+、npm 9+ 和安装权限。把下面这句话发给 Codex，也可以换成自己的业务需求。
+用 Codex 打开空目录，准备 Node.js 22.12+、npm 9+ 和安装权限。**复制下面整段发给 Codex。** 无需模型密钥。已配置开发 Skill 时，可在开头加 `$elpis-dev`。
 
 ```text
 请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
+使用 @fsiaonma/elpis 和虚构数据。本地启动后给我地址、测试账号和停止命令。
+
+每次调岗都返回请求 ID，在服务端记录同一 ID、耗时、结果和错误码。
+演示如何用同一个 ID 从浏览器查到服务端日志。不要记录姓名或令牌。
+
+在服务端校验权限。用只读账号带签名调用删除接口，再用管理员账号去掉签名重试。
+确认两次请求都被拒绝，员工记录不变。
+
+补上新增、刷新、调岗和越权删除的回归测试并运行。
+列出测试命令、实际结果和未验证项，把复跑步骤写进 AGENTS.md。
 ```
 
-**怎么验收？** 让 Codex 给出本地地址。新增员工，刷新后调岗。用只读账号请求删除，确认服务端拒绝、记录仍在。
+**拿到项目后**　打开本地地址，调岗后刷新。用请求 ID 找到日志，核对两次删除被拒后数据没变，再按 AGENTS.md 复跑测试。
+
+[逐步跟做，查看每一步的结果](https://fsiaonma.github.io/elpis/#guide/collaboration.md) · [配置可选的 $elpis-dev 开发 Skill](https://fsiaonma.github.io/elpis/#guide/assistant.md)
+
+**还想让 AI 查员工？** 给应用接入受服务端权限约束的业务 Skill。用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 按 `runId` 核查获准查看的运行记录，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 分别检查取数结果和回答是否符合事先约定。
 
 ## 3.1.0 预览增加了什么？
 
@@ -35,30 +49,6 @@
 **试用预览版** · 在 Elpis 源码根目录运行 `node starter/start.cjs web my-web`，先看文件清单，不写入磁盘。[查看两种模板的创建步骤](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。模板提供最小示例，员工管理等业务仍由 Codex 按需求实现。
 
 **使用正式版** · 如果 Codex 找不到 Elpis，给它 `npm install --save-exact @fsiaonma/elpis@3.0.0` 和[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。正式包不含上述模板和开发 Skill。已有项目保留锁定版本。
-
-## 更多可以交给 Codex 的任务
-
-**新建一个 AI 应用** · 在另一个空目录中试。
-
-```text
-请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
-```
-
-用前端、后端两份测试简历切换岗位，检查排名和回答是否跟着变化。换个身份，确认读不到原来的简历。
-
-**换一个 Codex 会话继续开发** · 打开刚才的简历项目，保留源码、锁文件和测试。
-
-```text
-请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。
-```
-
-**排查用户反馈** · 适用于已经有面试进度查询的系统。只提供有权查看的脱敏记录。
-
-```text
-用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
-```
-
-**实测限制**　在 18 次独立开发对照中，使用 3.1.0 候选包构建的两份简历应用都能回答问题，但没有保留可回读的 Trace。验收时要用同一 `runId` 核对实际读取的记录，不能只看最终回答。查看[完整演练与交接清单](https://fsiaonma.github.io/elpis/#guide/assistant.md)。
 
 ## 看看用 Elpis 做出的应用
 
@@ -105,6 +95,33 @@
 编程助手可以用 Elpis 命令行查找指定目录里的调用方。改完后，再运行测试，确认无权访问时没有读取库存，授权后也只返回允许的字段。
 
 [已有项目](https://fsiaonma.github.io/elpis/#guide/adopt.md) · [编程助手](https://fsiaonma.github.io/elpis/#guide/assistant.md) · [业务能力](https://fsiaonma.github.io/elpis/#guide/capability.md)
+
+<details>
+<summary>更多示例 · 简历分析、换会话加功能、排查错误回答</summary>
+
+**新建一个 AI 应用** · 在另一个空目录中试。
+
+```text
+请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
+```
+
+用前端、后端两份测试简历切换岗位，检查排名和回答是否跟着变化。换个身份，确认读不到原来的简历。
+
+**换一个 Codex 会话继续开发** · 打开刚才的简历项目，保留源码、锁文件和测试。
+
+```text
+请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。
+```
+
+**排查用户反馈** · 适用于已经有面试进度查询的系统。只提供有权查看的脱敏记录。
+
+```text
+用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
+```
+
+**实测限制**　在 18 次独立开发对照中，使用 3.1.0 候选包构建的两份简历应用都能回答问题，但没有保留可回读的 Trace。验收时要用同一 `runId` 核对实际读取的记录，不能只看最终回答。查看[完整演练与交接清单](https://fsiaonma.github.io/elpis/#guide/collaboration.md)。
+
+</details>
 
 ## 快速开始
 

@@ -43,6 +43,13 @@
 
 主仓构建、14 项相关测试、476 项全量、Lint、能力快照均通过。版本建议仍为保留 3.0.0，暂缓 3.1.0 正式发布。未修改框架实现、包版本、锁文件或其他仓库。未部署或发布。下一次优先复核授权范围内可回读的脱敏 Trace 及跨会话回归。
 
+### CA-12 · 从 Codex 建项目到验收
+
+- 双语 README 第一条消息与[项目指南](../../docs/guide/collaboration.md)的四步逐字对应。用虚构员工调岗串联本地开发、请求日志、越权和无签名反例、回归与交接。指南可整段复制或逐步复制。原有独立练习保留在折叠区，旧链接进入时展开。
+- [Skill 与交接](../../docs/guide/assistant.md)区分可选的 elpis-dev、项目 AGENTS.md、运行时业务 Skill、Observe 和 Eval。HTTP 日志、告警、授权及回归用例由应用落实。正式 3.0.0 不含开发 Skill，CA-08 仍未通过。仅修改文档和展示，未重跑独立开发对照，未安装 Skill 或部署应用。
+- 新增回归先发现原 README 第一条提示没有请求 ID。初次调整让折叠内容排在公开技术概览和库存入口之前，按原有测试恢复顺序。npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check 和 59 项相关检查通过。本机回环环境 npm test 481 项通过。
+- Chrome 执行 scripts/website 下的 prompt、routes、mobile、home。两种语言三种宽度含无脚本共 12 组，核对 README、整段和分步复制、Skill 链接。原练习切换与历史返回、57 页各三宽度、16 个英文篇章、70 个旧视图和 104 组布局通过。只验证了文案与交互，未证明新提示必然生成合格应用。
+
 ### CA-12 · 合并 main 后复核版本说明和协作练习
 
 - [协作页](../../docs/guide/collaboration.md)按任务切换，每个练习分别给出准备条件、只读计划、确认执行和三项结果检查。保留旧锚点，静态阅读显示全部练习。双语 README、官网首页、文档导航和概览增加 [3.1.0 预览](../../docs/guide/codex-3.1.md)，区分 3.0.0 正式包、两种源码模板、项目交接文件与可选开发 Skill。没有改动运行时、包版本和 CA-08 验收结论。

@@ -62,6 +62,11 @@ pre code { display: block; overflow-x: auto; padding: .9rem 1rem; color: var(--t
 }
 
 pre.request code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.65; }
+article details { border-top:1px solid var(--line); padding-block:1rem; }
+article summary { color:var(--accent); font-weight:600; cursor:pointer; }
+
+.project-steps > button { background:var(--accent); color:var(--bg); font-weight:650; padding:.65rem 1rem; cursor:pointer; }
+.project-steps .request { border-left:3px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -83,12 +88,13 @@ pre.request code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit
 <input id="search" type="search" placeholder="Try “permission” or “445”" aria-controls="chapters" autocomplete="off">
 <p role="status" id="status"></p>
 <nav id="chapters" aria-label="Chapters"><a href="#index.md">Overview</a>
+<a href="#guide/collaboration.md">Build with Codex</a>
+<a href="#guide/assistant.md">Skills and handoff</a>
 <a href="#guide/codex-3.1.md">3.1.0 preview · Codex</a>
 <a href="#guide/quick-start.md">Quick start · Web app</a>
 <a href="#guide/crud.md">Create a CRUD list</a>
 <a href="#guide/first-agent.md">First offline agent</a>
 <a href="#guide/adopt.md">Adopt in an existing app</a>
-<a href="#guide/assistant.md">Coding assistant · AGENTS.md</a>
 <a href="#guide/capability.md">Capability · Business operations</a>
 <a href="#guide/core.md">Core · Authorization</a>
 <a href="#guide/context.md">Context · Evidence</a>
@@ -103,7 +109,7 @@ pre.request code { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit
 <p class="eyebrow">Developer guide</p>
 <h1>Build an app. Check what it actually did.</h1>
 <p>Elpis connects TypeScript, NestJS, Vite and Vue. A coding assistant can inspect business rules and callers before editing your project. An optional agent inside your app can invoke the same authorized operations.</p>
-<p><a href="#guide/assistant.md">Start with a prompt in Codex →</a> Build an employee directory, add recommendations to a résumé app or investigate a wrong answer.</p>
+<p><a href="#guide/collaboration.md">Start with a prompt in Codex →</a> Create an employee directory, monitor transfers, enforce permissions and run regression tests. <a href="#guide/assistant.md">Set up skills and handoff</a>.</p>
 <p><a href="#guide/codex-3.1.md">3.1.0 preview →</a> Try two starters, generated project instructions and the optional elpis-dev skill.</p>
 <div class="paths">
 <a href="#guide/quick-start.md"><b>Build a web app →</b>A signed request, then a CRUD list.</a>
@@ -121,9 +127,91 @@ node agent.js</code></pre>
 <p>Expect <code>stock.read OK</code>. The first agent says “done” after both a denied and a permitted request. In the two authorized runs, only the repaired agent gives the quantity. Look for <code>answer-mismatch → passed (fixed)</code>.</p>
 <p>Keep each exercise in a separate folder. The examples use synthetic data. The controls and expected replies in the shared code are in Chinese. Each exercise explains them in English. The <a href="../index.html#index.md">full Chinese reference</a> includes additional APIs and advanced configuration.</p>
 </article>
+<article id="guide/collaboration.md" data-title="Build with Codex">
+<h1>Build an employee directory in Codex</h1>
+<p>Open an empty folder with Node.js 22.12+, npm 9+ and permission to install packages. Send all four prompts together or one at a time. No application model key is needed. If you <a href="#guide/assistant.md">set up the optional skill</a>, put $elpis-dev before the first request.</p>
+<div class="project-steps">
+<h2>1. Create the project</h2>
+<pre class="request"><code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+Use @fsiaonma/elpis and synthetic data. Start locally.
+Share the URL, test accounts and stop command.</code></pre>
+<p><b>Check the app.</b> As an admin, add Sam to Engineering. Refresh the page and find Sam again. If Codex needs help, share <code>@fsiaonma/elpis@3.0.0</code> and the <a href="#guide/quick-start.md">quick start</a>. Keep the locked version in existing projects.</p>
+<h2>2. Monitor a request</h2>
+<pre class="request"><code>Return a request ID for every transfer. Log the ID, duration, outcome and error code.
+Match a browser request to a server log. Omit names and tokens.</code></pre>
+<p><b>Trace a transfer.</b> Open the browser’s Network panel. Transfer Sam to Product. Copy the ID from the response and find the matching server log entry. Check the timing and outcome. The app must implement this logging. For ongoing monitoring, configure alerts for latency and failures in your logging platform.</p>
+<h2>3. Verify access controls</h2>
+<pre class="request"><code>Check access on the server. Try a signed delete as a read-only user,
+then an unsigned delete as an admin. Verify both fail without changing data.</code></pre>
+<p><b>Check the record twice.</b> Query Sam as the admin after each attempt. Sam should still be in Product. Hiding the delete button alone would leave the endpoint exposed.</p>
+<h2>4. Test quality</h2>
+<pre class="request"><code>Write and run regression tests for creation, refresh, transfer and denied deletion.
+Report commands, results and gaps. Save rerun instructions in AGENTS.md.</code></pre>
+<p><b>Repeat the checks.</b> Open the same project in a fresh session and rerun the documented tests. Check the saved department after refresh and after a denied delete. For a defect, run the same test before and after fixing it.</p>
+</div>
+<h2>Adding an AI assistant?</h2>
+<p>Give it a read-only department lookup Skill. Use a trusted server identity and the same access rules as the API. Check authorized and denied runs using synthetic records.</p>
+<pre class="request"><code>Ask which department Sam belongs to as each user. Check Trace by runId against actual data access. Expect Product for an authorized user and zero employee reads for a denied user. Flag missing evidence.</code></pre>
+<p>Use <a href="#guide/observe.md">Observe</a> to verify what ran. Link HTTP request IDs to agent runIds explicitly in the app. Use <a href="#guide/eval.md">Eval</a> to check both returned fields and the answer. A successful tool call can still produce the wrong department.</p>
+<p><a href="#guide/assistant.md">Configure skills and hand off the project →</a></p>
+<details><summary>More projects · Résumé analysis, handoff and debugging</summary>
+<h2>Build a résumé analyzer</h2>
+<p>Use another empty folder and an environment without service credentials. The optional development skill guides Codex. An application Skill runs when an end user asks a question. You can start with the published 3.0.0 package without installing a development skill.</p>
+<pre class="request"><code>Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code></pre>
+<ul>
+<li>Upload a Vue and TypeScript résumé and a Python and Django résumé. Switch between frontend and backend jobs. Ask how well each candidate fits. Check the selected record, score and answer.</li>
+<li>Try the first user’s résumé from a different browser session. Confirm denial before any protected read. Check tool results and answers for unnecessary contact details.</li>
+<li>Use an authorized <code>runId</code> to check the application Skill, authorization, record and answer in Elpis Trace. If retention is off or a <code>saved</code> result can’t be read back, mark that check unverified. Keep real résumés out of test logs.</li>
+</ul>
+<h2>Hand off a feature</h2>
+<p>Have Codex document how to start, stop, test and clear sample data. Merge the entry points and permissions into the project’s AGENTS.md. Open the same résumé project in a new session with its source and lockfile.</p>
+<pre class="request"><code>Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.</code></pre>
+<p>Switch job requirements and check that the top candidate changes. Preserve the active résumé and chat. Check which fields appear in the list. Ask Codex to identify the new and existing callers of the scoring function and rerun the original tests.</p>
+<h2>Investigate an incorrect answer</h2>
+<p>Use an app that already tracks interviews. Give Codex an authorized, redacted example and the independently verified stage. The résumé analyzer alone may have no interview data.</p>
+<pre class="request"><code>The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.</code></pre>
+<p>If the query for A read B, check ID mapping. If it read A but returned an earlier stage, check the selected field. If the tool returned the right stage, inspect the final answer. Mark gaps as unknown. Run the same test before and after the fix, then check another candidate and an unauthorized user.</p>
+</details>
+</article>
+<article id="guide/assistant.md" data-title="Skills and handoff">
+<h1>Set up skills and hand off a project</h1>
+<p>New here? <a href="#guide/collaboration.md">Build an app in Codex</a> without installing a skill. The optional development skill guides Codex. Business Skills run inside the application.</p>
+<h2>1. Set up the Codex skill</h2>
+<p>The 3.1.0 preview provides one development skill. The published 3.0.0 package doesn’t include it.</p>
+<ol>
+<li>Review <a href="https://github.com/fsiaonma/elpis/blob/main/skills/elpis-dev/SKILL.md">skills/elpis-dev/SKILL.md</a> in your trusted source checkout or candidate archive.</li>
+<li>Place it at <code>.agents/skills/elpis-dev/SKILL.md</code> in your application. Check the target path and preserve existing files.</li>
+<li>Start a fresh Codex session, check that the skill is available and send this request.</li>
+</ol>
+<pre class="request"><code>$elpis-dev Inspect this project without editing it or starting the app. Find the Elpis version, transfer endpoint, permission checks and regression commands. Cite files and flag gaps.</code></pre>
+<p>Verify the paths. If discovery fails, check the working directory or attach the reviewed file. Compare local changes before upgrades. Remove only the copy you installed to disable the skill.</p>
+<h2>2. Keep project rules in AGENTS.md</h2>
+<pre class="request"><code>Merge the start and stop commands, log lookup, transfer permissions, regression tests and rollback instructions into AGENTS.md. Preserve existing rules. Use synthetic data and exclude names, tokens and raw logs.</code></pre>
+<p>Try a new session. Have Codex follow the file and rerun the transfer tests. Attach AGENTS.md directly if necessary.</p>
+<details><summary>Project instructions for an existing capability</summary>
+<p>Replace employee.transfer with a real ID in your manifest.</p>
+<pre><code>Read local rules and tests. Keep existing changes. Use only the installed CLI.
+./node_modules/.bin/elpis --help
+./node_modules/.bin/elpis capability list
+./node_modules/.bin/elpis capability show employee.transfer
+./node_modules/.bin/elpis capability verify employee.transfer
+./node_modules/.bin/elpis capability impact employee.transfer --strict
+Check coverage first. Report gaps. A not-run result means tests still need to run.
+Review scripts before authorized use. Never read secrets or unapproved traces.</code></pre>
+</details>
+<h2>3. Give the app a business Skill</h2>
+<p>Build this Skill in app/skills. Keep the development instructions out of the runtime.</p>
+<pre class="request"><code>Add a read-only employee department lookup Skill. Reuse the server-side access rules and field filters. Test with a mock model. A denied caller must cause zero employee reads, even if the model claims admin access.</code></pre>
+<ul>
+<li><b>Monitor.</b> Use <a href="#guide/observe.md">Observe</a> to retrieve an authorized Trace by runId and compare it with data access records.</li>
+<li><b>Secure.</b> For built-in AI HTTP, configure ai.access. Check denied and permitted reads separately.</li>
+<li><b>Test.</b> Use <a href="#guide/eval.md">Eval</a> to check the tool result and answer against independent expectations.</li>
+</ul>
+<p><a href="#index.md">Try the inventory example</a> to see the read-stock Skill run without a model key.</p>
+</article>
 <article id="guide/codex-3.1.md" data-title="3.1.0 preview · Codex">
 <h1>Start a project with Codex and hand it off</h1>
-<p><strong>3.1.0 preview · The npm release is still 3.0.0.</strong> The release already lets you <a href="#guide/assistant.md">describe an app to Codex</a> and inspect rules, callers and tests. The preview adds starter projects and a handoff for your next session.</p>
+<p><strong>3.1.0 preview · The npm release is still 3.0.0.</strong> The release already lets you <a href="#guide/collaboration.md">describe an app to Codex</a> and inspect rules, callers and tests. The preview adds starter projects and a handoff for your next session.</p>
 <h2>What you get</h2>
 <ul>
 <li><b>Two starters.</b> Choose a Web page with a signed API or an offline inventory agent. Neither needs a model key. Codex builds your business features on top.</li>
@@ -487,44 +575,6 @@ node verify.js
 node -e "require('node:assert/strict').equal(require('./src/report').report(), 250)"</code></pre>
 <p>After confirming both callers under src, copy next.json to elpis.impact.json. The snapshot matches but strict impact is still unavailable. One declared entry is outside the scanned folders. Change analysis.sources to <code>["src", "legacy"]</code>, generate a fresh candidate and check all three callers before saving. Rerun strict impact and expect matched. To remove the tool, undo only the new files and development dependency and rerun the original tests.</p>
 </article>
-<article id="guide/assistant.md" data-title="Coding assistant · AGENTS.md">
-<h1>Build and maintain an Elpis app with Codex</h1>
-<p>Open your project folder in Codex and describe what you want users to do. Codex can write code and run tests even if your app has no AI features.</p>
-<h2>Build an employee directory</h2>
-<p>Start in an empty folder with Node.js 22.12+, npm 9+ and permission to install packages.</p>
-<pre class="request"><code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.</code></pre>
-<p>If Codex needs help identifying Elpis, specify <code>@fsiaonma/elpis@3.0.0</code> and share the <a href="#guide/quick-start.md">quick start</a>. Keep the locked version in an existing app. Follow up with a request for evidence.</p>
-<pre class="request"><code>Start the app locally. Give me the URL and stop command. Add a test employee, refresh and transfer them. Try deleting them through the API as a read-only user. Verify the server denies the request and the record stays intact. Test an unsigned request too. List the checks you ran and anything you couldn’t verify.</code></pre>
-<p>Use <code>serverStart({ aiRuntime: false })</code> for a conventional app. It needs no model key. Check access on the server even when the UI hides a button.</p>
-<h2>Build a résumé analyzer</h2>
-<p>Use another empty folder and an environment without service credentials. The optional development skill guides Codex. An application Skill runs when an end user asks a question. You can start with the published 3.0.0 package without installing a development skill.</p>
-<pre class="request"><code>Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code></pre>
-<ul>
-<li>Upload a Vue and TypeScript résumé and a Python and Django résumé. Switch between frontend and backend jobs. Ask how well each candidate fits. Check the selected record, score and answer.</li>
-<li>Try the first user’s résumé from a different browser session. Confirm denial before any protected read. Check tool results and answers for unnecessary contact details.</li>
-<li>Use an authorized <code>runId</code> to check the application Skill, authorization, record and answer in Elpis Trace. If retention is off or a <code>saved</code> result can’t be read back, mark that check unverified. Keep real résumés out of test logs.</li>
-</ul>
-<h2>Hand off a feature</h2>
-<p>Have Codex document how to start, stop, test and clear sample data. Merge the entry points and permissions into the project’s AGENTS.md. Open the same résumé project in a new session with its source and lockfile.</p>
-<pre class="request"><code>Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.</code></pre>
-<p>Switch job requirements and check that the top candidate changes. Preserve the active résumé and chat. Check which fields appear in the list. Ask Codex to identify the new and existing callers of the scoring function and rerun the original tests.</p>
-<h2>Investigate an incorrect answer</h2>
-<p>Use an app that already tracks interviews. Give Codex an authorized, redacted example and the independently verified stage. The résumé analyzer alone may have no interview data.</p>
-<pre class="request"><code>The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.</code></pre>
-<p>If the query for A read B, check ID mapping. If it read A but returned an earlier stage, check the selected field. If the tool returned the right stage, inspect the final answer. Mark gaps as unknown. Run the same test before and after the fix, then check another candidate and an unauthorized user.</p>
-<h2>Project instructions for an existing app</h2>
-<p>Start a new session at the application root. Merge these rules into your existing project instructions. If your tool does not read AGENTS.md, attach it to the session. Change the ID and test to match your project.</p>
-<pre><code>Read the local manifest, rule and test files before proposing edits.
-Run ./node_modules/.bin/elpis --help, then capability list,
-capability show price.read, capability verify price.read and
-capability impact price.read --strict with that same executable.
-Check coverage first. List unknowns and cite the files you inspected.
-Ask before executing application code, installing, publishing,
-reading private traces or accepting new baselines.
-Do not turn a model response into a business requirement.</code></pre>
-<p>Try a read-only request first. “Which callers would break if the price changed from cents to dollars? List unverified assumptions and a test plan.” Check the actual files. Then name the paths the assistant may edit, the approved commands and a separate expected result.</p>
-<p>For a new app, ask for a signed greeting with a refusal test. For an agent, require the rejected request to produce zero reads. For the offline source, use node_modules/@fsiaonma/elpis/docs/guide/ai-maintenance.md (Chinese).</p>
-</article>
 <article id="guide/capability.md" data-title="Capability · Business operations">
 <h1>Describe one business operation</h1>
 <p>A capability links a stable ID to an operation, its callers and its acceptance criteria. One ID can cover a page and an agent. Separate inventory reads from writes because they have different permissions.</p>
@@ -757,6 +807,21 @@ console.log(report.outcome, report.before?.verdict, report.after?.verdict);</cod
     }
   });
   window.addEventListener('hashchange', openChapter);
+  const steps = document.querySelector('.project-steps');
+  const copyAll = document.createElement('button');
+  copyAll.type = 'button';
+  copyAll.textContent = 'Copy all four steps';
+  copyAll.addEventListener('click', async () => {
+    const text = [...steps.querySelectorAll('pre code')].map(el => el.textContent.trimEnd()).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      copyAll.textContent = 'Copied';
+      setTimeout(() => { copyAll.textContent = 'Copy all four steps'; }, 1600);
+    } catch {
+      window.prompt('Copy all four steps',text);
+    }
+  });
+  steps.prepend(copyAll);
   for (const pre of document.querySelectorAll('pre')) {
     const button = document.createElement('button');
     button.textContent = 'Copy';

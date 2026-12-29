@@ -5,7 +5,7 @@
 **A full-stack AI framework built for coding agents**
 
 Tell Codex what you want to build with Elpis and TypeScript.<br>
-Build Web and AI apps, test them in the browser and continue in a fresh session.
+Build Web and AI apps, monitor requests, check permissions and run regression tests.
 
 **[Website](https://fsiaonma.github.io/elpis/en/home/)** · [Docs](https://fsiaonma.github.io/elpis/en/#index.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [Apps](https://fsiaonma.github.io/elpis/en/applications/)
 
@@ -13,15 +13,30 @@ English · [简体中文](./README.zh-CN.md)
 
 </div>
 
-## Start with a request in Codex
+## Build and check an app in Codex
 
-Open an empty folder in Codex. You’ll need Node.js 22.12+, npm 9+ and permission to install packages. Try this prompt or replace the example with your own idea.
+Open an empty folder in Codex with Node.js 22.12+, npm 9+ and permission to install packages. **Paste this one request.** No application model key is needed. If you installed the optional skill, prefix the request with `$elpis-dev`.
 
 ```text
 Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+Use @fsiaonma/elpis and synthetic data. Start locally.
+Share the URL, test accounts and stop command.
+
+Return a request ID for every transfer. Log the ID, duration, outcome and error code.
+Match a browser request to a server log. Omit names and tokens.
+
+Check access on the server. Try a signed delete as a read-only user,
+then an unsigned delete as an admin. Verify both fail without changing data.
+
+Write and run regression tests for creation, refresh, transfer and denied deletion.
+Report commands, results and gaps. Save rerun instructions in AGENTS.md.
 ```
 
-**Try it.** Ask Codex for the local URL. Add an employee, refresh and transfer them. A read-only user’s delete request should fail on the server and leave the record intact.
+**What to look for** · Open the URL, transfer an employee and refresh. Match the request ID to the log. Check the denied requests left the record intact and rerun the tests from AGENTS.md.
+
+[Follow the four steps](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md) · [Set up the optional $elpis-dev skill](https://fsiaonma.github.io/elpis/en/#guide/assistant.md)
+
+**Adding an AI assistant?** Give the app a business Skill with server-side access checks. Use [Observe](https://fsiaonma.github.io/elpis/en/#guide/observe.md) to trace an authorized run by `runId` and [Eval](https://fsiaonma.github.io/elpis/en/#guide/eval.md) to compare the result and answer with an independent expectation.
 
 ## What’s new in the 3.1.0 preview
 
@@ -35,30 +50,6 @@ Use Elpis to build an employee directory with create, read, update and delete op
 **Try the preview from source** · Run `node starter/start.cjs web my-web` at the Elpis repository root to list files without writing. [Create a Web or agent project](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). The starters provide small examples. Codex still needs to build your employee directory.
 
 **Use the published package** · If Codex needs help finding Elpis, share `npm install --save-exact @fsiaonma/elpis@3.0.0` and the [quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md). Keep the locked version in existing apps. The released package does not include the starters or development skill.
-
-## More tasks to try in Codex
-
-**Build an AI app** in a separate empty folder.
-
-```text
-Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.
-```
-
-Try a frontend résumé and a backend résumé. Switch jobs and check the rankings and answers. A second user should have no access to the first user’s records.
-
-**Continue in a fresh Codex session.** Open the résumé project with its source, lockfile and tests.
-
-```text
-Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.
-```
-
-**Investigate a report** in an app that already tracks interviews. Share only redacted records you’re allowed to inspect.
-
-```text
-The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
-```
-
-**What we found in 18 independent trials.** Both résumé apps built with the 3.1.0 candidate answered questions but discarded their traces. Use Elpis Trace to look up the same `runId` and verify which record the app read. See the [walkthrough and handoff checklist](https://fsiaonma.github.io/elpis/en/#guide/assistant.md).
 
 ## Apps built with Elpis
 
@@ -105,6 +96,33 @@ Before adding a report, try this prompt with your coding assistant.
 The assistant can use the Elpis CLI to locate the files and check callers in the directories you specify. After the change, run the tests to verify that a denied request reads nothing and an authorized request returns only the allowed fields.
 
 [Adoption](https://fsiaonma.github.io/elpis/en/#guide/adopt.md) · [Assistant setup](https://fsiaonma.github.io/elpis/en/#guide/assistant.md) · [Business capabilities](https://fsiaonma.github.io/elpis/en/#guide/capability.md)
+
+<details>
+<summary>More examples · Résumé analysis, handoff and debugging</summary>
+
+**Build an AI app** in a separate empty folder.
+
+```text
+Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.
+```
+
+Try a frontend résumé and a backend résumé. Switch jobs and check the rankings and answers. A second user should have no access to the first user’s records.
+
+**Continue in a fresh Codex session.** Open the résumé project with its source, lockfile and tests.
+
+```text
+Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work.
+```
+
+**Investigate a report** in an app that already tracks interviews. Share only redacted records you’re allowed to inspect.
+
+```text
+The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
+```
+
+**What we found in 18 independent trials.** Both résumé apps built with the 3.1.0 candidate answered questions but discarded their traces. Use Elpis Trace to look up the same `runId` and verify which record the app read. See the [walkthrough and handoff checklist](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md).
+
+</details>
 
 ## Quick start
 

@@ -48,6 +48,21 @@
     }
   });
   window.addEventListener('hashchange', openChapter);
+  const steps = document.querySelector('.project-steps');
+  const copyAll = document.createElement('button');
+  copyAll.type = 'button';
+  copyAll.textContent = 'Copy all four steps';
+  copyAll.addEventListener('click', async () => {
+    const text = [...steps.querySelectorAll('pre code')].map(el => el.textContent.trimEnd()).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      copyAll.textContent = 'Copied';
+      setTimeout(() => { copyAll.textContent = 'Copy all four steps'; }, 1600);
+    } catch {
+      window.prompt('Copy all four steps',text);
+    }
+  });
+  steps.prepend(copyAll);
   for (const pre of document.querySelectorAll('pre')) {
     const button = document.createElement('button');
     button.textContent = 'Copy';

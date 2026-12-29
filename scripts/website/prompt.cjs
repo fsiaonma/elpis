@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
+const firstMessage = lang => require('node:fs').readFileSync(require.resolve(lang ? '../../README.md' : '../../README.zh-CN.md'),'utf8')
+  .split('```text\n')[1].split('\n```')[0];
 
 run(async (open, base) => {
   for (const lang of ['', 'en/home/']) {
@@ -15,7 +17,7 @@ run(async (open, base) => {
         const texts = [];
         if (javaScriptEnabled) {
           // Mock clipboard writes. Never touch the host clipboard.
-          await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+          await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.copied=t;}}}));
         }
         for (const prompt of await prompts.all()) {
           const text = await prompt.locator('code').innerText();
@@ -40,10 +42,29 @@ run(async (open, base) => {
         assert.equal(await page.locator('.staff-check a').getAttribute('href'),await walkthrough.getAttribute('href'));
         assert.ok((await page.locator('.setup a').getAttribute('href')).endsWith('#guide/quick-start.md'));
         await walkthrough.click();
-        const guide = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/assistant.md"]' : '#md');
+        const guide = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/collaboration.md"]' : '#md');
         await guide.locator('h1').waitFor();
         const body = await guide.textContent();
         for (const text of texts) assert.ok(body.includes(text),text);
+        const steps = guide.locator('pre:has(code)');
+        for (const [index, text] of firstMessage(lang).split('\n\n').entries()) {
+          assert.equal((await steps.nth(index).locator('code').textContent()).trimEnd(),text);
+        }
+        if (javaScriptEnabled) {
+          await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.copied=t;}}}));
+          await guide.locator('.project-steps > button').click();
+          assert.equal(await page.evaluate(()=>window.copied),firstMessage(lang));
+          const buttons = guide.locator(lang ? 'pre.request button' : '.project-step button');
+          for (const [index, text] of firstMessage(lang).split('\n\n').entries()) {
+            await buttons.nth(index).click();
+            assert.equal(await page.evaluate(()=>window.copied),text);
+          }
+        }
+        await guide.locator('a[href="#guide/assistant.md"]').first().click();
+        const setup = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/assistant.md"]' : '#md');
+        await setup.locator('h1').filter({hasText:/skill/i}).waitFor();
+        assert.ok((await setup.textContent()).includes('$elpis-dev'));
+        assert.ok(await setup.evaluate(el => el.scrollWidth <= el.clientWidth+1));
         if (!javaScriptEnabled) {
           await page.goto(base+lang);
           await page.locator('.setup a').click();
@@ -65,8 +86,10 @@ run(async (open, base) => {
   for (const width of [1220,390,320]) {
     const page = await open({viewport:{width,height:900}});
     await page.goto(base + '#guide/collaboration.md');
+    await page.waitForSelector('.project-steps');
+    await page.locator('.exercises summary').click();
     await page.waitForSelector('.exercise-menu');
-    await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+    await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.copied=t;}}}));
     for (const [index,title] of ['创建传统应用','分析已有变更','给应用增加 Agent'].entries()) {
       await page.locator('.exercise-menu a').nth(index).click();
       const active = page.locator('.lesson:visible');

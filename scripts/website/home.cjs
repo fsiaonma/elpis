@@ -123,7 +123,7 @@ run(async (open,base) => {
     await p.locator('.go a').first().click(firstFrame);
     await p.waitForSelector('article[id="guide/quick-start.md"]:visible');
     assert.deepEqual(await navigation(p,'Docs'),english);
-    assert.equal(await p.locator('#chapters a').count(),15);
+    assert.equal(await p.locator('#chapters a').count(),16);
     await p.click('#language');
     await p.waitForSelector('#md h1');
     assert.match(await p.innerText('#md'),/Hello, Mina/);

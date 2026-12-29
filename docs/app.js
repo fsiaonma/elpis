@@ -8,10 +8,10 @@
       label: '开始使用', open: true,
       items: [
         { path: 'index.md', label: '框架总览' },
-        { path: 'guide/codex-3.1.md', label: '3.1.0 预览 · Codex', keywords: '模板 starter AGENTS.md elpis-dev 开发 Skill 交接' },
+        { path: 'guide/collaboration.md', label: '用 Codex 做项目', keywords: '如何与 AI 协作 创建项目 监控 安全 质量 验收' },
+        { path: 'guide/assistant.md', label: '配置 Skill 与交接', keywords: '接入编程助手 Codex elpis-dev AGENTS.md' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
-        { path: 'guide/collaboration.md', label: '如何与 AI 协作', keywords: '编程助手 对话 如何提问' },
-        { path: 'guide/assistant.md', label: '接入编程助手' },
+        { path: 'guide/codex-3.1.md', label: '3.1.0 预览 · Codex', keywords: '模板 starter AGENTS.md elpis-dev 开发 Skill 交接' },
         { path: 'guide/whats-new.md', label: '3.0 新能力' },
       ],
     },
@@ -398,7 +398,7 @@
             <p class="hero-desc">用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试连起来，让编程助手在改动前查清影响，改动后验证结果。</p>
             <div class="hero-actions">
               <a class="btn primary" href="#guide/quick-start.md">快速开始 ${arrow}</a>
-              <a class="btn" href="#guide/collaboration.md">${icon('<path d="M21 12a9 9 0 0 1-13 8L3 21l1-5A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>')}如何与 AI 协作</a>
+              <a class="btn" href="#guide/collaboration.md">${icon('<path d="M21 12a9 9 0 0 1-13 8L3 21l1-5A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>')}用 Codex 做项目</a>
             </div>
             <div class="install"><code>${installCommand}</code><button type="button" data-copy="${installCommand}" aria-label="复制安装命令">${copy}</button></div>
             ${window.ELPIS_PREVIEW && !legacyGuide ? '<a href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>' : ''}
@@ -506,6 +506,40 @@
         a.target = '_blank'; a.rel = 'noopener';
       }
     });
+  }
+
+  function projectGuide(md, anchor) {
+    md.classList.add('codex-guide');
+    const exercises = md.querySelector('.exercises');
+    if (exercises) showExercise(exercises, anchor);
+    if (anchor) {
+      const parent = document.getElementById(anchor)?.closest('details');
+      if (parent) parent.open = true;
+    }
+    const steps = [...md.querySelectorAll(':scope > h2 + pre.prompt')];
+    if (!steps.length) return;
+    const nav = document.createElement('nav');
+    nav.className = 'project-steps';
+    nav.setAttribute('aria-label', '项目步骤');
+    for (const pre of steps) {
+      const title = pre.previousElementSibling;
+      const link = document.createElement('a');
+      link.href = '#' + currentDocPath + '#' + title.id;
+      link.textContent = title.textContent;
+      nav.append(link);
+      const copy = pre.querySelector('button');
+      copy.setAttribute('aria-label', '复制提示词 · ' + title.textContent);
+      copy.textContent = '复制';
+      title.classList.add('project-step');
+      title.append(copy);
+    }
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'copy-btn';
+    all.textContent = '复制全部四步';
+    all.dataset.copy = steps.map(pre => pre.querySelector('code').textContent.trimEnd()).join('\n\n');
+    nav.append(all);
+    steps[0].previousElementSibling.before(nav);
   }
 
   // The static reader keeps all exercises. In the app the URL selects one.
@@ -664,6 +698,10 @@
     }
     md.innerHTML = marked.parse(bundle[path]);
     enhanceMarkdown(md);
+    if (path === 'guide/collaboration.md') {
+      // Preserve the original link to the chapter title.
+      md.querySelector('h1').id = '如何与-ai-协作';
+    }
     for (const img of md.querySelectorAll('img')) {
       const figure = DIAGRAMS.find(d => d.src === img.getAttribute('src'));
       if (figure) (img.closest('picture') || img).outerHTML = diagramPicture(figure, img.alt);
@@ -679,8 +717,8 @@
         document.getElementById(anchor).after(note);
       }
     }
-    if (path === 'guide/collaboration.md') {
-      showExercise(md, anchor);
+    if (path === 'guide/collaboration.md' || path === 'guide/assistant.md') {
+      projectGuide(md, anchor);
       document.getElementById('toc').hidden = true;
     } else renderToc(md, document.getElementById('toc'));
     document.title = `${meta?.label ?? path} · Elpis`;
@@ -700,6 +738,11 @@
     let [path, anchor] = raw.includes('.md') ? raw.split('#') : [HOME, raw];
     if (path === HOME && Object.hasOwn(HOME_TARGETS, anchor)) {
       [path, anchor] = HOME_TARGETS[anchor].split('#');
+    }
+    // These walkthroughs used to live in the assistant setup chapter.
+    if (path === 'guide/assistant.md' && ['在空目录创建员工管理系统','创建-ai-简历分析应用','在新会话增加推荐','根据用户反馈排错'].includes(anchor)) {
+      path = 'guide/collaboration.md';
+      if (anchor === '在空目录创建员工管理系统') anchor = '创建项目';
     }
     loadDoc(path, anchor);
   }

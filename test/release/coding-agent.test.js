@@ -86,7 +86,7 @@ it('CA-12 两种语言的首屏、README 与指南提供可复制的真实开发
 	for (const en of [false, true]) {
 		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
 		const readme = read(en ? 'README.md' : 'README.zh-CN.md');
-		const guide = read(en ? 'docs/en/guide.html.in' : 'docs/guide/assistant.md');
+		const guide = read(en ? 'docs/en/guide.html.in' : 'docs/guide/collaboration.md');
 		const hero = home.match(/<section class="cosmos">([\s\S]*?)<\/section>/)[1];
 		const prompts = [...home.matchAll(/data-task="([^"]+)"[^>]*>\s*<code>([^<]+)<\/code>/g)];
 		assert.deepEqual(prompts.map(m => m[1]), ['staff', 'resume', 'recommend', 'interview']);
@@ -132,5 +132,26 @@ it('协作指南的每个练习分别列出规划、执行和可观察的验收�
 	for (const lesson of lessons) {
 		assert.equal(lesson.match(/^#### /gm)?.length, 3);
 		assert.match(lesson, /#### .*核对[^\n]*\n\n- .+\n- .+\n- /);
+	}
+});
+
+it('CA-12 复制 README 第一条消息即可要求开发、监控、安全和质量验收，分步指南与之对应', () => {
+	for (const en of [false,true]) {
+		const intro = read(en ? 'README.md' : 'README.zh-CN.md').split('wayplay.webp')[0];
+		const prompt = intro.split('```text\n')[1].split('\n```')[0];
+		const english = read('docs/en/guide.html.in');
+		const chapter = id => en ? english.split('<article id="guide/' + id + '.md"')[1]?.split('</article>')[0] : read('docs/guide/' + id + '.md');
+		const project = chapter('collaboration');
+		const setup = chapter('assistant');
+		for (const word of en ? ['employee directory','request ID','read-only','regression'] : ['员工管理','请求 ID','只读','回归']) {
+			assert.ok(prompt.includes(word),word);
+		}
+		for (const line of prompt.split('\n').filter(Boolean)) assert.ok(project.includes(line),line);
+		for (const word of ['#guide/collaboration.md','#guide/assistant.md','$elpis-dev','runId','Observe','Eval']) {
+			assert.ok(intro.includes(word),word);
+		}
+		for (const word of ['.agents/skills/elpis-dev/SKILL.md','$elpis-dev','AGENTS.md','read-stock','runId','Observe','Eval']) {
+			assert.ok(setup?.includes(word),word);
+		}
 	}
 });

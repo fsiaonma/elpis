@@ -749,3 +749,35 @@ code, pre, kbd { font-family: var(--font-mono); }
 #md.practice .lesson h3 { scroll-margin-top:150px; }
 .practice .exercise-menu li:has([aria-current]) { font-weight:650; }
 .practice .exercise-menu a { height:100%; }
+
+/* Codex walkthrough and optional project setup. */
+.codex-guide { max-width:820px; counter-reset:phase; }
+.codex-guide > h1 { margin-bottom:12px; }
+.codex-guide > p { margin:8px 0; color:var(--text-2); line-height:1.75; }
+.codex-guide > h2 { border:0; padding:0; font-size:21px; margin:32px 0 12px; }
+.codex-guide > .project-step { display:flex; align-items:center; gap:12px; counter-increment:phase; }
+.project-step::before {
+  content:counter(phase,decimal-leading-zero); color:var(--sky);
+  font:600 17px/1 var(--font-mono); letter-spacing:-.03em;
+}
+.project-steps { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:22px 0; padding-block:14px; border-block:1px solid var(--border-strong); }
+.project-steps a { font-weight:600; font-size:14px; }
+.project-steps a + a::before { content:'›'; color:var(--muted); padding-right:16px; }
+.project-steps .copy-btn, .project-step .copy-btn { margin:0 0 0 auto; font:600 13px/1.5 var(--font-sans); padding:7px 14px; }
+.project-steps .copy-btn { color:var(--bg); background:var(--sky); }
+.project-step .copy-btn { color:var(--sky); background:var(--surface); border-color:var(--border-strong); }
+.project-steps .copy-btn:hover, .project-step .copy-btn:hover { filter:brightness(1.16); border-color:var(--sky); }
+.codex-guide > pre.prompt { background:var(--bg-2); margin:12px 0; border-left:3px solid var(--sky); padding:14px 18px; }
+.codex-guide > pre.prompt + p { font-size:14px; color:var(--muted); }
+.codex-guide > p > code, .codex-guide > ol code { color:var(--text-2); border:none; padding:0; background:none; }
+.codex-guide > details { margin:16px 0; padding:14px 0; border-top:1px solid var(--border-strong); }
+.codex-guide summary { color:var(--sky); cursor:pointer; font-weight:600; line-height:1.65; }
+@media (max-width:760px) {
+  .project-steps { gap:10px; justify-content:space-between; }
+  .project-steps a { font-size:13px; }
+  .project-steps a + a::before { content:none; }
+  .project-steps .copy-btn { width:100%; }
+  .codex-guide > h2 { font-size:19px; margin-top:24px; }
+  .codex-guide > pre.prompt { padding:12px; }
+  .codex-guide > pre.prompt code { font-size:14px; white-space:normal; }
+}

@@ -62,7 +62,7 @@ function scenarios({guide, tr}) {
   <p class="kicker">${tr('招聘系统实战','RECRUITING WORKFLOWS')}</p>
   <div class="section-head">
     <h2>${tr('把开发任务交给 Codex','What to ask Codex')}</h2>
-    <a href="${guide}#guide/assistant.md">${tr('查看完整演练','Open walkthrough')} ${icon('arrow')}</a>
+    <a href="${guide}#guide/collaboration.md">${tr('查看项目演练','Open walkthrough')} ${icon('arrow')}</a>
   </div>
   <div class="task-grid">
     ${tasks.map(([id, title, context, prompt, check]) => `<article>
@@ -90,7 +90,7 @@ function hero(version, {guide,tr}) {
     <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <p class="explain">${tr('在 Codex 里打开空目录，试试这条需求。','Open an empty folder in Codex and try this prompt.')}</p>
     ${request('staff', tr('员工管理','Employee directory'), tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."), tr)}
-    <p class="staff-check">${tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')} <a href="${guide}#guide/assistant.md">${tr('查看验收步骤','Check the result')} →</a></p>
+    <p class="staff-check">${tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')} <a href="${guide}#guide/collaboration.md">${tr('创建、监控、安全与质量','Build, monitor, secure and test')} →</a></p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
@@ -176,7 +176,7 @@ ${hero(version,ctx)}
   <dl>
     <dt>${tr('创建项目','Start')}</dt><dd>${tr('用 Web 模板生成带签名接口的页面，或用 Agent 模板离线跑通库存查询。','Generate a Web page with a signed API or run an offline inventory agent.')}</dd>
     <dt>${tr('交给新会话','Hand off')}</dt><dd>${tr('两套模板都生成 AGENTS.md、业务声明和测试。新会话可以从文件找到规则和验证命令。','Both starters include AGENTS.md, a capability manifest and tests so the next session can find the rules and run checks.')}</dd>
-    <dt>${tr('指导 Codex','Guide Codex')}</dt><dd>${tr('可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。','The optional elpis-dev skill guides Codex through version checks, template selection and verification.')}</dd>
+    <dt><a href="${ctx.guide}#guide/assistant.md">${tr('配置 Skill','Set up skills')} ${icon('arrow')}</a></dt><dd>${tr('可选的 elpis-dev 开发 Skill 帮助 Codex 核对版本、选择模板和检查改动。','The optional elpis-dev skill guides Codex through version checks, template selection and verification.')}</dd>
   </dl>
 </section>
 ${scenarios(ctx)}
