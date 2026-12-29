@@ -175,13 +175,19 @@
   const THEME_KEY = 'elpis-theme-v2';
   function applyTheme(theme, persist = false) {
     document.documentElement.setAttribute('data-theme', theme);
-    if (persist) localStorage.setItem(THEME_KEY, theme);
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); }
+      catch { /* Storage may be disabled. Keep the current tab usable. */ }
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = theme === 'light' ? '#f2f6ff' : '#090d16';
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
   }
-  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  let theme = 'dark';
+  try { theme = localStorage.getItem(THEME_KEY) || theme; }
+  catch { /* Default when browser storage is blocked. */ }
+  applyTheme(theme);
 
   /* ---------- Scroll progress ---------- */
   window.addEventListener('scroll', () => {

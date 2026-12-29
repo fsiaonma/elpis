@@ -103,6 +103,15 @@ ${workflow(icon('arrow'),ctx)}
 <script src="${root}site/site.js?v=${script}"></script>`;
 }
 
+function metadata(base, {en,full}) {
+  const zh = new URL(full ? 'applications/' : '',base);
+  const english = new URL(full ? 'en/applications/' : 'en/home/',base);
+  return `<link rel="canonical" href="${en ? english : zh}">
+  <link rel="alternate" hreflang="zh-CN" href="${zh}">
+  <link rel="alternate" hreflang="en" href="${english}">
+  <link rel="alternate" hreflang="x-default" href="${zh}">`;
+}
+
 async function standalone(ctx, assets, version) {
   const {en, full, root, guide, home, tr} = ctx;
   const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
@@ -115,6 +124,7 @@ async function standalone(ctx, assets, version) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${description}">
+  ${metadata(assets.base,ctx)}
   <link rel="icon" href="${root}assets/favicon.svg">
   ${full ? `<link rel="stylesheet" href="${root}site/site.css?v=${assets.style}">` : '<style>body{margin:0;background:#050811}</style>'}
 </head>
@@ -134,8 +144,9 @@ ${header(ctx)}
   await writeFile(new URL('index.html',dir),html);
 }
 
-export async function renderSite(html, version, assetVersion) {
+export async function renderSite(html, version, assetVersion, base) {
   const assets = {
+    base,
     style: await assetVersion('site/site.css'),
     script: await assetVersion('site/site.js'),
     sky: await assetVersion('site/sky.js'),
@@ -150,5 +161,8 @@ export async function renderSite(html, version, assetVersion) {
       const fallback = chapter === 'ai/overview.md' ? './ai/overview.md' : './read/index.html#'+chapter;
       return `href="${fallback}" data-route="${route}"`;
     });
+  const meta = metadata(base, context(false,false));
+  if (!html.includes('<!-- site-meta -->') || !html.includes('<!-- landing -->')) throw Error('Missing site markers');
+  html = html.replace(/<!-- site-meta -->[\s\S]*?<!-- \/site-meta -->/, () => `<!-- site-meta -->\n  ${meta}\n  <!-- /site-meta -->`);
   return html.replace(/<!-- landing -->[\s\S]*?<!-- \/landing -->/, () => `<!-- landing -->\n${markup}\n<!-- /landing -->`);
 }

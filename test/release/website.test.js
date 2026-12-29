@@ -95,3 +95,20 @@ it('WEB-09 无脚本导航直接到静态正文，增强后保留原哈希', () 
 	}
 	assert.ok(read('site/sky.js').includes('prefers-reduced-motion'));
 });
+
+it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
+	const root = require('../../package.json').homepage;
+	for (const url of ['', 'en/home/', 'applications/', 'en/applications/']) {
+		const page = read(url+'index.html');
+		assert.ok(read('sitemap.xml').includes('<loc>'+root+url+'</loc>'),url);
+		assert.ok(page.includes('rel="canonical" href="'+root+url+'"'),url);
+		for (const lang of ['zh-CN','en']) assert.ok(page.includes('hreflang="'+lang+'"'),lang);
+		for (const [,src] of page.matchAll(/(?:href|src)="(?:\.\/|\.\.\/\.\.\/|\.\.\/)(site\/[\w./-]+)\?v=[^"]+-([a-f0-9]{12})"/g)) {
+			const hash = require('node:crypto').createHash('sha256').update(read(src)).digest('hex').slice(0,12);
+			assert.ok(page.includes(src+'?v='+require('../../package.json').version+'-'+hash),src);
+		}
+	}
+	const bytes = ['index.html','site/site.css','site/site.js','site/sky.js','site/galaxy.webp','assets/favicon.svg']
+		.map(file => fs.statSync(path.resolve(__dirname,'../../docs',file)).size);
+	assert.ok(bytes.reduce((a,b)=>a+b) <= 500*1024);
+});
