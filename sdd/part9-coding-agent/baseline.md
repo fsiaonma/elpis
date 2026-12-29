@@ -9,10 +9,14 @@
 
 每次保留脱敏的输入、初始目录摘要、首个中断、用户介入、工具与 Token 计数、时间、重试和独立评分。功能失败、越权和回归计入尝试。无独立会话记未测。离线包检查、人工编写的参照应用与 Codex 独立会话分表。
 
-## 实测
+## 第一轮实测（独立会话前）
 
 Node 22.22.0、npm 10.9.4、macOS arm64。npm ls --depth=0、npm run build 通过。npm test 在普通沙箱中 38 项失败（本地回环监听 EPERM），允许监听后同一基线 469 项通过。新增 test/release/coding-agent.test.js 在实现前 5 项全红，依次缺开发入口、Skill 和创建脚本。
 
 独立临时目录用 npm pack --offline --ignore-scripts 从官方 tarball URL 的缓存取包，npm install --offline --ignore-scripts 后检查清单与指南。2.2.0 无 bin 和 core。3.0.0 提供 bin 和 core，只有维护、基准和两份升级指南。空目录的 capability list 退出 1，MANIFEST_NOT_FOUND。现成命令不能替用户建立首项业务。以上是包行为，无法推断人或模型是否会自行找到官网。
 
 PATH 中的 codex 包缺少原生二进制，桌面版附带 CLI 0.180.0-alpha.5.1 可启动。当前执行会话已有框架上下文，未另行委派开发或调用外部模型。自然发现 A/B、固定版本各场景的独立会话、首个用户中断和用量均未测。
+
+## 第二轮独立会话
+
+[18 次独立对照](trials.md)已执行，参见[逐次记录](trials.json)。NB 超出外部模型零预算的操作边界，终止后计失败。自 PA 起另收窄进程环境。首次工程实测的未测计数仅表示当时状态。

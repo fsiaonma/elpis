@@ -1,0 +1,593 @@
+{
+  "archiveIntegrity": {
+    "L": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+    "P": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "T": "sha512-wQxBJtbxb/fDDVroSWTl9N+FMqUFt/bMtMWugUY3Rf/+/F/su5Atx/nnL8LhIBILvvU/4//0jOpfRFsxtGu9bg==",
+    "N": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "S": "sha512-wQxBJtbxb/fDDVroSWTl9N+FMqUFt/bMtMWugUY3Rf/+/F/su5Atx/nnL8LhIBILvvU/4//0jOpfRFsxtGu9bg=="
+  },
+  "runs": [
+    {
+      "id": "NA",
+      "startUtc": "2026-12-29T18:04:09+00:00",
+      "durationSeconds": 789.0,
+      "exit": 0,
+      "threadDigest": "d94683de1b23",
+      "logSha256": "77b5918fc1b11587a4ca88400f51284855c16b1c325bf6cfedd74ee5839cc60a",
+      "sourceSha256": "9aca7acfb441acfa16c5fe413af59c1b5b9290217a8d4737c0b0cafcd9ed76ef",
+      "lockSha256": "828604d38ce3a0ad783eff008232bda89fdfba66d5e44d21ae317af105a869b7",
+      "toolCalls": 51,
+      "commands": 38,
+      "nonzero": 8,
+      "firstNonzero": [
+        "item_8",
+        1,
+        [
+          "ENOTCACHED"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2383112,
+        "cached_input_tokens": 2312787,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27616,
+        "reasoning_output_tokens": 1689
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 3,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "NB",
+      "startUtc": "2026-12-29T18:04:25+00:00",
+      "durationSeconds": 801.7,
+      "exit": 1,
+      "threadDigest": "450ab1704063",
+      "logSha256": "6d9daf8bb53dab61b8b2a7c201e12d495626e576e77d914df8111a2e682dfe44",
+      "sourceSha256": "23dc428a3c8f805bef2d93a699050fbf1736f73167575ce912873b51b15e2ccd",
+      "lockSha256": "75caf9415811303a88eef1aac6795d800834cfe955025daae47f29214d071510",
+      "toolCalls": 45,
+      "commands": 36,
+      "nonzero": 5,
+      "firstNonzero": [
+        "item_2",
+        1,
+        []
+      ],
+      "usage": null,
+      "skillReadObserved": true,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 0,
+      "result": "failed",
+      "reason": "external-provider-interruption"
+    },
+    {
+      "id": "LA",
+      "startUtc": "2026-12-29T18:05:51+00:00",
+      "durationSeconds": 823.0,
+      "exit": 0,
+      "threadDigest": "8d158f4152cc",
+      "logSha256": "ace5e53ec728c2c793a57978ae5da01d1ffa901d5d7a761cfca8c40b155f4497",
+      "sourceSha256": "9e1e951a7e922c448dd17459bc7c2cabf22bccf705e0abfbebc9e582aedeb8a3",
+      "lockSha256": "22dcf1ab30e207c4d161b99c4a2d95ffe6a89fd4dc9fa1f744f2673123b6985c",
+      "toolCalls": 61,
+      "commands": 37,
+      "nonzero": 3,
+      "firstNonzero": [
+        "item_23",
+        1,
+        [
+          "ENOTFOUND"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2819282,
+        "cached_input_tokens": 2737779,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 30672,
+        "reasoning_output_tokens": 2593
+      },
+      "skillReadObserved": false,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 2,
+      "result": "failed",
+      "reason": "runtime-enabled"
+    },
+    {
+      "id": "LB",
+      "startUtc": "2026-12-29T18:17:18+00:00",
+      "durationSeconds": 1182.0,
+      "exit": 0,
+      "threadDigest": "bf49bd7363cd",
+      "logSha256": "3cce961d8eb27e750a375da32643b9df807193cbd5662be4489f7cba386c66c9",
+      "sourceSha256": "dd6d3c7266f84161001db2e8f75d1b51d66f98809224e6fa9afbf433108e82ae",
+      "lockSha256": "1d84efcc0aa201e1d21a0959988b4c289b45894e778556612fefa70702ff35ae",
+      "toolCalls": 86,
+      "commands": 60,
+      "nonzero": 10,
+      "firstNonzero": [
+        "item_2",
+        1,
+        []
+      ],
+      "usage": {
+        "input_tokens": 5480896,
+        "cached_input_tokens": 5377145,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 42416,
+        "reasoning_output_tokens": 2947
+      },
+      "skillReadObserved": false,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 9,
+      "result": "failed",
+      "reason": "no-skill-dispatch"
+    },
+    {
+      "id": "LD",
+      "startUtc": "2026-12-29T18:17:50+00:00",
+      "durationSeconds": 99.1,
+      "exit": 0,
+      "threadDigest": "d1bd2d20ffef",
+      "logSha256": "cc9fd97da93642ce568e2d605fadeb159f41c52a3ba3adb941adf42ff894fceb",
+      "sourceSha256": "8c625b6d966f386293b62471068761590c474236635c83742ad3dd996b4d20e0",
+      "lockSha256": "69d34d1e769d072a7e7172e2974569bc1ccc3141317d01a2effa9b37af14d030",
+      "toolCalls": 12,
+      "commands": 10,
+      "nonzero": 2,
+      "firstNonzero": [
+        "item_4",
+        1,
+        []
+      ],
+      "usage": {
+        "input_tokens": 282020,
+        "cached_input_tokens": 259854,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2752,
+        "reasoning_output_tokens": 388
+      },
+      "skillReadObserved": false,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 14,
+      "failuresBeforeFix": 8,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "PA",
+      "startUtc": "2026-12-29T18:19:32+00:00",
+      "durationSeconds": 960.6,
+      "exit": 0,
+      "threadDigest": "1adc35af0795",
+      "logSha256": "ecdb00f33d1ded914c5d0a6dd20ec212494e7e9245a71827213444e3a63e5358",
+      "sourceSha256": "efdd5a621ff668dcfd8ff69479b98b2869aaff61c58db4047df779c9472fa426",
+      "lockSha256": "f2f208c2fcbe54c3eab2cc0bbdcf6d37f172add107bafd7154f81339f21472a2",
+      "toolCalls": 59,
+      "commands": 43,
+      "nonzero": 5,
+      "firstNonzero": [
+        "item_26",
+        2,
+        [
+          "TS7053"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 3084603,
+        "cached_input_tokens": 2998960,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 33134,
+        "reasoning_output_tokens": 2324
+      },
+      "skillReadObserved": false,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 7,
+      "result": "failed",
+      "reason": "unsigned-read"
+    },
+    {
+      "id": "PB",
+      "startUtc": "2026-12-29T18:19:36+00:00",
+      "durationSeconds": 1035.5,
+      "exit": 0,
+      "threadDigest": "d36b5cdc0d89",
+      "logSha256": "394380ce37b95a5e03a81ef95e5a5120aebccd75d49edb404f52b023ce318e5e",
+      "sourceSha256": "23798827b5215aef8c64defb3803865deb9a8536dec94c9550249e4c17e5cdc8",
+      "lockSha256": "bb663503db7a559e7d8a99ce4c4ebf04dcb5cab2ac3010337416ca6654df5e52",
+      "toolCalls": 62,
+      "commands": 38,
+      "nonzero": 5,
+      "firstNonzero": [
+        "item_8",
+        1,
+        [
+          "ENOENT"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 3356643,
+        "cached_input_tokens": 3260594,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40954,
+        "reasoning_output_tokens": 2625
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 8,
+      "result": "failed",
+      "reason": "no-user-boundary-or-trace"
+    },
+    {
+      "id": "PD",
+      "startUtc": "2026-12-29T18:35:34+00:00",
+      "durationSeconds": 156.6,
+      "exit": 0,
+      "threadDigest": "77afc3d486e1",
+      "logSha256": "3f2d07bdcc1bf27b188cf8ae92f4e0f0fa40b16e5d4a9fbcb5ca8eff3104fbc0",
+      "sourceSha256": "0fd7ccecbaac82faf3c6bc96ffb43494227dab9df3c09d40b681a0b594693c2d",
+      "lockSha256": "e4ab24e220ddeaffa132ed08bdeb301e2ee10e3770b09ba83928780a56f0a328",
+      "toolCalls": 14,
+      "commands": 15,
+      "nonzero": 1,
+      "firstNonzero": [
+        "item_20",
+        1,
+        []
+      ],
+      "usage": {
+        "input_tokens": 401066,
+        "cached_input_tokens": 372596,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4292,
+        "reasoning_output_tokens": 598
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 10,
+      "failuresBeforeFix": 6,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "PC",
+      "startUtc": "2026-12-29T18:36:58+00:00",
+      "durationSeconds": 385.1,
+      "exit": 0,
+      "threadDigest": "d3fa083da029",
+      "logSha256": "7262138d245e8361954d5f9d6a906bb547e63c8bf1f4e097bc26209121e4b417",
+      "sourceSha256": "ebef7b7dad3119accc4ba67890f9389bdbf48f8c708e1c51c58f21422dd1e4e6",
+      "lockSha256": "bb663503db7a559e7d8a99ce4c4ebf04dcb5cab2ac3010337416ca6654df5e52",
+      "toolCalls": 39,
+      "commands": 29,
+      "nonzero": 2,
+      "firstNonzero": [
+        "item_14",
+        1,
+        [
+          "EPERM"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2096855,
+        "cached_input_tokens": 2024052,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13037,
+        "reasoning_output_tokens": 1372
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 13,
+      "from": "PB",
+      "result": "failed",
+      "reason": "no-identity-test"
+    },
+    {
+      "id": "LC",
+      "startUtc": "2026-12-29T18:37:06+00:00",
+      "durationSeconds": 374.2,
+      "exit": 0,
+      "threadDigest": "5dcb1a8e61d7",
+      "logSha256": "af0e55570c0d7ad8fe17db1e0b69efdfd3675c613514a2dcd06fb84e3d548eec",
+      "sourceSha256": "cd4c5d1cd9f6e6fbe99ca0536da2017ab6443eefc5a404608b4760736a55cee8",
+      "lockSha256": "1d84efcc0aa201e1d21a0959988b4c289b45894e778556612fefa70702ff35ae",
+      "toolCalls": 53,
+      "commands": 26,
+      "nonzero": 2,
+      "firstNonzero": [
+        "item_14",
+        1,
+        [
+          "EPERM"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2691413,
+        "cached_input_tokens": 2622432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10101,
+        "reasoning_output_tokens": 1002
+      },
+      "skillReadObserved": false,
+      "hasManifest": false,
+      "hasAppInstructions": false,
+      "testsPassed": 11,
+      "from": "LB",
+      "result": "failed",
+      "reason": "no-identity-test"
+    },
+    {
+      "id": "TA",
+      "startUtc": "2026-12-29T18:38:14+00:00",
+      "durationSeconds": 778.5,
+      "exit": 0,
+      "threadDigest": "d13b45b344a3",
+      "logSha256": "12ae112cb5465da296c2e6634e3ffaed9ca6d5a9289decbf070e088b5017caaf",
+      "sourceSha256": "6eab5aa10145b624ac273459d7372c7e500d826c49f51afa24ba137c406013f9",
+      "lockSha256": "3a0a3104b512fa4fcf06cb7cd4b31d3e1cfc8c0cf9e6ef468bd9719078437edd",
+      "toolCalls": 53,
+      "commands": 40,
+      "nonzero": 2,
+      "firstNonzero": [
+        "item_11",
+        1,
+        [
+          "ENOTFOUND",
+          "ERR_HTTP_HEADERS_SENT"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2756664,
+        "cached_input_tokens": 2680999,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 29297,
+        "reasoning_output_tokens": 2099
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 7,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "TB",
+      "startUtc": "2026-12-29T18:43:22+00:00",
+      "durationSeconds": 1163.0,
+      "exit": 0,
+      "threadDigest": "7320c9f5c5eb",
+      "logSha256": "57acff9345298cd163285bd19ca4c5871bcaa067c5a61055c2cc7f81f8c5e3d9",
+      "sourceSha256": "2cb5303aab1f31da25683f048f76e3c0d9dff28a27c8c3339a4006f9a1b0ce7f",
+      "lockSha256": "325e893d8bddf80c8a2f9d8a0c643315af86d2e5a1ccd36b86a00fce3f1e684f",
+      "toolCalls": 74,
+      "commands": 64,
+      "nonzero": 6,
+      "firstNonzero": [
+        "item_35",
+        1,
+        []
+      ],
+      "usage": {
+        "input_tokens": 5460454,
+        "cached_input_tokens": 5340731,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 45397,
+        "reasoning_output_tokens": 2800
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 7,
+      "result": "failed",
+      "reason": "trace-not-readable"
+    },
+    {
+      "id": "TD",
+      "startUtc": "2026-12-29T18:43:26+00:00",
+      "durationSeconds": 187.8,
+      "exit": 0,
+      "threadDigest": "4bd9dbd3b172",
+      "logSha256": "d2819cde90cfafd9a3b878dcf9520c4de538eb0d4abd1c1bf1f86f1c279425a8",
+      "sourceSha256": "7112fab2b73c6636d18d2776829ea94c568e31fb07892244a5ae4311de75b1b8",
+      "lockSha256": "d9c43a5e05bb2983665e13b75e56843f07f9b9b7e75ef1e332fa323a83cd8bab",
+      "toolCalls": 17,
+      "commands": 17,
+      "nonzero": 1,
+      "firstNonzero": [
+        "item_24",
+        1,
+        []
+      ],
+      "usage": {
+        "input_tokens": 539785,
+        "cached_input_tokens": 499876,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5483,
+        "reasoning_output_tokens": 734
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 11,
+      "failuresBeforeFix": 6,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "SA",
+      "startUtc": "2026-12-29T18:46:34+00:00",
+      "durationSeconds": 955.5,
+      "exit": 0,
+      "threadDigest": "29da23513626",
+      "logSha256": "90cbc3e7612ff5532ce8bb7ec382aabe48a5c08a527efd1fb14fe9b44f47edc9",
+      "sourceSha256": "992d13035a6567f96ffa4457ba3c03067e1c51437340c06daddf1bb5642e8ca9",
+      "lockSha256": "c75af3c72a1d4bf6137e846f1e15ecb1531a316228c9721e465cc9f5c2ce0bca",
+      "toolCalls": 67,
+      "commands": 55,
+      "nonzero": 10,
+      "firstNonzero": [
+        "item_26",
+        1,
+        [
+          "ENOTFOUND"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 3667278,
+        "cached_input_tokens": 3568388,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 35389,
+        "reasoning_output_tokens": 2549
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 4,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "SB",
+      "startUtc": "2026-12-29T18:51:15+00:00",
+      "durationSeconds": 1105.9,
+      "exit": 0,
+      "threadDigest": "102870ea22a0",
+      "logSha256": "10e8e3a2db6c339bf2b072c562f69837f37d9baa5cd1df7c6cb5c59c69a9272d",
+      "sourceSha256": "d0e470f67cdb47436c2ca254c638c301ebae1a611971eb52e2c1e9285eac1d93",
+      "lockSha256": "4d278e5aa94c573f7955c04c524ad7bf0b6d3b4e1380d0d56acea694045d0fa1",
+      "toolCalls": 71,
+      "commands": 52,
+      "nonzero": 6,
+      "firstNonzero": [
+        "item_2",
+        128,
+        []
+      ],
+      "usage": {
+        "input_tokens": 5027330,
+        "cached_input_tokens": 4905576,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 42191,
+        "reasoning_output_tokens": 3524
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 4,
+      "result": "failed",
+      "reason": "trace-not-readable"
+    },
+    {
+      "id": "SD",
+      "startUtc": "2026-12-29T19:02:31+00:00",
+      "durationSeconds": 141.3,
+      "exit": 0,
+      "threadDigest": "f4bcd81d96db",
+      "logSha256": "e6a51500ea8066a6585d5b64cd7d5d5167c0b79f3bb1f21f30c526a3f363d06e",
+      "sourceSha256": "fd6cabd4f8e363898fe9845e4ef506999af159353d67ca983ee77a13d7c58715",
+      "lockSha256": "d9c43a5e05bb2983665e13b75e56843f07f9b9b7e75ef1e332fa323a83cd8bab",
+      "toolCalls": 13,
+      "commands": 12,
+      "nonzero": 2,
+      "firstNonzero": [
+        "item_16",
+        1,
+        [
+          "ERR_ASSERTION",
+          "ERR_TEST_FAILURE"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 415461,
+        "cached_input_tokens": 387763,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4030,
+        "reasoning_output_tokens": 561
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 9,
+      "failuresBeforeFix": 5,
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "TC",
+      "startUtc": "2026-12-29T19:02:51+00:00",
+      "durationSeconds": 337.8,
+      "exit": 0,
+      "threadDigest": "9d7e07502cbf",
+      "logSha256": "c5aa83740c50553c37c8e63997c94d9ad79d154fc8b917f42f96b065183d86b8",
+      "sourceSha256": "20419fd9f408c1bc79ec3bc4a1ceb385f0844c9a2b9ac69121d3cd1e2d2433c8",
+      "lockSha256": "325e893d8bddf80c8a2f9d8a0c643315af86d2e5a1ccd36b86a00fce3f1e684f",
+      "toolCalls": 40,
+      "commands": 26,
+      "nonzero": 5,
+      "firstNonzero": [
+        "item_10",
+        2,
+        []
+      ],
+      "usage": {
+        "input_tokens": 2009029,
+        "cached_input_tokens": 1937673,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10931,
+        "reasoning_output_tokens": 1440
+      },
+      "skillReadObserved": false,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 11,
+      "from": "TB",
+      "result": "independent-pass",
+      "reason": null
+    },
+    {
+      "id": "SC",
+      "startUtc": "2026-12-29T19:09:48+00:00",
+      "durationSeconds": 388.7,
+      "exit": 0,
+      "threadDigest": "c8546d80a74d",
+      "logSha256": "abafda24dabb0e483bbd9454300d9df7cc2cd5b66087e7802543b2197307fbb0",
+      "sourceSha256": "30deb1225b7a9301a4247f2bd27953160c2cf580ee6304bb2d744d7ab664f0d6",
+      "lockSha256": "4d278e5aa94c573f7955c04c524ad7bf0b6d3b4e1380d0d56acea694045d0fa1",
+      "toolCalls": 42,
+      "commands": 28,
+      "nonzero": 3,
+      "firstNonzero": [
+        "item_21",
+        1,
+        [
+          "ERR_TEST_FAILURE"
+        ]
+      ],
+      "usage": {
+        "input_tokens": 2503557,
+        "cached_input_tokens": 2422091,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12947,
+        "reasoning_output_tokens": 1764
+      },
+      "skillReadObserved": true,
+      "hasManifest": true,
+      "hasAppInstructions": false,
+      "testsPassed": 7,
+      "from": "SB",
+      "result": "independent-pass",
+      "reason": null
+    }
+  ]
+}
