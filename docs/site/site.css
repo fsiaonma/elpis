@@ -212,3 +212,73 @@
 @media(forced-colors:active) {
   .site .intro h1 {-webkit-text-fill-color:CanvasText}
 }
+
+/* The navigation stays usable without scripts. */
+@media(min-width:761px) and (max-width:1040px) {
+  .site-nav {gap:25px}
+  .site-nav nav {gap:20px}
+  .site-tools {gap:14px}
+  .site-tools a:last-child {border:0;padding:0;background:none}
+  .site-tools a:last-child :is(span,svg:last-child) {display:none}
+}
+@media(max-width:560px) {
+  .site-nav {display:grid; grid-template-columns:1fr auto; gap:0; height:98px; padding-top:6px}
+  .site-nav nav {grid-row:2; grid-column:1 / -1; justify-content:space-between; gap:4px; font-size:clamp(12px,3.55vw,15px)}
+  .site-nav nav a:is([aria-current],[href$="applications/index.html"]) {display:flex}
+  .site .cosmos {margin-top:-98px; padding-top:134px}
+}
+.lab main {max-width:1060px; overflow-wrap:anywhere}
+.lab main .eyebrow {font:600 12px ui-monospace,monospace; color:#aacaff; letter-spacing:.15em; margin:0 0 18px}
+.lab h1 {font-size:clamp(38px,5vw,72px);letter-spacing:-.04em}
+.lab .workbench {display:grid;grid-template-columns:44% 1fr;background:#0a111f;border:1px solid #91ade44d;border-radius:20px; overflow:hidden}
+.lab .inputs,.lab fieldset {padding:clamp(20px,3vw,40px); min-width:0}
+.lab .inputs {background:radial-gradient(ellipse at 10% 0%,#213763,transparent 90%),#101b30}
+.lab h2 {font-size:clamp(21px,2vw,28px);letter-spacing:-.02em}
+.lab .inputs p,.lab .verdict p {margin:24px 0 8px; font-size:15px; color:#bbc9df}
+.lab code,.lab time {font:14px/1.65 ui-monospace,monospace; display:block; color:#c3dbff}
+.lab mark {color:#7ae7db;background:transparent}
+.lab .inputs strong {font-size:24px}
+.lab fieldset {margin:0; border:0}
+.lab input,.lab legend {position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.lab label {display:inline-block; text-align:center; width:33.33%; padding:11px 0; font-size:15px; cursor:pointer; border-bottom:2px solid var(--rule); color:var(--hint)}
+.lab label:hover {color:#fff}
+.lab input:checked+label {border-color:#94baff;color:white;background:#152542;border-radius:8px 8px 0 0}
+.lab input:focus-visible+label {outline:2px solid #94baff}
+.lab .verdict {display:none}
+#wrong:checked~[data-case="wrong"],#fixed:checked~[data-case="fixed"],#denied:checked~[data-case="denied"] {display:block}
+.lab .verdict code {color:#ffbf81;margin-top:8px}
+.lab [data-case="fixed"] code {color:#77e6bd}
+.lab main .caption {font-size:14px;margin:16px 0 54px}
+.lab .method h2 {margin-bottom:18px}
+.lab details {border-top:1px solid var(--rule); padding:18px 0}
+.lab summary {display:flex;align-items:center;cursor:pointer;gap:14px;font-size:17px}
+.lab summary span {flex:0 0 170px;color:#a9caff;font:15px ui-monospace,monospace}
+.lab summary::after {content:"+"; margin-left:auto;font-size:22px}
+.lab details[open] summary::after {content:"−"}
+.lab details p {color:#c1cde3;margin:14px 0;max-width:80ch}
+.lab details a,.lab aside a {display:inline-block;color:#a4c7ff;margin-top:14px}
+.lab aside {border-top:1px solid var(--rule);padding:20px 0}
+.lab aside code {margin-top:10px}
+@media(max-width:760px) {
+  .lab .workbench {grid-template-columns:100%}
+  .lab summary {display:block}
+  .lab summary span {display:block;margin-bottom:6px}
+  .lab summary::after {float:right}
+  .lab .inputs p {margin-top:13px}
+  .lab .workbench code {font-size:13px}
+}
+
+.collection .app-grid {align-items:start}
+.collection .architecture {margin-top:12px; background:#101929; border-radius:12px;color:#c9d6ef}
+.architecture summary {display:flex; align-items:center; gap:10px; font-size:14px; padding:15px 18px; cursor:pointer}
+.architecture summary::after {content:"+";font:20px monospace}
+.architecture[open] summary::after {content:"−"}
+.architecture code {margin-right:auto; color:#9fcaff;overflow-wrap:anywhere}
+.architecture :is(p,div) {padding:0 18px 14px; font-size:15px}
+.architecture p:first-of-type {color:white;font-weight:600}
+.architecture div {display:flex;flex-wrap:wrap;gap:14px}
+.architecture a {color:#a5c9ff;text-decoration:underline;text-underline-offset:4px}
+.architecture a:hover {color:white}
+@media(max-width:420px) {
+  .architecture summary {font-size:13px;padding-inline:12px;gap:6px}
+}

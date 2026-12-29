@@ -1,6 +1,7 @@
+import { harnessPage } from './harness.mjs';
 import { workflow } from './workflow.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { applications, renderProjectLogo } from './apps.mjs';
+import { applications, examples, renderProjectLogo } from './apps.mjs';
 
 // Static markup also serves browsers without JS. Paths are relative for file:// previews.
 const icons = {
@@ -19,15 +20,16 @@ const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" st
 const github = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>';
 const repo = 'https://github.com/fsiaonma/elpis';
 
-function header({en, root, guide, gallery, home, full, tr}) {
+function header({en, root, guide, gallery, home, full, lab, tr}) {
   const current = condition => condition ? ' aria-current="page"' : '';
-  const other = full ? 'applications/' : '';
+  const other = lab ? 'harness-lab/' : full ? 'applications/' : '';
   const language = en ? root + other : root + 'en/' + (other || 'home/');
   return `<header class="site-nav wrap">
   <a class="wordmark" href="${home}"><img src="${root}assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="${tr('主导航','Main')}">
-    <a${current(!full)} href="${home}">${tr('首页','Home')}</a>
+    <a${current(!full && !lab)} href="${home}">${tr('首页','Home')}</a>
     <a href="${guide}#index.md">${tr('文档','Docs')}</a>
+    <a${current(lab)} href="${root}${en ? 'en/' : ''}harness-lab/index.html">Harness</a>
     <a${current(full)} href="${gallery}">Applications</a>
   </nav>
   <div class="site-tools">
@@ -62,6 +64,7 @@ function hero(version, {guide,tr}) {
 
 function cards({en,root,tr,full}) {
   return applications.map(app => {
+    const example = examples[app.id];
     const preview = root+'site/previews/'+app.id+'.webp';
     const card = `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
     <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
@@ -70,6 +73,14 @@ function cards({en,root,tr,full}) {
   </a>`;
     return full ? `<article id="elpis-${app.id}">
     ${card}
+    <details class="architecture">
+      <summary><code>${example.id}</code>${tr('查看实现','Inside the app')}</summary>
+      <p>${tr(...example.flow)}</p>
+      <p>${tr(...example.check)}</p>
+      <div><a href="${app.href}${app.id==='radar'?'':'site/'}business.html">${tr('业务样例','Example')} ↗</a>
+      <a href="${repo}-${app.id}/blob/main/${example.source}">${tr('源码','Source')} ↗</a>
+      <a href="${repo}-${app.id}/blob/main/elpis.capabilities.json">${tr('能力声明','Manifest')} ↗</a></div>
+    </details>
     <div class="detail-links"><a href="#elpis-${app.id}"># elpis-${app.id}</a><a href="${preview}" target="_blank" rel="noopener">${tr('查看大图','View image')} ${icon('out')}</a></div>
   </article>` : card;
   }).join('\n');
@@ -103,9 +114,9 @@ ${workflow(icon('arrow'),ctx)}
 <script src="${root}site/site.js?v=${script}"></script>`;
 }
 
-function metadata(base, {en,full}) {
-  const zh = new URL(full ? 'applications/' : '',base);
-  const english = new URL(full ? 'en/applications/' : 'en/home/',base);
+function metadata(base, {en,full,lab}) {
+  const zh = new URL(lab ? 'harness-lab/' : full ? 'applications/' : '',base);
+  const english = new URL(lab ? 'en/harness-lab/' : full ? 'en/applications/' : 'en/home/',base);
   return `<link rel="canonical" href="${en ? english : zh}">
   <link rel="alternate" hreflang="zh-CN" href="${zh}">
   <link rel="alternate" hreflang="en" href="${english}">
@@ -132,7 +143,7 @@ ${full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
-  <p>${tr('八个独立应用。选择卡片前往项目官网，或打开大图查看界面。','Choose a project to visit its site in Chinese, or open a larger screenshot.')}</p>
+  <p>${tr('八个独立应用，均使用 Elpis 3.0.0。点击卡片访问官网，展开业务能力查看调用路径、规则和源码。','Eight independent apps built with Elpis 3.0.0. Visit a project or expand its capability to see the code path, rule and source.')}</p>
   <div class="app-grid">${cards(ctx)}</div>
 </main>
 <footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>` : '<body>\n'+landing(ctx, version, assets)}
@@ -151,6 +162,12 @@ export async function renderSite(html, version, assetVersion, base) {
     script: await assetVersion('site/site.js'),
     sky: await assetVersion('site/sky.js'),
   };
+  for (const en of [false, true]) {
+    const ctx = {...context(en, true), full: false, lab: true};
+    const dir = new URL('../'+(en ? 'en/' : '')+'harness-lab/', import.meta.url);
+    await mkdir(dir, {recursive:true});
+    await writeFile(new URL('index.html', dir), harnessPage(ctx, header(ctx), metadata(base, ctx), assets.style));
+  }
   for (const ctx of [context(false,true), context(true,true), context(true,false)]) {
     await standalone(ctx, assets, version);
   }

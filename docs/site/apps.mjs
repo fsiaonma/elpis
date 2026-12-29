@@ -50,3 +50,47 @@ export const applications = [
   { id: 'radar', summary: 'Follow AI news, hiring trends and open source projects.', purpose: '浏览每日 AI 资讯，追踪就业趋势和开源项目。', logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
   { id: 'lens', summary: 'Watch a browser agent use a product and review where it struggled.', purpose: '让智能体在浏览器里试用产品，回看遇到的问题。', logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
 ];
+
+// Public, deliberately small projections from the reviewed application examples.
+export const examples = {
+  radar: {
+    id: 'radar.rank', source: 'lib/rank.mjs',
+    flow: ['资讯入库 → 链接归一化 → 去重排序', 'News ingestion → URL normalization → ranking'],
+    check: ['跟踪参数和锚点不产生新条目。保留最早发现时间，改变业务参数则保留两条。', 'Tracking parameters and fragments do not split a story. Keep the first observation time.'],
+  },
+  demo: {
+    id: 'resume.owner', source: 'app/modules/resume/resume-access.ts',
+    flow: ['简历控制器 → 归属检查 → 文件记录', 'Résumé controller → ownership check → file record'],
+    check: ['只有上传账号可以读取归属记录指向的简历。其他账号和不存在的编号收到相同错误。', 'Only the uploader can access the résumé. Missing and unauthorized records have the same response.'],
+  },
+  fitroom: {
+    id: 'fitroom.evaluate', source: 'app/modules/fitroom/fitroom.spatial.ts',
+    flow: ['房间预设 → 空间计算 → 通行诊断', 'Room preset → geometry engine → clearance report'],
+    check: ['28 平米 L 型原方案应报衣柜开门受阻和 48 厘米窄道，改造预设不应继续报开门受阻。', 'Flag a blocked door and a 48 cm passage in the original studio layout.'],
+  },
+  wayplay: {
+    id: 'trip.constraints', source: 'app/modules/trip/trip.engine.ts',
+    flow: ['行程编排 → 约束提取 → 规划参数', 'Itinerary orchestration → constraint parser → planning inputs'],
+    check: ['重庆三日游应识别两位长辈、一名儿童和总预算 4000 元，不能把年龄当人数。', 'Read two seniors, one child and a total budget of 4,000 yuan for three days in Chongqing.'],
+  },
+  careermap: {
+    id: 'careermap.share', source: 'app/modules/careermap/careermap.share.ts',
+    flow: ['世界状态 → 分享投影 → 只读地图', 'World state → public projection → read-only map'],
+    check: ['分享视图使用独立编号，仅保留已定位节点，过滤隐藏分支和私有对话。分享前仍要检查生成文字。', 'Use a separate share ID. Hide unplaced branches and private conversations. Review generated text before sharing.'],
+  },
+  playlab: {
+    id: 'playlab.repair', source: 'app/modules/lab/lab.eval.ts',
+    flow: ['实验模板 → 参数校验 → 自动修复', 'Experiment template → validation → repair'],
+    check: ['滑块上下限倒置时把最大值修复为最小值加 10，越界默认值回到中点。', 'Repair inverted slider bounds and reset an out-of-range default to the midpoint.'],
+  },
+  rag: {
+    id: 'rag.chunk', source: 'app/rag/chunk-document.ts',
+    flow: ['摄取流水线 → 文档分块 → 引用元数据', 'Ingestion pipeline → chunking → citation metadata'],
+    check: ['结构化分块按原页码标记文档与知识库。相同内容出现在不同页时引用不能合并。', 'Keep identical text on separate pages independently citable by document, page and knowledge base.'],
+  },
+  lens: {
+    id: 'lens.redact', source: 'app/lens/security/redact.ts',
+    flow: ['浏览会话 → 脱敏规则 → 记录摘要', 'Browser session → redaction → log summary'],
+    check: ['日志中已知敏感值和链接的 token 应被遮蔽，保留普通参数以便复核。只覆盖已知模式。', 'Mask known secrets and token values while keeping non-sensitive parameters. Coverage is pattern-based.'],
+  },
+};
