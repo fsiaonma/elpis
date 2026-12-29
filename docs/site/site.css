@@ -46,8 +46,7 @@
 }
 .cosmos::after {
   content:""; z-index:-1;
-  background:linear-gradient(0deg,var(--ink),transparent 13%,transparent 82%,#02050dc2),
-             linear-gradient(90deg,#0307125c,transparent 58%);
+  background:linear-gradient(0deg,var(--ink),transparent 13%,transparent 82%,#02050d88);
 }
 .site .intro {position:relative; padding-top:10px}
 .site .new-version, .site .go a {display:inline-flex; align-items:center; justify-content:center; font-weight:550}
@@ -98,9 +97,11 @@
 }
 @media(max-aspect-ratio:11/10), (max-width:850px) {
   .site .cosmos {
-    padding:108px 0 max(335px,42svh); align-items:start;
-    background-image:linear-gradient(#040811,transparent 24%),url(./rings-tall.webp);
-    background-size:auto max(335px,42svh); background-position:64% bottom;
+    --sky-room:max(335px,42svh);
+    padding:108px 0 var(--sky-room); align-items:start;
+    background-image:url(./rings-tall.webp);
+    /* The ringed planet occupies the lower third of the portrait poster. */
+    background-size:auto calc(3 * var(--sky-room)); background-position:64% bottom;
   }
   .cosmos::after {background:linear-gradient(#04091777,transparent 21%,transparent 86%,var(--ink))}
   .site .intro {padding:0}
@@ -283,7 +284,7 @@ html:has(.app-viewer[open]) {overflow:hidden}
   :root {--site-nav-height:98px}
   .site-nav {display:grid; grid-template-columns:1fr auto; gap:0; padding-top:6px}
   .site-nav nav {grid-row:2; grid-column:1 / -1; justify-content:space-between; gap:4px; font-size:clamp(12px,3.55vw,15px)}
-  .site .cosmos {padding:114px 0 max(318px,40svh); background-size:auto max(318px,40svh)}
+  .site .cosmos {--sky-room:max(318px,40svh); padding-top:114px}
   .site .intro h1 {font-size:clamp(74px,10.7svh,94px); margin-block:13px 10px}
   .site .pitch {font-size:clamp(18px,5.15vw,22px)}
   .site .explain {font-size:14px; line-height:1.64}

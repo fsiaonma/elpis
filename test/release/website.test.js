@@ -17,8 +17,9 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 	for (const term of ['webgl2', 'traveller', 'axisRing', 'beacon', 'horizon', 'drawArraysInstanced', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
 	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
 	assert.ok(Buffer.byteLength(sky) < 32 * 1024);
-	for (const [file, rings, hole] of [['index.html','星环彼岸','引力之眼'], ['en/home/index.html','Beyond the rings','Event horizon']]) {
+	for (const [file, rings, hole, spiral, binary] of [['index.html','星环彼岸','引力之眼','星河深处','双星黎明'], ['en/home/index.html','Beyond the rings','Event horizon','Spiral galaxy','Binary sunrise']]) {
 		const html = read(file);
+		assert.ok(html.includes('data-spiral="'+spiral+'"') && html.includes('data-binary="'+binary+'"'), file);
 		assert.ok(html.includes('data-rings="'+rings+'"') && html.includes('data-hole="'+hole+'"'), file);
 	}
 });
