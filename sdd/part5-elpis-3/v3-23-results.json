@@ -1,0 +1,479 @@
+{
+  "stage": "V3-23",
+  "date": "2026-12-29",
+  "source": "d0405ec5d62c8d37f2af315c8fb2c3033c6b2c4d",
+  "base": "c5d6eb6",
+  "initialBuild": "407a456",
+  "devLockRevision": "d75167c",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "filename": "fsiaonma-elpis-3.0.0.tgz",
+    "size": 663727,
+    "entryCount": 518,
+    "unpackedSize": 1536314,
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "sha512": "361532446c20c7136369c8d82101fdcfec8ffb3383cc2927d4f45e59ba2904125d70d8e337096ef59740018f822bc8c23f11d263e74871b412bce1ea68657c8b"
+  },
+  "changedFromRc219": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide/upgrade-3.0.md",
+    "package.json"
+  ],
+  "sourceLockSha256": "9df9134a4b5a855d0628ec05914a19dab35b8d2335da69e8dfd0b5bdb352602d",
+  "consumerLockSha256": "b41e17ca5c3a00b594a9ca002505935f4368f64d4b05eb4d3ac639da7d5b9bb3",
+  "platform": "macOS 26.5.1 arm64",
+  "npm": "10.9.4",
+  "builds": [
+    {
+      "node": "v22.22.0",
+      "sameArchive": true,
+      "tests": {
+        "gate-query": 19,
+        "gate-focus": 126,
+        "gate-full": 402,
+        "trial": 39,
+        "repeat": 350
+      },
+      "skipped": 0,
+      "productionInstalled": 310,
+      "proxy": [
+        {
+          "name": "direct",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        },
+        {
+          "name": "proxy",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        }
+      ],
+      "nginx": "nginx/1.29.0",
+      "mysql": {
+        "mysql": "9.6.0",
+        "knex": "3.3.0",
+        "driver": "3.27.0",
+        "committed": true,
+        "rollback": true,
+        "rows": [
+          [
+            "north",
+            6
+          ],
+          [
+            "south",
+            7
+          ]
+        ],
+        "ddlDenied": true,
+        "sessionsAfterClose": 0
+      },
+      "sandbox": [
+        "latency SANDBOX_FORBIDDEN not-needed",
+        {
+          "over200": 1,
+          "uid": 65534,
+          "gid": 65534,
+          "memory": 134217728,
+          "swap": 0,
+          "pids": 32,
+          "cpu": [
+            24691,
+            100000
+          ],
+          "readOnly": true,
+          "interfaces": 0,
+          "noSocket": true,
+          "noMarker": true,
+          "capsDropped": true,
+          "noNewPrivileges": true,
+          "filtering": true
+        },
+        "latency succeeded confirmed",
+        "fail SANDBOX_EXECUTION_FAILED confirmed",
+        "overflow SANDBOX_OUTPUT_LIMIT confirmed",
+        "wait SANDBOX_TIMEOUT confirmed",
+        "Verified five cases. No containers remain for these execution IDs."
+      ],
+      "recovery": {
+        "node": "v22.22.0",
+        "original": {
+          "files": 10,
+          "sha256": "ff21c0c4435eadb706226e1b9422323b398a055fada2cf01efe8716146bdf941"
+        },
+        "updated": {
+          "files": 13,
+          "sha256": "5e90b8d56fde7c5ba8401cbf25ac03aaac678e8c30187fd1f0a4077c652eb5d4"
+        },
+        "legacyHttpCode": 40401,
+        "retainedTraces": 3,
+        "rollback": {
+          "version": "2.2.0",
+          "trusted": "before|restored",
+          "traces": 2
+        },
+        "forward": {
+          "version": "3.0.0",
+          "trusted": "before|candidate|forward",
+          "scoped": "scoped|continued",
+          "traces": 5
+        }
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "sameArchive": true,
+      "tests": {
+        "gate-query": 19,
+        "gate-focus": 126,
+        "gate-full": 402,
+        "trial": 39,
+        "repeat": 350
+      },
+      "skipped": 0,
+      "productionInstalled": 310,
+      "proxy": [
+        {
+          "name": "direct",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        },
+        {
+          "name": "proxy",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        }
+      ],
+      "nginx": "nginx/1.29.0",
+      "mysql": {
+        "mysql": "9.6.0",
+        "knex": "3.3.0",
+        "driver": "3.27.0",
+        "committed": true,
+        "rollback": true,
+        "rows": [
+          [
+            "north",
+            6
+          ],
+          [
+            "south",
+            7
+          ]
+        ],
+        "ddlDenied": true,
+        "sessionsAfterClose": 0
+      },
+      "sandbox": [
+        "latency SANDBOX_FORBIDDEN not-needed",
+        {
+          "over200": 1,
+          "uid": 65534,
+          "gid": 65534,
+          "memory": 134217728,
+          "swap": 0,
+          "pids": 32,
+          "cpu": [
+            24691,
+            100000
+          ],
+          "readOnly": true,
+          "interfaces": 0,
+          "noSocket": true,
+          "noMarker": true,
+          "capsDropped": true,
+          "noNewPrivileges": true,
+          "filtering": true
+        },
+        "latency succeeded confirmed",
+        "fail SANDBOX_EXECUTION_FAILED confirmed",
+        "overflow SANDBOX_OUTPUT_LIMIT confirmed",
+        "wait SANDBOX_TIMEOUT confirmed",
+        "Verified five cases. No containers remain for these execution IDs."
+      ],
+      "recovery": {
+        "node": "v24.24.0",
+        "original": {
+          "files": 10,
+          "sha256": "ae0eff3bb09646eec05a3db6cfebe883a8df33f44a15defd399f53ff048bc83f"
+        },
+        "updated": {
+          "files": 13,
+          "sha256": "cda9d9101126697d29c72776feab2987f614b062c9d1dfc75708ae9a821600ae"
+        },
+        "legacyHttpCode": 40401,
+        "retainedTraces": 3,
+        "rollback": {
+          "version": "2.2.0",
+          "trusted": "before|restored",
+          "traces": 2
+        },
+        "forward": {
+          "version": "3.0.0",
+          "trusted": "before|candidate|forward",
+          "scoped": "scoped|continued",
+          "traces": 5
+        }
+      }
+    }
+  ],
+  "minimum": {
+    "node": "22.12.0",
+    "install": "npm ci --engine-strict --offline --omit=dev --ignore-scripts",
+    "entrypoints": [
+      ".",
+      "./core",
+      "./nest"
+    ],
+    "stock": [
+      "CLI",
+      "check",
+      "agent"
+    ],
+    "fullSuite": false
+  },
+  "docs": {
+    "pages": 41,
+    "chromeOffline": {
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "routes": [
+        "index.md",
+        "guide/upgrade-3.0.md",
+        "guide/quick-start.md",
+        "guide/benchmark-3.0.md",
+        "changelog.md"
+      ],
+      "passed": 15,
+      "preview": true
+    }
+  },
+  "httpIncident": {
+    "node": "24.24.0",
+    "revision": "d75167c",
+    "expected": 201,
+    "actual": 405,
+    "queryPassed": 17,
+    "queryFailed": 1,
+    "originConfirmed": false,
+    "rootCause": null,
+    "unchangedFixtureWithObserver": {
+      "processes": 25,
+      "testsPerProcess": 18,
+      "failures": 0
+    },
+    "installedWithOriginCheck": {
+      "processes": 25,
+      "testsPerProcess": 19,
+      "failures": 0
+    },
+    "originalFailureLogSha256": "648e5401d0cb04d6f36f6d9ab4731859d10fc275cbdd538a21ba49d714ffa65c"
+  },
+  "audit": {
+    "npmOnline": "not completed (sandbox DNS, then automatic approval rejection)",
+    "osv": {
+      "source": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+      "lastModifiedUtc": "2026-12-28T22:33:40Z",
+      "sha256": "81874b2157a126b22436ca09cb26c10a23ab61389408d7afc3f600d11fc43605",
+      "records": 234932,
+      "production": {
+        "framework": {
+          "entries": 352,
+          "matched": 0
+        },
+        "consumer": {
+          "entries": 335,
+          "matched": 0
+        }
+      },
+      "developmentBefore": {
+        "pathMatches": 46,
+        "uniqueAdvisories": 29,
+        "severityById": {
+          "HIGH": 12,
+          "MODERATE": 11,
+          "LOW": 5,
+          "CRITICAL": 1
+        },
+        "advisoriesByVersion": {
+          "brace-expansion@1.1.18": [
+            "GHSA-6j4f-fj2g-mc7p",
+            "GHSA-q2hr-2g5m-vwhr",
+            "GHSA-qhr7-859c-m2p7"
+          ],
+          "brace-expansion@5.0.9": [
+            "GHSA-6j4f-fj2g-mc7p",
+            "GHSA-q2hr-2g5m-vwhr",
+            "GHSA-qhr7-859c-m2p7"
+          ],
+          "cross-spawn@7.0.6": [
+            "GHSA-ghv9-86vm-4v8m",
+            "GHSA-m6qr-m48x-3xhh",
+            "GHSA-w3gc-668g-rf8f"
+          ],
+          "debug@3.2.6": [
+            "GHSA-gxpj-cx7g-858c"
+          ],
+          "diff@3.5.0": [
+            "GHSA-73rr-hh4g-fpgx"
+          ],
+          "fast-uri@3.1.7": [
+            "GHSA-333x-w4r6-6crp",
+            "GHSA-hrr3-gc8f-f4qj",
+            "GHSA-w74x-v6f9-j3xg",
+            "GHSA-wjr9-j795-jxcr",
+            "GHSA-xhq7-xmqj-769h"
+          ],
+          "js-yaml@3.13.1": [
+            "GHSA-2883-xcg3-v3hh",
+            "GHSA-52cp-r559-cp3m",
+            "GHSA-5p4m-2wfm-xmqj",
+            "GHSA-h67p-54hq-rp68",
+            "GHSA-mh29-5h37-fv8m"
+          ],
+          "minimatch@10.2.6": [
+            "GHSA-c859-jr93-m5j4",
+            "GHSA-g3hv-75wg-m249"
+          ],
+          "minimatch@3.0.4": [
+            "GHSA-23c5-xmqv-rm74",
+            "GHSA-3ppc-4f35-3m26",
+            "GHSA-7r86-cg39-jmmj",
+            "GHSA-f8q6-p94x-37v3"
+          ],
+          "postcss-selector-parser@6.1.4": [
+            "GHSA-67xj-gfww-g738",
+            "GHSA-rj75-hqrm-r3gf"
+          ],
+          "semver-regex@1.0.0": [
+            "GHSA-44c6-4v22-4mhx",
+            "GHSA-4x5v-gmq8-25ch"
+          ],
+          "semver@5.7.2": [
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "semver@6.3.1": [
+            "GHSA-rfgr-cjwv-66j6"
+          ]
+        }
+      },
+      "developmentAfter": {
+        "pathMatches": 20,
+        "uniqueAdvisories": 18,
+        "severityById": {
+          "MODERATE": 7,
+          "HIGH": 8,
+          "LOW": 3
+        },
+        "advisoriesByVersion": {
+          "debug@3.2.6": [
+            "GHSA-gxpj-cx7g-858c"
+          ],
+          "diff@3.5.0": [
+            "GHSA-73rr-hh4g-fpgx"
+          ],
+          "js-yaml@3.13.1": [
+            "GHSA-2883-xcg3-v3hh",
+            "GHSA-52cp-r559-cp3m",
+            "GHSA-5p4m-2wfm-xmqj",
+            "GHSA-h67p-54hq-rp68",
+            "GHSA-mh29-5h37-fv8m"
+          ],
+          "minimatch@10.2.6": [
+            "GHSA-c859-jr93-m5j4",
+            "GHSA-g3hv-75wg-m249"
+          ],
+          "minimatch@3.0.4": [
+            "GHSA-23c5-xmqv-rm74",
+            "GHSA-3ppc-4f35-3m26",
+            "GHSA-7r86-cg39-jmmj",
+            "GHSA-f8q6-p94x-37v3"
+          ],
+          "postcss-selector-parser@6.1.4": [
+            "GHSA-67xj-gfww-g738",
+            "GHSA-rj75-hqrm-r3gf"
+          ],
+          "semver-regex@1.0.0": [
+            "GHSA-44c6-4v22-4mhx",
+            "GHSA-4x5v-gmq8-25ch"
+          ],
+          "semver@5.7.2": [
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "semver@6.3.1": [
+            "GHSA-rfgr-cjwv-66j6"
+          ]
+        }
+      }
+    },
+    "deprecatedConsumerPackages": [
+      "glob@7.2.3",
+      "inflight@1.0.6",
+      "superagent@8.1.2"
+    ]
+  },
+  "scope": {
+    "externalHarnessRequired": false,
+    "externalReposChanged": false,
+    "liveModel": false,
+    "remoteVerified": false,
+    "published": false,
+    "pushed": false,
+    "merged": false
+  },
+  "decision": {
+    "localEngineering": "passed with recorded exceptions",
+    "publicRelease": "hold",
+    "appDeployments": "out of scope"
+  }
+}
