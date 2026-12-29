@@ -350,3 +350,17 @@ describe('DX-06 五项维护指南', () => {
 		});
 	}
 });
+
+it('DX-09 保持应用入口和签名，教程文件通过 Vue 编译', () => {
+	const guide = read('guide/crud.md');
+	assert.match(guide, /aiRuntime: false/);
+	const vue = guide.split('```vue\n')[1].split('```')[0];
+	const { parse, compileScript, compileTemplate } = require('vue/compiler-sfc');
+	const { descriptor, errors } = parse(vue);
+	assert.deepEqual(errors, []);
+	assert.match(compileScript(descriptor, { id: 'notes' }).content, /\$elpisCurl/);
+	assert.deepEqual(compileTemplate({ source: descriptor.template.content, id: 'notes', filename: 'notes.vue' }).errors, []);
+	const api = guide.split('```ts\n')[1].split('```')[0];
+	for (const verb of ['Get', 'Post', 'Put', 'Delete']) assert.ok(api.includes('@' + verb + '('));
+	assert.ok(api.includes('class HelloController'));
+});
