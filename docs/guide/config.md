@@ -18,7 +18,7 @@
 
 ## 选择启动哪些模块
 
-V3-13 本地修订包中，只提供业务接口或页面的应用可在启动时关闭内置 AI 运行时。使用根入口导出的 `BootstrapOptions` 描述启动选项。
+从 Elpis 3.0 起，只提供业务接口或页面的应用可在启动时关闭内置 AI 运行时。使用根入口导出的 `BootstrapOptions` 描述启动选项。
 
 ```js
 const { serverStart } = require('@fsiaonma/elpis');

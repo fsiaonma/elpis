@@ -23,7 +23,11 @@ node agent.js
 
 ## 让编程助手查清依据
 
-五项能力随 Elpis 一起安装。RepoMap 定位调用方，Context 关联规则和测试依据，Observe 读取获准的运行记录，Eval 对照独立预期。示例直接运行本地测试脚本。需要隔离执行已登记的任务时，可另行配置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。
+Elpis 3.0 把五项维护能力放在同一个包里。这里直接执行本地样例脚本。你也可以按问题深入阅读。
+
+- 改代码前用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 找规则，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 发现新增调用方。
+- 让两个入口通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 共用授权。需要限制任务执行环境时另行配置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。
+- 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 查一次实际执行，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 比较修复前后的回答。
 
 继续在 `stock` 目录运行。实际项目请切换到声明所在应用的根目录，使用应用自己的 CLI。
 
@@ -53,7 +57,7 @@ cp candidate.json elpis.impact.json
 "$CLI" capability impact stock.read --strict
 ```
 
-示例的 `analysis.sources` 只含 `src`。可看到 Skill 的直接导入和两条依据。`check.js` 位于根目录，仍须另验。查询不会读取其他目录来猜测遗漏的调用方。V3-14 本地修订包可以在一次查询中重扫选定能力。
+示例的 `analysis.sources` 只含 `src`。可看到 Skill 的直接导入和两条依据。`check.js` 位于根目录，仍须另验。查询不会读取其他目录来猜测遗漏的调用方。Elpis 3.0 支持用 `--strict` 重扫选定能力的声明范围。
 
 | 操作 | 检查内容 | 结果怎样使用 |
 | --- | --- | --- |

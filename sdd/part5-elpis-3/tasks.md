@@ -711,3 +711,14 @@ macOS arm64、Node 22.22.0、npm 10.9.4。最终运行各组有重叠，计数�
 - **浏览器**。本机 Chrome 屏蔽外网，使用本机 Markdown 解析器。41 个路由分别在 320、390、1440 像素宽度打开，另测首页 6 个宽度。共 129 次页面检查，核对终端切换、库存锚点、候选折叠、站内链接和溢出。没有复验八个外部应用的上线情况或第三方 CDN 可用性。
 - **实装**。npm 官方 latest、下载地址和 SHA-512 与发布记录一致。最初优先读旧缓存得到 `ETARGET`。全新临时缓存禁用安装脚本和审计后，`npm install --save-exact @fsiaonma/elpis@3.0.0` 成功。独立执行 `capability show`、`verify`、`node check.js` 与 `node agent.js`，结果与双语示例相符。使用本仓 TypeScript 编译两个 README 共用的 Agent 和 Job，以实装包及 MockProvider 执行，输出 `[mock] hello`。
 - **发布状态**。线上 `index.html`、`app.js` 和 `docs.bundle.js` 与基线逐字节相同。npm 归档内 README 和 CHANGELOG 仍为封存时点的试装文案，发布结论见[回装报告](v3-23-npm.md)。本次未重做容器、数据库实机、安全审计或付费模型实验。
+
+## 3.0.0 研发周期收尾
+
+- [x] 快进推送已验文档并核对 GitHub 中英文 README 和 CHANGELOG。
+- [x] 按提交确认 Pages 部署、线上站点及 npm 版本。
+- [ ] 完成 3.0 新能力的可发现性和示例复验，更新线上验收结果并结项。
+
+**2026-12-29 · 首轮部署。** [工作流 #52473623034](https://github.com/fsiaonma/elpis/actions/runs/52473623034) 对应 `3d0e190`。官网原 41 页在两种宽度下通过 82 次路由检查。用户复核发现侧栏仍优先介绍旧版全栈模块，3.0 新增能力难以找到。首轮只证实部署和已测交互正常，产品介绍验收重新打开。
+
+- 在文档提交 `3d0e190` 上用 Node.js 22.22.0 执行 `npm run build`、`npm run docs:build`、`npm run lint`。站点构建无差异。`_ENV=local node_modules/.bin/mocha test/release/docs.test.js` 通过 11 项，已包含在 `npm test` 的 404 项中。`node --test examples/harness-integration/ui-test/harness-demo.test.mjs` 另通过 21 项。
+- 核对 `git ls-remote`、GitHub 公开文件、页面与工作流提交，回读线上产物并用浏览器验收。未发现新增失败。未再次开展数据库、容器实机、依赖审计、付费模型对照或外部应用上线验收。保留[发布复验](v3-23-npm.md)和[已知风险](v3-23-final.md)。

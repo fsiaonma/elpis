@@ -13,6 +13,34 @@ const pages = ['changelog.md', ...fs.readdirSync(docs, { recursive: true })
 	.filter(file => file.endsWith('.md')).map(file => file.split(path.sep).join('/'))].sort();
 
 describe('文档发布产物', () => {
+	it('3.0 维护能力在基础模块之前可见，首页与双语 README 能直达对应指南', () => {
+		const site = read('app.js');
+		const nav = [...site.matchAll(/path: '([^']+\.md)', label: '([^']+)'/g)].map(([, file, label]) => ({ file, label }));
+		const firstModule = nav.findIndex(item => /^(frontend|server)\//.test(item.file));
+		assert.ok(firstModule > 0);
+		const start = nav.slice(0, firstModule);
+		const docsByName = {
+			'3.0 新能力': 'guide/whats-new.md', Core: 'guide/core.md', Context: 'guide/context.md',
+			RepoMap: 'guide/repomap.md', Sandbox: 'ai/sandbox.md', Observe: 'guide/observe.md', Eval: 'guide/eval.md'
+		};
+		for (const [name, file] of Object.entries(docsByName)) {
+			assert.ok(start.some(item => item.file === file && item.label.includes(name)), name);
+			for (const lang of ['../README.md', '../README.zh-CN.md']) {
+				assert.ok(read(lang).includes(require('../../package.json').homepage + '#' + file), lang + ' → ' + name);
+			}
+			assert.ok(read('index.md').includes('](#' + file + ')'), file);
+		}
+	});
+
+	it('3.0 升级说明与两份 README 都提供可复跑的影响分析和回答纠错路径', () => {
+		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/whats-new.md']) {
+			const md = read(file);
+			for (const text of ['2.2', 'stock.read', 'capability impact stock.read --strict', 'answer-mismatch', 'aiRuntime']) {
+				assert.ok(md.includes(text), file + ' → ' + text);
+			}
+		}
+	});
+
 	it('双语 README 的库存示例、Agent 和 Job 使用同一套可执行代码', () => {
 		const examples = name => [...read('../' + name).matchAll(/```(sh|ts)\n([\s\S]*?)```/g)]
 			.map(match => match[2]);

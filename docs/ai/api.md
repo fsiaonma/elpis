@@ -4,7 +4,7 @@
 
 ## 接入受信身份
 
-V3-12 起在应用的 `config/config.default.js` 中提供 `ai.access`。保留原有签名校验。登录中间件应先验证会话并写入服务端身份，授权策略不能根据请求体中的 `context`、`scope`、模型参数或仅凭签名推断用户。以下示例中的 `req.user` 与 `canReadStock` 由应用负责。
+从 Elpis 3.0 起，在应用的 `config/config.default.js` 中提供 `ai.access`。保留原有签名校验。登录中间件应先验证会话并写入服务端身份，授权策略不能根据请求体中的 `context`、`scope`、模型参数或仅凭签名推断用户。以下示例中的 `req.user` 与 `canReadStock` 由应用负责。
 
 ```js
 module.exports = {

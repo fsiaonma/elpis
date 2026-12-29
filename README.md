@@ -2,7 +2,7 @@
 
 <img src="./docs/assets/favicon.svg" width="68" height="68" alt="Elpis" />
 
-# Elpis
+# Elpis 3.0
 
 **A full-stack framework for AI coding assistants to build and maintain traditional systems and AI applications.**
 
@@ -10,17 +10,27 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-**English** · [简体中文](./README.zh-CN.md) · [Documentation](https://fsiaonma.github.io/elpis/) · [Upgrade from 2.2](./docs/guide/upgrade-3.0.md) · [Changelog](./CHANGELOG.md)
+**English** · [简体中文](./README.zh-CN.md) · [Website](https://fsiaonma.github.io/elpis/) · [What's new in 3.0](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Upgrade from 2.2](./docs/guide/upgrade-3.0.md) · [Changelog](./CHANGELOG.md)
 
 </div>
 
-An assistant changes how your app reads inventory. **Which callers depend on that code? Can the caller access this warehouse? Did the agent actually read the stock it reported?**
+**An agent says “Done.” Did it read the right inventory, for the right user, and give the right answer?**
 
-Elpis connects each business operation to its rules, implementation and tests. A coding assistant can inspect those links before editing. At runtime your service and agent can share the same authorization and field selection. After a change, you can check the actual read and the answer separately.
+Elpis connects a business operation such as `stock.read` to its rules, callers, implementation and tests. A coding assistant can inspect those links before changing code. Your web service and agent can share one permission check. After the change, you can verify the actual read and the final answer separately.
+
+## What changed in 3.0?
+
+Elpis 2.2 could already run agents, record traces and check tool calls. **3.0 gives coding assistants a way to investigate a change across the codebase and verify its business outcome.** The maintenance workflow ships in the same npm package.
+
+| When | What you can do |
+| --- | --- |
+| Before editing | Find the decision behind a field restriction with [Context](https://fsiaonma.github.io/elpis/#guide/context.md). Rescan the declared source directories for new callers with [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md). |
+| When executing | Share authorization and output fields through [Core](https://fsiaonma.github.io/elpis/#guide/core.md). For a task that requires isolation, register it with [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md). |
+| After a change | Use [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) to identify the Skill and deployed revision that ran. Use [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) to check the actual object, access scope, returned fields and answer. |
 
 ## Try it without a model key
 
-Use Node.js **22.12.0+** and npm in a new directory. The [inventory example](./examples/stock/README.md) uses synthetic data and a fixed model. It runs a service and a real agent loop locally without a database or Docker.
+Start in an empty directory with Node.js **22.12.0+**, npm and a POSIX shell. The [inventory example](./examples/stock/README.md) uses synthetic data and a fixed model. The local agent loop runs without a database or Docker.
 
 ```sh
 npm init -y
@@ -39,7 +49,27 @@ node agent.js
 | `stock.read failed -> succeeded` | The first agent reports completion twice. The server denied the first request and allowed the second. |
 | `stock.read answer-mismatch -> passed (fixed)` | Both versions could read A1. Only the fix reported the expected quantity of 7. |
 
-The CLI checks file references. The two scripts exercise the behavior. [Follow the full investigation](./docs/guide/ai-maintenance.md) to trace callers, check runtime bindings and compare runs.
+`failed -> succeeded` compares two permission levels. `answer-mismatch -> passed` compares two implementations with the same permission. Both run on Elpis 3.0.0. The CLI checks file references. The scripts exercise the behavior.
+
+## Let a coding assistant investigate the next change
+
+Try this prompt in a coding assistant with access to the example directory.
+
+> Before adding a stock report, find the rule that keeps cost private. Which callers can you verify? What falls outside the scan? Show how to test that a rejected request performs zero reads.
+
+From `stock/`, generate a candidate snapshot. Review its references before using it as the baseline. Only create the first baseline in your fresh example copy.
+
+```sh
+../node_modules/.bin/elpis capability snapshot > candidate.json
+cat candidate.json
+```
+
+```sh
+cp candidate.json elpis.impact.json
+../node_modules/.bin/elpis capability impact stock.read --strict
+```
+
+Expect `matched` and a direct import from `src/stock.skill.js`. The declared scope is `src/`, so check the root-level `check.js` separately. [Add a new caller](https://fsiaonma.github.io/elpis/#guide/repomap.md) to see the check return `stale` and exit with code 3. The [maintenance guide](./docs/guide/ai-maintenance.md) covers runtime bindings and independent regression checks.
 
 ## Choose where to start
 
@@ -50,9 +80,11 @@ The CLI checks file references. The two scripts exercise the behavior. [Follow t
 | Run a service or job without agents | AI is on by default. Pass `aiRuntime: false` to `serverStart` or set `bootstrap.aiRuntime: false` in Job options to skip the built-in runtime. The installed dependencies stay the same. |
 | Add an agent | Expose an authorized operation as a [Skill](https://fsiaonma.github.io/elpis/#ai/skill.md). The built-in LangGraph runtime handles tool calls and records each run. |
 
-**One npm package** includes RepoMap for caller discovery, Context for reviewed rules, Observe for run inspection and Eval for regression checks. [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md) runs registered tasks on explicit request. The built-in executor requires local Docker and an approved image. It never falls back to host execution.
+The built-in Sandbox executor requires local Docker and an approved image. It runs registered tasks only on explicit request and never falls back to host execution.
 
-## Run an agent from a job
+<details>
+<summary>Optional example · Run an agent from a job</summary>
+
 
 In a [TypeScript application](https://fsiaonma.github.io/elpis/#guide/quick-start.md), configure the [MockProvider](https://fsiaonma.github.io/elpis/#ai/llm.md) for an offline test. Keep the AI runtime enabled. This minimal agent has no tools.
 
@@ -91,6 +123,8 @@ From the application root, compile both files and run the job. Expect `[mock] he
 npx tsc -p .
 node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(r => console.log(r.output))"
 ```
+
+</details>
 
 ## Upgrade and verify
 

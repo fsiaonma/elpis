@@ -5,11 +5,31 @@
   const REPO = 'https://github.com/fsiaonma/elpis';
   const DOC_SECTIONS = [
     {
-      label: '开始',
+      label: 'Elpis 3.0',
       items: [
-        { path: 'index.md', label: '介绍' },
-        { path: 'guide/ai-maintenance.md', label: 'AI 接手业务' },
-        { path: 'guide/quick-start.md', label: '快速开始' },
+        { path: 'index.md', label: '框架总览' },
+        { path: 'guide/whats-new.md', label: '3.0 新能力', badge: '2.2 → 3.0' },
+        { path: 'guide/ai-maintenance.md', label: '运行库存示例', badge: '无需密钥' },
+        { path: 'guide/quick-start.md', label: '创建全栈应用' },
+        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
+        { path: 'changelog.md', label: '更新日志' },
+      ],
+    },
+    {
+      label: 'AI 开发与维护', maintenance: true,
+      items: [
+        { path: 'guide/context.md', label: '业务规则 · Context', detail: '从业务 ID 找到契约、决策和测试' },
+        { path: 'guide/repomap.md', label: '调用影响 · RepoMap', detail: '重扫源文件，发现新加的调用方' },
+        { path: 'guide/core.md', label: '共享授权 · Core', detail: '让服务与 Skill 共用授权和返回字段' },
+        { path: 'ai/sandbox.md', label: '受控执行 · Sandbox', detail: '在本机容器中执行已登记的任务' },
+        { path: 'guide/observe.md', label: '运行核查 · Observe', detail: '从真实运行追到 Skill 和部署版本' },
+        { path: 'guide/eval.md', label: '业务回归 · Eval', detail: '分别检查读取对象、结果和回答' },
+      ],
+    },
+    {
+      label: '工程与配置',
+      items: [
+        { path: 'guide/benchmark-3.0.md', label: '工程基准与适用范围' },
         { path: 'guide/structure.md', label: '项目结构与扫描约定' },
         { path: 'guide/config.md', label: '配置' },
         { path: 'guide/dev-deploy.md', label: '开发与部署' },
@@ -43,7 +63,7 @@
       ],
     },
     {
-      label: 'AI Agent', ai: true,
+      label: '应用内 Agent', ai: true,
       items: [
         { path: 'ai/overview.md', label: '总览' },
         { path: 'ai/llm.md', label: 'LLM 接入' },
@@ -51,21 +71,12 @@
         { path: 'ai/agent.md', label: 'Agent' },
         { path: 'ai/skill.md', label: 'Skill' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
-        { path: 'ai/sandbox.md', label: 'Sandbox 受控执行' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
         { path: 'ai/multi-agent.md', label: '多 Agent 协作' },
         { path: 'ai/guardrail.md', label: 'Guardrail' },
-        { path: 'ai/trace-eval.md', label: 'Trace 与 Eval' },
+        { path: 'ai/trace-eval.md', label: 'Trace 与基础断言' },
         { path: 'ai/api.md', label: 'HTTP 与流式接口' },
-      ],
-    },
-    {
-      label: 'Elpis 3.0',
-      items: [
-        { path: 'changelog.md', label: '更新日志' },
-        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
-        { path: 'guide/benchmark-3.0.md', label: '工程基准与适用范围' },
       ],
     },
     {
@@ -76,6 +87,7 @@
       ],
     },
   ];
+  const MAINTENANCE = DOC_SECTIONS.find((s) => s.maintenance).items;
   const FLAT_DOCS = DOC_SECTIONS.flatMap((s) => s.items.map((i) => ({ ...i, section: s.label })));
 
   const DIAGRAM_GROUPS = ['全局', '前端', '服务端', 'AI Agent'];
@@ -203,10 +215,15 @@
   /* ---------- Sidebar ---------- */
   function renderSidebar() {
     const ver = window.ELPIS_VERSION ? `v${window.ELPIS_VERSION}` : '';
+    const navLabel = (item) => {
+      const [name, term] = item.detail ? item.label.split(' · ') : [item.label];
+      const badge = term || item.badge;
+      return badge ? `${name}<span class="nav-tag">${badge}</span>` : name;
+    };
     const groups = DOC_SECTIONS.map((s) => `
-      <div class="nav-group">
+      <div class="nav-group${s.maintenance ? ' maintenance' : ''}">
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
-        ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
+        ${s.items.map((i) => `<a class="nav-link" href="#${i.path}" data-path="${i.path}">${navLabel(i)}</a>`).join('')}
       </div>`).join('');
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
@@ -286,51 +303,41 @@
     canvasRaf = requestAnimationFrame(tick);
   }
 
-  /* ---------- Hero Terminal Tabs ---------- */
-  // All panes are rendered stacked in one grid cell, so the terminal keeps the
-  // height of the tallest pane and does not jump when switching tabs.
-  function renderHeroTerm(tab = 'stock') {
-    const el = document.getElementById('hero-term-content');
-    if (!el) return;
-    if (!el.firstElementChild) {
-      const code = `const { serverStart } = require('@fsiaonma/elpis');
+  // Three snapshots from examples/stock/agent.js. The page never invokes a model or reads live inventory.
+  const STOCK_RUNS = [
+    { title: '拒绝访问', granted: false, answer: '已完成', note: '服务端拒绝了请求。助手仍然声称完成。' },
+    { title: '获准读取', granted: true, answer: '已完成', verdict: 'answer-mismatch', note: '查到了 7 件，回答却漏掉了数量。' },
+    { title: '修复回答', granted: true, answer: 'A1 库存 7', verdict: 'passed', note: '同样的授权和查询，修复后答对了数量。' },
+  ];
 
-serverStart({
-  name: 'MyApp',
-  homePage: '/view/project-list',
-});
+  function renderStock(index) {
+    const run = STOCK_RUNS[index];
+    const panel = document.getElementById('stock-evidence');
+    const pass = run.verdict === 'passed';
+    const read = run.granted;
+    panel.innerHTML = `
+      <dl>
+        <div><dt>助手回答</dt><dd>“${run.answer}”</dd></div>
+        <div><dt>服务端授权</dt><dd>${read ? '允许读取北仓' : '无北仓读取权限'}</dd></div>
+        <div><dt>实际取数</dt><dd>${read ? '1 次 · A1 库存 7' : '0 次 · 未查询'}</dd></div>
+      </dl>
+      <div class="stock-result ${pass ? 'is-passed' : ''}">
+        <strong>${pass ? '✓' : '!'} ${run.verdict ? 'Eval' : 'Skill'} · ${run.verdict || 'failed'}</strong>
+        <span>${run.note}</span>
+      </div>`;
+    mainEl.querySelectorAll('[data-run]').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
 
-// ✓ 自动扫描 dist/modules/**/*.module.js
-// ✓ 加载 model/ 与分层配置
-// ✓ 注册 dist/agents/、dist/skills/ 与已启用的 MCP`;
-      const panes = {
-        stock: `<pre><span class="t-dim"># 在随包示例 stock 目录下运行</span>
-<span class="t-sky">$</span> node check.js
-<span class="t-ok">stock.read OK</span>
-
-<span class="t-sky">$</span> node agent.js
-stock.read binding matched
-stock.read trace saved
-stock.read <span class="t-ora">failed</span> -&gt; <span class="t-ok">succeeded</span>
-stock.read <span class="t-ora">answer-mismatch</span> -&gt; <span class="t-ok">passed (fixed)</span></pre>`,
-        tree: `<pre><span class="t-sky">my-app/</span>
-├── <span class="t-sky">app/</span>
-│   ├── modules/     <span class="t-dim"># 编译后自动装配</span>
-│   ├── <span class="t-ora">agents/</span>      <span class="t-dim"># Agent 声明</span>
-│   ├── <span class="t-ora">skills/</span>      <span class="t-dim"># Skill 函数</span>
-│   └── pages/       <span class="t-dim"># Vite 多页入口自动收集</span>
-├── model/           <span class="t-dim"># model / project 继承配置</span>
-├── config/          <span class="t-dim"># default / local / beta / prod</span>
-└── <span class="t-ok">server.js</span>        <span class="t-dim"># 一行 serverStart() 启动</span></pre>`,
-        entry: `<pre><code class="hljs">${hl(code, 'javascript')}</code></pre>`,
-      };
-      el.innerHTML = Object.entries(panes)
-        .map(([key, html]) => `<div class="term-pane" data-pane="${key}">${html}</div>`)
-        .join('');
-    }
-    el.querySelectorAll('.term-pane').forEach((pane) => {
-      pane.classList.toggle('active', pane.dataset.pane === tab);
-    });
+  function renderMaintenance() {
+    const phases = ['改动前，找出影响', '执行时，控制权限', '改动后，验证结果'];
+    return phases.map((phase, index) => `
+      <div class="phase">
+        <h3><span>0${index + 1}</span>${phase}</h3>
+        ${MAINTENANCE.slice(index * 2, index * 2 + 2).map(item => `
+          <a href="#${item.path}">
+            <strong>${item.label}</strong><span>${item.detail}</span>
+          </a>`).join('')}
+      </div>`).join('');
   }
 
   /* ---------- Interactive Demos inside Split ---------- */
@@ -446,14 +453,14 @@ stock.read <span class="t-ora">answer-mismatch</span> -&gt; <span class="t-ok">p
                 <a href="#changelog.md">更新日志</a>
                 ${legacyGuide ? '<a href="#guide/upgrade-2.2.md">升级指南 →</a>' : '<a href="#guide/upgrade-3.0.md">升级指南 →</a>'}
               </div>
-              <h1>Elpis</h1>
+              <h1>Elpis 3.0</h1>
               <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
-              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用。改动前查清规则和调用方，改动后用运行记录和测试验证结果。</p>
+              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用。把规则、实现和测试关联到同一项业务，让 AI 改动前查清调用方，改动后核对真实执行结果。</p>
               <div class="hero-actions">
                 ${window.ELPIS_PREVIEW && !legacyGuide
                   ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>'
-                  : '<a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>'}
-                <a class="btn btn-orange" href="#guide/ai-maintenance.md">AI 接手指南</a>
+                  : '<a class="btn btn-primary" href="#guide/whats-new.md">3.0 新能力 →</a>'}
+                <a class="btn btn-ghost" href="#guide/ai-maintenance.md">运行示例</a>
                 <a class="btn btn-ghost" href="${REPO}" target="_blank" rel="noopener">GitHub</a>
               </div>
               <div class="hero-install">
@@ -463,50 +470,37 @@ stock.read <span class="t-ora">answer-mismatch</span> -&gt; <span class="t-ok">p
               <div class="hero-meta">
                 <span><i></i>MIT 开源</span>
                 <span><i></i>TypeScript 原生</span>
-                <span><i></i>约定优于配置</span>
+                <span><i></i>单包交付</span>
               </div>
             </div>
-            <div class="hero-term-wrap">
-              <div class="hero-term">
-                <div class="term-bar">
-                  <i></i><i></i><i></i>
-                  <div class="term-tabs">
-                    <button type="button" class="term-tab active" data-htab="stock">库存验收</button>
-                    <button type="button" class="term-tab" data-htab="tree">目录约定</button>
-                    <button type="button" class="term-tab" data-htab="entry">server.js</button>
-                  </div>
-                  <span class="term-badge">EXAMPLE</span>
-                </div>
-                <div class="term-content" id="hero-term-content"></div>
-                <div class="term-foot">
-                  <a href="#guide/ai-maintenance.md#从库存例子开始">运行库存示例 →</a>
-                  <a href="#guide/benchmark-3.0.md">查看工程基准 →</a>
-                </div>
+            <section class="stock-demo" aria-labelledby="stock-question">
+              <div class="stock-heading"><strong>stock.read</strong><span>随包示例回放 · 合成数据</span></div>
+              <h2 id="stock-question">A1 还有多少库存？</h2>
+              <div class="stock-switch" role="group" aria-label="切换运行记录">
+                ${STOCK_RUNS.map((run, i) => `<button type="button" data-run="${i}" aria-controls="stock-evidence">${run.title}</button>`).join('')}
               </div>
-            </div>
+              <div id="stock-evidence" aria-live="polite" aria-atomic="true"></div>
+              <div class="stock-links">
+                <a href="#guide/ai-maintenance.md#从库存例子开始">在本地复现 →</a>
+                <a href="#guide/eval.md">查看验收标准 →</a>
+              </div>
+            </section>
           </div>
         </section>
 
-        <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
-          <div class="incubated-head">
-            <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
-            <strong>基于 Elpis 构建的应用</strong>
-            <span class="incubated-count">${APPLICATIONS.length}</span>
+        <section class="maintenance-guide" aria-labelledby="maintenance-title">
+          <div class="maintenance-heading">
+            <h2 id="maintenance-title">3.0 新增了什么？</h2>
+            <a href="#guide/whats-new.md">对比 2.2 与 3.0 →</a>
           </div>
-          <div class="eco-list">
-            ${APPLICATIONS.map((p) => `
-              <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
-                ${renderProjectLogo(p.logo)}
-                <strong>${p.name}</strong>
-                <span>${p.en}</span>
-              </a>`).join('')}
-          </div>
+          <p>2.2 已能运行 Agent、记录 Trace 和检查工具调用。3.0 让编程助手从业务规则出发，一直查到真实取数和最终回答。</p>
+          <div class="phases">${renderMaintenance()}</div>
         </section>
 
         <section class="section">
           <div class="section-head reveal">
             <span class="eyebrow">FEATURES</span>
-            <h2>一套框架，<em>覆盖从页面到智能体</em></h2>
+            <h2>构建应用的<em>全栈基础</em></h2>
             <p>传统系统可关闭内置 AI 运行时。需要 Agent 时，让它调用已有服务，沿用应用的授权规则。</p>
           </div>
           <div class="features">
@@ -688,6 +682,22 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
           </div>
         </section>
 
+        <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
+          <div class="incubated-head">
+            <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
+            <strong>基于 Elpis 构建的应用</strong>
+            <span class="incubated-count">${APPLICATIONS.length}</span>
+          </div>
+          <div class="eco-list">
+            ${APPLICATIONS.map((p) => `
+              <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
+                ${renderProjectLogo(p.logo)}
+                <strong>${p.name}</strong>
+                <span>${p.en}</span>
+              </a>`).join('')}
+          </div>
+        </section>
+
         <section class="cta reveal">
           <h2>现在就开始构建你的应用</h2>
           <p>从一个接口、一个页面、一个 Agent 开始。</p>
@@ -698,7 +708,7 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
         </section>
       </div>`;
 
-    renderHeroTerm('stock');
+    renderStock(1);
     renderSchemaDemo();
     renderAgentDemo();
     initHeroCanvas(document.getElementById('hero-canvas'));
@@ -833,12 +843,17 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
   function loadDoc(path, anchor) {
     closeLightbox();
     closeSearch();
-    document.querySelectorAll('.nav-link').forEach((l) => l.classList.toggle('active', l.dataset.path === path));
+    sidebarEl.querySelectorAll('.nav-link').forEach((link) => {
+      const active = link.dataset.path === path;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
 
     if (path === HOME) {
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
-      document.title = 'Elpis · 面向 AI 编程助手的全栈框架';
+      document.title = 'Elpis 3.0 · 面向 AI 编程助手的全栈框架';
       scrollToAnchor(anchor);
       return;
     }
@@ -1020,11 +1035,8 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) return copyText(copyBtn);
 
-    const htab = e.target.closest('[data-htab]');
-    if (htab) {
-      mainEl.querySelectorAll('[data-htab]').forEach((t) => t.classList.toggle('active', t === htab));
-      return renderHeroTerm(htab.dataset.htab);
-    }
+    const run = e.target.closest('[data-run]');
+    if (run) return renderStock(Number(run.dataset.run));
 
     const st = e.target.closest('[data-schema-toggle]');
     if (st) {

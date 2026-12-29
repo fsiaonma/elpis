@@ -1,5 +1,7 @@
 # AI Agent 总览
 
+这里的 Agent 在应用内执行用户请求。若你想让编程助手接手现有代码，请先看 [3.0 开发与维护](#guide/whats-new.md)。要让两种入口共用一份权限逻辑，参阅 [Core](#guide/core.md)。
+
 <img src="assets/agent-loop.svg" alt="Agent 运行循环" />
 
 Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraphjs/) 的 Agent 运行时，和 Nest 服务跑在同一进程里。业务只需要「写配置 + 写函数」：

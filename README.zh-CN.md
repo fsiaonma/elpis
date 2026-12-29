@@ -2,7 +2,7 @@
 
 <img src="./docs/assets/favicon.svg" width="68" height="68" alt="Elpis" />
 
-# Elpis
+# Elpis 3.0
 
 **面向 AI 编程助手的全栈框架，让 AI 开发和维护传统系统与 AI 应用。**
 
@@ -10,17 +10,27 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-[English](./README.md) · **简体中文** · [官网文档](https://fsiaonma.github.io/elpis/) · [从 2.2 升级](./docs/guide/upgrade-3.0.md) · [更新日志](./CHANGELOG.md)
+[English](./README.md) · **简体中文** · [官网](https://fsiaonma.github.io/elpis/) · [3.0 新能力](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [从 2.2 升级](./docs/guide/upgrade-3.0.md) · [更新日志](./CHANGELOG.md)
 
 </div>
 
-让 AI 改一段库存查询代码，你会关心三件事。**哪些地方用到了它？调用者有权查这个仓库吗？助手报出的库存，真的从系统里读到了吗？**
+**助手说“已完成”。它有权查这个仓库吗？查的是哪件商品？最后答对了吗？**
 
-Elpis 把一项业务的规则、实现和测试关联起来。改动前，编程助手能查到这些依据。运行时，普通服务和 Agent 可以共用同一套授权和字段筛选逻辑。改动后，你可以分别核对实际取数和最终回答。
+Elpis 将“查询库存”这样的业务登记为 `stock.read`，关联规则、调用方、实现和测试。改代码前，编程助手可以沿这些引用了解业务。运行时，普通服务和 Agent 可以共用一套权限规则。改动后，你可以分别核对实际取数和最终回答。
+
+## 3.0 新增了什么？
+
+Elpis 2.2 已能运行 Agent、记录 Trace 和检查工具调用。**3.0 让编程助手从一项业务出发，查清改动影响，再验证改动后的业务结果。** 所需能力随一个 npm 包交付。
+
+| 什么时候用 | 能做什么 |
+| --- | --- |
+| 改动前 | 用 [Context](https://fsiaonma.github.io/elpis/#guide/context.md) 找到禁止返回成本的依据，用 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md) 重扫声明范围，发现新加的报表调用方。 |
+| 执行时 | 通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 复用授权和字段筛选。需要隔离运行的任务可以登记到 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。 |
+| 改动后 | 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 追到实际运行的 Skill 和部署版本，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 核对读取对象、权限范围、返回字段和回答。 |
 
 ## 不用模型密钥，先跑一次库存验收
 
-准备 Node.js **22.12.0+** 和 npm，在空目录执行。随包的[库存示例](./examples/stock/README.md)使用合成数据和固定模型，在本机运行普通服务和真实的 Agent 调度流程，无需数据库或 Docker。
+准备 Node.js **22.12.0+**、npm 和 POSIX Shell，在空目录执行。随包的[库存示例](./examples/stock/README.md)使用合成数据和固定模型，在本机运行普通服务和真实的 Agent 调度流程，无需数据库或 Docker。
 
 ```sh
 npm init -y
@@ -39,7 +49,27 @@ node agent.js
 | `stock.read failed -> succeeded` | 第一版助手两次都说“已完成”。实际第一次被拒绝，第二次才获准读取。 |
 | `stock.read answer-mismatch -> passed (fixed)` | 两个版本都查到了 A1，只有修复版正确回答了库存数量 7。 |
 
-CLI 核对文件引用，两个脚本验证业务行为。继续阅读 [AI 接手指南](./docs/guide/ai-maintenance.md)，了解怎样追踪调用方、核对运行时绑定和比较修复前后的记录。
+`failed -> succeeded` 比较两种权限，`answer-mismatch -> passed` 比较相同权限下的两版实现。两者都运行在 Elpis 3.0.0 上。CLI 核对文件引用，脚本验证业务行为。
+
+## 把下一次改动交给编程助手
+
+让编程助手打开样例目录，试着给它这条任务。
+
+> 准备新增库存报表。先找出成本不能返回给用户的依据。哪些调用方已经查到？哪些不在扫描范围里？怎样验证拒绝请求后没有发生读取？
+
+在 `stock/` 下生成候选快照。先查看其中的引用，确认后只在新复制的样例目录中建立第一份基线。
+
+```sh
+../node_modules/.bin/elpis capability snapshot > candidate.json
+cat candidate.json
+```
+
+```sh
+cp candidate.json elpis.impact.json
+../node_modules/.bin/elpis capability impact stock.read --strict
+```
+
+预期为 `matched`，并找到 `src/stock.skill.js` 的直接引用。声明范围只有 `src/`，根目录的 `check.js` 仍需单独核对。试着[新增报表调用方](https://fsiaonma.github.io/elpis/#guide/repomap.md)，观察检查变为 `stale` 并返回退出码 3。运行时绑定和独立回归步骤见 [AI 接手指南](./docs/guide/ai-maintenance.md)。
 
 ## 根据你的项目选择入口
 
@@ -50,9 +80,11 @@ CLI 核对文件引用，两个脚本验证业务行为。继续阅读 [AI 接�
 | 运行普通服务或 Job | 内置 AI 默认开启。给 `serverStart` 传入 `aiRuntime: false`，或在 Job 选项里设置 `bootstrap.aiRuntime: false`，即可跳过内置运行时。安装依赖保持不变。 |
 | 接入业务 Agent | 将已授权的操作封装为 [Skill](https://fsiaonma.github.io/elpis/#ai/skill.md)。内置 LangGraph 运行时负责调度工具和记录执行过程。 |
 
-**安装一个 npm 包即可使用五项能力。** 用 RepoMap 查调用方，用 Context 查业务依据，用 Observe 复核运行记录，用 Eval 做回归检查。[Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md) 只在显式调用时执行已登记的任务。内置执行器需要本机 Docker 和已审核的镜像，失败时禁止回退到宿主机执行。
+仅在显式调用内置 Sandbox 执行登记任务时，才需要本机 Docker 和已审核的镜像。失败时禁止回退到宿主机执行。
 
-## 从 Job 运行一个 Agent
+<details>
+<summary>可选示例 · 从 Job 运行一个 Agent</summary>
+
 
 在[已配置 TypeScript 的应用](https://fsiaonma.github.io/elpis/#guide/quick-start.md)中，按指南配置 [MockProvider](https://fsiaonma.github.io/elpis/#ai/llm.md)，保留内置 AI 运行时。下面的最小 Agent 不调用工具，可以离线验证。
 
@@ -91,6 +123,8 @@ export default digest;
 npx tsc -p .
 node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(r => console.log(r.output))"
 ```
+
+</details>
 
 ## 升级与验证
 

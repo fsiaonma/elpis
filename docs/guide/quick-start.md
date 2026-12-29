@@ -1,6 +1,6 @@
 # 快速开始
 
-本页从零搭一个业务仓库，编译并启动一个接口。文末提供页面与 Agent 接入指南。
+本页从零搭一个业务仓库，编译并启动一个接口。已有系统想先试 3.0 的维护流程，可从[业务规则](#guide/context.md)和[调用影响](#guide/repomap.md)开始。只运行传统业务时可在下方 `serverStart` 选项中加上 `aiRuntime: false`，详见 [Core 与启动方式](#guide/core.md)。
 
 > [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 已在 npm 发布。只想体验传统服务和离线 Agent 时，可直接运行随包的库存例子，参阅 [AI 接手指南](#guide/ai-maintenance.md)。
 
