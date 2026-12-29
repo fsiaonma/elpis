@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 15/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 16/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 通过 |
 | APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 通过 |
 | APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 通过 |
-| APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 待办 |
+| APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 通过 |
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 待办 |
 | APP-18 | Applications 架构与能力入口 | 8 个业务与技术说明 | 待办 |
 | APP-19 | 独立安装与浏览器回归 | 全新检出、页面与回归 | 待办 |
@@ -88,3 +88,7 @@ radar 3f1b5c9、demo c2b8acc、fitroom 8113ada、wayplay 5a1d9d8、careermap db9
 ### APP-15 · 旧 Harness 复核和迁移
 
 只读复核旧五仓实现及当前接入点，见[迁移说明](harness.md)。先复现说明缺失，再完成 npm run build、node --test sdd/part8-apps/*.test.cjs 4/4、impact、capability-regression、builtin-sandbox、sandbox 专项 47/47、npm test 460/460。确认未登记任务拒绝，不启动旧服务，未做 Docker 实机复验。
+
+### APP-16 · 官网 Harness 栏目与交互案例
+
+先确认新路由缺失。新增中英文 harness-lab、导航和站点地图，用固定摘要对照 Radar 去重前后两次回答及拒绝路径。npm run docs:build、npm run lint、文档专项 45/45、npm test 462/462 通过。Chrome 运行脚本 scripts/website 下 harness、mobile、home、routes 通过，含禁脚本 30 组案例和 40 组布局。补齐英文分项跳转后重验专项和交互。docs/harness 零差异。未发起在线模型或容器任务。

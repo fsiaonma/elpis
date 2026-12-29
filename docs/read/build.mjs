@@ -52,7 +52,7 @@ ${body}
 </main></body></html>
 `;
   await writeFile(new URL('index.html', import.meta.url), content);
-  const urls = ['', 'read/', 'en/', 'en/home/', 'applications/', 'en/applications/'].map(page => `  <url><loc>${esc(new URL(page, homepage).href)}</loc></url>`);
+  const urls = ['', 'read/', 'en/', 'en/home/', 'applications/', 'en/applications/', 'harness-lab/', 'en/harness-lab/'].map(page => `  <url><loc>${esc(new URL(page, homepage).href)}</loc></url>`);
   await writeFile(new URL('../sitemap.xml', import.meta.url),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 }
