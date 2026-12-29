@@ -410,3 +410,18 @@ it('DX-20 英文导航、排错与操作使用当前教程的同一份代码', (
 		assert.ok(en.includes(term), term);
 	}
 });
+
+it('DX-21 首屏提供离线正文、原文和索引，Markdown 不再依赖远端脚本', () => {
+	const home = read('index.html');
+	assert.match(home, /<noscript>[\s\S]*?read\/index\.html[\s\S]*?<\/noscript>/);
+	assert.doesNotMatch(home, /src="https:[^"]*marked/);
+	const staticPage = read('read/index.html');
+	for (const file of ['guide/quick-start.md', 'guide/adopt.md', 'guide/first-agent.md', 'guide/crud.md']) {
+		assert.ok(staticPage.includes('id="' + file + '"') && staticPage.includes('href="../' + file + '"'));
+	}
+	for (const expected of ['npm run build:dev', 'api/hello', '445', 'price OK', 'node run.js']) {
+		assert.ok(staticPage.includes(expected));
+	}
+	assert.doesNotMatch(staticPage, /<script\b/i);
+	for (const suffix of ['', 'read/', 'en/']) assert.ok(read('sitemap.xml').includes('<loc>https://fsiaonma.github.io/elpis/' + suffix + '</loc>'));
+});

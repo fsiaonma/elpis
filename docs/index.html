@@ -9,10 +9,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/tokyo-night-dark.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link media="print" onload="this.media='all'" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/tokyo-night-dark.min.css" />
+  <link rel="alternate" hreflang="en" href="./en/">
+  <link rel="alternate" type="text/markdown" href="./index.md">
+  <script src="./vendor/marked-17.0.1.js"></script>
+  <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
   <script>window.ELPIS_VERSION="3.0.0";</script>
   <script src="./docs.bundle.js?v=3.0.0-6e1bf85dd87b"></script>
@@ -41,7 +43,14 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="文档目录"></aside>
-    <main class="main" id="main"></main>
+    <main class="main" id="main">
+      <noscript>
+        <h1>Elpis 全栈开发框架</h1>
+        <p><a href="./read/index.html">阅读完整入门教程</a> · <a href="./en/index.html">English guide</a> · <a href="./index.md">Markdown</a></p>
+        <p>从空目录安装 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>。开发步骤见<a href="./read/index.html#guide/quick-start.md">快速开始</a>。</p>
+      </noscript>
+      <p id="loading-guide"><a href="./read/index.html">无需脚本阅读指南</a></p>
+    </main>
   </div>
 
   <!-- Diagram Lightbox -->
@@ -76,6 +85,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=3.0.0-28cdb7e83cf6"></script>
+  <script src="./app.js?v=3.0.0-c530b0150f4c"></script>
 </body>
 </html>
