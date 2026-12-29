@@ -2,6 +2,8 @@
 
 编程助手负责查明规则、修改程序和复验。运行在应用内的 Agent 负责为已授权用户执行操作。两者都不能从声明或模型回答推断权限。
 
+<div id="stock-replay"></div>
+
 ## 从库存例子开始
 
 一位助手说“已完成”，但它有权查库存吗？用 Node.js 22.12.0 及以上版本，在空目录执行以下命令。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。
@@ -43,6 +45,8 @@ CLI=../node_modules/.bin/elpis
 
 ## 变更前查影响
 
+先在样例目录中验证快照。要了解为什么需要重扫范围，参阅 [RepoMap](https://fsiaonma.github.io/elpis/#guide/repomap.md)。
+
 ```sh
 "$CLI" capability snapshot > candidate.json
 cat candidate.json
@@ -78,6 +82,8 @@ cp candidate.json elpis.impact.json
 
 ## 按 SDD 交付
 
+先和[编程助手](https://fsiaonma.github.io/elpis/#guide/collaboration.md)确认范围，再记录各阶段的依据。
+
 | 阶段 | 需要留下的内容 |
 | --- | --- |
 | spec | 写清对谁开放、输入、结果、禁止公开的字段和独立判据。例中拒绝访问时读取数为零 |
@@ -88,6 +94,8 @@ cp candidate.json elpis.impact.json
 在样例中单独运行 `node check.js` 和 `node agent.js`。一个检查普通服务，一个在临时 Job 实际装配并读取落盘 Trace。两者共用 `bindCapability` 的解析、授权、执行与投影。输入中的身份字段没有授权效力。本例保留读取次数，真实项目须由服务端提供可信身份并关联独立审计。
 
 ## 核对当前应用实际装配
+
+先确认[业务能力](https://fsiaonma.github.io/elpis/#guide/capability.md)与执行绑定的关系。
 
 在已初始化的 Nest 应用或 Job 中，用部署清单提供的预期版本检查 Skill。传入本次部署的完整声明集合，才能查出跨能力重名。不要从待查 Skill 取版本当作预期。
 
@@ -115,16 +123,20 @@ for (const { skill, agents, registration, verification } of view.bindings) {
 
 ## 确认运行记录
 
+用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 对照部署版本和实际步骤。
+
 完整步骤由受信服务端读取，浏览器只接收摘要。先独立核实身份和运行归属。在 Job 或 Nest 中获取公开的 `TraceService`，运行结束后检查 `await traces.flush(runId)`，仅 `persistence === 'saved'` 说明本进程已收到最终写入确认。业务结果、执行状态和持久化分别评估。未知状态不回填，跨身份读取或失败后读到内存副本都不能证明保存成功。见[接入和迁移](./upgrade-3.0.md)。
 
 ## 排查助手说成功但没有结果
 
 1. 用 `queryCapability` 及当前上下文核对 Agent 引用和 Skill 注册。只知道名称不能证明分派成功。
-2. 从应用已授权读取的 Trace 按 runId 调用 `observeCapabilityRun`。核对能力、部署版本与实际执行步骤。旧 Trace 缺少标记时不得从当前声明倒推。
+2. 从应用已授权读取的 Trace 按 runId 调用 [Observe 的 `observeCapabilityRun`](https://fsiaonma.github.io/elpis/#guide/observe.md)。核对能力、部署版本与实际执行步骤。旧 Trace 缺少标记时不得从当前声明倒推。
 3. 独立检查执行、结果字段和最终回答。评测候选经审核后再用 `compareCapabilityRuns` 比较两个版本。缺少审核或不可比时保留结论空缺。编程助手不得自行批准自己生成的业务预期。
 4. 仅在 Elpis 源码仓库执行 `npm run build` 与 `npm run verify:project.query` 可以复现 HTTP 和业务 Agent 共用项目摘要、额外字段导致失败的例子。交接只给出脱敏证据、当前版本、未解决问题及复验方法。
 
 ## 核对实际访问和回答
+
+用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 将实际访问、返回字段和回答分别与预期比较。
 
 假设 A1 和 B9 的库存都是 7。即使模型请求 A1，Skill 也返回 7，仍要从受信业务记录确认实际读取了哪件商品。“并非 A1 库存 7”也能命中片段“库存 7”。涉及业务结论时，使用下列严格规则。
 
@@ -167,5 +179,7 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 未传 `business` 和 `executions` 时保留原有结果比对和回答片段匹配。旧审核不能直接用于严格验收。源仓库运行 `npm run build` 后，可用 `_ENV=local ./node_modules/.bin/mocha test/ai/business*.test.js` 复验反例。独立安装时在复制出的库存示例运行 `node agent.js`。
 
 ## 可交给下一次会话的任务
+
+按[协作指南](https://fsiaonma.github.io/elpis/#guide/collaboration.md)说明允许读取和修改的范围。
 
 > 核对当前分支和工作区，先读应用的 AGENTS.md 与 SDD。找出 stock.read 的所有已知入口。确认北仓库存权限、最小返回字段和拒绝时读取次数。先审查现有命令，再在隔离环境运行普通与 Agent 两种检查。报告已验证事实、覆盖缺口和复验步骤。没有授权不得操作线上数据。

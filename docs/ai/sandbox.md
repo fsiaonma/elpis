@@ -67,14 +67,14 @@ export function createLatencyCheck(image: string, save: (r: SandboxReceipt) => P
 
 应用也可自行提供 `SandboxAdapter`。以下示例的授权、实际限额、隔离和回收由适配器及其后端实现，使用 `runInSandbox` 时不会自动启用上述容器。
 
-以下用简历工作室举例。现有 [MCP](#ai/mcp.md) 示例用常驻 Python 进程处理 `parse_resume(file_path)`。stdio 子进程继承宿主环境，单次 RPC 超时只结束请求等待。若要求每次解析只能读一份文档、限制资源并在完成后回收，可以从 Skill 显式调用 `runInSandbox`。
+以下用文档解析举例。 [MCP](#ai/mcp.md) 示例用常驻 Python 进程处理 `parse_document(file_path)`。stdio 子进程继承宿主环境，单次 RPC 超时只结束请求等待。若要求每次解析只能读一份文档、限制资源并在完成后回收，可以从 Skill 显式调用 `runInSandbox`。
 
 ### 在 Skill 中使用适配器
 
 服务端先校验用户对文档的访问权限，取得外部服务可识别的短期引用。用 `run` 或 `streamRun` 的 `context` 传递它，避免把宿主路径、文件内容或凭证写入模型参数。
 
 ```ts
-await orchestrator.run('resume-analyst', '解析本次上传的简历', {
+await orchestrator.run('document-reader', '解析本次上传的文档', {
   context: { documentRef: authorizedDocumentRef },
   signal: controller.signal,
 });
@@ -95,7 +95,7 @@ export default {
     const inputRef = ctx.context?.documentRef;
     if (typeof inputRef !== 'string') throw new Error('缺少已授权的文档引用');
     return runInSandbox(documentAdapter, {
-      operation: 'parse_resume',
+      operation: 'parse_document',
       inputRef,
       runId: ctx.runId,
       signal: ctx.signal,
@@ -106,7 +106,7 @@ export default {
 } satisfies SkillDefinition;
 ```
 
-将 `parse-document` 加入目标 Agent 的 `skills`。如果该 Agent 必须走外部隔离路径，请从它的 `tools` 中移除原 `parse_resume`，同时移除不再使用的本地解析器配置。注册 Skill 本身不会关闭已配置的 MCP 服务。现有应用不使用该接口时无需改动。
+将 `parse-document` 加入目标 Agent 的 `skills`。如果该 Agent 必须走外部隔离路径，请从它的 `tools` 中移除原 `parse_document`，同时移除不再使用的本地解析器配置。注册 Skill 本身不会关闭已配置的 MCP 服务。现有应用不使用该接口时无需改动。
 
 ### 适配器职责
 

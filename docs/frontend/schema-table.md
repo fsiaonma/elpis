@@ -1,6 +1,6 @@
 # schema-table
 
-基于 `el-table` + `el-pagination` 的配置化表格，自动分页请求 `{api}/list`。在 schema-view 中由 `tableOption` 驱动，也可以单独使用。
+基于 `el-table` + `el-pagination` 的配置化表格，自动分页请求 `{api}/list`。在 [schema-view](#frontend/schema-view.md) 中由 `tableOption` 驱动，也可以单独使用。
 
 ## 单独使用
 

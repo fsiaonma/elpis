@@ -30,7 +30,7 @@
   </g>
   <rect x="40" y="36" width="10" height="150" rx="5" fill="url(#biz)"/>
   <text x="72" y="72" font-size="20" font-weight="700" fill="#c2410c">业务仓库 my-app</text>
-  <text x="72" y="96" font-size="13" fill="#9a6a45">只写业务：约定目录被框架自动扫描</text>
+  <text x="72" y="96" font-size="13" fill="#9a6a45">应用定义页面、数据和业务规则，按需声明 Capability 并显式绑定执行函数</text>
   <g font-size="14" fill="#7c3d12">
     <rect x="72" y="114" width="150" height="50" rx="10" fill="#fff4ea" stroke="#ffd4b0"/>
     <text x="147" y="135" text-anchor="middle" font-weight="600">app/modules</text>
@@ -63,7 +63,7 @@
   </g>
   <rect x="40" y="232" width="10" height="250" rx="5" fill="url(#fw)"/>
   <text x="72" y="268" font-size="20" font-weight="700" fill="#1e5fc4">Elpis 框架 @fsiaonma/elpis</text>
-  <text x="72" y="292" font-size="13" fill="#5d7c99">提供运行时、通用组件与 AI 能力</text>
+  <text x="72" y="292" font-size="13" fill="#5d7c99">Core 业务绑定　·　开发与维护工具　Context / RepoMap / Sandbox / Observe / Eval</text>
 
   <rect x="72" y="308" width="340" height="152" rx="14" fill="#eef5ff" stroke="#cfe2ff"/>
   <text x="92" y="336" font-size="16" font-weight="700" fill="#1e5fc4">服务端 · NestJS 12</text>
@@ -77,7 +77,7 @@
   </g>
 
   <rect x="430" y="308" width="340" height="152" rx="14" fill="#eef5ff" stroke="#cfe2ff"/>
-  <text x="450" y="336" font-size="16" font-weight="700" fill="#1e5fc4">AI Runtime · LangGraph</text>
+  <text x="450" y="336" font-size="16" font-weight="700" fill="#1e5fc4">可选 AI 运行时 · LangGraph</text>
   <g font-size="12.5" fill="#24456e">
     <rect x="450" y="350" width="96" height="28" rx="7" fill="#fff"/><text x="498" y="369" text-anchor="middle">LLM</text>
     <rect x="554" y="350" width="96" height="28" rx="7" fill="#fff"/><text x="602" y="369" text-anchor="middle">Agent</text>

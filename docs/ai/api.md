@@ -55,7 +55,7 @@ module.exports = {
 POST /api/ai/agent/run
 Content-Type: application/json
 
-{ "agent": "project-assistant", "input": "查询 jd 项目配置", "threadId": "可选" }
+{ "agent": "clerk", "input": "你能提供什么帮助？" }
 ```
 
 ```json
@@ -63,7 +63,7 @@ Content-Type: application/json
   "success": true,
   "data": {
     "runId": "6f1c…",
-    "output": "jd 项目是京东电商系统……",
+    "output": "请联系库存管理员",
     "steps": [
       { "type": "plan", "iteration": 1, "startedAt": 1793577600000, "endedAt": 1793577600125 },
       { "type": "final", "iteration": 1 }
@@ -83,20 +83,20 @@ Content-Type: application/json
 
 ## 流式运行（SSE）
 
-请求体与同步接口一致，响应为 `text/event-stream`。以下示例与上面的同步响应都只展示部分步骤字段。示例中模型直接回答，无需调用工具。
+请求体与同步接口一致，响应为 `text/event-stream`。以下示例与上面的同步响应都只展示部分步骤字段。示例中模型直接回答，`present` 将未列入公开范围的内容转换为固定提示。这里只验证响应格式，未执行库存查询。
 
 ```text
 event: step
 data: {"type":"plan","iteration":1,"startedAt":1793577600000,"endedAt":1793577600125}
 
 event: delta
-data: {"content":"jd 项目是京东电商系统……"}
+data: {"content":"请联系库存管理员"}
 
 event: step
 data: {"type":"final","iteration":1}
 
 event: done
-data: {"success":true,"data":{"runId":"6f1c…","output":"jd 项目是京东电商系统……","steps":[{"type":"plan","iteration":1,"startedAt":1793577600000,"endedAt":1793577600125},{"type":"final","iteration":1}],"threadId":"a2b3…"},"metadata":{}}
+data: {"success":true,"data":{"runId":"6f1c…","output":"请联系库存管理员","steps":[{"type":"plan","iteration":1,"startedAt":1793577600000,"endedAt":1793577600125},{"type":"final","iteration":1}],"threadId":"a2b3…"},"metadata":{}}
 ```
 
 | event | data |
@@ -190,7 +190,7 @@ const send = (text) => {
   steps.value = [];
   answer.value = '';
   runAgentStream({
-    agent: 'project-assistant',
+    agent: 'clerk',
     input: text,
     threadId: threadId.value,
     onStep: (s) => steps.value.push(s),
@@ -206,7 +206,7 @@ const send = (text) => {
 
 ## 服务端调用
 
-在 Nest Service 中直接调用编排器，不经过 HTTP。`LangGraphOrchestratorService` 从 `@fsiaonma/elpis/nest` 导入，实例通过 `ModuleRef` 获取：
+在 Nest Service 中直接调用编排器不会经过 HTTP 策略。应用要先验证身份与权限，并在返回给客户端前筛选回答。`LangGraphOrchestratorService` 从 `@fsiaonma/elpis/nest` 导入，实例通过 `ModuleRef` 获取：
 
 ```ts
 import { Injectable } from '@nestjs/common';
@@ -214,15 +214,15 @@ import { ModuleRef } from '@nestjs/core';
 import { LangGraphOrchestratorService } from '@fsiaonma/elpis/nest';
 
 @Injectable()
-export class ResumeService {
+export class AssistantService {
   constructor(private readonly moduleRef: ModuleRef) {}
 
   private get orchestrator(): LangGraphOrchestratorService {
     return this.moduleRef.get(LangGraphOrchestratorService, { strict: false });
   }
 
-  async analyze(resumeId: string) {
-    const result = await this.orchestrator.run('studio-supervisor', { resumeId });
+  async ask(input: string, userId: string) {
+    const result = await this.orchestrator.run('clerk', input, { context: { userId } });
     return { output: result.output, runId: result.runId };
   }
 }
@@ -235,9 +235,9 @@ export class ResumeService {
 ```ts
 const controller = new AbortController();
 
-const result = await this.orchestrator.run('studio-supervisor', { resumeId }, {
+const result = await this.orchestrator.run('clerk', input, {
   threadId,                       // 可选，多轮对话的会话 id
-  context: { resumeId, userId },  // 可选，原样传给本次运行里的每个 Skill
+  context: { userId },  // 可选，原样传给本次运行里的每个 Skill
   signal: controller.signal,      // 可选，用于取消
 });
 ```

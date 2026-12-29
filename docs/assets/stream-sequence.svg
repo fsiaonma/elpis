@@ -24,8 +24,8 @@
     <filter id="sh"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3b82f0" flood-opacity="0.18"/></filter>
   </defs>
   <rect width="600" height="470" rx="24" fill="url(#bg)"/>
-  <text x="28" y="42" font-size="18" font-weight="700" fill="#1e5fc4">SSE 流式：每一步实时推到前端</text>
-  <text x="28" y="64" font-size="12.5" fill="#5d7c99">POST /api/ai/agent/run/stream，事件只有 step · delta · done 三种</text>
+  <text x="28" y="42" font-size="18" font-weight="700" fill="#1e5fc4">SSE 流式响应 · 成功路径</text>
+  <text x="28" y="64" font-size="12.5" fill="#5d7c99">POST /api/ai/agent/run/stream　·　公开步骤摘要与获准展示的回答</text>
 
   <!-- lifelines -->
   <g stroke="#bcd7ff" stroke-width="1.5" stroke-dasharray="4 4">
@@ -87,10 +87,11 @@
     <text x="149" y="285">step · skill / tool</text>
     <text x="149" y="306">step · observe</text>
     <text x="149" y="359">delta · { content }</text>
+    <text x="295" y="359" fill="#15805a">会话已提交</text>
     <text x="149" y="382">step · final</text>
-    <text x="149" y="406" fill="#15805a">done · RunResult</text>
+    <text x="149" y="406" fill="#15805a">done · 成功摘要</text>
   </g>
-  <text x="295" y="406" font-size="10.5" fill="#5d7c99" text-anchor="middle">Trace 落盘 · 记忆写入</text>
+  <text x="295" y="406" font-size="10.5" fill="#5d7c99" text-anchor="middle">Trace 保存另查</text>
 
   <g font-size="11" fill="#5d7c99">
     <path d="M28 452 L52 452" stroke="#3b82f0" stroke-width="2"/>

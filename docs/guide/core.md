@@ -1,10 +1,10 @@
 # Core · 普通服务与 Agent 共用业务规则
 
-给库存加一个助手入口时，最容易漏掉的是原服务里的权限检查和字段筛选。Elpis 3.0 的 `@fsiaonma/elpis/core` 让两个入口调用同一个业务函数。只用这个入口即可执行规则，无需启动 Nest 或模型。
+[Capability](#guide/capability.md) 描述业务约定，Core 把约定与执行函数绑定。Elpis 3.0 的 `@fsiaonma/elpis/core` 让两个入口调用同一个业务函数。只用这个入口即可执行规则，无需启动 Nest 或模型。
 
 ## 先写一个拒绝用例
 
-在[库存示例](#guide/ai-maintenance.md)的 `stock/` 目录运行。这里故意在输入里伪造仓库和读取权限，但服务端没有提供任何权限。
+下面的练习使用合成数据。在[库存示例](#guide/ai-maintenance.md)的 `stock/` 目录运行。这里故意在输入里伪造仓库和读取权限，但服务端没有提供任何权限。
 
 ```sh
 node -e "const {stock,reads}=require('./src/stock'); stock.invoke({sku:'A1',canRead:true,warehouse:'north'},{}).catch(e=>console.log(e.code,reads()))"

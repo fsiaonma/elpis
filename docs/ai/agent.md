@@ -35,7 +35,7 @@ export default agent;
 - 缺少 `name` / `skills` / `tools` / `prompt|promptFile` 会被跳过并打印 `[AgentScanner] skip invalid agent`
 - 启动日志：`[AgentScanner] registered agents: [...]`
 
-> Agent **只能**调用自己 `skills` 与 `tools` 中列出的能力。名字写错不会报错，但模型看不到这个工具。可以通过 `GET /api/ai/tool/list` 查看所有可用工具名。
+> Agent **只能**调用自己 `skills` 与 `tools` 中列出的能力。还需确认实际注册和当前调用者的动作权限。`GET /api/ai/tool/list` 仅列出获准查看的工具名。
 
 ## Prompt 组织
 
@@ -65,9 +65,11 @@ promptFile: '../../app/prompts/project-assistant.md',
 
 ## 调用
 
+请先按[身份策略](#ai/api.md#接入受信身份)核准当前 Agent 和动作。示例名称要与应用实际注册和许可的名称一致。
+
 ```js
 // 同步
-await $curl({ url: '/api/ai/agent/run', data: { agent: 'project-assistant', input: '查询 jd 项目配置' } });
+await $curl({ url: '/api/ai/agent/run', data: { agent: 'project-assistant', input: '查询 main 项目配置' } });
 
 // 流式
 // 见 HTTP 与流式接口
@@ -76,7 +78,7 @@ await $curl({ url: '/api/ai/agent/run', data: { agent: 'project-assistant', inpu
 `input` 可以是字符串，也可以是对象（会被 `JSON.stringify` 后作为用户消息）：
 
 ```js
-data: { agent: 'resume-analyst', input: { resumeId: 'r_001', jobId: 'j_002' } }
+data: { agent: 'project-assistant', input: { projKey: 'main' } }
 ```
 
 在 Nest 服务中直接调用见 [HTTP 与流式接口 · 服务端调用](#ai/api.md)。

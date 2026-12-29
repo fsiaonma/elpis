@@ -534,7 +534,8 @@ test('键盘：方向键在版本/步骤/语言内移动焦点，跳转链接只
 test('2.2 演示由历史指南进入，保留双语深链和返回官网的入口', () => {
   const site = readFileSync(join(docs, 'app.js'), 'utf8');
   const guide = readFileSync(join(docs, Core.GUIDE.route), 'utf8');
-  assert.match(site, /label: '历史版本'[\s\S]*?path: 'guide\/harness-integration\.md'/);
+  assert.match(site, /label: '版本与社区'[\s\S]*?path: 'guide\/harness-integration\.md'[^}]*archive: true/);
+  assert.match(site, /<summary>历史资料<\/summary>/);
   assert.doesNotMatch(site, /harness\/index\.html/);
   assert.doesNotMatch(guide, /github\.io\/elpis-(?:repomap|context|sandbox|observe|eval)\//);
   for (const lang of Core.LANGS) assert.ok(guide.includes(`(./harness/index.html#/${lang})`));

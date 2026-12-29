@@ -5,169 +5,149 @@
   const REPO = 'https://github.com/fsiaonma/elpis';
   const DOC_SECTIONS = [
     {
-      label: 'Elpis 3.0',
+      label: '开始使用', open: true,
       items: [
         { path: 'index.md', label: '框架总览' },
-        { path: 'guide/whats-new.md', label: '3.0 新能力', badge: '2.2 → 3.0' },
-        { path: 'guide/ai-maintenance.md', label: '运行库存示例', badge: '无需密钥' },
-        { path: 'guide/quick-start.md', label: '创建全栈应用' },
-        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
-        { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
+        { path: 'guide/collaboration.md', label: '如何与 AI 协作' },
+        { path: 'guide/whats-new.md', label: '3.0 新能力' },
       ],
     },
     {
-      label: 'AI 开发与维护', maintenance: true,
+      label: '业务能力', open: true,
       items: [
-        { path: 'guide/context.md', label: '业务规则 · Context', detail: '从业务 ID 找到契约、决策和测试' },
-        { path: 'guide/repomap.md', label: '调用影响 · RepoMap', detail: '重扫源文件，发现新加的调用方' },
-        { path: 'guide/core.md', label: '共享授权 · Core', detail: '让服务与 Skill 共用授权和返回字段' },
-        { path: 'ai/sandbox.md', label: '受控执行 · Sandbox', detail: '在本机容器中执行已登记的任务' },
-        { path: 'guide/observe.md', label: '运行核查 · Observe', detail: '从真实运行追到 Skill 和部署版本' },
-        { path: 'guide/eval.md', label: '业务回归 · Eval', detail: '分别检查读取对象、结果和回答' },
+        { path: 'guide/capability.md', label: '业务能力 · Capability' },
+        { path: 'guide/core.md', label: '执行绑定 · Core' },
       ],
     },
     {
-      label: '工程与配置',
+      label: 'AI 开发与维护', open: true, maintenance: true,
       items: [
-        { path: 'guide/benchmark-3.0.md', label: '工程基准与适用范围' },
+        { path: 'guide/context.md', label: '业务规则 · Context', detail: '这条规则写在哪里？' },
+        { path: 'guide/repomap.md', label: '调用影响 · RepoMap', detail: '哪些调用方可能受影响？' },
+        { path: 'ai/sandbox.md', label: '受控执行 · Sandbox', detail: '怎样隔离执行已登记的任务？' },
+        { path: 'guide/observe.md', label: '运行核查 · Observe', detail: '这次请求实际执行了什么？' },
+        { path: 'guide/eval.md', label: '业务回归 · Eval', detail: '执行结果和回答符合预期吗？' },
+      ],
+    },
+    {
+      label: '传统应用开发',
+      items: [
         { path: 'guide/structure.md', label: '项目结构与扫描约定' },
-        { path: 'guide/config.md', label: '配置' },
         { path: 'guide/dev-deploy.md', label: '开发与部署' },
-      ],
-    },
-    {
-      label: '前端',
-      items: [
         { path: 'frontend/entry.md', label: '页面入口与 boot' },
+        { path: 'frontend/curl.md', label: '页面请求与 $curl' },
         { path: 'frontend/model.md', label: 'model 与 project' },
-        { path: 'frontend/menu.md', label: '菜单与视图类型' },
-        { path: 'frontend/schema-view.md', label: 'schema-view' },
-        { path: 'frontend/schema-table.md', label: 'schema-table' },
-        { path: 'frontend/schema-search-bar.md', label: 'schema-search-bar' },
-        { path: 'frontend/schema-form.md', label: 'schema-form' },
+        { path: 'frontend/menu.md', label: '菜单与视图' },
+        { path: 'frontend/schema-view.md', label: 'Schema 页面', keywords: 'schema-view' },
         { path: 'frontend/components.md', label: '动态组件' },
-        { path: 'frontend/curl.md', label: '$curl 请求' },
-        { path: 'frontend/extension.md', label: '扩展点总览' },
-      ],
-    },
-    {
-      label: '服务端',
-      items: [
         { path: 'server/pipeline.md', label: '请求链路与错误码' },
         { path: 'server/controller.md', label: 'Module 与 Controller' },
         { path: 'server/service.md', label: 'Service 与 Provider' },
-        { path: 'server/job.md', label: '一次性任务 Job' },
         { path: 'server/dto.md', label: 'DTO 与参数校验' },
-        { path: 'server/auth.md', label: '鉴权与 Guard' },
-        { path: 'server/builtin-api.md', label: '内置接口' },
+        { path: 'server/auth.md', label: '身份与 Guard' },
+        { path: 'server/job.md', label: '一次性任务 Job' },
       ],
     },
     {
-      label: '应用内 Agent', ai: true,
+      label: 'AI 应用开发',
       items: [
-        { path: 'ai/overview.md', label: '总览' },
-        { path: 'ai/llm.md', label: 'LLM 接入' },
-        { path: 'ai/tool.md', label: 'Tool' },
-        { path: 'ai/agent.md', label: 'Agent' },
-        { path: 'ai/skill.md', label: 'Skill' },
+        { path: 'ai/overview.md', label: '应用内 Agent 入门' },
+        { path: 'ai/agent.md', label: '定义 Agent' },
+        { path: 'ai/skill.md', label: '业务操作 Skill' },
+        { path: 'ai/tool.md', label: '工具 Tool' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
         { path: 'ai/multi-agent.md', label: '多 Agent 协作' },
-        { path: 'ai/guardrail.md', label: 'Guardrail' },
-        { path: 'ai/trace-eval.md', label: 'Trace 与基础断言' },
-        { path: 'ai/api.md', label: 'HTTP 与流式接口' },
+        { path: 'ai/guardrail.md', label: '执行约束 Guardrail' },
       ],
     },
     {
-      label: '历史版本',
+      label: '实践教程',
       items: [
-        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
-        { path: 'guide/harness-integration.md', label: '2.2 联动演示与记录' },
+        { path: 'guide/ai-maintenance.md', label: '无密钥库存示例', keywords: 'stock.read' },
+        { path: 'guide/examples.md', label: '表格与 Agent 回放' },
+      ],
+    },
+    {
+      label: '参考手册',
+      items: [
+        { path: 'guide/config.md', label: '配置与启动' },
+        { path: 'frontend/schema-table.md', label: '表格 schema-table' },
+        { path: 'frontend/schema-search-bar.md', label: '搜索栏 schema-search-bar' },
+        { path: 'frontend/schema-form.md', label: '表单 schema-form' },
+        { path: 'frontend/extension.md', label: '前端扩展' },
+        { path: 'server/builtin-api.md', label: '内置路由' },
+        { path: 'ai/llm.md', label: '模型配置与 LLM 接入' },
+        { path: 'ai/api.md', label: 'AI HTTP 与 SSE' },
+        { path: 'ai/trace-eval.md', label: 'Trace 与基础断言' },
+      ],
+    },
+    {
+      label: '版本与社区',
+      items: [
+        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
+        { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/benchmark-3.0.md', label: '3.0 工程研究', archive: true },
+        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0', archive: true },
+        { path: 'guide/harness-integration.md', label: '2.2 联动演示', archive: true },
       ],
     },
   ];
-  const MAINTENANCE = DOC_SECTIONS.find((s) => s.maintenance).items;
-  const FLAT_DOCS = DOC_SECTIONS.flatMap((s) => s.items.map((i) => ({ ...i, section: s.label })));
+  const MAINTENANCE = DOC_SECTIONS.find(s => s.maintenance).items;
+  const FLAT_DOCS = DOC_SECTIONS.flatMap(s => s.items.map(i => ({ ...i, section: s.label })));
+  const READING_ORDER = FLAT_DOCS.filter(item => !item.archive);
 
-  const DIAGRAM_GROUPS = ['全局', '前端', '服务端', 'AI Agent'];
+  // 旧标题按页面隔离，避免同名小节跳到其他页面。
+  const ANCHORS = {
+    'ai/sandbox.md': {
+      'sandbox-外部执行接口': '兼容-22-的外部适配器',
+      '在-skill-中使用': '在-skill-中使用适配器',
+      '超时取消和清理': '适配器的超时取消和清理',
+    },
+    'ai/trace-eval.md': { 'trace每次运行的完整记录': '服务端记录和公开摘要' },
+    'guide/harness-integration.md': {
+      '五项目联动': '22-历史演示--五项目联动',
+      '独立使用': '现在如何验证',
+    },
+    'guide/structure.md': { '30的能力模块': '30-的能力模块' },
+    'ai/overview.md': { '五分钟跑通': '运行前的准备' },
+    'frontend/model.md': { 'projectjdjs': 'projectmainjs' },
+    'changelog.md': {
+      '300--待发布': '300--2026-12-29',
+      '300-rc219--待发布': '300--2026-12-29',
+      '300-rc218--待发布': '300--2026-12-29',
+      '300-rc217--待发布': '300--2026-12-29',
+      '300-rc2--待发布': '300--2026-12-29',
+      'rc2-试装前': '升级前必须核对',
+      '从-220-升级的累计变化': '220--300',
+    },
+  };
+  const HOME_TARGETS = {
+    'hero-term-content': 'guide/quick-start.md',
+    'harness-integration': 'guide/ai-maintenance.md',
+    'stock-question': 'guide/ai-maintenance.md#stock-question',
+    'stock-evidence': 'guide/ai-maintenance.md#stock-evidence',
+    'schema-demo-body': 'guide/examples.md#schema-demo-body',
+    'agent-demo-body': 'guide/examples.md#agent-demo-body',
+    'replay-trace': 'guide/examples.md#replay-trace',
+  };
+
   const DIAGRAMS = [
-    { id: 'architecture', group: '全局', title: '整体架构', src: 'assets/architecture.svg', size: [1200, 660], doc: 'guide/structure.md', desc: '业务仓库只写模块、页面、配置与 Agent；框架提供运行时与通用组件；基础设施按需接入。' },
-    { id: 'boot', group: '全局', title: '启动与构建', src: 'assets/boot-flow.svg', size: [1200, 540], doc: 'guide/dev-deploy.md', desc: 'serverStart() 合并配置、扫描并装配模块；frontendBuild() 收集页面入口、生成模板，两条线在页面访问时汇合。' },
-    { id: 'pipeline', group: '服务端', title: '请求链路', src: 'assets/request-pipeline.svg', size: [1200, 380], doc: 'server/pipeline.md', desc: '签名、鉴权、项目隔离、参数校验依次通过后才进入 Controller，每一环失败都有固定错误码。' },
-    { id: 'schema', group: '前端', title: 'Schema 到页面', src: 'assets/schema-flow.svg', size: [1200, 520], doc: 'frontend/schema-view.md', desc: '字段用 JSON Schema 描述，再声明它出现在表格、搜索栏还是表单里，页面与接口约定随之确定。' },
-    { id: 'inherit', group: '前端', title: 'model 与 project 继承', src: 'assets/model-inherit.svg', size: [1200, 380], doc: 'frontend/model.md', desc: 'model 定义模板，project 按 key 覆盖、新增或保留，一份配置派生出多个项目。' },
-    { id: 'render', group: '前端', title: '页面渲染流程', src: 'assets/page-render.svg', size: [1200, 500], doc: 'frontend/menu.md', desc: '服务端只渲染一个模板；菜单、路由和视图类型全部来自合并后的项目配置。' },
-    { id: 'loop', group: 'AI Agent', title: 'Agent 运行循环', src: 'assets/agent-loop.svg', size: [1200, 560], doc: 'ai/overview.md', desc: 'plan → execute → observe 循环，Guardrail 在前，Memory 与 Trace 贯穿全程。' },
-    { id: 'runtime', group: 'AI Agent', title: 'AI 运行时分层', src: 'assets/ai-runtime.svg', size: [1200, 620], doc: 'ai/overview.md', desc: '接入、编排、能力、存储四层；模型、Embedding、Chunker、向量库都可以替换。' },
-    { id: 'tools', group: 'AI Agent', title: '工具体系与 MCP', src: 'assets/tool-registry.svg', size: [600, 470], doc: 'ai/tool.md', desc: 'Skill、内置工具、业务注册的工具和任意语言的 MCP Server，对 Agent 来说都只是一个名字。' },
-    { id: 'rag', group: 'AI Agent', title: 'RAG 知识库', src: 'assets/rag-flow.svg', size: [600, 470], doc: 'ai/rag.md', desc: '文档切分、向量化、入库；Agent 通过 retrieve 取回 topK 片段，按 docId 引用作答。' },
-    { id: 'multi', group: 'AI Agent', title: '多 Agent 协作', src: 'assets/multi-agent.svg', size: [600, 470], doc: 'ai/multi-agent.md', desc: 'Supervisor 用 invoke_agent 委派 Worker，深度、环路与 Guardrail 在委派前检查。' },
-    { id: 'stream', group: 'AI Agent', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [600, 470], doc: 'ai/api.md', desc: 'plan、工具调用、观察逐步推送为 step 事件，最后是 delta 与 done。' },
+    { id: 'architecture', title: '整体架构', src: 'assets/architecture.svg', size: [1200, 660], doc: 'guide/structure.md', desc: '页面、业务规则与数据由应用管理。框架提供前后端基础、五项维护工具和可选的 Agent 运行时。' },
+    { id: 'boot', title: '启动与构建', src: 'assets/boot-flow.svg', size: [1200, 540], doc: 'guide/dev-deploy.md', desc: 'serverStart 装配服务，frontendBuild 根据入口生成页面模板。传统应用可设置 aiRuntime: false。' },
+    { id: 'pipeline', title: '请求链路', src: 'assets/request-pipeline.svg', size: [1200, 380], doc: 'server/pipeline.md', desc: '签名只验证请求。应用还要确认身份，并在读取数据前核对操作和对象权限。' },
+    { id: 'schema', title: 'Schema 到页面', src: 'assets/schema-flow.svg', size: [1200, 520], doc: 'frontend/schema-view.md', desc: '字段配置决定表格、搜索栏和表单中的展示方式。应用负责提供接口和权限检查。', demo: 'schema-demo-body' },
+    { id: 'inherit', title: 'model 与 project 继承', src: 'assets/model-inherit.svg', size: [1200, 380], doc: 'frontend/model.md', desc: 'model 定义模板，project 按 key 覆盖、新增或保留，一份配置派生出多个项目。' },
+    { id: 'render', title: '页面渲染流程', src: 'assets/page-render.svg', size: [1200, 500], doc: 'frontend/menu.md', desc: '服务端渲染模板，浏览器根据合并后的配置加载菜单、路由与视图。' },
+    { id: 'loop', title: 'Agent 运行循环', src: 'assets/agent-loop.svg', size: [1200, 560], doc: 'ai/overview.md', desc: 'plan → execute → observe 循环，Guardrail 在前，按配置读取记忆和记录步骤。', demo: 'replay-trace' },
+    { id: 'runtime', title: 'AI 运行时分层', src: 'assets/ai-runtime.svg', size: [1200, 620], doc: 'ai/overview.md', desc: '接入、编排、能力和存储分层。应用可选择模型、Embedding、Chunker 和向量库。' },
+    { id: 'tools', title: '工具体系与 MCP', src: 'assets/tool-registry.svg', size: [600, 470], doc: 'ai/tool.md', desc: '注册 Skill、Tool 或 MCP 工具后，还要核对 Agent 的可用动作和调用者权限。' },
+    { id: 'rag', title: 'RAG 知识库', src: 'assets/rag-flow.svg', size: [600, 470], doc: 'ai/rag.md', desc: '文档切分、向量化并入库。Agent 通过 retrieve 检索片段，按 docId 引用作答。' },
+    { id: 'multi', title: '多 Agent 协作', src: 'assets/multi-agent.svg', size: [600, 470], doc: 'ai/multi-agent.md', desc: '父级需获准使用 invoke_agent 并委派目标 Agent。子运行会重新检查动作许可。' },
+    { id: 'stream', title: 'SSE 流式时序', src: 'assets/stream-sequence.svg', size: [600, 470], doc: 'ai/api.md', desc: '浏览器接收步骤摘要。会话提交后才发送获准显示的回答和最终步骤。Trace 保存状态需单独核对。' },
   ];
-
-  const PROJECT_LOGOS = {
-    'elpis-rag': {
-      from: '#40c057', to: '#1b7f46', glow: 'rgba(64,192,87,0.32)',
-      mark: '<path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>',
-    },
-    'resume-studio': {
-      from: '#8b7bff', to: '#4a32d4', glow: 'rgba(139,123,255,0.34)',
-      mark: '<rect x="17" y="12" width="26" height="36" rx="5" fill="#fff"/><circle cx="25.5" cy="22" r="3.6" fill="#6a55ea"/><path d="M32.5 20.5h6M32.5 24.5h4M22 31.5h16M22 37h10" stroke="#6a55ea" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="45" r="9" fill="#ffc94d"/><path d="m38.8 45.2 3 3 5.4-6" fill="none" stroke="#3b2aa8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    },
-    'ai-radar': {
-      from: '#1b1f24', to: '#13161a', glow: 'rgba(9,174,120,0.32)', border: true,
-      mark: '<g transform="translate(10 10) scale(1.1)"><path d="M22 3A17 17 0 1 0 37 17M21 10a10 10 0 1 0 9 9M20 20 34 6" fill="none" stroke="#09ae78" stroke-linecap="round" stroke-width="4"/><circle cx="20" cy="20" r="3.8" fill="#09ae78"/><circle cx="34" cy="6" r="3.7" fill="#09ae78"/></g>',
-    },
-    'elpis-fitroom': {
-      from: '#ff9f6b', to: '#e85d4c', glow: 'rgba(255,159,107,0.34)',
-      mark: '<path d="M17 32V23l15-11 15 11v9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><rect x="24" y="32" width="16" height="13" rx="2" fill="#fff" opacity="0.92"/><path d="M28 37h8M28 41h5" stroke="#e85d4c" stroke-width="2" stroke-linecap="round"/><rect x="36" y="34" width="8" height="6" rx="1.2" fill="#ffe066"/>',
-    },
-    'elpis-wayplay': {
-      from: '#3b9eff', to: '#1d6fd4', glow: 'rgba(59,158,255,0.32)',
-      mark: '<path d="M15 44c9-15 13-23 17-29 4 6 8 14 17 29" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="21" cy="38" r="4" fill="#fff"/><circle cx="41" cy="24" r="4" fill="#ffe066"/><circle cx="46" cy="44" r="3.5" fill="#fff"/>',
-    },
-    'elpis-careermap': {
-      from: '#34d399', to: '#0f766e', glow: 'rgba(52,211,153,0.32)',
-      mark: '<path d="M16 46h14V34h10V22h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="46" r="4" fill="#fff"/><circle cx="30" cy="34" r="3.6" fill="#fff" opacity="0.9"/><circle cx="40" cy="22" r="3.6" fill="#fff" opacity="0.9"/><circle cx="48" cy="22" r="4.4" fill="#ffe066"/>',
-    },
-    'elpis-playlab': {
-      from: '#a855f7', to: '#6366f1', glow: 'rgba(168,85,247,0.34)',
-      mark: '<rect x="15" y="38" width="4" height="12" rx="2" fill="#fff"/><rect x="23" y="30" width="4" height="20" rx="2" fill="#fff"/><rect x="31" y="34" width="4" height="16" rx="2" fill="#fff"/><circle cx="44" cy="22" r="9" fill="#fff" opacity="0.92"/><path d="m40 22 3.5 2.8 5.5-6.5" fill="none" stroke="#6366f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-    },
-    'elpis-lens': {
-      from: '#41e0d6', to: '#8f7bff', glow: 'rgba(65,224,214,0.32)',
-      mark: '<ellipse cx="32" cy="47" rx="21" ry="6.5" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.28"/><ellipse cx="32" cy="42.5" rx="17" ry="5.2" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.5"/><circle cx="32" cy="28" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="32" cy="28" r="5.5" fill="#fff"/><path d="M44.5 15.5 50 10M19.5 15.5 14 10" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/><circle cx="51.5" cy="8.5" r="2.6" fill="#ffe066"/><circle cx="12.5" cy="8.5" r="2.6" fill="#fff"/>',
-    },
-  };
-
-  function renderProjectLogo(key) {
-    const l = PROJECT_LOGOS[key];
-    const id = `plogo-${key}`;
-    return `<svg class="eco-icon" viewBox="0 0 64 64" aria-hidden="true" style="--glow:${l.glow}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l.from}"/><stop offset="1" stop-color="${l.to}"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"${l.border ? ' stroke="rgba(148,163,184,0.45)" stroke-width="1.5"' : ''}/>${l.mark}</svg>`;
-  }
-
-  const APPLICATIONS = [
-    { logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-    { logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
-    { logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
-    { logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
-    { logo: 'elpis-playlab', name: '万物互动实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
-    { logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-    { logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
-    { logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
-  ];
-
-  const ICONS = {
-    server: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>',
-    table: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>',
-    layers: '<svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
-    bot: '<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg>',
-    plug: '<svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0V8zM12 18v4"/></svg>',
-    book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M8 7h7M8 11h5"/></svg>',
-    shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
-    chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
-  };
 
   const sidebarEl = document.getElementById('sidebar');
   const mainEl = document.getElementById('main');
@@ -176,7 +156,6 @@
 
   let currentDocPath = '';
   let tocObserver = null;
-  let canvasRaf = 0;
   let traceTimers = [];
   const schemaState = { search: true, price: true, status: true };
 
@@ -184,15 +163,7 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const diagramNo = (i) => String(i + 1).padStart(2, '0');
-  const isAiDiagram = (d) => d.group === 'AI Agent';
-  const hl = (code, lang) => (window.hljs && lang && hljs.getLanguage(lang)) ? hljs.highlight(code, { language: lang }).value : esc(code);
   const slugify = (t) => t.trim().toLowerCase().replace(/<[^>]+>/g, '').replace(/\s+/g, '-').replace(/[^\w\u4e00-\u9fa5$-]/g, '');
-
-  function clearHomeEffects() {
-    if (canvasRaf) { cancelAnimationFrame(canvasRaf); canvasRaf = 0; }
-    traceTimers.forEach(clearTimeout);
-    traceTimers = [];
-  }
 
   /* ---------- Theme ---------- */
   const THEME_KEY = 'elpis-theme-v2';
@@ -200,7 +171,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     if (persist) localStorage.setItem(THEME_KEY, theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f2f6ff' : '#05070c';
+    if (meta) meta.content = theme === 'light' ? '#f2f6ff' : '#090d16';
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
   }
@@ -215,22 +186,26 @@
   /* ---------- Sidebar ---------- */
   function renderSidebar() {
     const ver = window.ELPIS_VERSION ? `v${window.ELPIS_VERSION}` : '';
-    const navLabel = (item) => {
-      const [name, term] = item.detail ? item.label.split(' · ') : [item.label];
-      const badge = term || item.badge;
-      return badge ? `${name}<span class="nav-tag">${badge}</span>` : name;
+    const navLink = item => {
+      const [name, term] = item.label.split(' · ');
+      return `<a class="nav-link" href="#${item.path}" data-path="${item.path}">${name}${term ? `<span class="nav-tag">${term}</span>` : ''}</a>`;
     };
-    const groups = DOC_SECTIONS.map((s) => `
-      <div class="nav-group${s.maintenance ? ' maintenance' : ''}">
-        <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
-        ${s.items.map((i) => `<a class="nav-link" href="#${i.path}" data-path="${i.path}">${navLabel(i)}</a>`).join('')}
-      </div>`).join('');
+    const groups = DOC_SECTIONS.map(s => {
+      const history = s.items.filter(i => i.archive);
+      return `<details class="nav-group"${s.open ? ' open' : ''}>
+        <summary class="nav-group-title">${s.label}</summary>
+        ${s.items.filter(i => !i.archive).map(navLink).join('')}
+        ${history.length ? `<a class="nav-link" href="${REPO}/issues" target="_blank" rel="noopener">反馈问题 ↗</a>
+          <details class="nav-archive"><summary>历史资料</summary>${history.map(navLink).join('')}</details>` : ''}
+      </details>`;
+    }).join('');
+
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
         <a class="brand" href="#${HOME}" data-path="${HOME}">
           <img class="brand-logo" src="assets/favicon.svg" alt="Elpis" width="34" height="34" />
-          <div class="brand-text"><strong>Elpis</strong><span>面向 AI 的全栈框架</span></div>
+          <div class="brand-text"><strong>Elpis</strong><span>全栈开发框架</span></div>
           ${ver ? `<span class="brand-version">${ver}</span>` : ''}
         </a>
         <button type="button" class="side-search" id="side-search-btn">
@@ -252,55 +227,6 @@
           <span id="theme-label">${curTheme === 'dark' ? '浅色' : '深色'}</span>
         </button>
       </div>`;
-  }
-
-  /* ---------- Hero Canvas ---------- */
-  function initHeroCanvas(canvas) {
-    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = canvas.getContext('2d');
-    let w = 0, h = 0;
-    const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      w = canvas.width = r.width; h = canvas.height = r.height;
-    };
-    resize();
-    const pts = Array.from({ length: Math.min(42, Math.max(18, Math.floor(w / 30))) }, () => {
-      const pick = Math.random();
-      return {
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32,
-        r: Math.random() * 1.6 + 0.9,
-        cDark: pick > 0.78 ? '255,122,0' : pick > 0.45 ? '94,163,255' : '129,140,248',
-        cLight: pick > 0.84 ? '255,212,112' : '255,255,255',
-      };
-    });
-    const onResize = () => resize();
-    window.addEventListener('resize', onResize, { passive: true });
-    const tick = () => {
-      if (!document.body.contains(canvas)) { window.removeEventListener('resize', onResize); return; }
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = `rgba(${isLight ? p.cLight : p.cDark},${isLight ? 0.82 : 0.85})`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 120) {
-            ctx.strokeStyle = isLight
-              ? `rgba(255,255,255,${(1 - d / 120) * 0.24})`
-              : `rgba(148,163,184,${(1 - d / 120) * 0.16})`;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-          }
-        }
-      }
-      canvasRaf = requestAnimationFrame(tick);
-    };
-    canvasRaf = requestAnimationFrame(tick);
   }
 
   // Three snapshots from examples/stock/agent.js. The page never invokes a model or reads live inventory.
@@ -328,19 +254,6 @@
     mainEl.querySelectorAll('[data-run]').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
 
-  function renderMaintenance() {
-    const phases = ['改动前，找出影响', '执行时，控制权限', '改动后，验证结果'];
-    return phases.map((phase, index) => `
-      <div class="phase">
-        <h3><span>0${index + 1}</span>${phase}</h3>
-        ${MAINTENANCE.slice(index * 2, index * 2 + 2).map(item => `
-          <a href="#${item.path}">
-            <strong>${item.label}</strong><span>${item.detail}</span>
-          </a>`).join('')}
-      </div>`).join('');
-  }
-
-  /* ---------- Interactive Demos inside Split ---------- */
   function renderSchemaDemo() {
     const el = document.getElementById('schema-demo-body');
     if (!el) return;
@@ -351,9 +264,9 @@
     ];
     el.innerHTML = `
       <div class="toggle-row">
-        <button type="button" class="chip-toggle${schemaState.search ? ' on' : ''}" data-schema-toggle="search">searchOption 搜索栏</button>
-        <button type="button" class="chip-toggle${schemaState.price ? ' on' : ''}" data-schema-toggle="price">price 价格列</button>
-        <button type="button" class="chip-toggle${schemaState.status ? ' on' : ''}" data-schema-toggle="status">status 状态列</button>
+        <button type="button" class="chip-toggle${schemaState.search ? ' on' : ''}" data-schema-toggle="search" aria-pressed="${schemaState.search}">searchOption 搜索栏</button>
+        <button type="button" class="chip-toggle${schemaState.price ? ' on' : ''}" data-schema-toggle="price" aria-pressed="${schemaState.price}">price 价格列</button>
+        <button type="button" class="chip-toggle${schemaState.status ? ' on' : ''}" data-schema-toggle="status" aria-pressed="${schemaState.status}">status 状态列</button>
       </div>
       ${schemaState.search ? `
         <div class="mock-search">
@@ -378,11 +291,11 @@
     if (!el) return;
     const steps = [
       { tag: 'guard', text: '输入安全检查通过（0 命中风险规则）', ms: '12ms' },
-      { tag: 'plan', text: '拆解意图：检索近 7 天异常订单并汇总', ms: '184ms' },
+      { tag: 'plan', text: '检索近 7 天异常订单并汇总', ms: '184ms' },
       { tag: 'tool', cls: 'tool', text: 'query_orders({ days: 7, status: "failed" }) → 3 rows', ms: '96ms' },
       { tag: 'tool', cls: 'tool', text: 'retrieve({ query: "支付回调重试策略", topK: 2 })', ms: '142ms' },
       { tag: 'delta', text: '发现 3 笔超时订单，已关联文档 #doc-pay-04…', ms: '310ms' },
-      { tag: 'done', cls: 'done', text: 'runId: tr_9f42a · 已完成会话提交', ms: '744ms' },
+      { tag: 'done', cls: 'done', text: 'runId: tr_9f42a · 会话已提交', ms: '744ms' },
     ];
     el.innerHTML = `<div class="trace-list">${steps.map((s) => `<div class="trace-item"><span class="trace-tag ${s.cls || ''}">${s.tag}</span><span>${esc(s.text)}</span><span class="trace-ms">${s.ms}</span></div>`).join('')}</div>`;
     el.querySelectorAll('.trace-item').forEach((item, i) => {
@@ -390,347 +303,135 @@
     });
   }
 
-  /* ---------- Diagrams (Original Full Layout) ---------- */
-  function renderDiagram(id) {
-    const index = DIAGRAMS.findIndex((d) => d.id === id);
-    const d = DIAGRAMS[index];
-    return `
-      <figure class="diagram reveal${isAiDiagram(d) ? ' ai' : ''}" id="fig-${d.id}">
-        <figcaption class="diagram-cap">
-          <span class="diagram-no">${diagramNo(index)}</span>
-          <div class="diagram-meta"><h3>${d.title}</h3><p>${d.desc}</p></div>
-          <a class="diagram-doc" href="#${d.doc}">查看文档 →</a>
-        </figcaption>
-        <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看：${d.title}">
-          <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
-        </button>
-      </figure>`;
+  function mountExamples(md) {
+    const stock = md.querySelector('#stock-replay');
+    if (stock) {
+      stock.innerHTML = `
+        <section class="stock-demo" aria-labelledby="stock-question">
+          <div class="stock-heading"><strong>stock.read</strong><span>合成数据回放</span></div>
+          <h2 id="stock-question">A1 还有多少库存？</h2>
+          <div class="stock-switch" role="group" aria-label="切换运行记录">
+            ${STOCK_RUNS.map((run, i) => `<button type="button" data-run="${i}" aria-controls="stock-evidence">${run.title}</button>`).join('')}
+          </div>
+          <div id="stock-evidence" aria-live="polite" aria-atomic="true"></div>
+          <div class="stock-links"><a href="#guide/ai-maintenance.md#从库存例子开始">在本地复现 →</a>
+            <a href="#guide/eval.md">查看验收标准 →</a></div>
+        </section>`;
+      renderStock(1);
+    }
+    if (md.querySelector('#schema-demo-body')) renderSchemaDemo();
+    if (md.querySelector('#agent-demo-body')) renderAgentDemo();
   }
 
-  function renderFigMap() {
-    return DIAGRAMS
-      .map((d, index) => `<button type="button" class="fig-map-item${isAiDiagram(d) ? ' ai' : ''}" data-fig="fig-${d.id}"><span class="fig-map-top"><b>${diagramNo(index)}</b><span class="fig-map-tag">${d.group}</span></span><span class="fig-map-title">${d.title}</span></button>`)
-      .join('');
+  function renderGallery() {
+    const labels = DIAGRAMS.map((d, i) => `<a href="#index.md#fig-${d.id}" data-fig="${d.id}"><span>${diagramNo(i)}</span>${d.title}</a>`);
+    return `<section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">框架架构与运行流程</h2>
+      <div class="gallery-body">
+        <nav aria-label="选择架构图">${labels.join('')}</nav>
+        <select aria-label="选择架构图">${DIAGRAMS.map((d, i) => `<option value="${d.id}">${diagramNo(i)}　${d.title}</option>`).join('')}</select>
+        <div class="figures">
+          ${DIAGRAMS.map(d => `<figure id="fig-${d.id}" hidden>
+            <button type="button" class="diagram-view" data-zoom="${d.id}" aria-label="放大查看${d.title}">
+              <img src="${d.src}" alt="${d.title}" width="${d.size[0]}" height="${d.size[1]}" loading="lazy" />
+            </button>
+            <figcaption>
+              <a href="#${d.doc}">${d.title} →</a>
+              ${d.demo ? `<a href="#guide/examples.md#${d.demo}">查看交互示例 →</a>` : ''}
+              <p>${d.desc}</p>
+            </figcaption>
+          </figure>`).join('')}
+        </div>
+      </div>
+    </section>`;
   }
 
-  /* ---------- Home (Original Structure + New Dark Style) ---------- */
+  function selectDiagram(anchor) {
+    const selected = DIAGRAMS.find(d => 'fig-' + d.id === anchor) || DIAGRAMS[0];
+    mainEl.querySelectorAll('.figures figure').forEach(fig => { fig.hidden = fig.id !== 'fig-' + selected.id; });
+    mainEl.querySelectorAll('[data-fig]').forEach(link => {
+      if (link.dataset.fig === selected.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    mainEl.querySelector('.gallery select').value = selected.id;
+  }
+
   function renderHome() {
-    clearHomeEffects();
-    const features = [
-      { icon: 'server', title: '约定式 Nest 服务端', desc: '*.module.ts 自动加载，内置签名、参数校验、统一异常、多项目隔离与独立 Job。', link: 'server/controller.md' },
-      { icon: 'table', title: 'Schema 驱动中后台', desc: '一份 schemaConfig 生成搜索栏、分页表格、新增 / 编辑 / 详情抽屉。', link: 'frontend/schema-view.md' },
-      { icon: 'layers', title: '多项目继承', desc: 'model 定义模板，project 按 key 覆盖与追加，一套代码服务多条业务线。', link: 'frontend/model.md' },
-      { icon: 'bot', title: 'Agent 运行时', desc: '基于 LangGraph 的 plan → execute → observe 循环，并行工具调用。', link: 'ai/overview.md', orange: true },
-      { icon: 'plug', title: 'MCP · Skill · Tool', desc: '本地函数、Nest 服务、Python / Java / Go MCP Server 统一成工具。', link: 'ai/mcp.md', orange: true },
-      { icon: 'book', title: 'RAG 与记忆', desc: '可插拔 Chunker、Embedding、file / Qdrant 向量库，threadId 多轮记忆。', link: 'ai/rag.md', orange: true },
-      { icon: 'shield', title: 'Guardrail 安全', desc: '关键词与正则拦截，同时作用于用户输入与子 Agent 委派。', link: 'ai/guardrail.md' },
-      { icon: 'chart', title: 'Trace 与 Eval', desc: '核对实际调用、返回数据和最终回答，用同一组业务用例检查回归。', link: 'ai/trace-eval.md' },
-    ];
-
-    const schemaSnippet = `product_name: {
-  type: 'string', label: '商品名称', maxLength: 10,
-  tableOption: { width: 200 },
-  searchOption: { comType: 'dynamicSelect', api: '/api/proj/product_enum/list' },
-  createFormOption: { comType: 'input' },
-}`;
-    const agentSnippet = `export default {
-  name: 'project-assistant',
-  skills: ['project-query'],
-  tools: ['retrieve', 'list_directory', 'invoke_agent'],
-  prompt: '你是项目助手，先查询真实数据再回答。',
-} satisfies AgentDefinition;`;
-
+    const icon = paths => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+    const arrow = icon('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+    const copy = icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/>');
     mainEl.innerHTML = `
       <div class="home">
         <section class="hero">
-          <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-          <div class="hero-grid" aria-hidden="true"></div>
-          <div class="hero-glow" aria-hidden="true"></div>
-          <div class="hero-grid-inner">
-            <div class="hero-copy">
-              <div class="hero-badge">
-                <i></i><strong>v${esc(window.ELPIS_VERSION || '')}${window.ELPIS_PREVIEW ? ' 待发布' : ''}</strong>
-                <a href="#changelog.md">更新日志</a>
-                ${legacyGuide ? '<a href="#guide/upgrade-2.2.md">升级指南 →</a>' : '<a href="#guide/upgrade-3.0.md">升级指南 →</a>'}
-              </div>
-              <h1>Elpis 3.0</h1>
-              <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
-              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用。把规则、实现和测试关联到同一项业务，让 AI 改动前查清调用方，改动后核对真实执行结果。</p>
-              <div class="hero-actions">
-                ${window.ELPIS_PREVIEW && !legacyGuide
-                  ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>'
-                  : '<a class="btn btn-primary" href="#guide/whats-new.md">3.0 新能力 →</a>'}
-                <a class="btn btn-ghost" href="#guide/ai-maintenance.md">运行示例</a>
-                <a class="btn btn-ghost" href="${REPO}" target="_blank" rel="noopener">GitHub</a>
-              </div>
-              <div class="hero-install">
-                <span><b>稳定版</b> ${installCommand}</span>
-                <button type="button" data-copy="${installCommand}">复制</button>
-              </div>
-              <div class="hero-meta">
-                <span><i></i>MIT 开源</span>
-                <span><i></i>TypeScript 原生</span>
-                <span><i></i>单包交付</span>
-              </div>
+          <div class="hero-copy">
+            <a class="hero-badge" href="#changelog.md"><i></i>v${esc(window.ELPIS_VERSION)}${window.ELPIS_PREVIEW ? ' 待发布' : ''}<span>更新日志</span> ›</a>
+            <h1>Elpis</h1>
+            <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
+            <p class="hero-desc">用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试连起来，让编程助手在改动前查清影响，改动后验证结果。</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#guide/quick-start.md">快速开始 ${arrow}</a>
+              <a class="btn" href="#guide/collaboration.md">${icon('<path d="M21 12a9 9 0 0 1-13 8L3 21l1-5A9 9 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>')}如何与 AI 协作</a>
             </div>
-            <section class="stock-demo" aria-labelledby="stock-question">
-              <div class="stock-heading"><strong>stock.read</strong><span>随包示例回放 · 合成数据</span></div>
-              <h2 id="stock-question">A1 还有多少库存？</h2>
-              <div class="stock-switch" role="group" aria-label="切换运行记录">
-                ${STOCK_RUNS.map((run, i) => `<button type="button" data-run="${i}" aria-controls="stock-evidence">${run.title}</button>`).join('')}
-              </div>
-              <div id="stock-evidence" aria-live="polite" aria-atomic="true"></div>
-              <div class="stock-links">
-                <a href="#guide/ai-maintenance.md#从库存例子开始">在本地复现 →</a>
-                <a href="#guide/eval.md">查看验收标准 →</a>
-              </div>
-            </section>
+            <div class="install"><code>${installCommand}</code><button type="button" data-copy="${installCommand}" aria-label="复制安装命令">${copy}</button></div>
+            ${window.ELPIS_PREVIEW && !legacyGuide ? '<a href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>' : ''}
           </div>
+          <a class="hero-art" href="#index.md#fig-architecture">
+            <img width="560" height="434" src="assets/elpis-stack.svg" alt="" />
+            <span>查看框架架构 ${arrow}</span>
+          </a>
         </section>
-
-        <section class="maintenance-guide" aria-labelledby="maintenance-title">
-          <div class="maintenance-heading">
-            <h2 id="maintenance-title">3.0 新增了什么？</h2>
-            <a href="#guide/whats-new.md">对比 2.2 与 3.0 →</a>
-          </div>
-          <p>2.2 已能运行 Agent、记录 Trace 和检查工具调用。3.0 让编程助手从业务规则出发，一直查到真实取数和最终回答。</p>
-          <div class="phases">${renderMaintenance()}</div>
-        </section>
-
-        <section class="section">
-          <div class="section-head reveal">
-            <span class="eyebrow">FEATURES</span>
-            <h2>构建应用的<em>全栈基础</em></h2>
-            <p>传统系统可关闭内置 AI 运行时。需要 Agent 时，让它调用已有服务，沿用应用的授权规则。</p>
-          </div>
-          <div class="features">
-            ${features.map((f) => `
-              <a class="spot-card feature reveal${f.orange ? ' is-ai' : ''}" href="#${f.link}">
-                <div class="feature-icon${f.orange ? ' orange' : ''}">${ICONS[f.icon]}</div>
-                <h3>${f.title}</h3>
-                <p>${f.desc}</p>
-                <span class="more">了解更多 →</span>
-              </a>`).join('')}
-          </div>
-        </section>
-
-        <section class="section section--tight">
-          <div class="section-head reveal">
-            <span class="eyebrow">DIAGRAMS</span>
-            <h2><em>${DIAGRAMS.length} 张图</em>看懂 Elpis</h2>
-            <p>架构、链路和流程都画成了图。点下面任意一项直接跳过去，点图片可以放大。</p>
-          </div>
-          <div class="fig-map reveal">${renderFigMap()}</div>
-        </section>
-
-        <section class="section section--tight">
-          <div class="section-head reveal">
-            <span class="eyebrow">ARCHITECTURE</span>
-            <h2>清晰的<em>三层架构</em></h2>
-            <p>业务仓库按约定组织代码，框架提供运行时、通用组件与 AI 能力，基础设施按需接入。</p>
-          </div>
-          ${renderDiagram('architecture')}
-          ${renderDiagram('boot')}
-        </section>
-
-        <section class="section section--tight">
-          <div class="section-head reveal">
-            <span class="eyebrow">SERVER</span>
-            <h2>一次请求的<em>完整旅程</em></h2>
-            <p>签名、项目隔离、参数校验与统一异常由框架的全局中间层完成，Controller 里只剩业务逻辑。</p>
-          </div>
-          ${renderDiagram('pipeline')}
-        </section>
-
-        <section class="section">
-          <div class="split">
-            <div class="split-media reveal">
-              <div class="demo-box">
-                <div class="term-bar"><i></i><i></i><i></i><span>schema-view · 实时联动预览</span></div>
-                <div class="demo-body" id="schema-demo-body"></div>
-              </div>
+        <div class="home-content">
+          <section aria-labelledby="path-title">
+            <h2 id="path-title">你想从哪里开始？</h2>
+            <div class="paths">
+              <a href="#guide/capability.md">
+                ${icon('<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m12-7c0 6-12 2-12 8"/>')}
+                <h3>维护已有项目</h3><p>从一个业务操作入手，找到规则、调用方和相关测试。</p>${arrow}
+              </a>
+              <a href="#guide/quick-start.md">
+                ${icon('<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.01M9 5.5h.01M10 12l-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/>')}
+                <h3>新建全栈应用</h3><p>从空目录做一个能调用接口的页面，无需模型密钥。</p>${arrow}
+              </a>
+              <a href="#ai/overview.md">
+                ${icon('<rect x="4" y="7" width="16" height="14" rx="4"/><path d="M12 7V3H9M1 13v3m22-3v3M9 12v2m6-2v2m-5 3h4"/>')}
+                <h3>给应用增加 Agent</h3><p>把已有服务接入 Skill，让 Agent 在用户权限内执行任务。</p>${arrow}
+              </a>
             </div>
-            <div class="split-text reveal">
-              <span class="eyebrow">SCHEMA DRIVEN</span>
-              <h2>写配置，而不是写页面</h2>
-              <p>字段用标准 JSON Schema 描述，再用 <code>tableOption</code>、<code>searchOption</code>、<code>createFormOption</code> 声明它出现在哪里。表格、搜索、表单、详情全部自动生成，Ajv 校验同步生效。</p>
-              <ul class="check">
-                <li>内置 input / select / dynamicSelect / dateRange 等控件</li>
-                <li>自定义表单控件、搜索控件、动态组件只需一个配置文件</li>
-                <li>project 继承 model，多业务线差异化配置</li>
-              </ul>
-              <pre class="mini-code"><code class="hljs">${hl(schemaSnippet, 'javascript')}</code></pre>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="section section--tight">
-          <div class="section-head reveal">
-            <span class="eyebrow">FROM CONFIG TO PAGE</span>
-            <h2>配置如何<em>变成页面</em></h2>
-            <p>从一份 schemaConfig，到多项目继承，再到浏览器里的一次页面访问。</p>
-          </div>
-          ${renderDiagram('schema')}
-          ${renderDiagram('inherit')}
-          ${renderDiagram('render')}
-        </section>
+          <section class="maintenance-guide" aria-labelledby="maintenance-title">
+            <div>
+              <h2 id="maintenance-title">用 AI 开发与维护</h2>
+              <p>用 <a href="#guide/capability.md">Capability</a> 描述一项业务。需要让服务与 Skill 复用授权和执行逻辑时，通过 <a href="#guide/core.md">Core</a> 显式绑定。</p>
+              <a href="#guide/whats-new.md">了解 3.0 新能力 →</a>
+            </div>
+            <div class="tools">${MAINTENANCE.map(item => `<a href="#${item.path}"><strong>${item.label.split(' · ')[1]}</strong>${item.detail}${arrow}</a>`).join('')}</div>
+          </section>
 
-        <section class="section">
-          <div class="split reverse">
-            <div class="split-media reveal">
-              <div class="demo-box">
-                <div class="term-bar">
-                  <i></i><i></i><i></i><span>服务端运行示意 · project-assistant</span>
-                  <button type="button" class="replay-btn" id="replay-trace">↻ 重播示例</button>
-                </div>
-                <div class="demo-body" id="agent-demo-body"></div>
-              </div>
-            </div>
-            <div class="split-text reveal">
-              <span class="eyebrow orange">AI NATIVE</span>
-              <h2>让 Agent 调用已授权的业务操作</h2>
-              <p>用 Agent 声明可用的 Skill 和工具。应用验证调用者身份并控制数据范围，框架负责模型调度、工具执行和 Trace 记录。</p>
-              <ul class="check orange">
-                <li>配置兼容 OpenAI 的模型或自定义 Provider</li>
-                <li>通过 ai.access 授权内置 HTTP 接口并筛选回答</li>
-                <li>用独立用例检查权限、执行结果和回答</li>
-              </ul>
-              <pre class="mini-code"><code class="hljs">${hl(agentSnippet, 'typescript')}</code></pre>
-            </div>
-          </div>
-        </section>
+          ${renderGallery()}
 
-        <section class="section section--tight">
-          <div class="section-head reveal">
-            <span class="eyebrow orange">AGENT LOOP</span>
-            <h2>看得见的<em>Agent 运行循环</em></h2>
-            <p>服务端记录规划、调用、观察与委派。浏览器通过 SSE 接收步骤摘要和获准显示的回答，Trace 是否保存成功需单独核实。</p>
-          </div>
-          ${renderDiagram('loop')}
-          ${renderDiagram('runtime')}
-          <div class="diagram-grid">
-            ${renderDiagram('tools')}
-            ${renderDiagram('rag')}
-            ${renderDiagram('multi')}
-            ${renderDiagram('stream')}
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="section-head reveal">
-            <span class="eyebrow">GET STARTED</span>
-            <h2>让第一个页面<em>调用真实接口</em></h2>
-            <p>从空目录创建一个 Vue 页面和 NestJS 接口，无需模型密钥或数据库。</p>
-          </div>
-          <div class="steps">
-            <div class="spot-card step-card reveal">
-              <span class="step-num">1</span>
-              <h3>创建应用</h3>
-              <p>按指南安装框架，创建页面入口和问候接口，配置启动脚本。</p>
-              <a class="btn btn-primary" href="#guide/quick-start.md">跟着快速开始做 →</a>
+          <section class="first-page">
+            <h2>验证第一个页面</h2>
+            <p>按<a href="#guide/quick-start.md">快速开始</a>建好应用后，在应用目录打开两个终端。先启动 Vite，等 9002 就绪后在第二个终端启动服务。</p>
+            <div class="steps">
+              <div><span>终端 1</span><code>npm run build:dev</code><button type="button" data-copy="npm run build:dev" aria-label="复制前端命令">${copy}</button></div>
+              <div><span>终端 2</span><code>npm run dev</code><button type="button" data-copy="npm run dev" aria-label="复制服务端命令">${copy}</button></div>
+              <div><span>浏览器</span><code>http://127.0.0.1:8080/</code><button type="button" data-copy="http://127.0.0.1:8080/" aria-label="复制首页地址">${copy}</button></div>
             </div>
-            <div class="spot-card step-card reveal">
-              <span class="step-num">2</span>
-              <h3>启动前端和服务端</h3>
-              <p>在应用目录打开两个终端。第一个启动 Vite，等 9002 就绪后在第二个启动服务。</p>
-              <pre>npm run build:dev<button class="copy-btn" type="button" data-copy="npm run build:dev">复制</button></pre>
-              <pre>npm run dev<button class="copy-btn" type="button" data-copy="npm run dev">复制</button></pre>
-            </div>
-            <div class="spot-card step-card reveal">
-              <span class="step-num">3</span>
-              <h3>验证问候来自接口</h3>
-              <p>打开本机首页，把名字改为 Mina，点击「打招呼」。页面和接口应同时返回 Hello, Mina。</p>
-              <pre>http://127.0.0.1:8080/<button class="copy-btn" type="button" data-copy="http://127.0.0.1:8080/">复制</button></pre>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" style="padding-top:8px">
-          <div class="section-head reveal">
-            <span class="eyebrow">TECH STACK</span>
-            <h2>站在<em>成熟生态</em>之上</h2>
-            <p>服务端、前端与 AI 均选用经过大规模验证的主流开源技术。</p>
-          </div>
-          <div class="stack-groups reveal">
-            <div class="spot-card stack-group">
-              <div class="stack-group-head"><i class="dot-sky"></i><strong>服务端与基础设施</strong><span>Server &amp; Runtime</span></div>
-              <div class="stack-pills">
-                <span><b>NestJS</b> 12</span><span><b>Express</b> 5</span>
-                <span><b>TypeScript</b></span><span><b>class-validator</b></span>
-                <span><b>Knex</b></span><span><b>log4js</b></span>
-              </div>
-            </div>
-            <div class="spot-card stack-group">
-              <div class="stack-group-head"><i class="dot-ind"></i><strong>前端与工程化</strong><span>Frontend &amp; Schema</span></div>
-              <div class="stack-pills">
-                <span><b>Vue</b> 3</span><span><b>Vite</b> 8</span>
-                <span><b>Element Plus</b></span><span><b>Pinia</b></span>
-                <span><b>Vue Router</b></span><span><b>Ajv</b></span>
-              </div>
-            </div>
-            <div class="spot-card stack-group is-ai">
-              <div class="stack-group-head"><i class="dot-ora"></i><strong>AI Agent 与向量</strong><span>AI &amp; Data</span></div>
-              <div class="stack-pills">
-                <span><b>LangGraph</b></span><span><b>LangChain</b></span>
-                <span><b>OpenAI</b> API</span><span><b>MCP</b></span>
-                <span><b>Qdrant</b></span><span><b>Zod</b></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="incubated reveal in" aria-label="基于 Elpis 孵化的项目">
-          <div class="incubated-head">
-            <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
-            <strong>基于 Elpis 构建的应用</strong>
-            <span class="incubated-count">${APPLICATIONS.length}</span>
-          </div>
-          <div class="eco-list">
-            ${APPLICATIONS.map((p) => `
-              <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
-                ${renderProjectLogo(p.logo)}
-                <strong>${p.name}</strong>
-                <span>${p.en}</span>
-              </a>`).join('')}
-          </div>
-        </section>
-
-        <section class="cta reveal">
-          <h2>现在就开始构建你的应用</h2>
-          <p>从一个接口、一个页面、一个 Agent 开始。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#guide/quick-start.md">阅读快速开始 →</a>
-            <a class="btn btn-ghost" href="#guide/structure.md">了解项目结构</a>
-          </div>
-        </section>
+            <p>把名字改成 Mina，点击「打招呼」。检查接口响应和页面是否都显示 <strong>Hello, Mina</strong>。</p>
+          </section>
+          <footer>
+            <span>Elpis · MIT</span>
+            ${legacyGuide ? '<a href="#guide/upgrade-2.2.md">升级指南</a>' : '<a href="#guide/upgrade-3.0.md">升级与回退</a>'}
+            <a href="#guide/ai-maintenance.md">无密钥实践</a>
+            <a href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a>
+          </footer>
+        </div>
       </div>`;
-
-    renderStock(1);
-    renderSchemaDemo();
-    renderAgentDemo();
-    initHeroCanvas(document.getElementById('hero-canvas'));
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.08 });
-    mainEl.querySelectorAll('.reveal').forEach((el, i) => {
-      if (!el.classList.contains('in')) el.style.transitionDelay = `${(i % 4) * 55}ms`;
-      io.observe(el);
+    mainEl.querySelector('.gallery select').addEventListener('change', e => {
+      location.hash = HOME + '#fig-' + e.target.value;
     });
   }
-
-  /* ---------- Spotlight hover ---------- */
-  mainEl.addEventListener('pointermove', (e) => {
-    const card = e.target.closest('.spot-card');
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
 
   /* ---------- Markdown Docs ---------- */
   function enhanceMarkdown(container) {
@@ -767,7 +468,12 @@
       wrap.appendChild(table);
     });
     container.querySelectorAll('a[href^="http"]').forEach((a) => {
-      a.target = '_blank'; a.rel = 'noopener';
+      // 随 npm 包分发的指南使用完整网址，站内阅读时保留当前版本。
+      if (a.href.startsWith('https://fsiaonma.github.io/elpis/#') && resolveDocHref(currentDocPath, a.hash)) {
+        a.setAttribute('href', a.hash);
+      } else {
+        a.target = '_blank'; a.rel = 'noopener';
+      }
     });
   }
 
@@ -775,7 +481,7 @@
     const heads = [...container.querySelectorAll('h2, h3')];
     if (heads.length < 2) { tocEl.style.display = 'none'; return; }
     tocEl.innerHTML = `<div class="toc-title">本页目录</div>` + heads.map((h) =>
-      `<a href="#" data-anchor="${h.id}" class="${h.tagName === 'H3' ? 'lv3' : ''}">${esc(h.textContent)}</a>`
+      `<a href="#${currentDocPath}#${h.id}" data-anchor="${h.id}" class="${h.tagName === 'H3' ? 'lv3' : ''}">${esc(h.textContent)}</a>`
     ).join('');
     if (tocObserver) tocObserver.disconnect();
     const links = new Map([...tocEl.querySelectorAll('a')].map((a) => [a.dataset.anchor, a]));
@@ -791,10 +497,10 @@
   }
 
   function renderPager(path) {
-    const idx = FLAT_DOCS.findIndex((d) => d.path === path);
-    if (idx < 0) return '';
-    const prev = FLAT_DOCS[idx - 1];
-    const next = FLAT_DOCS[idx + 1];
+    const idx = READING_ORDER.findIndex((d) => d.path === path);
+    if (idx < 0) return '<nav class="doc-pager"><a href="#index.md">← 返回框架总览</a><a href="#guide/upgrade-3.0.md">当前升级指南 →</a></nav>';
+    const prev = READING_ORDER[idx - 1];
+    const next = READING_ORDER[idx + 1];
     return `<nav class="doc-pager">
       ${prev ? `<a class="prev" href="#${prev.path}"><small>← 上一篇</small>${prev.label}</a>` : '<span></span>'}
       ${next ? `<a class="next" href="#${next.path}"><small>下一篇 →</small>${next.label}</a>` : ''}
@@ -831,31 +537,41 @@
   }
 
   function scrollToAnchor(anchor) {
-    if (!anchor) { window.scrollTo(0, 0); return; }
-    requestAnimationFrame(() => {
-      document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function loadDoc(path, anchor) {
     closeLightbox();
     closeSearch();
-    sidebarEl.querySelectorAll('.nav-link').forEach((link) => {
+    toggleMenu(false);
+    sidebarEl.querySelectorAll('.nav-link[data-path]').forEach(link => {
       const active = link.dataset.path === path;
       link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+        link.closest('.nav-group').open = true;
+        const archive = link.closest('.nav-archive');
+        if (archive) archive.open = true;
+        const nav = link.closest('nav');
+        const y = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+        if (y < 0 || y + link.offsetHeight > nav.clientHeight) nav.scrollTop += y - nav.clientHeight / 2;
+      } else link.removeAttribute('aria-current');
     });
 
+    if (tocObserver) tocObserver.disconnect();
+    traceTimers.forEach(clearTimeout);
+    traceTimers = [];
     if (path === HOME) {
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
       document.title = 'Elpis 3.0 · 面向 AI 编程助手的全栈框架';
+      selectDiagram(anchor);
       scrollToAnchor(anchor);
       return;
     }
 
-    clearHomeEffects();
     currentDocPath = path;
     const bundle = window.DOCS_BUNDLE;
     if (!bundle || bundle[path] == null) {
@@ -878,27 +594,53 @@
     const md = document.getElementById('md');
     md.innerHTML = marked.parse(bundle[path]);
     enhanceMarkdown(md);
+    for (const img of md.querySelectorAll('img')) {
+      const figure = DIAGRAMS.find(d => d.src === img.getAttribute('src'));
+      if (figure) [img.width, img.height] = figure.size;
+    }
+    mountExamples(md);
+    const aliases = ANCHORS[path];
+    if (aliases && Object.hasOwn(aliases, anchor)) {
+      anchor = aliases[anchor];
+      if (path === 'changelog.md' && document.getElementById(anchor)) {
+        const note = document.createElement('p');
+        note.className = 'release-note';
+        note.innerHTML = '你从 3.0 预发布记录进入。下方为正式版对应章节。<a href="' + REPO + '/blob/v3.0.0/CHANGELOG.md">查阅当时的变更记录 ↗</a>';
+        document.getElementById(anchor).after(note);
+      }
+    }
     renderToc(md, document.getElementById('toc'));
     document.title = `${meta?.label ?? path} · Elpis`;
     scrollToAnchor(anchor);
   }
 
   function handleRoute() {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, ''));
-    const mdIdx = raw.indexOf('.md');
-    if (!raw || mdIdx < 0) { loadDoc(HOME); return; }
-    const path = raw.slice(0, mdIdx + 3);
-    const rest = raw.slice(mdIdx + 3);
-    loadDoc(path, rest.startsWith('#') ? rest.slice(1) : null);
+    let raw;
+    try { raw = decodeURIComponent(location.hash.slice(1)); }
+    catch { raw = ''; }
+    let [path, anchor] = raw.includes('.md') ? raw.split('#') : [HOME, raw];
+    if (path === HOME && Object.hasOwn(HOME_TARGETS, anchor)) {
+      [path, anchor] = HOME_TARGETS[anchor].split('#');
+    }
+    loadDoc(path, anchor);
+  }
+
+  function toggleMenu(open) {
+    document.body.classList.toggle('nav-open', open);
+    document.getElementById('menu-btn').setAttribute('aria-expanded', String(open));
   }
 
   async function copyText(btn) {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
-      const old = btn.textContent;
-      btn.textContent = '已复制 ✓';
-      setTimeout(() => { btn.textContent = old; }, 1200);
-    } catch {}
+      if (btn.classList.contains('copied')) return;
+      const old = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.innerHTML = old; btn.classList.remove('copied'); }, 1200);
+    } catch {
+      window.prompt('请手动复制', btn.dataset.copy);
+    }
   }
 
   /* ---------- Lightbox ---------- */
@@ -950,12 +692,12 @@
     const term = q.trim().toLowerCase();
     const bundle = window.DOCS_BUNDLE || {};
     if (!term) {
-      searchItems = FLAT_DOCS.slice(0, 8).map((d) => ({ ...d, snippet: '' }));
+      searchItems = READING_ORDER.slice(0, 8).map((d) => ({ ...d, snippet: '' }));
     } else {
       const hits = [];
-      for (const d of FLAT_DOCS) {
+      for (const d of READING_ORDER) {
         const raw = (bundle[d.path] || '').replace(/[`#>*_\[\]()]/g, ' ');
-        const ti = d.label.toLowerCase().indexOf(term);
+        const ti = (d.label + ' ' + (d.keywords || '')).toLowerCase().indexOf(term);
         const bi = raw.toLowerCase().indexOf(term);
         if (ti >= 0 || bi >= 0) {
           let snippet = '';
@@ -983,6 +725,7 @@
       </a>`).join('');
   }
   function openSearch() {
+    toggleMenu(false);
     searchModal.classList.add('open');
     document.body.style.overflow = 'hidden';
     searchInput.value = '';
@@ -1000,6 +743,11 @@
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
 
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+      toggleMenu(false);
+      document.getElementById('menu-btn').focus();
+      return;
+    }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       searchModal.classList.contains('open') ? closeSearch() : openSearch();
@@ -1038,29 +786,23 @@
     const st = e.target.closest('[data-schema-toggle]');
     if (st) {
       schemaState[st.dataset.schemaToggle] = !schemaState[st.dataset.schemaToggle];
-      return renderSchemaDemo();
+      renderSchemaDemo();
+      document.querySelector(`[data-schema-toggle="${st.dataset.schemaToggle}"]`).focus({ preventScroll: true });
+      return;
     }
     if (e.target.closest('#replay-trace')) return renderAgentDemo();
 
     const zoomBtn = e.target.closest('[data-zoom]');
     if (zoomBtn) return openLightbox(zoomBtn.dataset.zoom);
 
-    const figLink = e.target.closest('[data-fig]');
-    if (figLink) return document.getElementById(figLink.dataset.fig)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    const tocLink = e.target.closest('.toc a');
-    if (tocLink) {
-      e.preventDefault();
-      document.getElementById(tocLink.dataset.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-
     const link = e.target.closest('a');
-    if (!link) return;
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const parsed = resolveDocHref(currentDocPath, link.getAttribute('href'));
     if (!parsed) return;
     e.preventDefault();
+    const previous = location.hash;
     location.hash = parsed.anchor ? `${parsed.path}#${parsed.anchor}` : parsed.path;
+    if (previous === location.hash) handleRoute();
   });
 
   sidebarEl.addEventListener('click', (e) => {
@@ -1073,12 +815,12 @@
     if (!link) return;
     e.preventDefault();
     location.hash = link.dataset.path;
-    document.body.classList.remove('nav-open');
+    toggleMenu(false);
   });
 
-  document.getElementById('menu-btn')?.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+  document.getElementById('menu-btn')?.addEventListener('click', () => toggleMenu(!document.body.classList.contains('nav-open')));
   document.getElementById('mobile-search-btn')?.addEventListener('click', openSearch);
-  document.getElementById('backdrop')?.addEventListener('click', () => document.body.classList.remove('nav-open'));
+  document.getElementById('backdrop')?.addEventListener('click', () => toggleMenu(false));
   window.addEventListener('hashchange', handleRoute);
 
   renderSidebar();

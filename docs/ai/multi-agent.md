@@ -3,22 +3,24 @@
 通过内置工具 `invoke_agent`，一个 Agent 可以把子任务委派给另一个 Agent，形成 **Supervisor → Worker** 结构。
 
 ```text
-studio-supervisor
- ├─ invoke_agent → profile-analyst   （解析简历、生成画像）
- ├─ invoke_agent → match-scorer      （岗位匹配打分）
+task-supervisor
+ ├─ invoke_agent → record-reader   （读取已授权记录）
+ ├─ invoke_agent → report-writer      （汇总公开字段）
  └─ 汇总输出
 ```
+
+使用内置 HTTP 时，父级需要获准使用 `invoke_agent`，并取得委派给目标 Agent 的许可。子运行沿用受信身份，重新检查可用动作。下面的 Worker 和 Skill 由应用提供，仍需核实每次读取的对象权限。
 
 ## 定义 Supervisor
 
 ```ts
-// app/agents/studio-supervisor.agent.ts
+// app/agents/task-supervisor.agent.ts
 import type { AgentDefinition } from '@fsiaonma/elpis';
-import prompt from '../prompts/studio-supervisor.prompt';
+import prompt from '../prompts/task-supervisor.prompt';
 
 // 只负责调度，不直接干活
 const agent: AgentDefinition = {
-  name: 'studio-supervisor',
+  name: 'task-supervisor',
   skills: [],
   tools: ['invoke_agent'],
   model: 'qwen',
@@ -29,10 +31,10 @@ export default agent;
 ```
 
 ```ts
-// app/prompts/studio-supervisor.prompt.ts
-export default `你是简历工作室的调度员，只会派人，不自己分析。
-1. 先调用 invoke_agent，agent=profile-analyst，input 为用户给出的 resumeId，得到候选人画像；
-2. 再调用 invoke_agent，agent=match-scorer，input 为上一步画像 JSON；
+// app/prompts/task-supervisor.prompt.ts
+export default `你负责调度查询和汇总任务。
+1. 调用 invoke_agent，agent=record-reader，input 为记录 ID，取得获准返回的数据。
+2. 调用 invoke_agent，agent=report-writer，input 为上一步返回的 JSON。
 3. 汇总两者结果，用中文输出结论与理由。`;
 ```
 
@@ -42,9 +44,9 @@ Worker 就是普通 Agent，拥有各自的 Skill / Tool：
 
 ```ts
 const agent: AgentDefinition = {
-  name: 'profile-analyst',
-  skills: ['read-resume-brief', 'profile-assemble'],
-  tools: ['parse_resume', 'retrieve'],
+  name: 'record-reader',
+  skills: ['read-record'],
+  tools: ['retrieve'],
   prompt: '...',
 };
 ```
@@ -71,7 +73,7 @@ const agent: AgentDefinition = {
 - 每个 Agent 只记录直接委派。A → B → C 时，C 的委派放在 B 的 `steps` 中。运行结果与落盘 Trace 使用相同的层级
 - `type: 'delegation'` 步骤包含 `agent`、`childRunId`、`steps` 和 `startedAt`。状态 `status` 从 `running` 变为 `done`（完成）、`failed`（抛错）或 `aborted`（取消），结束时记录 `endedAt`
 - 服务端 `streamRun` 转发子步骤并带上 `agent` 与 `parentRunId`。内置 HTTP 只公开必要的运行元数据。父步骤不展开子树，子运行须按其 ID 单独核准
-- 子 Agent 有独立的 Trace，可通过 `GET /api/ai/trace/:childRunId` 查看。抛错时保留已有步骤，不填充 `output`。取消时沿用 `Run aborted.`
+- 子 Agent 有独立的 Trace，获准后可通过 `GET /api/ai/trace/:childRunId` 查看摘要。抛错时保留已有步骤，不填充 `output`。取消时沿用 `Run aborted.`
 
 ## 建议
 

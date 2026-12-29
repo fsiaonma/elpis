@@ -109,11 +109,11 @@ schema: {
 },
 tableConfig: {
   headerButtons: [
-    { label: '上传简历', eventKey: 'showComponent', eventOption: { comName: 'uploadForm' }, type: 'primary' },
+    { label: '上传文档', eventKey: 'showComponent', eventOption: { comName: 'uploadForm' }, type: 'primary' },
   ],
 },
 componentConfig: {
-  uploadForm: { title: '上传简历' },
+  uploadForm: { title: '上传文档' },
 },
 ```
 
@@ -131,8 +131,8 @@ const name = 'analyzeRedirect';
 
 function show(rowData) {
   router.push({
-    path: '/view/dashboard/resume-studio/report',
-    query: { proj_key: route.query.proj_key, key: route.query.key, resumeId: rowData?.id },
+    path: '/view/dashboard/documents/report',
+    query: { proj_key: route.query.proj_key, key: route.query.key, documentId: rowData?.id },
   });
 }
 

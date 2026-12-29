@@ -32,11 +32,17 @@ describe('文档发布产物', () => {
 		}
 	});
 
-	it('3.0 升级说明与两份 README 都提供可复跑的影响分析和回答纠错路径', () => {
+	it('3.0 升级说明将影响分析和纠错实验引向实践，双语 README 保留复验路径', () => {
+		const changes = read('guide/whats-new.md');
+		for (const id of ['从库存例子开始', '变更前查影响', 'stock-question']) {
+			assert.ok(changes.includes('#guide/ai-maintenance.md#' + id));
+		}
 		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/whats-new.md']) {
-			const md = read(file);
-			for (const text of ['2.2', 'stock.read', 'capability impact stock.read --strict', 'answer-mismatch', 'aiRuntime']) {
-				assert.ok(md.includes(text), file + ' → ' + text);
+			for (const text of ['2.2', 'aiRuntime']) assert.ok(read(file).includes(text), file + ' → ' + text);
+		}
+		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/ai-maintenance.md']) {
+			for (const text of ['stock.read', 'capability impact stock.read --strict', 'answer-mismatch']) {
+				assert.ok(read(file).includes(text), file + ' → ' + text);
 			}
 		}
 	});
@@ -101,7 +107,7 @@ describe('文档发布产物', () => {
 
 	it('V3-08 工程基准逐项引用原报告，选型与模型增益没有被补成通过', () => {
 		const report = require('../../sdd/part5-elpis-3/v3-07-results.json');
-		const page = read('guide/benchmark-3.0.md');
+		const page = read('../sdd/part6-dx/dx-03-benchmark.md');
 		assert.equal(report.engineering, 'passed');
 		assert.strictEqual(report.developerChoice, null);
 		assert.strictEqual(report.modelGain, null);
@@ -206,5 +212,69 @@ describe('文档发布产物', () => {
 				assert.ok(pages.includes(target), page + ' → ' + target);
 			}
 		}
+	});
+});
+
+// 直接执行站点的导航配置和阅读顺序，避免在用例里另写一份过滤规则。
+function siteNavigation() {
+	const source = read('app.js').match(/const DOC_SECTIONS = [\s\S]+?(?=const DIAGRAMS = )/)[0];
+	return vm.runInNewContext(source + '({ DOC_SECTIONS, READING_ORDER, ANCHORS, HOME_TARGETS })');
+}
+
+describe('DX-03 官网阅读路径', () => {
+	it('八个栏目按用途排列，业务声明与执行绑定独立于五项维护工具', () => {
+		const { DOC_SECTIONS: nav } = siteNavigation();
+		assert.deepEqual(Array.from(nav, s => s.label), [
+			'开始使用', '业务能力', 'AI 开发与维护', '传统应用开发', 'AI 应用开发', '实践教程', '参考手册', '版本与社区'
+		]);
+		const paths = index => Array.from(nav[index].items, i => i.path);
+		assert.deepEqual(paths(1), ['guide/capability.md', 'guide/core.md']);
+		assert.deepEqual(paths(2), ['guide/context.md', 'guide/repomap.md', 'ai/sandbox.md', 'guide/observe.md', 'guide/eval.md']);
+		assert.ok(paths(0).includes('guide/collaboration.md'));
+		assert.ok(paths(5).includes('guide/ai-maintenance.md'));
+		for (const file of ['ai/api.md', 'ai/llm.md', 'guide/config.md', 'server/builtin-api.md', 'frontend/schema-form.md']) {
+			assert.ok(paths(6).includes(file), file);
+		}
+	});
+
+	it('两份首页都能选择三种任务、协作与架构，业务回放退出首页', () => {
+		const home = read('app.js').split('function renderHome()')[1].split('/* ---------- Markdown Docs')[0];
+		for (const text of [home, read('index.md')]) {
+			for (const file of ['guide/quick-start.md', 'guide/collaboration.md', 'guide/capability.md', 'ai/overview.md', 'index.md#fig-architecture']) {
+				assert.ok(text.includes('#' + file), file);
+			}
+			assert.doesNotMatch(text, /stock\.read|库存|renderStock|schema-demo-body|agent-demo-body|APPLICATIONS|benchmark-3\.0/);
+		}
+		for (const value of ['npm run build:dev', 'npm run dev', 'http://127.0.0.1:8080/']) {
+			assert.ok(home.includes('data-copy="' + value + '"'), value);
+		}
+	});
+
+	it('三份历史资料可定位，默认路径不展示实验项目和旧联动命令', () => {
+		const { READING_ORDER: order } = siteNavigation();
+		const archived = ['guide/benchmark-3.0.md', 'guide/harness-integration.md', 'guide/upgrade-2.2.md'];
+		assert.deepEqual(Array.from(order, i => i.path).sort(), pages.filter(file => !archived.includes(file)));
+		const report = read('guide/benchmark-3.0.md');
+		for (const file of ['v3-07.md', 'v3-07-results.json', 'v3-15.md', 'v3-15-results.json']) assert.ok(report.includes(file));
+		assert.doesNotMatch(report + read('app.js') + read('guide/harness-integration.md'), /Resume Studio|AI Radar|verify:v3-07|elpis-demo\/|git clone/);
+		assert.match(read('guide/harness-integration.md'), /harness\/index.html#\/zh/);
+	});
+
+	it('承接 DX-02 确认的历史标题，候选版旧入口提供当时的发布记录', () => {
+		const site = read('app.js');
+		const { ANCHORS: aliases, HOME_TARGETS: home } = siteNavigation();
+		const rows = [...read('../sdd/part6-dx/dx-02-checks.md').matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/gm)];
+		assert.equal(rows.length, 14);
+		for (const [, file, id, target] of rows) {
+			assert.equal(aliases[file][id], target, file + '#' + id);
+		}
+		assert.equal(aliases['ai/overview.md']['五分钟跑通'], '运行前的准备');
+		assert.equal(aliases['frontend/model.md'].projectjdjs, 'projectmainjs');
+		for (const id of ['stock-question', 'stock-evidence', 'schema-demo-body', 'agent-demo-body', 'replay-trace']) {
+			const page = id.startsWith('stock-') ? 'guide/ai-maintenance.md' : 'guide/examples.md';
+			assert.equal(home[id], page + '#' + id);
+			assert.ok((read(page) + site).includes('id="' + id + '"'), id);
+		}
+		assert.match(site, /blob\/v3\.0\.0\/CHANGELOG\.md/);
 	});
 });

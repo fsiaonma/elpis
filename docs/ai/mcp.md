@@ -1,6 +1,6 @@
 # MCP 接入
 
-Elpis 内置 [Model Context Protocol](https://modelcontextprotocol.io/) 客户端。启动时连接配置的 MCP Server，拉取工具列表并注册为 `source: 'mcp'` 的 Tool，Agent 在 `tools` 中按**工具名**声明即可使用。
+Elpis 内置 [Model Context Protocol](https://modelcontextprotocol.io/) 客户端。启动时连接配置的 MCP Server，拉取工具列表并注册为 `source: 'mcp'` 的 Tool，Agent 在 `tools` 中按工具名声明。还需核对调用者的工具权限。
 
 ## 配置
 
@@ -10,35 +10,13 @@ module.exports = {
     mcp: {
       enabled: true,
       servers: [
-        // 1. stdio：由框架拉起子进程
+        // 在应用侧准备下文的 hello 服务。只启用需要的连接。
         {
-          name: 'filesystem',
-          command: 'npx',
-          args: ['-y', '@modelcontextprotocol/server-filesystem', '.'],
+          name: 'hello',
+          command: 'node',
+          args: ['mcp-servers/hello/server.mjs'],
         },
-        // 2. stdio：本地 Python 服务
-        {
-          name: 'resume-parser',
-          command: 'uv',
-          args: ['run', 'python', '-u', 'server.py'],
-          cwd: 'mcp-servers/resume-parser-py',
-          env: { PYTHONUNBUFFERED: '1' },
-        },
-        // 3. stdio：Java
-        {
-          name: 'jd-store',
-          command: 'java',
-          args: ['-jar', 'target/jd-store.jar'],
-          cwd: 'mcp-servers/jd-store-java',
-          env: { MYSQL_URL: 'jdbc:mysql://127.0.0.1:3306/my_db', MYSQL_USER: 'root', MYSQL_PASSWORD: 'your-password' },
-        },
-        // 4. stdio：Go 二进制
-        {
-          name: 'recall',
-          command: './recall-go',
-          cwd: 'mcp-servers/recall-go',
-        },
-        // 5. 远程 HTTP 服务
+        // 远程地址仅为示意，使用前替换成自己的服务
         {
           name: 'search',
           url: 'https://mcp.example.com/mcp',
@@ -66,22 +44,21 @@ module.exports = {
 启动日志会打印每个服务注册的工具名：
 
 ```text
-[McpRegistry] server "filesystem" registered tools: [ 'read_file', 'write_file', 'list_directory', ... ]
+[McpRegistry] server "hello" registered tools: [ 'greet' ]
 ```
 
 把需要的工具名写进 Agent：
 
 ```ts
 const agent: AgentDefinition = {
-  name: 'project-assistant',
-  skills: ['project-query'],
-  tools: ['list_directory', 'write_file', 'retrieve'],
-  prompt: `你是项目助手。filesystem 工具的 path 相对项目根目录（.），
-用户说「data 目录」时 path 传 data。`,
+  name: 'assistant',
+  skills: [],
+  tools: ['greet'],
+  prompt: '收到名字时调用 greet，返回问候。',
 };
 ```
 
-也可以随时调用 `GET /api/ai/tool/list` 查看，`source` 为 `mcp` 的就是 MCP 工具。
+`GET /api/ai/tool/list` 只返回当前调用者获准查看的工具名称。工具来源需在服务端确认。
 
 ## 自己写一个 MCP Server
 
@@ -114,15 +91,15 @@ servers: [
 Python 示例（`mcp` 官方 SDK）：
 
 ```python
-# mcp-servers/resume-parser-py/server.py
+# mcp-servers/document-parser-py/server.py
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("resume-parser")
+mcp = FastMCP("document-parser")
 
 @mcp.tool()
-def parse_resume(file_path: str) -> dict:
-    """解析简历文件，返回结构化 JSON"""
-    return {"basic": {"name": "张三"}, "skills": ["Vue", "Node.js"]}
+def parse_document(file_path: str) -> dict:
+    """模拟解析文档并返回标题"""
+    return {"title": "示例文档"}
 
 if __name__ == "__main__":
     mcp.run()

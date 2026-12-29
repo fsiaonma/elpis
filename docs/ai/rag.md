@@ -1,6 +1,6 @@
 # RAG 知识库
 
-Elpis 提供「切分 → 向量化 → 存储 → 检索」的完整链路，检索能力以内置工具 `retrieve` 暴露给 Agent。
+Elpis 提供「切分 → 向量化 → 存储 → 检索」的完整链路，检索能力以内置工具 `retrieve` 暴露给 Agent。应用选择可检索的资料与存储方式。要查业务规则和已审核的测试依据，请从 [Context](#guide/context.md) 进入。
 
 ```text
 文档(.md/.txt) ─▶ Chunker ─▶ Embedding ─▶ VectorStore(file / qdrant)

@@ -14,7 +14,7 @@ const projectQuery: SkillDefinition = {
   inputSchema: {
     type: 'object',
     properties: {
-      projKey: { type: 'string', description: '项目标识，例如 jd、taobao' },
+      projKey: { type: 'string', description: '项目标识，例如 main、branch' },
     },
     required: ['projKey'],
   },

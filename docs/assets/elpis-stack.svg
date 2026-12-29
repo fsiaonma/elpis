@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 434" fill="none">
+  <title>Elpis 分层架构</title>
+  <defs>
+    <linearGradient id="glass" x2=".9" y2="1">
+      <stop stop-color="#519dff" stop-opacity=".44"/>
+      <stop offset=".5" stop-color="#21418a" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#404eff" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2=".65">
+      <stop stop-color="#73e6ff"/>
+      <stop offset=".4" stop-color="#3988ff"/>
+      <stop offset=".78" stop-color="#3550ec"/>
+      <stop offset="1" stop-color="#7354ff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#6fecff"/>
+      <stop offset=".12" stop-color="#217bff"/>
+      <stop offset=".46" stop-color="#214ddd"/>
+      <stop offset=".5" stop-color="#77baff"/>
+      <stop offset=".54" stop-color="#403aca"/>
+      <stop offset=".94" stop-color="#4227ca"/>
+      <stop offset="1" stop-color="#9b8fff"/>
+    </linearGradient>
+    <linearGradient id="trace">
+      <stop stop-color="#42baff" stop-opacity="0"/>
+      <stop offset=".23" stop-color="#42baff"/>
+      <stop offset=".57" stop-color="#92adff"/>
+      <stop offset=".86" stop-color="#9079ff"/>
+      <stop offset="1" stop-color="#7d75ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#4475ff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#2158ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mesh" width="64" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0 64 36m0-36L0 36" stroke="#91baff" stroke-opacity=".32" stroke-width=".75"/>
+    </pattern>
+    <filter id="bloom" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="surface" d="M-146-9-16-82Q0-91 16-82L146-9Q162 0 146 9L16 82Q0 91-16 82L-146 9Q-162 0-146-9Z"/>
+    <path id="bevel" d="M-154 0Q-154 5-146 9L-16 82Q0 91 16 82L146 9Q154 5 154 0V16Q154 21 146 25L16 98Q0 107-16 98L-146 25Q-154 21-154 16Z"/>
+    <g id="layer" stroke="#91caff">
+      <use href="#bevel" fill="url(#edge)" fill-opacity=".56"/>
+      <use href="#surface" fill="url(#glass)"/>
+      <use href="#surface" fill="url(#mesh)"/>
+      <use href="#surface" transform="scale(.87)" stroke-dasharray="3 5" stroke-opacity=".7"/>
+      <path d="M-120 32l17 10m5 3 4 2m6 3 4 2M100 43l28-16" stroke="#c7ffff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="pin">
+      <circle r="9" fill="#2595ff" filter="url(#bloom)"/>
+      <circle r="4" fill="#d1faff" stroke="#50bfff" stroke-width="2"/>
+    </g>
+    <g id="gold">
+      <circle r="8" fill="#ff7a00" filter="url(#bloom)"/>
+      <circle r="3.6" fill="#ffcf79" stroke="#ff9d4e"/>
+    </g>
+  </defs>
+  <ellipse cx="280" cy="236" rx="276" ry="196" fill="url(#halo)"/>
+  <g stroke="url(#trace)" stroke-width="1.3">
+    <path d="M0 139 95 192v69l121 68v39l-91 51M0 172l72 41v61l120 68v14L62 429M0 321l120-67v-83l100-56V85L86 10M0 360l102-58m458-114-68 38v50l-121 68v28l110 62M560 139l-93 52v71L345 330v56l80 45M560 309l-122-69v-70L344 117V77L453 16M560 350l-92-52"/>
+    <path stroke-dasharray="3 6" d="M0 68l280 158L560 68M0 411l280-158 280 158M0 240l280-158 280 158M0 284l280-158 280 158"/>
+  </g>
+  <g stroke="#69bfff" stroke-dasharray="4 6" opacity=".8">
+    <path d="M155 87v209m250-209v209M280 20v388M219 145v211m122-211v211"/>
+  </g>
+  <use href="#pin" x="94" y="191"/><use href="#pin" x="192" y="343"/>
+  <use href="#pin" x="491" y="276"/><use href="#pin" x="344" y="77"/>
+  <use href="#gold" x="120" y="254"/><use href="#gold" x="467" y="191"/>
+  <use href="#gold" x="345" y="386"/><use href="#pin" x="155" y="87"/>
+  <g transform="translate(280 281)">
+    <use href="#surface" stroke="#384aff" stroke-width="10" filter="url(#bloom)"/>
+    <use href="#layer"/>
+  </g>
+  <g transform="translate(280 205)">
+    <use href="#surface" stroke="#30d0ff" stroke-width="5" filter="url(#bloom)"/>
+    <use href="#layer"/>
+  </g>
+  <g transform="translate(280 127)">
+    <use href="#bevel" fill="url(#edge)" stroke="#9ebbff"/>
+    <use href="#surface" fill="url(#lid)" stroke="#cbf3ff" stroke-width="1.8"/>
+    <use href="#surface" transform="scale(.925)" stroke="#c8f4ff" stroke-opacity=".45"/>
+    <g transform="matrix(1.9 1.06 -1.9 1.06 0 -68)">
+      <path d="M18 18h28v7H26v5h16v6H26v5h20v7H18z" fill="white"/>
+      <circle cx="47" cy="33" r="4" fill="#ffae39"/>
+    </g>
+  </g>
+</svg>

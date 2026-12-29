@@ -1,6 +1,6 @@
 # LLM 接入
 
-所有模型在 `ai.llm` 中统一声明，Agent 通过名字引用。
+所有模型在 `ai.llm` 中统一声明，Agent 通过名字引用。想先试用 Agent 调用 Skill 的流程，可以直接运行[使用固定模型的示例](#guide/ai-maintenance.md#从库存例子开始)。
 
 ## OpenAI 兼容模型
 

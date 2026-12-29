@@ -1,6 +1,6 @@
 # 记忆与多轮对话
 
-Elpis 以 **thread（会话线程）** 为单位保存对话历史。同一个 `threadId` 的多次调用会带上之前的上下文。
+Elpis 以 **thread（会话线程）** 为单位保存对话历史。使用内置 HTTP 续接时，必须保持相同的[授权范围](#ai/api.md#接入受信身份)、Agent 和 `threadId`，并确保历史已保存。本地未配置身份策略时仅支持单轮。
 
 ## 使用
 
@@ -9,7 +9,7 @@ Elpis 以 **thread（会话线程）** 为单位保存对话历史。同一个 `
 ```js
 const first = await $curl({
   url: '/api/ai/agent/run',
-  data: { agent: 'project-assistant', input: '查询 jd 项目配置' },
+  data: { agent: 'project-assistant', input: '查询 main 项目配置' },
 });
 const { threadId } = first.data;
 ```

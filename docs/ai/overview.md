@@ -1,10 +1,10 @@
 # AI Agent 总览
 
-这里的 Agent 在应用内执行用户请求。若你想让编程助手接手现有代码，请先看 [3.0 开发与维护](#guide/whats-new.md)。要让两种入口共用一份权限逻辑，参阅 [Core](#guide/core.md)。
+这里的 Agent 在应用内执行用户请求。若你想让编程助手接手现有代码，请先看 [如何与 AI 协作](#guide/collaboration.md)。要让两种入口共用一份权限逻辑，参阅 [Core](#guide/core.md)。
 
 <img src="assets/agent-loop.svg" alt="Agent 运行循环" />
 
-Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraphjs/) 的 Agent 运行时，和 Nest 服务跑在同一进程里。业务只需要「写配置 + 写函数」：
+Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraphjs/) 的 Agent 运行时，和 Nest 服务跑在同一进程里。以下能力按应用需要配置。
 
 | 你要做的 | 放在哪里 | 文档 |
 | --- | --- | --- |
@@ -43,7 +43,9 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 | `guardrail` | 输入或执行参数被拦截 |
 | `delegation` | 委派给子 Agent，内含子步骤 `steps` |
 
-## 五分钟跑通
+## 运行前的准备
+
+从[快速开始](#guide/quick-start.md)接着做时，先移除 `aiRuntime: false` 并重启服务。下面的配置需要应用提供模型密钥，天气数据来自示例函数。使用内置 HTTP 前先读[身份和授权要求](#ai/api.md#接入受信身份)。只想离线体验，可运行[无密钥实践](#guide/ai-maintenance.md)。
 
 **1. 配置模型**
 
