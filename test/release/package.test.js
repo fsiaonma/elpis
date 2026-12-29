@@ -443,8 +443,14 @@ describe('本地 npm 归档', function() {
 		const guide = fs.readFileSync(path.join(root, 'docs/en/index.html'), 'utf8');
 		for (const name of ['README.md', 'README.zh-CN.md']) {
 			const md = fs.readFileSync(path.join(installed, name), 'utf8');
-			for (const [, url] of md.matchAll(/\]\(([^)]+)\)/g)) {
+			for (const [, url] of md.matchAll(/(?:\]\(|(?:href|src)=")([^")]+)/g)) {
 				const base = require('../../package.json').homepage;
+				if (url.startsWith(base + 'applications/#') || url.startsWith(base + 'en/applications/#')) {
+					const [page, id] = url.slice(base.length).split('#');
+					const gallery = fs.readFileSync(path.join(root, 'docs', page, 'index.html'), 'utf8');
+					if (!gallery.includes('<article id="' + id + '"')) missing.push(url);
+					continue;
+				}
 				if (url.startsWith(base + 'en/#')) {
 					const chapter = new URL(url).hash.slice(1);
 					if (!guide.includes('<article id="' + chapter + '"')) missing.push(url);

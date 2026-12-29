@@ -210,6 +210,8 @@
 
 2026-12-30 · 双语 README 改为从项目用途、页面与接口、业务 Agent 和编程助手讲起。补测首屏、快速开始入口代码和英文指南章节。两份空应用分别安装正式包，库存查询、五行关键输出和严格扫描均符合示例。首次离线安装缺少缓存，改用 npm 官方源。沙箱限制回环监听，允许本机监听后，`_ENV=local node_modules/.bin/mocha test/release/{docs,standalone,candidate,package}.test.js` 75 项、`npm test` 467 项通过。另通过 `npm run build`、`npm run verify:content`、`npm run verify:quick-start`（开发和生产模式、桌面和移动宽度）、`npm run lint`、`node dist/cli.js capability snapshot --check` 和 `git diff --check`。链接按本地归档和站点核对，未验证外部站点和 GitHub 线上渲染。未发布 npm 包。
 
+2026-12-30 · 双语 README 首屏重写。去掉两张宽表，首屏直达官网、文档、快速开始和案例，三张应用预览链接到对应介绍。示例和发布信息按需展开。先复现旧版窄列换行，再用 Marked、GitHub Markdown CSS 和 Chrome 检查中英文、深浅主题、320 / 390 / 760 / 1010 像素宽度及折叠状态。核对官网 46 个页面或章节及 3 张预览图。两份独立安装副本复跑库存例子，关键输出一致。首次专项中安装命令缩写导致版本错配未被拦截，统一为一条标准安装命令后，`_ENV=local node_modules/.bin/mocha test/release/{docs,package,standalone,candidate}.test.js` 75 项和 `npm test` 467 项通过。`npm run build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。未发布，未在 GitHub 线上渲染新稿，未做用户阅读计时。
+
 ## DX-20 施工单
 
 - [x] 中英文可切换并保留原中文地址。英文可搜索并完成问候、清单、离线 Agent、已有应用和维护核心任务，代码与中文同源。标明未译的深度参考。

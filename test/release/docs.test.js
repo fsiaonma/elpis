@@ -53,23 +53,33 @@ describe('文档发布产物', () => {
 		const server = parseGuide(read('guide/quick-start.md')).files.get('server.js');
 		for (const [file, prefix] of [['../README.md', 'en/'], ['../README.zh-CN.md', '']]) {
 			const body = read(file);
-			const intro = body.split('## ')[0];
-			assert.match(intro, /^# Elpis$/m, file);
-			for (const term of ['TypeScript', 'Vue', 'Vite', 'NestJS', 'LangGraph', prefix + '#guide/quick-start.md']) {
+			const intro = body.split(/^## /m)[0];
+			assert.match(intro, /^# (?:<img [^>]+> )?Elpis$/m, file);
+			assert.doesNotMatch(body, /^\s*\|.*\|\s*$|<table\b/im, file);
+			const site = require('../../package.json').homepage;
+			for (const route of [prefix ? 'en/home/' : '', prefix + '#index.md', prefix + '#guide/quick-start.md', prefix + 'applications/']) {
+				assert.ok(intro.includes('](' + site + route + ')'), file + ' → ' + route);
+			}
+			for (const term of ['TypeScript', prefix ? 'full-stack' : '全栈', 'Web', 'AI']) {
 				assert.ok(intro.includes(term), file + ' → ' + term);
+			}
+			const overview = body.split('<details>')[0];
+			for (const term of ['Vue', 'Vite', 'NestJS', 'LangGraph', prefix + 'harness-lab/']) {
+				assert.ok(overview.includes(term), file + ' → ' + term);
 			}
 			assert.ok(body.includes('```js\n' + server + '```'), file + ' → server.js');
 		}
 	});
 
 	it('双语 README 的页面、库存示例、Agent 和 Job 使用同一套可执行代码', () => {
-		const examples = name => [...read('../' + name).matchAll(/```(sh|ts|js)\n([\s\S]*?)```/g)]
+		const examples = name => [...read('../' + name).matchAll(/```(bash|sh|ts|js)\n([\s\S]*?)```/g)]
 			.map(match => match[2]);
 		const en = examples('README.md');
 		assert.deepEqual(examples('README.zh-CN.md'), en);
+		assert.ok(en[0].includes('npm install --save-exact @fsiaonma/elpis@' + require('../../package.json').version));
 		const demo = en.find(code => code.includes('node agent.js'));
 		assert.ok(demo && demo.includes('node check.js') && demo.includes('capability verify stock.read'));
-		assert.ok(demo.includes('npm install --save-exact @fsiaonma/elpis@' + require('../../package.json').version));
+		assert.ok(demo.includes('cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock'));
 	});
 
 	it('3.0 正式日志集中列出升级差异，候选记录不再标为待发布', () => {
