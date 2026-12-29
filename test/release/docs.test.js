@@ -364,3 +364,16 @@ it('DX-09 保持应用入口和签名，教程文件通过 Vue 编译', () => {
 	for (const verb of ['Get', 'Post', 'Put', 'Delete']) assert.ok(api.includes('@' + verb + '('));
 	assert.ok(api.includes('class HelloController'));
 });
+
+it('DX-12 助手接入指南提供非脚本入口、只读命令和需授权动作', () => {
+	const page = read('guide/assistant.md');
+	const sample = page.split('```md\n')[1].split('```')[0];
+	for (const action of ['--help', 'capability list', 'capability show', 'capability verify', '--strict', 'not-run']) {
+		assert.ok(sample.includes(action), action);
+	}
+	assert.ok(sample.includes('授权') && sample.includes('未知'));
+	for (const [, file] of page.matchAll(/https:\/\/raw.githubusercontent.com\/fsiaonma\/elpis\/main\/docs\/([\w/-]+\.md)/g)) {
+		assert.ok(read(file).startsWith('# '), file);
+	}
+	assert.ok(page.includes('node_modules/@fsiaonma/elpis/docs/guide/ai-maintenance.md'));
+});

@@ -10,6 +10,7 @@
         { path: 'index.md', label: '框架总览' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
         { path: 'guide/collaboration.md', label: '如何与 AI 协作', keywords: '编程助手 对话 如何提问' },
+        { path: 'guide/assistant.md', label: '接入编程助手' },
         { path: 'guide/whats-new.md', label: '3.0 新能力' },
       ],
     },
