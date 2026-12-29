@@ -1,104 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4f9ff"/>
-      <stop offset="1" stop-color="#e3efff"/>
-    </linearGradient>
-    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#86bbff"/>
-      <stop offset="1" stop-color="#3b82f0"/>
-    </linearGradient>
-    <linearGradient id="org" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffbd7a"/>
-      <stop offset="1" stop-color="#ff8a3d"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5fd3a5"/>
-      <stop offset="1" stop-color="#22a876"/>
-    </linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#3b82f0"/>
-    </marker>
-    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#22a876"/>
-    </marker>
-    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#ff8a3d"/>
-    </marker>
-    <filter id="sh"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#3b82f0" flood-opacity="0.2"/></filter>
-  </defs>
-  <rect width="1200" height="560" rx="24" fill="url(#bg)"/>
-  <text x="40" y="48" font-size="20" font-weight="700" fill="#1e5fc4">Agent 运行循环（LangGraph）</text>
-  <text x="40" y="72" font-size="13" fill="#5d7c99">服务端保留执行详情，内置 HTTP 只公开获准的回答与步骤摘要。Trace 保存状态需单独确认。</text>
-
-  <g filter="url(#sh)">
-    <rect x="40" y="220" width="150" height="90" rx="16" fill="#33405a"/>
-  </g>
-  <text x="115" y="258" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">用户输入</text>
-  <text x="115" y="282" font-size="12" fill="#cbd5e1" text-anchor="middle">agent · input · threadId</text>
-
-  <g filter="url(#sh)">
-    <rect x="232" y="220" width="150" height="90" rx="16" fill="url(#org)"/>
-  </g>
-  <text x="307" y="258" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Guardrail</text>
-  <text x="307" y="282" font-size="12" fill="#fff" text-anchor="middle" opacity=".92">关键词 / 正则拦截</text>
-  <path d="M192 265 L228 265" stroke="#3b82f0" stroke-width="2.5" marker-end="url(#arr)"/>
-  <path d="M307 312 L307 400" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-o)"/>
-  <rect x="240" y="404" width="134" height="34" rx="17" fill="#fff1e6"/>
-  <text x="307" y="426" font-size="12.5" fill="#c2410c" text-anchor="middle" font-weight="600">step: guardrail 拦截</text>
-
-  <circle cx="660" cy="270" r="150" fill="none" stroke="#bcd7ff" stroke-width="2" stroke-dasharray="6 6"/>
-
-  <g filter="url(#sh)">
-    <circle cx="660" cy="128" r="62" fill="url(#node)"/>
-  </g>
-  <text x="660" y="124" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">plan</text>
-  <text x="660" y="146" font-size="12" fill="#fff" text-anchor="middle" opacity=".9">LLM 决策</text>
-
-  <g filter="url(#sh)">
-    <circle cx="800" cy="350" r="62" fill="url(#node)"/>
-  </g>
-  <text x="800" y="346" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">execute</text>
-  <text x="800" y="368" font-size="12" fill="#fff" text-anchor="middle" opacity=".9">并行调用工具</text>
-
-  <g filter="url(#sh)">
-    <circle cx="520" cy="350" r="62" fill="url(#node)"/>
-  </g>
-  <text x="520" y="346" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">observe</text>
-  <text x="520" y="368" font-size="12" fill="#fff" text-anchor="middle" opacity=".9">回填结果</text>
-
-  <path d="M712 160 Q790 220 800 284" stroke="#3b82f0" stroke-width="3" fill="none" marker-end="url(#arr)"/>
-  <text x="784" y="208" font-size="12" fill="#1e5fc4">tool_calls</text>
-  <path d="M736 360 L588 360" stroke="#3b82f0" stroke-width="3" fill="none" marker-end="url(#arr)"/>
-  <path d="M512 286 Q530 200 600 150" stroke="#3b82f0" stroke-width="3" fill="none" marker-end="url(#arr)"/>
-  <text x="470" y="220" font-size="12" fill="#1e5fc4">下一轮</text>
-  <path d="M384 265 Q470 160 596 128" stroke="#3b82f0" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
-
-  <path d="M722 118 L940 118" stroke="#22a876" stroke-width="3" marker-end="url(#arr-g)"/>
-  <text x="760" y="106" font-size="12" fill="#15805a">无工具调用 / 达到 maxIterations</text>
-  <g filter="url(#sh)">
-    <rect x="946" y="78" width="200" height="82" rx="16" fill="url(#green)"/>
-  </g>
-  <text x="1046" y="114" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">final</text>
-  <text x="1046" y="138" font-size="12" fill="#fff" text-anchor="middle">返回结果或错误</text>
-
-  <g font-size="13" fill="#1e3a66" text-anchor="middle">
-    <rect x="900" y="232" width="250" height="250" rx="16" fill="#fff"/>
-    <text x="1025" y="262" font-size="14" font-weight="700" fill="#1e5fc4">execute 可调用</text>
-    <rect x="920" y="278" width="210" height="34" rx="9" fill="#eef5ff"/><text x="1025" y="300">Skill · 业务技能</text>
-    <rect x="920" y="318" width="210" height="34" rx="9" fill="#eef5ff"/><text x="1025" y="340">Tool · 自定义注册</text>
-    <rect x="920" y="358" width="210" height="34" rx="9" fill="#eef5ff"/><text x="1025" y="380">MCP · 外部服务</text>
-    <rect x="920" y="398" width="210" height="34" rx="9" fill="#eef5ff"/><text x="1025" y="420">retrieve · RAG 检索</text>
-    <rect x="920" y="438" width="210" height="34" rx="9" fill="#fff4ea"/><text x="1025" y="460" fill="#c2410c">invoke_agent · 委派子 Agent</text>
-  </g>
-  <path d="M864 360 L896 360" stroke="#3b82f0" stroke-width="2" stroke-dasharray="4 4"/>
-
-  <g font-size="13" text-anchor="middle">
-    <rect x="420" y="470" width="180" height="56" rx="14" fill="#fff"/>
-    <text x="510" y="494" font-weight="700" fill="#1e5fc4">Memory</text>
-    <text x="510" y="514" font-size="11.5" fill="#5d7c99">同一范围与 Agent</text>
-    <rect x="620" y="470" width="180" height="56" rx="14" fill="#fff"/>
-    <text x="710" y="494" font-weight="700" fill="#1e5fc4">Trace</text>
-    <text x="710" y="514" font-size="11.5" fill="#5d7c99">按 runId 核对保存状态</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- Generated by docs/site/diagrams.mjs -->
+  <title>Agent 运行循环 · LangGraph</title>
+  <style>
+    svg { --bg:#f2f6fe; --card:#fff; --line:#c6d5eb; --ink:#162844; --muted:#435979; --wire:#8198b9; --blue:#175bc4; --green:#007663; --violet:#6341c1; --amber:#ae470d; --tint:#f0edff }
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#101b2f; --card:#16253c; --line:#364c6c; --ink:#f1f6ff; --muted:#bacce5; --wire:#829dc1; --blue:#81b8ff; --green:#5ee2c1; --violet:#c2aeff; --amber:#ffb47e; --tint:#2b3052 }
+    }
+  </style>
+  <defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="var(--wire)"/></marker></defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <path d="M8 6v20m0-9c0-7 16 1 16-11 M5 3h6v6H5z M21 3h6v6h-6z M5 23h6v6H5z" transform="translate(36 36)" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="60" font-size="22" font-weight="700" fill="var(--ink)">一次请求如何得到回答</text>
+  <rect x="36" y="88" width="328" height="105" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="55" y="129" font-size="21" font-weight="700" fill="var(--blue)">01   用户输入</text>
+  <text x="55" y="170" font-size="18" font-weight="550" fill="var(--ink)">agent · input · threadId</text>
+  <path d="M364 140.5h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="396" y="88" width="328" height="105" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="415" y="129" font-size="21" font-weight="700" fill="var(--blue)">02   Guardrail</text>
+  <text x="415" y="170" font-size="18" font-weight="550" fill="var(--ink)">关键词或正则命中时停止</text>
+  <path d="M724 140.5h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="756" y="88" width="328" height="105" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="775" y="129" font-size="21" font-weight="700" fill="var(--blue)">03   plan · 模型决策</text>
+  <text x="775" y="170" font-size="18" font-weight="550" fill="var(--ink)">根据上下文选择工具或回答</text>
+  <path d="M920 193v22" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="396" y="219" width="328" height="92" rx="16" fill="var(--card)" stroke="var(--blue)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="756" y="219" width="328" height="92" rx="16" fill="var(--card)" stroke="var(--blue)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M756 265h-27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <text x="776" y="254" font-size="21" font-weight="700" fill="var(--blue)">execute · 并行调用</text>
+  <text x="776" y="286" font-size="18" font-weight="400" fill="var(--muted)">按 tool_calls 分发任务</text>
+  <text x="416" y="254" font-size="21" font-weight="700" fill="var(--blue)">observe · 回填结果</text>
+  <text x="416" y="286" font-size="18" font-weight="400" fill="var(--muted)">将结果交还模型</text>
+  <path d="M560 311v14q0 10 10 10h520q12 0 12-12V138q0-12-12-12h-2" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <path d="M8 6v20m0-9c0-7 16 1 16-11 M5 3h6v6H5z M21 3h6v6h-6z M5 23h6v6H5z" transform="translate(36 229)" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="253" font-size="21" font-weight="700" fill="var(--blue)">循环决策</text>
+  <text x="36" y="287" font-size="18" font-weight="400" fill="var(--muted)">回到 plan，直到回答或达到上限</text>
+  <rect x="36" y="367" width="508" height="163" rx="16" fill="var(--card)" stroke="var(--green)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="55" y="408" font-size="21" font-weight="700" fill="var(--green)">工具调用</text>
+  <text x="55" y="449" font-size="18" font-weight="550" fill="var(--ink)">并行执行 tool_calls</text>
+  <text x="55" y="478" font-size="18" font-weight="400" fill="var(--muted)">Skill · Tool · MCP</text>
+  <text x="55" y="507" font-size="18" font-weight="400" fill="var(--muted)">retrieve 检索或 invoke_agent 委派</text>
+  <rect x="576" y="367" width="508" height="163" rx="16" fill="var(--card)" stroke="var(--violet)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="595" y="408" font-size="21" font-weight="700" fill="var(--violet)">final · 返回结果或错误</text>
+  <text x="595" y="449" font-size="18" font-weight="550" fill="var(--ink)">无工具调用或达到 maxIterations</text>
+  <text x="595" y="478" font-size="18" font-weight="400" fill="var(--muted)">Memory 按范围与 Agent 隔离</text>
+  <text x="595" y="507" font-size="18" font-weight="400" fill="var(--muted)">按 runId 另查 Trace 保存状态</text>
+  <path d="M6 14h20v14H6z M10 14V9a6 6 0 0 1 12 0v5 M16 19v4" transform="translate(36 552)" fill="none" stroke="var(--amber)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="575" font-size="19" font-weight="600" fill="var(--ink)">HTTP 只公开获准的回答与步骤摘要</text>
 </svg>

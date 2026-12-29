@@ -8,8 +8,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 syst
 small { color: var(--muted); font-size: .75rem; }
 a { text-decoration: none; color: var(--accent); }
 a:hover { text-decoration: underline; }
-.layout { margin: 1.5rem auto 4rem; max-width: 1200px; padding: 0 4vw; display: grid; gap: 2.2rem; grid-template-columns: 15rem minmax(0,1fr); }
-aside { position: sticky; top: calc(var(--site-nav-height) + 1rem); align-self: start; max-height: calc(100dvh - var(--site-nav-height) - 2rem); overflow: auto; padding: .5rem; font-size: .9rem; }
+.layout { margin: 2rem auto 4rem; width: var(--site-width); display: grid; gap: 2.2rem; grid-template-columns: 15rem minmax(0,1fr); }
+aside { position: sticky; top: calc(var(--site-nav-height) + 1rem); align-self: start; max-height: calc(100dvh - var(--site-nav-height) - 2rem); overflow: auto; padding: .25rem 0; font-size: .9rem; }
 label, .eyebrow { font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: .72rem; letter-spacing: .1em; }
 input, button { color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem; }
 input { width: 100%; font: inherit; margin: .45rem 0 1rem; }
@@ -17,20 +17,26 @@ input { width: 100%; font: inherit; margin: .45rem 0 1rem; }
 #chapters { display: grid; gap: .24rem; }
 #chapters a { color: var(--muted); padding: .42rem .55rem; border-radius: .5rem; }
 #chapters a[aria-current] { background: var(--panel); color: var(--accent); font-weight: 650; }
-article { background: var(--panel); border: 1px solid var(--line); border-radius: 1.1rem; padding: clamp(1rem,4vw,3.3rem); overflow-wrap: anywhere; margin-bottom: 2rem; scroll-margin: 1rem; }
+article { max-width: 56rem; margin-inline: auto; overflow-wrap: anywhere; margin-bottom: 2rem; scroll-margin: 1rem; }
 h1, h2, h3, .paths a { text-wrap: balance; }
 article p { text-wrap: pretty; }
 h1 { margin: 0 0 1.5rem; line-height: 1.14; font-size: clamp(1.9rem,4vw,3rem); letter-spacing: -.035em; }
 h2 { font-size: 1.4rem; line-height: 1.25; margin-top: 2rem; }
 h3 { font-size: 1rem; margin-top: 2rem; }
 code { color: var(--accent); font: .89em/1.65 ui-monospace,monospace; }
-pre { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--bg); border: 1px solid var(--line); border-radius: .75rem; margin: 1rem 0; }
+pre { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; margin: 1rem 0; }
 pre button { grid-row: 1; justify-self: end; margin: .3rem .5rem; min-height: 2.25rem; padding: .25rem .7rem; cursor: pointer; }
 pre:has(button) code { border-top: 1px solid var(--line); }
 pre code { display: block; overflow-x: auto; padding: .9rem 1rem; color: var(--text); }
 .paths { display: grid; grid-template-columns: repeat(auto-fit,minmax(172px,1fr)); gap: .75rem; margin: 2rem 0; }
-.paths a { color: var(--muted); background: var(--bg); border-radius: .75rem; padding: 1rem; font-size: .9rem; }
+.paths a { color: var(--muted); background: var(--panel); border-radius: .75rem; padding: 1rem; font-size: .9rem; }
 .paths b { display: block; color: var(--accent); margin-bottom: .35rem; }
+@media (min-width: 821px) {
+  #chapters { gap: 0; }
+  #chapters a { border-left: 1px solid var(--line); padding: .44rem .9rem; border-radius: 0; }
+  #chapters a:hover { color: var(--text); text-decoration: none; }
+  #chapters a[aria-current] { background: transparent; border-color: var(--accent); }
+}
 @media (max-width: 820px) {
   .layout { display: block; }
   aside { position: static; max-height: none; padding: 0 0 1rem; }

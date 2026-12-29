@@ -1,96 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4f9ff"/>
-      <stop offset="1" stop-color="#e3efff"/>
-    </linearGradient>
-    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#86bbff"/>
-      <stop offset="1" stop-color="#3b82f0"/>
-    </linearGradient>
-    <linearGradient id="org" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffbd7a"/>
-      <stop offset="1" stop-color="#ff8a3d"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5fd3a5"/>
-      <stop offset="1" stop-color="#22a876"/>
-    </linearGradient>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#3b82f0"/>
-    </marker>
-    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#22a876"/>
-    </marker>
-    <filter id="sh"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#3b82f0" flood-opacity="0.16"/></filter>
-  </defs>
-  <rect width="600" height="470" rx="24" fill="url(#bg)"/>
-  <text x="28" y="42" font-size="18" font-weight="700" fill="#1e5fc4">RAG：从文档到带引用的回答</text>
-  <text x="28" y="64" font-size="12.5" fill="#5d7c99">切分 → 向量化 → 存储 → 检索，检索能力以内置工具 retrieve 暴露</text>
-
-  <!-- vector store -->
-  <g filter="url(#sh)">
-    <rect x="452" y="112" width="120" height="324" rx="18" fill="url(#node)"/>
-  </g>
-  <g fill="#fff" text-anchor="middle">
-    <text x="512" y="232" font-size="16" font-weight="700">Vector</text>
-    <text x="512" y="254" font-size="16" font-weight="700">Store</text>
-  </g>
-  <rect x="464" y="274" width="96" height="26" rx="13" fill="#fff" fill-opacity=".22"/>
-  <rect x="464" y="306" width="96" height="26" rx="13" fill="#fff" fill-opacity=".22"/>
-  <g font-size="11" fill="#fff" text-anchor="middle">
-    <text x="512" y="291">file（默认）</text>
-    <text x="512" y="323">Qdrant</text>
-  </g>
-
-  <!-- ingest -->
-  <text x="28" y="104" font-size="12.5" font-weight="700" fill="#1e5fc4">① 导入<tspan dx="8" font-weight="400" font-size="11" fill="#5d7c99" font-family="Menlo,Consolas,monospace">ingestFromDirectory()</tspan></text>
-  <g filter="url(#sh)">
-    <rect x="28" y="118" width="106" height="64" rx="14" fill="#33405a"/>
-    <rect x="160" y="118" width="130" height="64" rx="14" fill="#fff"/>
-    <rect x="316" y="118" width="110" height="64" rx="14" fill="#fff"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="81" y="146" font-size="14" font-weight="700" fill="#fff">文档</text>
-    <text x="81" y="166" font-size="11" fill="#cbd5e1">.md / .txt</text>
-    <text x="225" y="146" font-size="14" font-weight="700" fill="#1e5fc4">Chunker</text>
-    <text x="225" y="166" font-size="11" fill="#24456e">800 / 100 滑窗切分</text>
-    <text x="371" y="146" font-size="14" font-weight="700" fill="#1e5fc4">Embedding</text>
-    <text x="371" y="166" font-size="11" fill="#24456e">文本 → 向量</text>
-    <text x="225" y="202" font-size="11" fill="#5d7c99">可自定义 Chunker</text>
-    <text x="371" y="202" font-size="11" fill="#5d7c99">可自定义 Provider</text>
-  </g>
-  <g stroke="#3b82f0" stroke-width="2" fill="none" marker-end="url(#arr)">
-    <path d="M137 150 L155 150"/>
-    <path d="M293 150 L311 150"/>
-    <path d="M429 150 L447 150"/>
-  </g>
-
-  <path d="M28 224 L432 224" stroke="#bcd7ff" stroke-width="1.5" stroke-dasharray="5 5"/>
-
-  <!-- retrieve -->
-  <text x="28" y="250" font-size="12.5" font-weight="700" fill="#1e5fc4">② 检索<tspan dx="8" font-weight="400" font-size="11.5" fill="#5d7c99">Agent 调用内置工具 retrieve</tspan></text>
-  <g filter="url(#sh)">
-    <rect x="28" y="264" width="106" height="64" rx="14" fill="url(#org)"/>
-    <rect x="160" y="264" width="130" height="64" rx="14" fill="#fff"/>
-    <rect x="236" y="362" width="190" height="64" rx="14" fill="#fff"/>
-    <rect x="28" y="362" width="182" height="64" rx="14" fill="url(#green)"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="81" y="292" font-size="14" font-weight="700" fill="#fff">Agent</text>
-    <text x="81" y="312" font-size="10.5" fill="#fff" font-family="Menlo,Consolas,monospace">retrieve(query)</text>
-    <text x="225" y="292" font-size="14" font-weight="700" fill="#1e5fc4">Embedding</text>
-    <text x="225" y="312" font-size="11" fill="#24456e">query → 向量</text>
-    <text x="371" y="288" font-size="11" fill="#1e5fc4">相似度检索</text>
-    <text x="331" y="390" font-size="14" font-weight="700" fill="#1e5fc4">topK 片段</text>
-    <text x="331" y="410" font-size="10.5" fill="#24456e" font-family="Menlo,Consolas,monospace">{ docId, text, score }</text>
-    <text x="119" y="390" font-size="14" font-weight="700" fill="#fff">LLM 回答</text>
-    <text x="119" y="410" font-size="11" fill="#fff">引用 docId 与原文，不编造</text>
-  </g>
-  <g stroke="#3b82f0" stroke-width="2" fill="none" marker-end="url(#arr)">
-    <path d="M137 296 L155 296"/>
-    <path d="M293 296 L447 296"/>
-    <path d="M449 394 L431 394"/>
-  </g>
-  <path d="M233 394 L215 394" stroke="#22a876" stroke-width="2" fill="none" marker-end="url(#arr-g)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 628" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- Generated by docs/site/diagrams.mjs -->
+  <title>RAG · 从文档到带引用的回答</title>
+  <style>
+    svg { --bg:#f2f6fe; --card:#fff; --line:#c6d5eb; --ink:#162844; --muted:#435979; --wire:#8198b9; --blue:#175bc4; --green:#007663; --violet:#6341c1; --amber:#ae470d; --tint:#f0edff }
+    @media (prefers-color-scheme:dark) {
+      svg { --bg:#101b2f; --card:#16253c; --line:#364c6c; --ink:#f1f6ff; --muted:#bacce5; --wire:#829dc1; --blue:#81b8ff; --green:#5ee2c1; --violet:#c2aeff; --amber:#ffb47e; --tint:#2b3052 }
+    }
+  </style>
+  <defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="var(--wire)"/></marker></defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <path d="M4 8a12 5 0 1 0 24 0 12 5 0 1 0-24 0M4 8v16a12 5 0 0 0 24 0V8M4 16a12 5 0 0 0 24 0" transform="translate(36 36)" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="60" font-size="22" font-weight="700" fill="var(--ink)">导入文档并建立索引</text>
+  <rect x="36" y="88" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="55" y="129" font-size="21" font-weight="700" fill="var(--blue)">01   读取文件</text>
+  <text x="55" y="170" font-size="18" font-weight="550" fill="var(--ink)">ingestFromDirectory()</text>
+  <text x="55" y="199" font-size="18" font-weight="400" fill="var(--muted)">支持 .md 和 .txt</text>
+  <path d="M364 155h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="396" y="88" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="415" y="129" font-size="21" font-weight="700" fill="var(--blue)">02   Chunker · 切分</text>
+  <text x="415" y="170" font-size="18" font-weight="550" fill="var(--ink)">按滑动窗口切分片段</text>
+  <text x="415" y="199" font-size="18" font-weight="400" fill="var(--muted)">窗口 800，重叠 100</text>
+  <path d="M724 155h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="756" y="88" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="775" y="129" font-size="21" font-weight="700" fill="var(--blue)">03   Embedding · 向量化</text>
+  <text x="775" y="170" font-size="18" font-weight="550" fill="var(--ink)">将片段编码为向量</text>
+  <text x="775" y="199" font-size="18" font-weight="400" fill="var(--muted)">可替换模型提供方</text>
+  <path d="M560 222v37" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="36" y="264" width="1048" height="108" rx="16" fill="var(--card)" stroke="var(--violet)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="56" y="301" font-size="21" font-weight="700" fill="var(--violet)">Vector Store · 向量存储</text>
+  <text x="56" y="336" font-size="18" font-weight="400" fill="var(--ink)">默认使用文件存储，可接入 Qdrant</text>
+  <text x="596" y="336" font-size="18" font-weight="400" fill="var(--muted)">保留文档标识与片段原文</text>
+  <path d="M4 5h24v18H15l-7 5v-5H4z M10 12h12m-12 5h7" transform="translate(36 406)" fill="none" stroke="var(--green)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="430" font-size="22" font-weight="700" fill="var(--ink)">Agent 调用 retrieve 检索</text>
+  <rect x="36" y="458" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="55" y="499" font-size="21" font-weight="700" fill="var(--green)">01   retrieve(query)</text>
+  <text x="55" y="540" font-size="18" font-weight="550" fill="var(--ink)">用 Embedding 编码问题</text>
+  <text x="55" y="569" font-size="18" font-weight="400" fill="var(--muted)">按向量相似度检索</text>
+  <path d="M364 525h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="396" y="458" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="415" y="499" font-size="21" font-weight="700" fill="var(--green)">02   返回 topK 片段</text>
+  <text x="415" y="540" font-size="18" font-weight="550" fill="var(--ink)">docId · text · score</text>
+  <text x="415" y="569" font-size="18" font-weight="400" fill="var(--muted)">保留来源与相似度</text>
+  <path d="M724 525h27" stroke="var(--wire)" stroke-width="2" fill="none" marker-end="url(#tip)"/>
+  <rect x="756" y="458" width="328" height="134" rx="16" fill="var(--card)" stroke="var(--line)" stroke-opacity="1" stroke-width="1.5"/>
+  <text x="775" y="499" font-size="21" font-weight="700" fill="var(--green)">03   LLM 回答</text>
+  <text x="775" y="540" font-size="18" font-weight="550" fill="var(--ink)">根据命中片段组织回答</text>
+  <text x="775" y="569" font-size="18" font-weight="400" fill="var(--muted)">引用 docId 与原文</text>
 </svg>
