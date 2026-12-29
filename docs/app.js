@@ -175,13 +175,19 @@
   const THEME_KEY = 'elpis-theme-v2';
   function applyTheme(theme, persist = false) {
     document.documentElement.setAttribute('data-theme', theme);
-    if (persist) localStorage.setItem(THEME_KEY, theme);
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); }
+      catch { /* Storage may be disabled. Keep the current tab usable. */ }
+    }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = theme === 'light' ? '#f2f6ff' : '#090d16';
     const label = document.getElementById('theme-label');
     if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
   }
-  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  let theme = 'dark';
+  try { theme = localStorage.getItem(THEME_KEY) || theme; }
+  catch { /* Default when browser storage is blocked. */ }
+  applyTheme(theme);
 
   /* ---------- Scroll progress ---------- */
   window.addEventListener('scroll', () => {
@@ -209,7 +215,7 @@
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
-        <a class="brand" href="#${HOME}" data-path="${HOME}">
+        <a class="brand" href="./index.html" title="返回官网首页">
           <img class="brand-logo" src="assets/favicon.svg" alt="Elpis" width="34" height="34" />
           <div class="brand-text"><strong>Elpis</strong><span>全栈开发框架</span></div>
           ${ver ? `<span class="brand-version">${ver}</span>` : ''}
@@ -639,6 +645,12 @@
   }
 
   function handleRoute() {
+    if (document.getElementById('guide-shell')?.hidden) {
+      toggleMenu(false);
+      closeSearch();
+      closeLightbox();
+      return;
+    }
     let raw;
     try { raw = decodeURIComponent(location.hash.slice(1)); }
     catch { raw = ''; }
@@ -767,6 +779,7 @@
   searchInput.addEventListener('input', () => runSearch(searchInput.value));
 
   document.addEventListener('keydown', (e) => {
+    if (document.getElementById('guide-shell')?.hidden) return;
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
       toggleMenu(false);
       document.getElementById('menu-btn').focus();

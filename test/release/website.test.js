@@ -1,0 +1,114 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const read = name => fs.readFileSync(path.resolve(__dirname, '../../docs', name), 'utf8');
+
+it('WEB-01 文档覆盖既有路由与历史链接基线', () => {
+	const old = require('../../sdd/part7-website/anchors.json');
+	const routes = [...read('app.js').matchAll(/path: '([^']+\.md)'/g)].map(m => m[1]);
+	assert.ok(new Set(routes).size >= 56);
+	assert.ok(Object.keys(old).length >= 50);
+	for (const file of Object.keys(old)) assert.ok(routes.includes(file), file);
+	for (const file of ['index.md', 'guide/quick-start.md', 'guide/collaboration.md']) assert.ok(routes.includes(file));
+});
+
+it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () => {
+	const sky = read('site/sky.js');
+	for (const term of ['webgl2', 'nebula', 'particleVertex', 'cancelAnimationFrame', 'IntersectionObserver']) assert.ok(sky.includes(term));
+	assert.doesNotMatch(sky, /AudioContext|touchmove|wheel|https?:|fetch\(/);
+	assert.ok(Buffer.byteLength(sky) < 24000);
+});
+
+it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => {
+	const html = read('index.html');
+	const landing = html.split('<div class="site"')[1]?.split('<!-- /landing -->')[0];
+	assert.ok(landing && landing.includes('<h1>Elpis</h1>'));
+	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('data-route="'+hash+'"'));
+	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
+	assert.doesNotMatch(landing, /class="sidebar"/);
+});
+
+it('WEB-04 八个公开应用各出现一次，不进入文档运行时', () => {
+	const page = read('index.html');
+	for (const id of ['demo','fitroom','wayplay','careermap','playlab','rag','radar','lens']) {
+		const url = 'https://fsiaonma.github.io/elpis-' + id + '/';
+		assert.equal(page.split('href="'+url+'"').length, 2, id);
+		assert.ok(!read('app.js').includes(url));
+	}
+	assert.equal((page.match(/class="app-card"/g) || []).length, 8);
+});
+
+it('WEB-05 应用预览是各自的本地 WebP，有用途说明和预留尺寸', () => {
+	const cards = read('index.html').split('<a class="app-card"').slice(1);
+	const images = new Set();
+	for (const raw of cards) {
+		const card = raw.split('</a>')[0];
+		assert.match(card, /<p class="purpose">[^<]{12,}<\/p>/);
+		assert.match(card, /width="800" height="500" loading="lazy"/);
+		const src = card.match(/src="\.\/(site\/previews\/[\w-]+\.webp)"/)[1];
+		images.add(src);
+		const bytes = fs.readFileSync(path.resolve(__dirname, '../../docs', src));
+		assert.equal(bytes.toString('ascii',8,12), 'WEBP');
+		assert.ok(bytes.length < 180*1024);
+	}
+	assert.equal(images.size, 8);
+});
+
+it('WEB-06 独立应用页可以直接打开，和首页共用八个目标', () => {
+	const html = read('applications/index.html');
+	const targets = page => [...page.matchAll(/class="app-card" href="([^"]+)"/g)].map(m => m[1]);
+	assert.deepEqual(targets(html), targets(read('index.html')));
+	assert.equal((html.match(/<article id="elpis-/g) || []).length, 8);
+	assert.ok(html.includes('href="../index.html"') && html.includes('href="../index.html#index.md"'));
+	assert.ok(read('index.html').includes('href="./applications/index.html"'));
+	assert.doesNotMatch(html, /<script/);
+});
+
+it('WEB-07 库存示例与交付规则一致，框架能力有指南可查', () => {
+	const page = read('index.html');
+	for (const term of ['stock.read','answer-mismatch','passed (fixed)','A1 库存 7']) {
+		assert.ok(read('../examples/stock/README.md').includes(term) && page.includes(term),term);
+	}
+	for (const path of ['guide/collaboration','guide/ai-maintenance','guide/core','guide/repomap','guide/eval','guide/context','guide/observe','ai/sandbox','ai/overview']) {
+		assert.ok(page.includes('data-route="#'+path+'.md"') && read(path+'.md').startsWith('#'),path);
+	}
+});
+
+it('WEB-08 英文首页与英文指南分离，两种语言可以往返', () => {
+	const en = read('en/home/index.html');
+	const chapters = read('en/index.html');
+	assert.match(en, /<html lang="en"/);
+	assert.ok(en.includes('href="../../index.html"') && read('index.html').includes('href="./en/home/index.html"'));
+	assert.ok(chapters.includes('href="./home/index.html"'));
+	assert.equal((en.match(/class="app-card"/g) || []).length,8);
+	assert.doesNotMatch(en,/[\u4e00-\u9fff]/);
+	for (const [,file] of en.matchAll(/href="\.\.\/index\.html#([^"]+)"/g)) assert.ok(chapters.includes('id="'+file+'"'),file);
+	assert.ok(en.includes('href="../index.html#guide/quick-start.md"'));
+});
+
+it('WEB-09 无脚本导航直接到静态正文，增强后保留原哈希', () => {
+	const page = read('index.html');
+	assert.ok(page.includes('href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md"'));
+	const reader = read('read/index.html');
+	for (const [,id] of page.matchAll(/href="\.\/read\/index.html#([^"]+)"/g)) {
+		assert.ok(reader.includes('id="'+id+'"'), id);
+	}
+	assert.ok(read('site/sky.js').includes('prefers-reduced-motion'));
+});
+
+it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
+	const root = require('../../package.json').homepage;
+	for (const url of ['', 'en/home/', 'applications/', 'en/applications/']) {
+		const page = read(url+'index.html');
+		assert.ok(read('sitemap.xml').includes('<loc>'+root+url+'</loc>'),url);
+		assert.ok(page.includes('rel="canonical" href="'+root+url+'"'),url);
+		for (const lang of ['zh-CN','en']) assert.ok(page.includes('hreflang="'+lang+'"'),lang);
+		for (const [,src] of page.matchAll(/(?:href|src)="(?:\.\/|\.\.\/\.\.\/|\.\.\/)(site\/[\w./-]+)\?v=[^"]+-([a-f0-9]{12})"/g)) {
+			const hash = require('node:crypto').createHash('sha256').update(read(src)).digest('hex').slice(0,12);
+			assert.ok(page.includes(src+'?v='+require('../../package.json').version+'-'+hash),src);
+		}
+	}
+	const bytes = ['index.html','site/site.css','site/site.js','site/sky.js','site/galaxy.webp','assets/favicon.svg']
+		.map(file => fs.statSync(path.resolve(__dirname,'../../docs',file)).size);
+	assert.ok(bytes.reduce((a,b)=>a+b) <= 500*1024);
+});

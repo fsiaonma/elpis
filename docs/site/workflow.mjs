@@ -1,0 +1,37 @@
+// A worked example, with links to the runnable guide for independent checks.
+export function workflow(arrow, {guide,tr}) {
+  const layers = [
+    ['guide/core','Core',tr('业务规则','Business rules'),tr('把授权与返回字段写在同一个业务操作里，让接口和 Skill 复用它。','Share authorization and result filtering between an endpoint and an agent skill.')],
+    [tr('index.md#fig-architecture','index'),'Application Runtime',tr('全栈应用','Web apps'),tr('用 Vite 和 Vue 构建页面，用 NestJS 组织接口与后台任务。','Build pages with Vite and Vue. Run endpoints and background jobs with NestJS.')],
+    [tr('ai/overview','guide/first-agent'),'Agent Runtime',tr('应用内 Agent','In-app agents'),tr('按需配置模型和工具，在服务端检查每次调用的权限。','Choose a model and tools when needed. Check access on the server at every call.')],
+  ];
+  const tools = [['context','Context'],['repomap','RepoMap'],['observe','Observe'],['eval','Eval'],['sandbox','Sandbox']];
+  return `<section class="wrap workflow">
+  <div>
+    <p class="kicker">AI WORKFLOW</p>
+    <h2>${tr('“已完成”就算查到了吗？','What did “done” actually mean?')}</h2>
+    <p class="lead">${tr('让编程助手检查一次库存查询。先找出谁有权读取，再对照服务端记录和最终回答，看看改动修复了什么。','Ask your coding assistant to check a stock lookup. Who had permission? Did the reply match the data the service actually read?')}</p>
+    <a class="read-on" href="${tr("#guide/ai-maintenance.md","../index.html#index.md")}">${tr('复现库存示例','Run the example')} ${arrow}</a>
+    <a class="read-on" href="${tr("#guide/collaboration.md","../index.html#guide/assistant.md")}">${tr('查看协作对话','Work with an assistant')} ${arrow}</a>
+  </div>
+  <div class="receipt">
+    <div><strong>stock.read</strong><span>${tr('合成数据 · 预期结果','Sample · expected results')}</span></div>
+    <dl>
+      <div><dt>${tr('无权限','Denied')}</dt><dd>${tr('拒绝请求，读取 0 次','Request refused, zero reads')}</dd></div>
+      <div><dt>${tr('授权后','Allowed')}</dt><dd>${tr('读到 7 件，回答“已完成”','Read 7 units, replied “done”')}<code>answer-mismatch</code></dd></div>
+      <div><dt>${tr('修复后','Fixed')}</dt><dd>${tr('按工具结果回答“A1 库存 7”','Reported 7 units of A1 from the tool result')}<code>passed (fixed)</code></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="wrap layers">
+  <p class="kicker">FRAMEWORK</p>
+  <h2>${tr('从一个业务操作到完整应用','From one operation to a full app')}</h2>
+  <div class="layer-list">${layers.map(([path,name,label,text]) => `<a href="${guide}#${path.includes('#') ? path : path+'.md'}"><span>${name} ${arrow}</span><h3>${label}</h3><p>${text}</p></a>`).join('\n')}</div>
+  <div class="tools"><strong>${tr('开发与维护','Development tools')}</strong>${tools.map(([id,name]) => `<a href="${guide}#${id === 'sandbox' ? 'ai' : 'guide'}/${id}.md">${name}</a>`).join('')}</div>
+</section>
+<section class="wrap start">
+  <h2>${tr('构建第一个页面','Build your first page')}</h2>
+  <p>${tr('准备 Node.js 22.12+ 和一个空目录。问候示例无需模型密钥或数据库。','Start with Node.js 22.12+ and an empty directory. The greeting example runs without API keys or a database.')}</p>
+  <div class="go"><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${arrow}</a><a href="${guide}#guide/adopt.md">${tr('接入已有项目','Use an existing app')}</a></div>
+</section>`;
+}

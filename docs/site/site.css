@@ -1,0 +1,214 @@
+/* The brand surface shares a URL with the guide but keeps its own palette. */
+.site {
+  --paper: #f7f9ff;
+  --hint: #a7b4ce;
+  --rule: #b1c9ff26;
+  --ink: #060911;
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.site *, .site *::before, .site *::after {box-sizing:border-box}
+.site [hidden] {display:none!important}
+.site :is(a,button) {color:inherit; text-decoration:none; transition:color .2s,background .2s,border-color .2s}
+.site button {display:inline-flex; background:none; border:0; font:inherit; padding:0; align-items:center; justify-content:center; cursor:pointer}
+.site :focus-visible {outline:3px solid #99c5ff; outline-offset:5px}
+.site :is(h1,h2,h3,p) {margin:0}
+.site svg {width:1.18em; height:1.18em; flex:none}
+.site .wrap {width:min(86%,1280px); margin-inline:auto}
+.site-nav, .site-nav :is(nav, a, div) {display:flex; align-items:center}
+.site-nav {height:84px; position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
+.site-nav a {gap:8px; min-height:42px; color:#c5cfe2}
+.site-nav .wordmark {gap:11px; font-size:27px; letter-spacing:-1px; font-weight:700; color:white}
+.site-nav nav {gap:36px}
+.site-nav :is(a:hover,[aria-current]) {color:white}
+.site-nav [aria-current] {position:relative}
+.site-nav [aria-current]::after {content:""; position:absolute; bottom:0; left:20%; right:20%; height:2px; background:#86afff; box-shadow:0 0 10px #7eaaffaa}
+.site-tools {margin-left:auto; gap:28px}
+.site-tools a:last-child {padding:0 16px; border:1px solid #ffffff40; border-radius:999px; background:#0d152885; color:white}
+.site-tools a:last-child:hover,.site .go a:nth-child(2):hover {background:#223554}
+.site-tools a svg:last-child {width:14px}
+.site .cosmos {
+  margin-top:-84px;
+  position:relative; isolation:isolate; display:grid; align-items:center;
+  min-height:clamp(700px,87svh,900px); padding:134px 0 112px;
+  background:#050714 url(./galaxy.webp) 71.6% center / cover no-repeat;
+}
+.cosmos canvas,.cosmos::after {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none;
+}
+.cosmos::after {
+  content:""; z-index:-1;
+  background:linear-gradient(0deg,var(--ink),transparent 18%,transparent 83%,#05071288),
+             linear-gradient(90deg,#04081488 0%,#04081470 32%,transparent 59%);
+}
+.site .intro {position:relative; padding-top:10px}
+.site .intro a {display:inline-flex; align-items:center; font-weight:550}
+.site .new-version {border:1px solid #8db2ff40; border-radius:40px; padding:6px 13px; font-size:13px; color:#c2d8ff; background:#192a4e55; gap:10px}
+.site .new-version:hover {border-color:#a3c8ff}
+.site .new-version i {width:6px; height:6px; border-radius:50%; background:#88bdff; box-shadow:0 0 10px #598dff}
+.new-version span {border-left:1px solid #a8c4ff40; padding-left:10px; color:#dae5f9}
+.site .new-version svg {width:12px}
+.site .intro h1 {
+  width:fit-content; font-size:clamp(110px,10.7vw,170px); line-height:1.04; margin:20px 0 23px -.06em;
+  letter-spacing:-.055em; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:650;
+  color:#fff; background:linear-gradient(162deg,#fff 46%,#d5e6ff 70%,#82aaff 99%);
+  background-clip:text; -webkit-text-fill-color:transparent; padding:0 .13em .1em 0;
+}
+.site .pitch {font-size:clamp(25px,2.25vw,37px); letter-spacing:-.035em; font-weight:600; line-height:1.3}
+.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:pretty}
+.site .go {display:flex; gap:14px; margin:34px 0 21px}
+.site .go a {gap:11px; height:52px; padding:0 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}
+.site .go a:first-child {background:#f4f8ff; color:#0b1431; box-shadow:0 6px 32px #629bff30}
+.site .go a:first-child:hover {background:#cde0ff}
+.command {display:flex; align-items:center; gap:9px; font-size:14px; color:#becbe3}
+.site .command code {font:14px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace}
+.command code::before {content:"$ "; color:#81b4ff}
+.command button {width:34px; height:34px}
+.command button:hover {color:white}
+.command button:not(.copied) svg:last-child,.command button.copied svg:first-child {display:none}
+.orbit {position:absolute; inset:auto 0 44px; display:flex; align-items:center; justify-content:end; gap:16px; color:#c4cfe5; font-size:13px; letter-spacing:.08em}
+.orbit button {min-height:40px; gap:10px}
+.orbit button:hover {color:white}
+.orbit [data-pause] {height:40px; width:40px; border:1px solid #d1e0ff50; border-radius:50%; background:#0b163255}
+.orbit [data-pause]:not(.paused) svg:last-child,.orbit [data-pause].paused svg:first-child {display:none}
+.site footer {border-top:1px solid var(--rule); display:flex; gap:26px; padding:36px 0; color:var(--hint); font-size:14px}
+.site footer a:hover {color:white}
+@media(max-width:760px) {
+  .site .wrap {width:89%}
+  .site-nav {height:68px; gap:24px; font-size:14px}
+  .site-nav .wordmark {font-size:22px; gap:7px}
+  .site-nav .wordmark img {width:27px;height:27px}
+  .site-nav nav {gap:18px}
+  .site-nav [aria-current],.site-tools a span,.site-tools a svg:last-child {display:none}
+  .site-tools {gap:12px}
+  .site-tools a:last-child {padding:0; border:none; background:none}
+  .site .cosmos {margin-top:-68px; padding:116px 0 295px; background-size:auto 360px; background-position:71.6% bottom}
+  .cosmos canvas {top:auto; height:355px}
+  .cosmos::after {top:auto; height:360px; background:linear-gradient(#050714 0%,transparent 35%,transparent 72%,var(--ink))}
+  .site .intro {padding:0}
+  .site .intro h1 {font-size:clamp(84px,23vw,110px); margin:18px 0 12px -.06em}
+  .site .pitch {font-size:clamp(20px,5.8vw,29px)}
+  .site .explain {max-width:460px; font-size:15px; line-height:1.7; margin-top:12px}
+  .site .go {gap:10px; margin:24px 0 12px}
+  .site .go a {padding:0 17px; height:48px; font-size:15px; gap:8px}
+  .orbit {bottom:16px}
+}
+
+.site .showcase {padding:48px 0 96px}
+.section-head {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:32px}
+.site .section-head h2 {font-size:clamp(34px,3.25vw,54px); line-height:1.15; letter-spacing:-.05em}
+.app-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
+.site .app-card {display:block; border:1px solid var(--rule); border-radius:17px; background:#0d121f; overflow:hidden}
+.site .app-card:hover {background:#111b2e; border-color:#7ba8fb99}
+.app-title {display:flex; gap:13px; align-items:center; padding:20px}
+.site .app-title .eco-icon {width:42px; height:42px; filter:drop-shadow(0 3px 12px var(--glow))}
+.app-title h3 {font-size:18px; letter-spacing:-.025em}
+.app-title p {color:var(--hint); font-size:14px}
+.app-title>svg:last-child {margin-left:auto; color:var(--hint)}
+@media(max-width:1190px) {
+  .app-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .site-tools a:first-child svg {display:none}
+  .site-nav {gap:15px}
+  .site-nav nav {gap:13px}
+  .site .showcase {padding:30px 0 56px}
+  .app-grid {gap:16px}
+}
+@media(max-width:600px) {
+  .app-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:365px) {
+  .site-nav nav [href$="applications/index.html"] {display:none}
+  .site .go a {padding:0 12px}
+}
+
+.app-card .preview {display:block; width:100%; height:auto; background:#18233b; border-bottom:1px solid var(--rule)}
+.app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:pretty}
+.app-card .app-title {padding-bottom:13px}
+
+.site .section-head a, .site .detail-links a {display:inline-flex; align-items:center; gap:7px; color:#aecbff; font-size:15px}
+.site .section-head a:hover,.site .detail-links a:hover {color:white}
+.collection {margin:0; background:radial-gradient(ellipse 65% 550px at 85% 0%,#152645,transparent),var(--ink)}
+.collection main {padding:74px 0}
+.collection h1 {font-size:clamp(40px,6vw,90px); letter-spacing:-.06em; line-height:1.2}
+.collection main>p {font-size:17px; color:var(--hint); margin:16px 0 42px}
+.collection .app-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px}
+.collection article {display:flex; flex-direction:column; scroll-margin:26px}
+.collection article:target .app-card {border-color:#8ab3ff; box-shadow:0 0 0 4px #73a6ff30}
+.collection .app-card {flex:1}
+.collection .app-title {padding:26px 26px 14px}
+.collection .app-title h3 {font-size:22px}
+.collection .purpose {padding:0 26px 26px; font-size:16px}
+.collection .detail-links {display:flex; justify-content:space-between; padding:12px 4px 0}
+.collection .detail-links a {font-size:14px}
+.collection .detail-links a:first-child {font-family:ui-monospace,monospace; color:var(--hint)}
+@media(max-width:760px) {
+  .collection main {padding:38px 0}
+  .collection .app-grid {grid-template-columns:minmax(0,1fr); gap:32px}
+  .collection .app-title {padding:16px 16px 10px}
+  .collection .purpose {padding:0 16px 16px}
+  .site .section-head {gap:10px}
+  .site .section-head a {font-size:13px}
+}
+
+.workflow, .layers, .start {padding-block:clamp(62px,7vw,112px); border-top:1px solid var(--rule)}
+.site .kicker {font:600 12px/1.6 ui-monospace,monospace; color:#95baff; letter-spacing:.16em; margin-bottom:18px}
+.site h2 {font-size:clamp(30px,2.8vw,44px); line-height:1.3; letter-spacing:-.045em; text-wrap:balance}
+.workflow {display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center}
+.site .lead, .site .start p {font-size:17px; color:#b6c3da; margin-top:18px; line-height:1.85; max-width:48ch}
+.site .read-on {display:inline-flex; gap:8px; align-items:center; margin:24px 22px 0 0; color:#adcbff}
+.site .read-on:hover,.site .layer-list a:hover span,.site .tools a:hover {color:white}
+.receipt {background:linear-gradient(140deg,#101b33,#090e1a); border:1px solid #aecbff40; border-radius:20px; padding-inline:6%; box-shadow:0 18px 90px #2d70ff12}
+.receipt>div {display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:24px}
+.receipt strong,.receipt code {font-family:ui-monospace,monospace}
+.receipt span {font-size:13px; color:var(--hint)}
+.receipt dl,.receipt dd {margin:0}
+.receipt dl div {display:grid; grid-template-columns:26% auto; padding:18px 0; border-top:1px solid var(--rule); gap:12px}
+.receipt dt {color:var(--hint)}
+.receipt code {display:block; margin-top:5px; font-size:14px; color:#ffbf80; overflow-wrap:anywhere}
+.receipt dl div:last-child code {color:#71e4c5}
+.layer-list {display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin:52px 0}
+.layer-list a {border-top:1px solid #7099e65e; padding-top:24px}
+.layer-list a:hover {border-color:#97bcff}
+.layer-list span {color:#a4c3ff; display:flex; justify-content:space-between}
+.site .layer-list h3 {font-size:23px; margin:24px 0 10px}
+.layer-list p {color:#b6c3da; line-height:1.75}
+.tools {display:flex; gap:14px 36px; flex-wrap:wrap; padding-top:28px; border-top:1px solid var(--rule)}
+.tools a {color:#a4c3ff}
+.start {text-align:center; background:radial-gradient(ellipse at center bottom,#182f62,transparent 68%)}
+.site .start p {margin:18px auto 0}
+.start .go {justify-content:center}
+@media(max-width:860px) {
+  .workflow, .layer-list {grid-template-columns:1fr; gap:32px}
+  .site .layer-list h3 {margin-top:14px}
+  .receipt {font-size:14px}
+  .site .lead,.site .start p {font-size:16px}
+  .site .read-on {font-size:14px; margin-right:12px}
+  .tools {gap:16px 24px}
+  .tools strong {width:100%}
+}
+
+:lang(en) .intro .pitch {max-width:24ch; text-wrap:balance}
+@media(max-width:450px) {
+  html[lang="en"] .site .go a {font-size:14px; padding:0 12px; gap:6px}
+  html[lang="en"] .site .go {flex-wrap:wrap}
+}
+@media(max-width:370px) {
+  html[lang="en"] .go a svg {display:none}
+}
+
+.static-notice {padding:12px 6%; color:#d2def2; font:14px/1.7 system-ui,sans-serif; overflow-wrap:anywhere}
+.static-notice a {color:#bbd5ff}
+.static-notice summary {cursor:pointer}
+.site .intro .go,.site .start .go {flex-wrap:wrap}
+.site .command [role=status] {font-size:12px}
+@media(prefers-reduced-motion:reduce) {
+  .site :is(a,button) {transition:none}
+}
+@media(forced-colors:active) {
+  .site .intro h1 {-webkit-text-fill-color:CanvasText}
+}

@@ -29,6 +29,11 @@ jobs:
           npm run docs:build
           node --check docs/app.js
           git diff --exit-code -- docs
+      - name: Check homepage, motion fallbacks and legacy routes in Chrome
+        run: |
+          node scripts/website/home.cjs
+          node scripts/website/mobile.cjs
+          node scripts/website/routes.cjs
       - name: Compare package with source
         run: |
           archive=$(npm pack --silent --pack-destination "$RUNNER_TEMP")

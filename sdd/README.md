@@ -1,11 +1,12 @@
 # Elpis 开发记录
 
-**当前阶段为 [Part 6 · 开发者体验与开源质量](part6-dx/README.md)。** 开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part6-dx/tasks.md)。产品定位和架构术语见 [DX-01](part6-dx/dx-01.md)。
+**当前阶段为 [Part 7 · 官网](part7-website/README.md)。** 开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part7-website/tasks.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28，保留 DX-26、DX-27。产品定位和架构术语见 [DX-01](part6-dx/dx-01.md)。
 
 Elpis 3.0.0 研发周期已于 2026-12-29 [正式结束](part5-elpis-3/README.md#线上验收与结项)。框架以单个 [npm 包](part5-elpis-3/v3-23-npm.md)交付。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
 
 | 阶段 | 需求 | 方案 | 任务与验收 | 相关记录 |
 | --- | --- | --- | --- | --- |
+| 7 · 官网 | [规格](part7-website/spec.md) | [方案](part7-website/plan.md) | [任务板](part7-website/tasks.md) | [页面分工](part7-website/README.md) |
 | 6 · 开发者体验与开源质量 | [规格](part6-dx/spec.md) | [方案](part6-dx/plan.md) | [任务板](part6-dx/tasks.md) | [阶段索引](part6-dx/README.md) · [架构复核](part6-dx/dx-01.md) · [复验](part6-dx/dx-01-checks.md) |
 | 5 · Elpis 3.0 | [规格](part5-elpis-3/spec.md) | [方案](part5-elpis-3/plan.md) | [任务板](part5-elpis-3/tasks.md) | [产品决策](part5-elpis-3/product.md) · [后续会话](part5-elpis-3/start.md) |
 | 4 · Harness 2.2 | [规格](part4-harness/spec.md) | [方案](part4-harness/plan.md) | [任务板](part4-harness/tasks.md) | [多项目兼容](part4-harness/compat.md) · [历史联动](part4-harness/integration/README.md) |

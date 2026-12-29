@@ -43,7 +43,7 @@ pre{line-height:1.55}table{border-collapse:collapse}td,th{padding:.5rem;text-ali
 @media(min-width:720px){ul.index{columns:2}}li{break-inside:avoid}h1,h2{line-height:1.35}
 </style></head>
 <body><main id="contents"><h1>Elpis 中文指南</h1>
-<p><a href="../index.html">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
+<p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
 <p>以下核心教程可在浏览器中直接查找。按 Ctrl+F 或 ⌘F 搜索命令和错误码。</p>
 <ul class="index">${links.join('\n')}</ul>
 ${body}
@@ -52,7 +52,7 @@ ${body}
 </main></body></html>
 `;
   await writeFile(new URL('index.html', import.meta.url), content);
-  const urls = ['', 'read/', 'en/'].map(page => `  <url><loc>${esc(new URL(page, homepage).href)}</loc></url>`);
+  const urls = ['', 'read/', 'en/', 'en/home/', 'applications/', 'en/applications/'].map(page => `  <url><loc>${esc(new URL(page, homepage).href)}</loc></url>`);
   await writeFile(new URL('../sitemap.xml', import.meta.url),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 }

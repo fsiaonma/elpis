@@ -1,0 +1,168 @@
+import { workflow } from './workflow.mjs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { applications, renderProjectLogo } from './apps.mjs';
+
+// Static markup also serves browsers without JS. Paths are relative for file:// previews.
+const icons = {
+  arrow: 'M4 12h16m-7-7 7 7-7 7',
+  out: 'M5 19 19 5M6 5h13v13',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z',
+  copy: 'M9 9h12v12H9zM15 5V3H3v12h2',
+  right: 'M9 5l7 7-7 7',
+  pause: 'M8 5v14M16 5v14',
+  play: 'M7 4v16l12-8z',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  tick: 'M4 12l5 5L20 6',
+  book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+};
+const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
+const github = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>';
+const repo = 'https://github.com/fsiaonma/elpis';
+
+function header({en, root, guide, gallery, home, full, tr}) {
+  const current = condition => condition ? ' aria-current="page"' : '';
+  const other = full ? 'applications/' : '';
+  const language = en ? root + other : root + 'en/' + (other || 'home/');
+  return `<header class="site-nav wrap">
+  <a class="wordmark" href="${home}"><img src="${root}assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
+  <nav aria-label="${tr('主导航','Main')}">
+    <a${current(!full)} href="${home}">${tr('首页','Home')}</a>
+    <a href="${guide}#index.md">${tr('文档','Docs')}</a>
+    <a${current(full)} href="${gallery}">Applications</a>
+  </nav>
+  <div class="site-tools">
+    <a href="${language}index.html" lang="${tr('en','zh-CN')}" aria-label="${tr('English','Simplified Chinese')}">${icon('globe')} ${tr('EN','ZH')}</a>
+    <a href="${repo}" aria-label="GitHub">${github} <span>GitHub</span>${icon('out')}</a>
+  </div>
+</header>`;
+}
+
+function hero(version, {guide,tr}) {
+  const galaxy = tr('旋涡星系','Spiral galaxy');
+  const pause = tr('暂停星空','Pause sky');
+  return `<section class="cosmos">
+  <canvas data-sky hidden aria-hidden="true"></canvas>
+  <div class="intro wrap">
+    <a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
+    <h1>Elpis</h1>
+    <p class="pitch">${tr('面向 AI 编程助手的全栈框架','A full-stack framework for AI coding assistants')}</p>
+    <p class="explain">${tr('用 TypeScript 构建传统系统与 AI 应用。让编程助手读懂业务规则，找出受影响的代码，验证每一次改动。','Build TypeScript apps with Vue and NestJS. Help your assistant find business rules, trace affected code and verify each change.')}</p>
+    <div class="go">
+      <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
+      <a href="#applications">${icon('grid')} Applications</a>
+    </div>
+    <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
+  </div>
+  <div class="orbit wrap" data-sky-controls hidden>
+    <button type="button" data-next data-galaxy="${galaxy}" data-nebula="${tr('初生星云','Nebula')}" aria-label="${tr('切换星空','Switch scene')}"><span aria-live="polite">${galaxy}</span>${icon('right')}</button>
+    <button type="button" data-pause="${pause}" data-play="${tr('播放星空','Play sky')}" aria-label="${pause}">${icon('pause')}${icon('play')}</button>
+  </div>
+</section>`;
+}
+
+function cards({en,root,tr,full}) {
+  return applications.map(app => {
+    const preview = root+'site/previews/'+app.id+'.webp';
+    const card = `<a class="app-card" href="${app.href}" target="_blank" rel="noopener noreferrer">
+    <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
+    <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>
+    <p class="purpose">${tr(app.purpose,app.summary)}</p>
+  </a>`;
+    return full ? `<article id="elpis-${app.id}">
+    ${card}
+    <div class="detail-links"><a href="#elpis-${app.id}"># elpis-${app.id}</a><a href="${preview}" target="_blank" rel="noopener">${tr('查看大图','View image')} ${icon('out')}</a></div>
+  </article>` : card;
+  }).join('\n');
+}
+
+function context(en, full) {
+  const root = en ? '../../' : full ? '../' : './';
+  const home = root+(en ? 'en/home/' : '')+'index.html';
+  return {
+    en, full, root, home, tr: (zh, english) => en ? english : zh,
+    guide: en ? '../index.html' : full ? home : '',
+    gallery: root + (en ? 'en/' : '') + 'applications/index.html',
+  };
+}
+
+function landing(ctx, version, {style, sky, script}) {
+  const {root, tr, gallery} = ctx;
+  return `<link rel="stylesheet" href="${root}site/site.css?v=${style}">
+<div class="site" data-sky-src="${root}site/sky.js?v=${sky}">
+${header(ctx)}
+<div role="main">
+${hero(version,ctx)}
+<section class="wrap showcase" id="applications">
+  <div class="section-head"><h2>Applications</h2><a href="${gallery}">${tr('查看全部','View all')} ${icon('arrow')}</a></div>
+  <div class="app-grid">${cards(ctx)}</div>
+</section>
+${workflow(icon('arrow'),ctx)}
+</div>
+<footer class="wrap">Elpis · MIT <a href="${tr('./read/index.html','../index.html')}">${tr('静态指南','Developer guide')}</a></footer>
+</div>
+<script src="${root}site/site.js?v=${script}"></script>`;
+}
+
+function metadata(base, {en,full}) {
+  const zh = new URL(full ? 'applications/' : '',base);
+  const english = new URL(full ? 'en/applications/' : 'en/home/',base);
+  return `<link rel="canonical" href="${en ? english : zh}">
+  <link rel="alternate" hreflang="zh-CN" href="${zh}">
+  <link rel="alternate" hreflang="en" href="${english}">
+  <link rel="alternate" hreflang="x-default" href="${zh}">`;
+}
+
+async function standalone(ctx, assets, version) {
+  const {en, full, root, guide, home, tr} = ctx;
+  const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
+  const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · Full-stack development with AI coding assistants';
+  const description = full ? tr('浏览 Elpis 的八个公开应用，从智能简历分析、空间规划到知识问答和产品试用。','Explore eight Elpis projects, from room planning to document search.') : 'Build TypeScript apps and check business rules with Vue, NestJS and your coding assistant.';
+  const html = `<!doctype html>
+<html lang="${tr('zh-CN','en')}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  ${metadata(assets.base,ctx)}
+  <link rel="icon" href="${root}assets/favicon.svg">
+  ${full ? `<link rel="stylesheet" href="${root}site/site.css?v=${assets.style}">` : '<style>body{margin:0;background:#050811}</style>'}
+</head>
+${full ? `<body class="site collection">
+${header(ctx)}
+<main class="wrap">
+  <h1>Applications</h1>
+  <p>${tr('八个独立应用。选择卡片前往项目官网，或打开大图查看界面。','Choose a project to visit its site in Chinese, or open a larger screenshot.')}</p>
+  <div class="app-grid">${cards(ctx)}</div>
+</main>
+<footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>` : '<body>\n'+landing(ctx, version, assets)}
+</body>
+</html>
+`;
+  const dir = new URL('../'+path,import.meta.url);
+  await mkdir(dir, {recursive:true});
+  await writeFile(new URL('index.html',dir),html);
+}
+
+export async function renderSite(html, version, assetVersion, base) {
+  const assets = {
+    base,
+    style: await assetVersion('site/site.css'),
+    script: await assetVersion('site/site.js'),
+    sky: await assetVersion('site/sky.js'),
+  };
+  for (const ctx of [context(false,true), context(true,true), context(true,false)]) {
+    await standalone(ctx, assets, version);
+  }
+  // Plain links remain usable if scripts are disabled or blocked.
+  const markup = landing(context(false,false),version,assets)
+    .replace(/href="(#[^"]+\.md(?:#[^"]+)?)"/g, (_, route) => {
+      const chapter = route.split('#')[1];
+      const fallback = chapter === 'ai/overview.md' ? './ai/overview.md' : './read/index.html#'+chapter;
+      return `href="${fallback}" data-route="${route}"`;
+    });
+  const meta = metadata(base, context(false,false));
+  if (!html.includes('<!-- site-meta -->') || !html.includes('<!-- landing -->')) throw Error('Missing site markers');
+  html = html.replace(/<!-- site-meta -->[\s\S]*?<!-- \/site-meta -->/, () => `<!-- site-meta -->\n  ${meta}\n  <!-- /site-meta -->`);
+  return html.replace(/<!-- landing -->[\s\S]*?<!-- \/landing -->/, () => `<!-- landing -->\n${markup}\n<!-- /landing -->`);
+}
