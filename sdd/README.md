@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**当前阶段为 [Part 7 · 官网](part7-website/README.md)。** 开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part7-website/tasks.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28，保留 DX-26、DX-27。产品定位和架构术语见 [DX-01](part6-dx/dx-01.md)。
+**[Part 7 · 官网](part7-website/README.md) 已完成 11/11，已通过[线上验收](part7-website/web-11.md)。** 开发前先读 [AGENTS.md](../AGENTS.md) 和[当前任务板](part7-website/tasks.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28，保留 DX-26、DX-27。产品定位和架构术语见 [DX-01](part6-dx/dx-01.md)。
 
 Elpis 3.0.0 研发周期已于 2026-12-29 [正式结束](part5-elpis-3/README.md#线上验收与结项)。框架以单个 [npm 包](part5-elpis-3/v3-23-npm.md)交付。查发布证据或复跑某项验收，请用 [3.0 阶段索引](part5-elpis-3/README.md)。
 

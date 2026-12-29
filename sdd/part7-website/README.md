@@ -2,6 +2,8 @@
 
 [需求](spec.md) · [实施](plan.md) · [任务与验证结果](tasks.md) · [产品依据](../part6-dx/dx-01.md)
 
+2026-12-29，11/11 项验收完成。[线上验收与复跑方法](web-11.md) · [官网](https://fsiaonma.github.io/elpis/) · [应用](https://fsiaonma.github.io/elpis/applications/) · [文档](https://fsiaonma.github.io/elpis/#index.md)
+
 ## 页面分工
 
 | 入口（相对官网） | 读者与操作 |
@@ -10,7 +12,7 @@
 | `#index.md` | 中文文档概览、图解和历史入口。保留旧短锚、双井号及直接打开文件。 |
 | `#guide/quick-start.md` | 空应用安装教程，继续沿用既有版本和代码。 |
 | `applications/` | 查看八个公开应用及对应网站。应用独立运行，展示不代表后端验收。 |
-| `en/home/` | 英文品牌页。`en/` 留给英文指南，章节与中文互链。 |
+| `en/home/`、`en/applications/` | 英文品牌页和应用页。`en/` 留给英文指南，章节与中文互链。 |
 | `read/`、`harness/` | 无脚本阅读和历史对比，保留原路径。 |
 
 ## 复验依据
