@@ -176,6 +176,21 @@ run(async (open, url) => {
   await chapter.click('.nav-group-title');
   await chapter.locator('.nav-group-title').first().press('Enter');
   assert.ok(await chapter.locator('.nav-link[aria-current="page"]').isVisible());
+  // Short viewports must still reach the end without a visible scrollbar.
+  await chapter.setViewportSize({width:1440,height:480});
+  for (const selector of ['.sidebar-nav', 'aside']) {
+    if (selector === 'aside') await chapter.goto(url+'en/');
+    const menu = chapter.locator(selector);
+    await menu.hover();
+    assert.equal(await menu.evaluate(el => getComputedStyle(el).scrollbarWidth), 'none', selector);
+    const before = await chapter.evaluate(() => window.scrollY);
+    await chapter.mouse.wheel(0, 3000);
+    await chapter.waitForFunction(sel => {
+      const el = document.querySelector(sel);
+      return el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop < 2;
+    }, selector);
+    assert.equal(await chapter.evaluate(() => window.scrollY), before);
+  }
   await chapter.close();
   await checkDiagramResize(open, url, 1440, 390);
   await checkDiagramResize(open, url, 390, 1440);

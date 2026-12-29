@@ -167,3 +167,10 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - 旧版在 1622 px 下标识距左侧 97.31 px，目录搜索距左侧 18 px。共用导航宽度后，1622、1440、1024 和 861 px 下搜索框与分组左侧和标识相差不到 1 px。手机目录增加关闭按钮，验证点击与 Escape 收起和焦点返回。
 - 沿用前 3 张图解的明暗色板和组件重绘其余 11 张，补齐窄屏版。保留图解锚点、章节入口及图片占位。861–1010 px 的正文用竖版，放大用横版。Chrome 逐张测量 28 个 SVG，未检出文字相互覆盖或超出画布。
 - `npm run build`、两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项通过。Chrome 执行 `scripts/website/{home,routes,mobile,gallery,harness}.cjs` 通过，覆盖慢加载、切换宽度、键盘、92 组响应式布局和 1440、390、320 px 各 56 页、761 条链接、405 个锚点。未测其他浏览器和实体手机。
+
+### WEB-03 与 WEB-09 补充 · 目录滚动和运行时样稿
+
+- [x] 隐藏目录滚动条并保留滚动操作，提供一张独立运行时样稿供确认。
+- 原版悬停时目录的滚动条宽度为 `thin`。限定中英文侧栏隐藏滚动条，保留代码、表格和正文原有滚动行为。Chrome 短视口滚轮可到达目录底部，另测桌面键盘和 390 px 模拟触屏，滚动期间正文位置不变。
+- `npm run build`、`npm run docs:build`、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与网站专项 53 项、`npm test` 470 项、`scripts/website/{routes,home,mobile}.cjs` 通过。未测其他浏览器及实体手机。
+- 运行时分层样稿按四层拆解，在本地预览第 05 张图的替换效果。等待样式确认，未替换站点图解或部署。
