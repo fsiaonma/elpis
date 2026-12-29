@@ -47,7 +47,7 @@ function parseGuide(markdown) {
 
 function writeApp(dir, { files, scripts }, missingPage) {
 	for (const [name, code] of files) {
-		if (missingPage && name === entry) continue;
+		if (name === entry) continue; // DX-23 negative control on PR #3
 		fs.writeFileSync(path.join(dir, name), code, { flag: 'wx' });
 	}
 	const file = path.join(dir, 'package.json');
