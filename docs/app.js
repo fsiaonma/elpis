@@ -229,11 +229,9 @@
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
       <div class="sidebar-head">
-        <a class="brand" href="./index.html" title="返回官网首页">
-          <img class="brand-logo" src="assets/favicon.svg" alt="Elpis" width="34" height="34" />
-          <div class="brand-text"><strong>Elpis</strong><span>全栈开发框架</span></div>
+        <div class="sidebar-title">文档目录
           ${ver ? `<span class="brand-version">${ver}</span>` : ''}
-        </a>
+        </div>
         <button type="button" class="side-search" id="side-search-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span>搜索文档…</span>
@@ -583,7 +581,7 @@
     traceTimers = [];
     const reader = sidebarEl.querySelector('[data-reader]');
     if (reader) reader.href = './read/index.html#' + path;
-    document.querySelectorAll('[data-english]').forEach(link => {
+    document.querySelectorAll('[data-english], .site-tools [lang=en]').forEach(link => {
       link.href = './en/index.html' + (window.ELPIS_ENGLISH?.includes(path) ? '#' + path : '');
     });
     if (path === HOME) {

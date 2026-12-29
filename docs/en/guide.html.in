@@ -6,14 +6,14 @@
 <title>Elpis · Full-stack development with coding assistants</title>
 <meta name="description" content="Build a NestJS and Vue application, run an offline agent or check changes to an existing service with Elpis.">
 <link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../site/site.css?v={{siteStyle}}">
 <style>{{style}}</style>
 </head>
 <body>
-<header><a class="brand" href="./home/index.html"><img src="../assets/favicon.svg" width="32" height="32" alt="">Elpis <small>v{{version}}</small></a>
-<a href="../index.html" lang="zh-CN" id="language">简体中文</a><a href="https://github.com/fsiaonma/elpis">GitHub ↗</a></header>
+{{header}}
 <div class="layout">
 <aside>
-<label for="search">Search the guide</label>
+<label for="search">Search the guide</label> <small>v{{version}}</small>
 <input id="search" type="search" placeholder="Try “permission” or “445”" aria-controls="chapters" autocomplete="off">
 <p role="status" id="status"></p>
 <nav id="chapters" aria-label="Chapters">{{nav}}</nav>
