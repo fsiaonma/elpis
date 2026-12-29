@@ -190,3 +190,4 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 新增 WEB-02 回归在旧版 64 秒时钟上首先失败。接入 80 秒终章后，npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。首页预算内资源共 444572 字节，星空脚本 gzip 后 16936 字节。
 - Chrome 执行 scripts/website/ 的 home、mobile、routes、gallery、harness 脚本通过。双语五段标签、首帧为 0、终章粒子、暂停与降级正常。另用临时脚本记录到自然播放从 79.9795 秒回到 0.0128 秒。1440×900 和 390×844 的 WebGL 第 0、80 秒画面逐像素一致。移动端使用模拟视口，实体机性能未测。
+- 首次远端检查 52587276428 在中文文档回到首页后的第一次文档点击超出 9 秒。该点击沿用首页 WebGL 首帧等待上限 45 秒，保留可见性、路由和历史记录断言。复跑本地 home.cjs、官网 13 项与 lint 通过。
