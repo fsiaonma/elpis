@@ -1,0 +1,106 @@
+{
+  "stage": "V3-23",
+  "date": "2026-12-29",
+  "mainBefore": "a7001bf5408e86b10b7d7e7b67023e209cbd1447",
+  "releaseBranchTip": "d7238403542c84b84b5d88ff77b085d654c00886",
+  "testedMerge": "232a43dba2b5f87fc7d9d0f42213e384a8b94cf3",
+  "tagRef": "refs/tags/v3.0.0",
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0",
+    "filename": "fsiaonma-elpis-3.0.0.tgz",
+    "size": 663727,
+    "entryCount": 518,
+    "unpackedSize": 1536314,
+    "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+    "sha512": "361532446c20c7136369c8d82101fdcfec8ffb3383cc2927d4f45e59ba2904125d70d8e337096ef59740018f822bc8c23f11d263e74871b412bce1ea68657c8b"
+  },
+  "sourceLockSha256": "9df9134a4b5a855d0628ec05914a19dab35b8d2335da69e8dfd0b5bdb352602d",
+  "consumerLockSha256": "b41e17ca5c3a00b594a9ca002505935f4368f64d4b05eb4d3ac639da7d5b9bb3",
+  "platform": "macOS 26.5.1 arm64",
+  "npm": "10.9.4",
+  "runs": [
+    {
+      "node": "v22.22.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "70a8a4f22c592ccb5129bd7ba0fe9ff169f89ebd224e3bf31ceca1a7dd5966db"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "80bb13675bb737073d8c935e4506c02a39d5d6381b1a140537b006f14331c06b"
+      },
+      "verifiedRollback": "2.2.0",
+      "verifiedForward": "3.0.0"
+    },
+    {
+      "node": "v24.24.0",
+      "originalBackup": {
+        "files": 10,
+        "sha256": "060d03834c70c1c0cb3275736d5ce3e4f2edc6ee7756c7bdbf067a6546e56b57"
+      },
+      "updatedBackup": {
+        "files": 13,
+        "sha256": "25767c8592395c2bb8127e7c71a99efce9b391534aeb64881e34a71171d4efc6"
+      },
+      "verifiedRollback": "2.2.0",
+      "verifiedForward": "3.0.0"
+    }
+  ],
+  "perNode": {
+    "sourceBuildAndDocs": true,
+    "archiveByteMatch": true,
+    "queryPassed": 19,
+    "targetedPassed": 126,
+    "fullPassed": 402,
+    "fullFailed": 0,
+    "fullSkipped": 0,
+    "auditChecksPassed": 5,
+    "installedAiPassed": 39,
+    "installedQueryProcesses": 25,
+    "testsPerProcess": 19,
+    "originAndPermissionMatched": 25,
+    "negativeControlsRejected": 3,
+    "directRounds": 100,
+    "proxyRounds": 100,
+    "databasePassed": true,
+    "sandboxPassed": 5,
+    "sandboxResidualContainers": 0
+  },
+  "node24Initial": {
+    "fullPassed": 400,
+    "fullFailed": 2,
+    "restoreError": "spawnSync npm ENOENT",
+    "control": [
+      {
+        "provision": "symlink",
+        "node": "v24.24.0",
+        "binWithNpm": false,
+        "npm": "ENOENT"
+      },
+      {
+        "provision": "copied",
+        "node": "v24.24.0",
+        "binWithNpm": true,
+        "npm": "10.9.4"
+      }
+    ],
+    "compatPassedAfterSetup": 11,
+    "initialFailureLogSha256": "c5d93e5c137c9bae2440e91a71e2fe7c8dae25fef1d45ff7fa69de89184717d3",
+    "initialRestoreLogSha256": "6072fd7ffb5ef69e3eef0da6b156f372069780bf96936aef33b4b16224b74ffa"
+  },
+  "docs": {
+    "chrome": "159.0.8154.113",
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "pageChecks": 15,
+    "preview": true,
+    "appRevision": "3.0.0-b5543392e2c2"
+  },
+  "audit": "local replay of v3-23-final-results.json only",
+  "registryPublished": false,
+  "pushed": false
+}
