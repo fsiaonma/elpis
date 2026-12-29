@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 10/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 11/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 | APP-08 | Careermap 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-09 | Playlab 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-10 | Elpis RAG 正式版 | 安装、锁、构建和原业务测试 | 通过 |
-| APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 待办 |
+| APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 待办 |
 | APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 待办 |
 | APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 待办 |
@@ -68,3 +68,7 @@ elpis-playlab 685a71b。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒
 ### APP-10 · Elpis RAG 正式版
 
 elpis-rag 1fe3830。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。1 张生产模板，固定模型摄取 Job、检索、引用归属与空库/缺库 3/3 通过。仍保留应用已有内部切片、模型解析和测试装配适配器，后续框架版本需复核。未连接生产知识库、Qdrant 与真实模型。
+
+### APP-11 · Elpis Lens 正式版
+
+elpis-lens 6ca26b8。原锁 2.2.0 下 node scripts/verify-elpis.cjs 如期拒绝。更新清单和锁，npm ci --ignore-scripts、node scripts/verify-elpis.cjs、npm run build、npm run test 通过。2 张模板，真实 Chromium 本地页面和模拟策略等 42/42 通过。node scripts/check-trace.cjs 核对本会话读取及越界 runId 零读取。未访问真实目标或付费模型。
