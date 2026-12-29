@@ -55,7 +55,7 @@ function hero(version, {guide,tr}) {
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
   </div>
   <div class="orbit wrap" data-sky-controls hidden>
-    <button type="button" data-next data-rings="${rings}" data-hole="${tr('引力之眼','Event horizon')}" data-spiral="${tr('星河深处','Spiral galaxy')}" data-hope="${tr('星光汇聚','Hope')}" data-binary="${tr('双星黎明','Binary sunrise')}" aria-label="${tr('前往下一段航程','Next flyby')}"><span aria-live="polite">${rings}</span>${icon('right')}</button>
+    <button type="button" data-next data-rings="${rings}" data-hole="${tr('引力之眼','Event horizon')}" data-hope="${tr('星光汇聚','Hope')}" data-binary="${tr('双星黎明','Binary sunrise')}" aria-label="${tr('前往下一段航程','Next flyby')}"><span aria-live="polite">${rings}</span>${icon('right')}</button>
     <button type="button" data-pause="${pause}" data-play="${tr('播放星空','Play sky')}" aria-label="${pause}">${icon('pause')}${icon('play')}</button>
   </div>
 </section>`;
