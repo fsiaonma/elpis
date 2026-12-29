@@ -415,7 +415,8 @@ describe('本地 npm 归档', function() {
 				const base = require('../../package.json').homepage;
 				if (url.startsWith(base)) {
 					const file = url.slice(base.length).replace(/^#/, '');
-					if (file && !fs.existsSync(path.join(root, 'docs', file))) missing.push(file);
+					const target = file.endsWith('/') ? file + 'index.html' : file;
+					if (target && !fs.statSync(path.join(root, 'docs', target), { throwIfNoEntry: false })?.isFile()) missing.push(file);
 				} else if (!url.startsWith('https://') && !fs.existsSync(path.join(installed, url))) missing.push(url);
 			}
 		}

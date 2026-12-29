@@ -10,7 +10,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933)](https://nodejs.org/)
 [![MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-**English** · [简体中文](./README.zh-CN.md) · [Website](https://fsiaonma.github.io/elpis/) · [What's new in 3.0](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Upgrade from 2.2](./docs/guide/upgrade-3.0.md) · [Changelog](./CHANGELOG.md)
+**English** · [简体中文](./README.zh-CN.md) · [English guide](https://fsiaonma.github.io/elpis/en/) · [Website](https://fsiaonma.github.io/elpis/) · [What's new in 3.0](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Upgrade from 2.2](./docs/guide/upgrade-3.0.md) · [Changelog](./CHANGELOG.md)
 
 </div>
 

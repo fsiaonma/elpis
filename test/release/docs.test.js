@@ -389,3 +389,24 @@ it('DX-19 两种语言首屏能直接选择体验、接入或创建，演示结�
 		assert.match(body, /stock\.read OK\nstock\.read binding matched\nstock\.read trace saved\nstock\.read failed -> succeeded\nstock\.read answer-mismatch -> passed \(fixed\)/);
 	}
 });
+
+it('DX-20 英文导航、排错与操作使用当前教程的同一份代码', () => {
+	const en = read('en/index.html');
+	assert.match(read('app.js'), /en\/index\.html/);
+	assert.match(en, /lang="en"/);
+	assert.match(en, /type="search"/);
+	const files = ['quick-start', 'crud', 'first-agent', 'adopt', 'ai-maintenance'];
+	for (const name of files) {
+		const file = 'guide/' + name + '.md';
+		assert.ok(en.includes('id="' + file + '"') && en.includes('href="#' + file + '"'), file);
+		const blocks = [...read(file).matchAll(/^```(\w+)\n([\s\S]*?)^```$/gm)];
+		for (const [i, [, lang, source]] of blocks.entries()) {
+			if (lang === 'text' || (name === 'ai-maintenance' && i > 0)) continue;
+			const escaped = source.trimEnd().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+			assert.ok(en.includes('<code>' + escaped + '</code>'), file + ' ' + i);
+		}
+	}
+	for (const term of ['445', '500', 'unavailable', 'not-run', 'stale', 'answer-mismatch', 'SANDBOX_FORBIDDEN', 'execution', 'persistence']) {
+		assert.ok(en.includes(term), term);
+	}
+});
