@@ -83,8 +83,11 @@ run(async (open,base) => {
     const resources = new Set();
     p.on('request',request => resources.add(request.url()));
     await p.goto(base);
-    await p.waitForSelector('[data-sky]:visible');
-    await p.click('[data-pause]');
+    // CI 的软件渲染可能在首帧和首次交互时超过普通 DOM 操作的等待时间。
+    const firstFrame = {timeout:45000};
+    await p.waitForSelector('[data-sky]:visible', firstFrame);
+    await p.click('[data-pause]', firstFrame);
+    assert.equal(await p.locator('[data-pause]').getAttribute('aria-label'), '播放星空');
     assert.ok(![...resources].some(url => /docs\.bundle|marked-|highlight\.min|fonts\.google/.test(url)));
     assert.ok(await p.evaluate(() => !window.DOCS_BUNDLE && document.querySelector('#guide-shell').hidden));
     const timing = await p.evaluate(() => ({
