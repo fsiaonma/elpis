@@ -110,3 +110,24 @@ describe('DX-08 快速开始验收', () => {
 		assert.equal(tempRoot(path.dirname(root)), fs.realpathSync(path.dirname(root)));
 	});
 });
+
+it('DX-23 PR 检查拒绝把意外成功、端口失败或未清理当作缺页', () => {
+	const workflow = fs.readFileSync(path.join(root, '.github/workflows/ci.yml'), 'utf8');
+	assert.match(workflow, /\n  pull_request:/);
+	assert.doesNotMatch(workflow, /pull_request_target|secrets\.|: write|npm publish|continue-on-error/);
+	for (const command of ['npm ci', 'npm run build', 'npm test', 'npm run lint', 'npm run docs:build',
+		'git diff --exit-code -- docs', 'npm run verify:content', 'npm run verify:quick-start\n']) {
+		assert.ok(workflow.includes(command), command);
+	}
+	const script = workflow.match(/run: \|\n((?:          .+\n)+)/g).find(s => s.includes('--missing-page')).slice(7);
+	const missing = '/view/project-list HTTP 500 缺少 entry.project-list.tpl';
+	const cleanup = '已清理临时目录 5.0s';
+	for (const [code, log, ok] of [
+		[1, cleanup + '\n' + missing, true], [0, cleanup + '\n' + missing, false],
+		[1, missing, false], [1, cleanup + '\nEADDRINUSE', false], [2, cleanup + '\n' + missing, false],
+	]) {
+		const run = spawnSync('bash', ['-ec', 'npm() { echo "$OUTPUT" >&2; return "$STATUS"; }\n' + script],
+			{ env: { ...process.env, RUNNER_TEMP: os.tmpdir(), OUTPUT: log, STATUS: String(code) } });
+		assert.equal(run.status === 0, ok, log);
+	}
+});
