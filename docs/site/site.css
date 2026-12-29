@@ -1,4 +1,9 @@
 /* The brand surface shares a URL with the guide but keeps its own palette. */
+:root {--site-nav-height:84px}
+.guide-open .site, .reader-nav {
+  position:sticky; top:0; z-index:50;
+  box-shadow:0 1px 0 #889ac633;
+}
 .site {
   --paper: #f7f9ff;
   --hint: #a7b4ce;
@@ -19,7 +24,7 @@
 .site svg {width:1.18em; height:1.18em; flex:none}
 .site .wrap {width:clamp(86%, 100% - 192px, 88%); margin-inline:auto}
 .site-nav, .site-nav :is(nav, a, div) {display:flex; align-items:center}
-.site-nav {height:84px; position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
+.site-nav {height:var(--site-nav-height); position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
 .site-nav a {gap:8px; min-height:42px; color:#c5cfe2}
 .site-nav .wordmark {gap:11px; font-size:27px; letter-spacing:-1px; font-weight:700; color:white}
 .site-nav nav {gap:36px}
@@ -31,7 +36,7 @@
 .site-tools a:last-child:hover,.site .go a:nth-child(2):hover {background:#223554}
 .site-tools a svg:last-child {width:14px}
 .site .cosmos {
-  margin-top:-84px;
+  margin-top:calc(-1 * var(--site-nav-height));
   position:relative; isolation:isolate; display:grid; align-items:center;
   min-height:100svh; padding:110px 0 84px;
   background:#040811 url(./rings.webp) 79% center / cover no-repeat;
@@ -82,14 +87,14 @@
 .site footer a:hover {color:white}
 @media(max-width:760px) {
   .site .wrap {width:89%}
-  .site-nav {height:68px; gap:24px; font-size:14px}
+  :root {--site-nav-height:68px}
+  .site-nav {gap:24px; font-size:14px}
   .site-nav .wordmark {font-size:22px; gap:7px}
   .site-nav .wordmark img {width:27px;height:27px}
   .site-nav nav {gap:18px}
   .site-tools a span,.site-tools a svg:last-child {display:none}
   .site-tools {gap:12px}
   .site-tools a:last-child {padding:0; border:none; background:none}
-  .site .cosmos {margin-top:-68px}
 }
 @media(max-aspect-ratio:11/10), (max-width:850px) {
   .site .cosmos {
@@ -275,9 +280,10 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site-tools a:last-child :is(span,svg:last-child) {display:none}
 }
 @media(max-width:560px) {
-  .site-nav {display:grid; grid-template-columns:1fr auto; gap:0; height:98px; padding-top:6px}
+  :root {--site-nav-height:98px}
+  .site-nav {display:grid; grid-template-columns:1fr auto; gap:0; padding-top:6px}
   .site-nav nav {grid-row:2; grid-column:1 / -1; justify-content:space-between; gap:4px; font-size:clamp(12px,3.55vw,15px)}
-  .site .cosmos {margin-top:-98px; padding:114px 0 max(318px,40svh); background-size:auto max(318px,40svh)}
+  .site .cosmos {padding:114px 0 max(318px,40svh); background-size:auto max(318px,40svh)}
   .site .intro h1 {font-size:clamp(74px,10.7svh,94px); margin-block:13px 10px}
   .site .pitch {font-size:clamp(18px,5.15vw,22px)}
   .site .explain {font-size:14px; line-height:1.64}

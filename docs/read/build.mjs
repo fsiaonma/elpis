@@ -1,3 +1,4 @@
+import { readerHeader } from '../site/render.mjs';
 import { writeFile } from 'node:fs/promises';
 import marked from '../vendor/marked-17.0.1.js';
 
@@ -6,7 +7,7 @@ const title = md => md.match(/^# (.+)$/m)?.[1] || 'Elpis';
 const slug = html => html.replace(/<[^>]+>/g, '').trim().toLowerCase()
   .replace(/\s+/g, '-').replace(/[^\w\u4e00-\u9fa5$-]/g, '');
 
-export async function buildReader(bundle, chapters, homepage) {
+export async function buildReader(bundle, chapters, homepage, siteStyle) {
   const pages = new Set([...chapters, 'guide/collaboration.md', 'guide/capability-reference.md', 'guide/maintenance-reference.md']);
   const targets = new Set(pages);
   const overview = [
@@ -49,9 +50,12 @@ export async function buildReader(bundle, chapters, homepage) {
 <title>Elpis 中文指南 · 静态阅读</title>
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../site/site.css?v=${siteStyle}">
 <style>
 :root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
-body { color: light-dark(#16213a,#e4edff); background: light-dark(#fff,#090e19); font: 16px/1.8 system-ui,sans-serif; margin: 2rem auto; padding: 0 1.2rem; max-width: 52rem; overflow-wrap: anywhere; }
+html { scroll-padding-top: var(--site-nav-height); }
+body { margin: 0; color: light-dark(#16213a,#e4edff); background: light-dark(#fff,#090e19); font: 16px/1.8 system-ui,sans-serif; }
+main { margin: 2rem auto; padding: 0 1.2rem; max-width: 52rem; overflow-wrap: anywhere; }
 a { color: light-dark(#154ac9,#8ac2ff); text-underline-offset: .18em; }
 pre, table { display: block; overflow-x: auto; background: var(--panel); border-radius: .65rem; }
 pre { padding: 1rem; font-size: .9rem; line-height: 1.6; }
@@ -70,7 +74,7 @@ h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
 blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--line); }
 @media (min-width:720px) { ul.index { columns: 2; column-gap: 2.5rem; } }
 @media (max-width:719px) {
-  body { margin: 1.25rem auto; padding: 0 1rem; }
+  main { margin: 1.25rem auto; padding: 0 1rem; }
   h1 { font-size: 1.65rem; }
   h2 { font-size: 1.3rem; }
   ul, ol { padding-left: 1.4em; }
@@ -78,7 +82,9 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
   td, th { padding: .55rem; }
 }
 </style></head>
-<body><main id="contents"><h1>Elpis 中文指南</h1>
+<body>
+${readerHeader(false)}
+<main id="contents"><h1>Elpis 中文指南</h1>
 <p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
 <p>以下核心教程可在浏览器中直接查找。按 Ctrl+F 或 ⌘F 搜索命令和错误码。</p>
 <ul class="index">${links.join('\n')}</ul>

@@ -29,6 +29,14 @@
 
 先确认缺少渲染器时回归失败。从用户提供的 GENESIS-Dive.html 保留种子粒子、旋臂、星云和光晕，移除其他场景。上限为桌面 96,000 星 / 162 万像素、窄屏 26,000 星 / 38 万像素，慢帧降采样。`node --check docs/site/sky.js`、文档回归 35 项、Chrome 双场景切换、暂停和减少动态效果通过。由同一画布导出静态 WebP（208 KiB）。未测各机型 GPU 帧率。
 
+### WEB-02 补充 · 希望之星
+
+- [x] 接入双语首页，验证镜头、交互、静态降级、资源预算和导航。
+
+- 旧版在新镜头和封面两项检查失败。更新后，星环、黑洞和返航共用一条时间线。暂停时切段直接定位，文档页、后台和离屏停止绘制。WebGL 上下文恢复不会刷新页面。脚本单项上限从 24,000 字节调整到 32 KiB，含两张备用图的全部首屏资源共 328,083 字节，低于 500 KiB。
+- 独立工作树的 .git 为文件，ghooks 安装失败。在独立依赖目录按锁文件执行 npm ci 后构建通过。npm test 通过 468 项，npm run lint、npm run verify:content、npm run docs:build、git diff --check 和官网专项 12 项通过。
+- Chrome 本地执行 scripts/website 下 mobile、home、gallery、harness、routes 五组检查。复核 92 组布局、暂停切段、静图、WebGL 丢失与恢复。同步架构文档后重测首页和 56 页路由。未测实体手机和其他浏览器。线上以该 PR 对应的 Pages 部署和匿名访问结果为准。
+
 ### WEB-03 · 独立中文首页与导航
 
 先确认独立入口缺失。增加静态首页、版本、安装命令和导航，按需挂载文档依赖，文档品牌标志可回首页。`npm run docs:build`、`npm run verify:content` 与文档回归 36 项通过。Chrome 在 1440 和 390 宽度检查首屏，桌面实测 file://、无 CDN、快速开始、返回、前进和概览。应用入口与无脚本操作在后续项补齐。
@@ -141,10 +149,11 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - `npm run build`、`npm run docs:build`、`npm run verify:content`、`npm run lint`、`node dist/cli.js capability snapshot --check`、`git diff --check` 通过。隔离副本连续构建两次，入口、正文包、静态阅读和 SVG 一致。`npm test` 469 项通过。并行导航改动合入工作区后复跑文档和网站专项 48 项通过。
 - `node scripts/website/routes.cjs` 在 Chrome 1440、390、320 px 逐一核对 56 页、761 条链接、405 次锚点，放大切换、静态图解及 70 个历史视图通过。另查明暗主题、文字边界及 1720、390、320 px 的顶部导航遮挡。未测其他浏览器及实体手机，未部署线上。
 
-### WEB-02 补充 · 希望之星
+### WEB-03 补充 · 文档主导航
 
-- [x] 接入双语首页，验证镜头、交互、静态降级、资源预算和导航。
+- [x] 保留官网顶部菜单，核对加载过程、主导航切换、章节定位、目录与搜索。
 
-- 旧版在新镜头和封面两项检查失败。更新后，星环、黑洞和返航共用一条时间线。暂停时切段直接定位，文档页、后台和离屏停止绘制。WebGL 上下文恢复不会刷新页面。脚本单项上限从 24,000 字节调整到 32 KiB，含两张备用图的全部首屏资源共 327,176 字节，低于 500 KiB。
-- 独立工作树的 .git 为文件，ghooks 安装失败。在独立依赖目录按锁文件执行 npm ci 后构建通过。npm test 通过 468 项，npm run lint、npm run verify:content、npm run docs:build、git diff --check 和官网专项 12 项通过。
-- Chrome 本地执行 scripts/website 下 mobile、home、gallery、harness、routes 五组检查。复核 92 组布局、暂停切段、静图、WebGL 丢失与恢复。同步架构文档后重测首页和 56 页路由。未测实体手机和其他浏览器。线上以该 PR 对应的 Pages 部署和匿名访问结果为准。
+旧版在延迟加载时触发 `missing site navigation on 文档`。现在只切换首页正文和文档，保留同一主导航。静态指南及英文指南复用导航模板，手机目录与搜索另放在下方。复核首帧时还检出减少动态效果模式下标题短暂变黑，已关闭该模式下的过渡并加回归检查。
+
+- `npm run build`、两次 `npm run docs:build` 产物比对、`npm run lint`、`npm run verify:content`、`git diff --check`、文档与应用专项 52 项、`npm test` 469 项通过。
+- Chrome 执行 `scripts/website/{home,mobile,gallery,harness,routes}.cjs` 通过。1440 和 390 px 从首页和应用页进入文档，逐项核对菜单位置、选中态、前进后退与切换语言。另测 8 种视口的定位、92 组响应式布局、三种宽度各 56 页、761 条链接、405 个锚点。保留工作区中的图解更新。未测实体手机和其他浏览器，未推送或部署。
