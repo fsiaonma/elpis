@@ -65,6 +65,7 @@
     "verify:v3-07": "node scripts/field/index.js",
     "verify:v3-15": "node scripts/study",
     "verify:release": "node scripts/verify-release.js",
+    "verify:quick-start": "node scripts/quick-start",
     "docs:build": "node docs/build.mjs"
   },
   "repository": {
@@ -126,6 +127,7 @@
     "eslint-plugin-vue": "^9.17.0",
     "ghooks": "~1.0.3",
     "mocha": "^6.1.4",
+    "playwright-core": "1.66.1",
     "supertest": "^4.0.2",
     "typescript": "^6",
     "validate-commit-msg": "~2.14.0"
