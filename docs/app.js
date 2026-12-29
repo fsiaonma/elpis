@@ -1,11 +1,14 @@
 (() => {
   const HOME = 'index.md';
+  const legacyGuide = window.ELPIS_VERSION?.startsWith('2.');
+  const installCommand = window.ELPIS_PREVIEW && !legacyGuide ? 'npm i @fsiaonma/elpis@2.2.0' : 'npm i @fsiaonma/elpis';
   const REPO = 'https://github.com/fsiaonma/elpis';
   const DOC_SECTIONS = [
     {
       label: '开始',
       items: [
         { path: 'index.md', label: '介绍' },
+        { path: 'guide/ai-maintenance.md', label: 'AI 接手业务' },
         { path: 'guide/quick-start.md', label: '快速开始' },
         { path: 'guide/structure.md', label: '项目结构与扫描约定' },
         { path: 'guide/config.md', label: '配置' },
@@ -48,7 +51,7 @@
         { path: 'ai/agent.md', label: 'Agent' },
         { path: 'ai/skill.md', label: 'Skill' },
         { path: 'ai/mcp.md', label: 'MCP 接入' },
-        { path: 'ai/sandbox.md', label: 'Sandbox 外部执行' },
+        { path: 'ai/sandbox.md', label: 'Sandbox 受控执行' },
         { path: 'ai/rag.md', label: 'RAG 知识库' },
         { path: 'ai/memory.md', label: '记忆与多轮' },
         { path: 'ai/multi-agent.md', label: '多 Agent 协作' },
@@ -59,15 +62,17 @@
     },
     {
       // harness: 在本组末尾追加静态 Demo 入口（不是 Markdown 页面，不进搜索与上下页）。
-      label: 'Harness 联动', harness: true,
+      label: '工程验证', harness: true,
       items: [
-        { path: 'guide/harness-integration.md', label: '五项目联动' },
+        { path: 'guide/benchmark-3.0.md', label: '3.0 工程基准' },
+        { path: 'guide/harness-integration.md', label: '2.2 历史联动演示' },
       ],
     },
     {
       label: '版本',
       items: [
         { path: 'changelog.md', label: '更新日志' },
+        { path: 'guide/upgrade-3.0.md', label: '3.0 试装与回退' },
         { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0' },
       ],
     },
@@ -167,23 +172,23 @@
       ],
     },
     {
-      title: 'Elpis Harness 工程体系',
+      title: 'Elpis 内置 Harness',
       dot: 'sky',
       harness: true,
       projects: [
-        { logo: 'repomap', name: '代码仓库地图', en: 'Elpis RepoMap', href: 'https://fsiaonma.github.io/elpis-repomap/' },
-        { logo: 'elpis-context', name: '项目知识档案', en: 'Elpis Context', href: 'https://fsiaonma.github.io/elpis-context/' },
-        { logo: 'elpis-sandbox', name: 'Agent 执行沙箱', en: 'Elpis Sandbox', href: 'https://fsiaonma.github.io/elpis-sandbox/' },
-        { logo: 'elpis-eval', name: 'AI 评测平台', en: 'Elpis Eval', href: 'https://fsiaonma.github.io/elpis-eval/' },
-        { logo: 'elpis-observe-platform', name: '链路观测平台', en: 'Elpis Observe', href: 'https://fsiaonma.github.io/elpis-observe/' },
+        { logo: 'repomap', name: '调用关系', en: 'RepoMap', href: '#guide/ai-maintenance.md#变更前查影响' },
+        { logo: 'elpis-context', name: '业务依据', en: 'Context', href: '#guide/ai-maintenance.md#从库存例子开始' },
+        { logo: 'elpis-sandbox', name: '受控执行', en: 'Sandbox', href: '#ai/sandbox.md' },
+        { logo: 'elpis-eval', name: '回归评测', en: 'Eval', href: '#ai/trace-eval.md' },
+        { logo: 'elpis-observe-platform', name: '运行记录', en: 'Observe', href: '#guide/ai-maintenance.md#排查助手说成功但没有结果' },
       ],
     },
   ];
 
-  /* ---------- Harness 五项目联动入口 ---------- */
+  /* ---------- 内置 Harness 及历史演示 ---------- */
   // 静态交互 Demo 在 docs/harness/ 下，中英两个入口都是相对地址；指南文档打包后才显示指南链接。
   const HARNESS_DEMO = 'harness/index.html';
-  const HARNESS_GUIDE = 'guide/harness-integration.md';
+  const HARNESS_GUIDE = 'guide/benchmark-3.0.md';
   const HARNESS_ENTRY_CSS = `
 .harness-entry {
   display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
@@ -216,14 +221,14 @@
 
   function renderHarnessEntry() {
     const guide = window.DOCS_BUNDLE?.[HARNESS_GUIDE] != null
-      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">图文说明 →</a>` : '';
+      ? `<a class="harness-entry-guide" href="#${HARNESS_GUIDE}">工程基准 →</a>` : '';
     return `
       <div class="harness-entry" id="harness-integration">
         <div class="harness-entry-text">
-          <span class="harness-entry-tag"><i></i>合成演示 · SYNTHETIC DEMO</span>
-          <strong>五项目联动<span>Harness Integration</span></strong>
-          <p>一次检查失败了，是服务慢，还是检查程序坏了？用一个小例子看五个工具怎样各查一段、一环接一环给出证据。打开就能看，不用安装，不是本机运行。</p>
-          <ol class="harness-entry-flow" aria-label="五个项目的分工">
+          <span class="harness-entry-tag"><i></i>随包示例 · 无需模型密钥</span>
+          <strong>助手说查询完成，库存真的读到了吗？</strong>
+          <p>用同一条库存规则检查普通服务和业务 Agent，在运行记录里区分拒绝和成功。</p>
+          <ol class="harness-entry-flow" aria-label="五项内置能力">
             <li><b>RepoMap</b>找代码</li>
             <li><b>Context</b>找约定</li>
             <li><b>Sandbox</b>跑检查</li>
@@ -232,7 +237,7 @@
           </ol>
         </div>
         <div class="harness-entry-actions">
-          <a class="btn btn-primary" href="${HARNESS_DEMO}#/zh">打开在线演示 →</a>
+          <a class="btn btn-primary" href="#guide/ai-maintenance.md">查看验收步骤 →</a>
           ${guide}
         </div>
       </div>`;
@@ -299,7 +304,7 @@
       <div class="nav-group">
         <div class="nav-group-title${s.ai ? ' ai' : ''}"><i></i>${s.label}</div>
         ${s.items.map((i) => `<a class="nav-link" href="#${encodeURIComponent(i.path)}" data-path="${i.path}">${i.label}</a>`).join('')}
-        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">在线演示（合成数据） →</a>` : ''}
+        ${s.harness ? `<a class="nav-link" href="${HARNESS_DEMO}#/zh">2.2 演示（合成数据） →</a>` : ''}
       </div>`).join('');
     const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     sidebarEl.innerHTML = `
@@ -535,19 +540,21 @@ serverStart({
               <div class="hero-badge">
                 <i></i><strong>v${esc(window.ELPIS_VERSION || '')}${window.ELPIS_PREVIEW ? ' 待发布' : ''}</strong>
                 <a href="#changelog.md">更新日志</a>
-                <a href="#guide/upgrade-2.2.md">升级指南 →</a>
+                ${legacyGuide ? '<a href="#guide/upgrade-2.2.md">升级指南 →</a>' : '<a href="#guide/upgrade-3.0.md">升级指南 →</a>'}
               </div>
               <h1>Elpis</h1>
-              <p class="hero-sub">中后台 + AI Agent 的企业级全栈框架</p>
-              <p class="hero-desc">只写模块、配置与 Agent，启动、构建、鉴权与编排全部交给框架。</p>
+              <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
+              <p class="hero-desc">让 AI 开发和维护传统系统与 AI 应用，查得到规则，追得到调用，改完能复验。</p>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>
-                <a class="btn btn-orange" href="#ai/overview.md">AI Agent</a>
+                ${window.ELPIS_PREVIEW && !legacyGuide
+                  ? '<a class="btn btn-primary" href="#guide/upgrade-3.0.md#发布前试装">试装本地归档 →</a>'
+                  : '<a class="btn btn-primary" href="#guide/quick-start.md">快速开始 →</a>'}
+                <a class="btn btn-orange" href="#guide/ai-maintenance.md">AI 接手指南</a>
                 <a class="btn btn-ghost" href="${REPO}" target="_blank" rel="noopener">GitHub</a>
               </div>
               <div class="hero-install">
-                <span><b>$</b> npm install @fsiaonma/elpis</span>
-                <button type="button" data-copy="npm install @fsiaonma/elpis">复制</button>
+                <span><b>稳定版</b> ${installCommand}</span>
+                <button type="button" data-copy="${installCommand}">复制</button>
               </div>
               <div class="hero-meta">
                 <span><i></i>MIT 开源</span>
@@ -583,7 +590,7 @@ serverStart({
             <span class="incubated-eyebrow"><i></i>BUILT WITH ELPIS</span>
             <strong>Elpis 生态与孵化项目</strong>
             <span class="incubated-count">${ECOSYSTEM_GROUPS.reduce((n, g) => n + g.projects.length, 0)}</span>
-            <span class="incubated-hint">点击图标访问对应项目官网</span>
+            <span class="incubated-hint">查看应用示例和内置能力文档</span>
           </div>
           <div class="eco-groups">
             ${ECOSYSTEM_GROUPS.map((g) => `
@@ -591,7 +598,7 @@ serverStart({
                 <div class="eco-group-title"><i class="pdot-${g.dot}"></i><span>${g.title}</span><b>${g.projects.length}</b></div>
                 <div class="eco-list">
                   ${g.projects.map((p) => `
-                    <a class="eco-item" href="${p.href}" target="_blank" rel="noopener">
+                    <a class="eco-item" href="${p.href}" ${g.harness ? '' : 'target="_blank" rel="noopener"'}>
                       ${renderProjectLogo(p.logo)}
                       <strong>${p.name}</strong>
                       <span>${p.en}</span>
@@ -737,8 +744,8 @@ serverStart({
             <div class="spot-card step-card reveal">
               <span class="step-num">1</span>
               <h3>安装框架</h3>
-              <p>在业务仓库中安装，或 npm link 联调源码。</p>
-              <pre>npm install @fsiaonma/elpis<button class="copy-btn" type="button" data-copy="npm install @fsiaonma/elpis">复制</button></pre>
+              <p>以下命令安装 npm 稳定版。${window.ELPIS_PREVIEW && !legacyGuide ? '请按升级指南试装 3.0。' : ''}</p>
+              <pre>${installCommand}<button class="copy-btn" type="button" data-copy="${installCommand}">复制</button></pre>
             </div>
             <div class="spot-card step-card reveal">
               <span class="step-num">2</span>
@@ -962,7 +969,8 @@ npm run dev<button class="copy-btn" type="button" data-copy="npm run build:dev&#
         <article class="doc-card">
           ${meta ? `<div class="doc-breadcrumb">${meta.section} / <b>${meta.label}</b></div>` : ''}
           ${window.ELPIS_PREVIEW ? `<div class="release-note">v${esc(window.ELPIS_VERSION)} 待发布 · npm 默认安装已发布版本。
-            <a href="#guide/upgrade-2.2.md#发布前试装">查看试装步骤 →</a></div>` : ''}
+            ${legacyGuide ? '<a href="#guide/upgrade-2.2.md#发布前试装">查看试装步骤 →</a>'
+              : '<a href="#guide/upgrade-3.0.md#发布前试装">查看试装步骤 →</a>'}</div>` : ''}
           <div class="markdown-body" id="md"></div>
           ${renderPager(path)}
         </article>

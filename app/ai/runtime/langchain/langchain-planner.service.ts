@@ -1,4 +1,4 @@
-import { AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage } from '@langchain/core/messages';
+import type { AIMessage, BaseMessage } from '@langchain/core/messages';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '../../../config/config.service';
 import {
@@ -12,10 +12,6 @@ import { loadGuardrailRules } from '../../guardrail/internal/load-guardrail-conf
 import { SkillScannerService } from '../../skill/skill-scanner.service';
 import { ToolRegistryService } from '../../tool/tool-registry.service';
 import { resolveLlm } from '../internal/load-llm-config';
-import {
-  buildAgentStructuredTools,
-  buildAgentToolJsonSchemas,
-} from './skill-tool.adapter';
 
 export interface LangChainPlannerContext {
   skillNames: Set<string>;
@@ -54,6 +50,7 @@ export class LangChainPlannerService {
     messages: LlmMessage[],
     context: LangChainPlannerContext,
   ): Promise<PlanResult> {
+    const { buildAgentStructuredTools, buildAgentToolJsonSchemas } = await import('./skill-tool.adapter');
     const tools = buildAgentStructuredTools(
       this.skillScannerService,
       this.toolRegistryService,
@@ -161,6 +158,8 @@ function withUsage(result: PlanResult, usage: LlmUsage | undefined): PlanResult 
 }
 
 function toLangChainMessages(messages: LlmMessage[]): BaseMessage[] {
+  const { AIMessage, HumanMessage, SystemMessage, ToolMessage } =
+    require('@langchain/core/messages') as typeof import('@langchain/core/messages');
   return messages.map((message) => {
     switch (message.role) {
       case 'system':

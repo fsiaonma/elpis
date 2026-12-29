@@ -124,5 +124,8 @@ describe('多级委派的 Trace 与 Eval', function() {
 		assert.equal(b.status, 'aborted');
 		assert.ok(b.endedAt >= b.startedAt);
 		assert.equal((await store.load(b.childRunId)).output, 'Run aborted.');
+		for (const id of [runId, b.childRunId]) {
+			assert.deepEqual(traceService.status(id), { execution: 'cancelled', persistence: 'saved' });
+		}
 	});
 });

@@ -1,0 +1,1052 @@
+{
+  "stage": "V3-20",
+  "date": "2026-12-29",
+  "branch": "v3.0.0",
+  "baseline": "87c6aef2afce4b8c4dfe55dc5a0ecd36393271c2",
+  "spec": "b6c4ec9a7bfbb55b17805676ec67567e0ac468ce",
+  "implementation": "21b0eecf94315fd8c748d0b6486287831d92ada3",
+  "engineering": "local rehearsal complete",
+  "releaseApproved": false,
+  "otherGitStatesUnchanged": 13,
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.0.0-rc.2.19",
+    "filename": "fsiaonma-elpis-3.0.0-rc.2.19.tgz",
+    "size": 663262,
+    "entryCount": 518,
+    "unpackedSize": 1535005,
+    "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+    "sha512": "796f86d2c32e4adcedb9eb5a686ddf4a6fe04c1123b84cbe23931ca2c1e766412c8e7ca58a9847fa3d7ac6fd0741581a218dae95f8aa64e0cc0baa5233e43dc1"
+  },
+  "tests": {
+    "platform": "darwin-arm64",
+    "npm": "10.9.4",
+    "baseline": 392,
+    "dockerEngine": "27.3.1",
+    "imageId": "sha256:fb3e59925bd0d9a0bf78a4c0c387e1753275e94646c4ff650080dfe5cb3574da",
+    "firstFailures": [
+      "missing backup helper",
+      "missing database fixture export",
+      "Node 24 ERR_FS_CP_EEXIST on reserved destination (3 passed, 1 failed)"
+    ],
+    "productionInstall": 310,
+    "matchingProductionTrees": true,
+    "runs": [
+      {
+        "node": "v22.22.0",
+        "source": "workspace",
+        "projectQuery": 18,
+        "focused": 121,
+        "full": 396,
+        "failed": 0,
+        "skipped": 0,
+        "independent": 39,
+        "permissionRounds": 50,
+        "permissionCases": 350,
+        "nginx": "nginx/1.29.0",
+        "http": [
+          {
+            "name": "direct",
+            "rounds": 50,
+            "status": {
+              "200": 152,
+              "201": 252
+            },
+            "success": 300,
+            "codes": {
+              "445": 1,
+              "40301": 2,
+              "40401": 100
+            },
+            "saved": 250,
+            "cancelled": 2
+          },
+          {
+            "name": "proxy",
+            "rounds": 50,
+            "status": {
+              "200": 152,
+              "201": 252
+            },
+            "success": 300,
+            "codes": {
+              "445": 1,
+              "40301": 2,
+              "40401": 100
+            },
+            "saved": 250,
+            "cancelled": 2
+          }
+        ],
+        "mysql": {
+          "mysql": "9.6.0",
+          "knex": "3.3.0",
+          "driver": "3.27.0",
+          "committed": true,
+          "rollback": true,
+          "rows": [
+            [
+              "north",
+              6
+            ],
+            [
+              "south",
+              7
+            ]
+          ],
+          "ddlDenied": true,
+          "sessionsAfterClose": 0
+        },
+        "docker": {
+          "over200": 1,
+          "uid": 65534,
+          "gid": 65534,
+          "memory": 134217728,
+          "swap": 0,
+          "pids": 32,
+          "cpu": [
+            24691,
+            100000
+          ],
+          "readOnly": true,
+          "interfaces": 0,
+          "noSocket": true,
+          "noMarker": true,
+          "capsDropped": true,
+          "noNewPrivileges": true,
+          "filtering": true
+        },
+        "recovery": {
+          "node": "v22.22.0",
+          "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+          "original": {
+            "files": 10,
+            "sha256": "d0993ea41d36104c6d725b13c194d51ee19fcf2b7c2aabffa1d4a6319f9fd8fa"
+          },
+          "updated": {
+            "files": 13,
+            "sha256": "a5c000604cb7830ca1f6a1c51cb69f18a5ee970c5db8bf4183c733c8c25fd02a"
+          },
+          "legacyHttpCode": 40401,
+          "retainedTraces": 3,
+          "rollback": {
+            "version": "2.2.0",
+            "trusted": "before|restored",
+            "traces": 2
+          },
+          "forward": {
+            "version": "3.0.0-rc.2.19",
+            "trusted": "before|candidate|forward",
+            "scoped": "scoped|continued",
+            "traces": 5
+          }
+        }
+      },
+      {
+        "node": "v24.24.0",
+        "source": "git archive 21b0eec",
+        "projectQuery": 18,
+        "focused": 121,
+        "full": 396,
+        "failed": 0,
+        "skipped": 0,
+        "independent": 39,
+        "permissionRounds": 50,
+        "permissionCases": 350,
+        "nginx": "nginx/1.29.0",
+        "http": [
+          {
+            "name": "direct",
+            "rounds": 50,
+            "status": {
+              "200": 152,
+              "201": 252
+            },
+            "success": 300,
+            "codes": {
+              "445": 1,
+              "40301": 2,
+              "40401": 100
+            },
+            "saved": 250,
+            "cancelled": 2
+          },
+          {
+            "name": "proxy",
+            "rounds": 50,
+            "status": {
+              "200": 152,
+              "201": 252
+            },
+            "success": 300,
+            "codes": {
+              "445": 1,
+              "40301": 2,
+              "40401": 100
+            },
+            "saved": 250,
+            "cancelled": 2
+          }
+        ],
+        "mysql": {
+          "mysql": "9.6.0",
+          "knex": "3.3.0",
+          "driver": "3.27.0",
+          "committed": true,
+          "rollback": true,
+          "rows": [
+            [
+              "north",
+              6
+            ],
+            [
+              "south",
+              7
+            ]
+          ],
+          "ddlDenied": true,
+          "sessionsAfterClose": 0
+        },
+        "docker": {
+          "over200": 1,
+          "uid": 65534,
+          "gid": 65534,
+          "memory": 134217728,
+          "swap": 0,
+          "pids": 32,
+          "cpu": [
+            24691,
+            100000
+          ],
+          "readOnly": true,
+          "interfaces": 0,
+          "noSocket": true,
+          "noMarker": true,
+          "capsDropped": true,
+          "noNewPrivileges": true,
+          "filtering": true
+        },
+        "recovery": {
+          "node": "v24.24.0",
+          "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+          "original": {
+            "files": 10,
+            "sha256": "8236375533e640ba3e90d0e4b8ccec6e5e4a55c12845a05f2c6a8681c5b70495"
+          },
+          "updated": {
+            "files": 13,
+            "sha256": "0bf78d124e2bc204cd5dda7335f7e52f5759aae8044c107cfee28f7a7444489b"
+          },
+          "legacyHttpCode": 40401,
+          "retainedTraces": 3,
+          "rollback": {
+            "version": "2.2.0",
+            "trusted": "before|restored",
+            "traces": 2
+          },
+          "forward": {
+            "version": "3.0.0-rc.2.19",
+            "trusted": "before|candidate|forward",
+            "scoped": "scoped|continued",
+            "traces": 5
+          }
+        }
+      }
+    ]
+  },
+  "audit": {
+    "workspace": {
+      "lockSha256": "9de13b54398fb1e486a2dd6f6cc0d6fc9306d7a609823e9ef6ed8c3b3ce02663",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 301,
+        "dev": 441,
+        "optional": 59,
+        "peer": 18,
+        "peerOptional": 0,
+        "total": 793
+      }
+    },
+    "cleanConsumer": {
+      "lockSha256": "f61981406e892a80cf675f0a29e5ccbdae0c3e35082da3a8cea58b7470035f29",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 293,
+        "dev": 0,
+        "optional": 42,
+        "peer": 2,
+        "peerOptional": 0,
+        "total": 336
+      }
+    },
+    "applicationOnlineAudit": "not run – approval rejected for application dependency metadata",
+    "localApplicationLocks": {
+      "demo": {
+        "legacy": {
+          "sha256": "ae2cf59e954d9281e53b3b5142197a4c56cea3c0a1c97e6daa513cd422cc645a",
+          "productionEntries": 650,
+          "extraneous": 1,
+          "deprecated": 17,
+          "versions": {
+            "knex": [
+              "0.19.5"
+            ],
+            "mysql2": [
+              "3.24.4"
+            ],
+            "@langchain/core": [
+              "0.3.80"
+            ],
+            "axios": [
+              "0.19.2"
+            ]
+          }
+        },
+        "candidate": {
+          "sha256": "d821a0895393232cce30d0f7823597207f17c6220901d0d0a5b17dac95f7955f",
+          "productionEntries": 365,
+          "extraneous": 1,
+          "deprecated": 3,
+          "versions": {
+            "knex": [
+              "3.3.0"
+            ],
+            "mysql2": [
+              "3.27.0"
+            ],
+            "@langchain/core": [
+              "1.5.7"
+            ],
+            "axios": [
+              "1.23.0"
+            ]
+          }
+        }
+      },
+      "radar": {
+        "legacy": {
+          "sha256": "ba360f93bb8cfce8c42f74cb949ff3e357012be97995b819ad7491efe3abcedc",
+          "productionEntries": 631,
+          "extraneous": 0,
+          "deprecated": 16,
+          "versions": {
+            "knex": [
+              "0.19.5"
+            ],
+            "mysql2": [
+              "3.27.0"
+            ],
+            "@langchain/core": [
+              "0.3.80"
+            ],
+            "axios": [
+              "0.19.2"
+            ]
+          }
+        },
+        "candidate": {
+          "sha256": "5a6dafea9dc1e443dca06403b60ef02089f5a34259f2fbec7d8280853a4d2c60",
+          "productionEntries": 352,
+          "extraneous": 0,
+          "deprecated": 3,
+          "versions": {
+            "knex": [
+              "3.3.0"
+            ],
+            "mysql2": [
+              "3.27.0"
+            ],
+            "@langchain/core": [
+              "1.5.7"
+            ],
+            "axios": [
+              "1.23.0"
+            ]
+          }
+        }
+      },
+      "sandbox": {
+        "legacy": {
+          "sha256": "e230e81a3c09a8b0ea4a43a234f532acf09cd2fca9de721ade52dc92d95d2340",
+          "productionEntries": 631,
+          "extraneous": 0,
+          "deprecated": 16,
+          "versions": {
+            "knex": [
+              "0.19.5"
+            ],
+            "mysql2": [
+              "3.27.0"
+            ],
+            "@langchain/core": [
+              "0.3.80"
+            ],
+            "axios": [
+              "0.19.2"
+            ]
+          }
+        },
+        "candidate": {
+          "sha256": "e44be5225fc58eed376a0cc27eac0118f59d361e2da1de2e9649d2e71e7d339e",
+          "productionEntries": 372,
+          "extraneous": 0,
+          "deprecated": 3,
+          "versions": {
+            "knex": [
+              "3.3.0"
+            ],
+            "mysql2": [
+              "3.27.0"
+            ],
+            "@langchain/core": [
+              "1.5.7"
+            ],
+            "axios": [
+              "1.23.0"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "releaseCheck": {
+    "original": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+    "originalLockRestored": true,
+    "cliOmittedInProduction": true,
+    "stock": true
+  },
+  "originalMatrix": {
+    "node": "v22.22.0",
+    "startedAt": "2026-12-28T18:14:21.528Z",
+    "exitCode": 1,
+    "passCount": 11,
+    "total": 13,
+    "installedAndLoaded": 13,
+    "projects": [
+      {
+        "name": "elpis-careermap",
+        "revision": "98bf5a8884*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test:world",
+            "status": "pass",
+            "counts": {}
+          }
+        ]
+      },
+      {
+        "name": "elpis-careermap-mp",
+        "revision": "a29d9c837c",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {}
+          }
+        ]
+      },
+      {
+        "name": "elpis-context",
+        "revision": "69ee03d5a5*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 1
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 231,
+              "pass": 229,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 2,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-demo",
+        "revision": "f55bd6f1d4*",
+        "verdict": "regression",
+        "steps": [
+          {
+            "name": "build:modules",
+            "status": "fail",
+            "reason": "退出 2"
+          },
+          {
+            "name": "build:prod",
+            "status": "skip",
+            "reason": "前序构建失败"
+          },
+          {
+            "name": "test",
+            "status": "skip",
+            "reason": "无测试脚本"
+          }
+        ],
+        "baseline": [
+          {
+            "name": "build:modules",
+            "status": "pass"
+          },
+          {
+            "name": "build:prod",
+            "status": "pass",
+            "templates": 5
+          },
+          {
+            "name": "test",
+            "status": "skip",
+            "reason": "无测试脚本"
+          }
+        ]
+      },
+      {
+        "name": "elpis-eval",
+        "revision": "a968e5dc3e*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 1
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 26,
+              "pass": 26,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-fitroom",
+        "revision": "2ed58695e2*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test:fitroom",
+            "status": "pass",
+            "counts": {}
+          }
+        ]
+      },
+      {
+        "name": "elpis-lens",
+        "revision": "32e14cf8ef*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 42,
+              "pass": 42,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-playlab",
+        "revision": "32b049a0af*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test:lab",
+            "status": "pass",
+            "counts": {}
+          }
+        ]
+      },
+      {
+        "name": "elpis-radar",
+        "revision": "eebbf7bb83",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass"
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 122,
+              "pass": 122,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-rag",
+        "revision": "fd6341b48c*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 1
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 2,
+              "pass": 2,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-repomap",
+        "revision": "142de0391b*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 239,
+              "pass": 237,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 2,
+              "todo": 0
+            }
+          },
+          {
+            "name": "mcp:test",
+            "status": "pass",
+            "counts": {
+              "tests": 6,
+              "pass": 6,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 0,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-sandbox",
+        "revision": "f9f4520d02*",
+        "verdict": "regression",
+        "steps": [
+          {
+            "name": "build",
+            "status": "pass"
+          },
+          {
+            "name": "test",
+            "status": "fail",
+            "counts": {
+              "tests": 102,
+              "pass": 95,
+              "fail": 1,
+              "cancelled": 0,
+              "skipped": 6,
+              "todo": 0
+            },
+            "reason": "退出 1"
+          }
+        ],
+        "baseline": [
+          {
+            "name": "build",
+            "status": "pass"
+          },
+          {
+            "name": "test",
+            "status": "pass",
+            "counts": {
+              "tests": 102,
+              "pass": 96,
+              "fail": 0,
+              "cancelled": 0,
+              "skipped": 6,
+              "todo": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "elpis-wayplay",
+        "revision": "a1824802a2*",
+        "verdict": "pass",
+        "steps": [
+          {
+            "name": "build:modules",
+            "status": "pass"
+          },
+          {
+            "name": "build:prod",
+            "status": "pass",
+            "templates": 2
+          },
+          {
+            "name": "test:engine",
+            "status": "pass",
+            "counts": {}
+          }
+        ]
+      }
+    ]
+  },
+  "originalField": {
+    "exitCode": 1,
+    "passCount": 5,
+    "blocked": 3,
+    "node": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "builds": [
+      {
+        "project": "resume",
+        "name": "locked",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 5184,
+        "build:modules": {
+          "ms": 1676
+        },
+        "build:prod": {
+          "ms": 4809
+        },
+        "templates": 5,
+        "tests": null,
+        "pass": true
+      },
+      {
+        "project": "resume",
+        "name": "candidate",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+        "setupMs": 6893,
+        "pass": false,
+        "stage": "build:modules failed"
+      },
+      {
+        "project": "radar",
+        "name": "locked",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 4106,
+        "build": {
+          "ms": 2005
+        },
+        "test": {
+          "ms": 6440
+        },
+        "tests": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "pass": true
+      },
+      {
+        "project": "radar",
+        "name": "candidate",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+        "setupMs": 5438,
+        "build": {
+          "ms": 2075
+        },
+        "test": {
+          "ms": 6569
+        },
+        "tests": {
+          "tests": 122,
+          "pass": 122,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "pass": true
+      }
+    ],
+    "rows": [
+      {
+        "project": "resume",
+        "group": "2.2",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 0,
+          "fields": [
+            4,
+            5
+          ],
+          "deniedReads": 0,
+          "brief": [
+            "failed",
+            "succeeded"
+          ],
+          "bindingChecked": false,
+          "traceChecked": false
+        },
+        "ms": 859
+      },
+      {
+        "project": "radar",
+        "group": "2.2",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 0,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": false
+        },
+        "ms": 573
+      },
+      {
+        "project": "radar",
+        "group": "nest-vue",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 0,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": false
+        },
+        "ms": 141
+      },
+      {
+        "project": "radar",
+        "group": "core",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 192,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": false
+        },
+        "ms": 438
+      },
+      {
+        "project": "radar",
+        "group": "harness",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 623,
+          "imports": 1,
+          "references": 2,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": true
+        },
+        "ms": 1654
+      }
+    ],
+    "engineering": "incomplete",
+    "developerChoice": null,
+    "modelGain": null
+  },
+  "fixedResumeMigration": {
+    "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+    "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+    "setupMs": 6190,
+    "errors": [
+      "TS2345",
+      "TS2339",
+      "TS2345",
+      "TS2339",
+      "TS7006",
+      "TS2345",
+      "TS2345"
+    ],
+    "sameJavaScript": true,
+    "templates": 5,
+    "additionalGroups": {
+      "nest-vue": {
+        "declarationBytes": 0,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ]
+      },
+      "core": {
+        "declarationBytes": 476,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": false
+      },
+      "harness": {
+        "declarationBytes": 770,
+        "imports": 6,
+        "references": 1,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": true
+      }
+    }
+  },
+  "workspaceMigration": {
+    "checkedOn": [
+      "v22.22.0",
+      "v24.24.0"
+    ],
+    "resume": {
+      "name": "resume",
+      "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "snapshot": "1e7cd156e092547b34598c2c6c6a2d6e54a72b95824de20ce3b7a8002bf28a33",
+      "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+      "sourceHashes": [
+        "4088e75dcd371ee46ad3d95dffac79be50b5def23d8d2a2219c23078b091e538",
+        "3f86023f9fc6421c1b1b3ffddeb5236f60cee96d0704a5680a5f602432c85c8f"
+      ],
+      "lock": "d821a0895393232cce30d0f7823597207f17c6220901d0d0a5b17dac95f7955f",
+      "templates": 5,
+      "identity": {
+        "mysql": "9.6.0",
+        "stock": {
+          "before": "24a402ed281059980468ffbb90d100460982312bc2811bcda914f4e4c7eed8dd",
+          "after": "0a5151bdb136fb281e8b1e2ba2d52d27295fb552c398395080a42199a4889203"
+        },
+        "logins": 3,
+        "isolatedHistories": 4,
+        "deniedTraces": 3,
+        "sessionsAfterClose": 0
+      },
+      "serviceJs": "7e7b5c17e4120d365f84bad492b628973eaefc4231371d1ce7e701840183e5fb",
+      "restored": {
+        "version": "2.2.0",
+        "lock": "ae2cf59e954d9281e53b3b5142197a4c56cea3c0a1c97e6daa513cd422cc645a"
+      }
+    },
+    "sandbox": {
+      "name": "sandbox",
+      "revision": "f9f4520d022b63baf2ebb96d79a0440ff9b39979",
+      "snapshot": "84dc20578cb32ac4847f9fe0ab8e0263542cb912fe9d08cd1e40ade7fa892708",
+      "integrity": "sha512-eW+G0sMuStztuetaaG3fSm/gTBEjuEy+I5McosHnZkEsjnyliphH+j16xv0HQVgaIY2ulfiqZODMC6pSM+Q9wQ==",
+      "sourceHashes": [
+        "f3e25314bb59157785a5ab8e35568177138ad3e8081a2e7b8af623a32f66278b",
+        "cca18604444b7e4fc38abc0b6a0e218026a174eb436dc13d6ae1d4a86760a746"
+      ],
+      "lock": "e44be5225fc58eed376a0cc27eac0118f59d361e2da1de2e9649d2e71e7d339e",
+      "tests": {
+        "tests": 102,
+        "pass": 96,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 6,
+        "todo": 0
+      },
+      "restored": {
+        "version": "2.2.0",
+        "lock": "e230e81a3c09a8b0ea4a43a234f532acf09cd2fca9de721ade52dc92d95d2340"
+      }
+    }
+  },
+  "notRun": [
+    "upstream application changes",
+    "production identity, traffic and full gateway",
+    "multi-instance storage, disaster recovery and live database restore",
+    "Windows and dedicated Linux suites",
+    "paid models and developer choice",
+    "development dependency audit",
+    "publish, push, tag, merge, deploy"
+  ]
+}

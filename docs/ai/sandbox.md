@@ -1,12 +1,75 @@
-# Sandbox 外部执行接口
+# Sandbox 受控执行
 
-**Elpis 提供调用契约。** 应用提供适配器，外部服务负责隔离、授权、执行和回收。框架没有内置隔离环境，不会执行本地命令，也不会在失败时改用 MCP。测试适配器只能验证接口行为。
+从 3.0 起，服务端可用 `createSandbox` 登记一个固定程序。每次调用先按真实身份取得获准输入，再启动一次性 Linux 容器。普通服务、Job 和 Skill 可调用同一个任务。无需其他 Elpis 工程、常驻沙箱服务或大模型。已有 2.2 应用可以继续使用下文的 `runInSandbox` 适配器。
 
-需要独立的执行服务时，可以试用 [Elpis Sandbox](https://fsiaonma.github.io/elpis-sandbox/)（v0.4.0 预览版）。它在一次性 Linux 容器中运行已登记的任务，限制执行时间、CPU、内存和输出，单独确认资源回收。可先在[在线实验室](https://fsiaonma.github.io/elpis-sandbox/demo/#playground)模拟延迟统计或简历解析。真实执行仅限本机合成样本，参见 [GitHub 仓库](https://github.com/fsiaonma/elpis-sandbox)和[部署指南](https://github.com/fsiaonma/elpis-sandbox/blob/main/docs/console.md)。
+## 内置任务示例
+
+下面演示对一份合成样本统计超过 200 毫秒的记录数。先由运维人员审核本地 Node 镜像，固定完整的 `sha256:` 镜像 ID 作为服务配置。示例程序通过标准输入读取 JSON。镜像内无需安装 Elpis。
+
+```ts
+// app/latency.ts
+import { createSandbox, type SandboxReceipt } from '@fsiaonma/elpis/nest';
+
+type Caller = { userId: string };
+
+export function createLatencyCheck(image: string, save: (r: SandboxReceipt) => Promise<void>) {
+  const sandbox = createSandbox<Caller>([{
+    operation: 'count_slow',
+    image,
+    command: ['/usr/local/bin/node', '-e', `
+      const values = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+      console.log(values.filter(n => n > 200).length);
+    `],
+    limits: {
+      timeoutMs: 8000, cpuTimeMs: 2000, memoryMb: 128,
+      maxInputBytes: 256, maxOutputBytes: 64,
+    },
+    authorize(ref, caller) {
+      if (ref !== 'sample-1' || caller.userId !== 'sample-owner') return null;
+      return JSON.stringify([72, 153, 198, 200, 201, 140]);
+    },
+  }]);
+
+  return async (caller: Caller, runId?: string, signal?: AbortSignal) => {
+    const result = await sandbox.run({
+      operation: 'count_slow', inputRef: 'sample-1', runId, signal,
+    }, caller);
+    await save(result.receipt);
+    if (!result.ok) throw new Error(result.receipt.code);
+    if (!/^[0-6]$/.test(result.output.trim())) throw new Error('统计结果无效');
+    return { over200: Number(result.output) };
+  };
+}
+```
+
+合法调用得到 `{ over200: 1 }`。200 毫秒恰好在边界上。应用传入已鉴权的身份和受保护的回执存储函数。在 Skill 中将 `ctx.runId` 和 `ctx.signal` 传给该函数，向模型只返回审核过的字段。把身份、操作、镜像和命令放在服务端，不允许模型指定。普通任务无需构造 Agent。
+
+- `authorize(inputRef, caller, signal)` 每次检查所有权、权限、时效和数据大小。可异步返回字符串、独占的 `Uint8Array` 或 `null`。授权器在应用内执行，需自行限制读取量、处理取消。不要把 `inputRef` 拼接成路径。引用和可选的 `runId` 只接受字母、数字、下划线和连字符，使用无敏感信息的标识。
+- `createSandbox` 的第二个参数可指定本机绝对路径 `dockerPath`、`socketPath`。默认从可信 PATH 查找 Docker CLI，使用 `/var/run/docker.sock`。导入和登记不启动 Docker。执行要求本机 Linux 容器引擎和已缓存的受信镜像。镜像带挂载时拒绝启动。全程禁止拉取镜像、改在宿主机运行任务或回退到 MCP。
+- 程序以 UID/GID 65534 运行，禁用外部网络、特权和健康检查，只读根文件系统，移除 Linux capabilities，启用 no-new-privileges 和 [Docker 内置 seccomp 过滤](https://docs.docker.com/engine/security/seccomp/)。禁止把宿主目录和 Docker 套接字挂入任务。只登记已审查的程序和参数。镜像内自身的文件、环境变量仍可见，不能放密钥。
+- 时间从授权开始计算，包含容器初始化和结果检查。内存以 MiB 限制，禁用额外交换空间，进程上限 32。按总时限将 CPU 预算保守换算为每 100 毫秒的[调度配额](https://docs.docker.com/engine/containers/resource_constraints/)，另设向上取整到秒的每进程 CPU 上限。回执记录配置值，无法据此得出实际 CPU 耗时。登记时内存至少 6 MiB，每周期配额至少 1000 微秒。
+- 输入和输出分别按字节限制。标准输出与标准错误合计计量。成功时仅返回 UTF-8 标准输出，应用仍需校验内容。原始输出、异常和输入引用均不写入回执。框架不自动将结果送进模型或写入 Trace。
+
+## 核对内置任务的回执
+
+`result.ok` 为真才有 `output`。每次实际分派生成独立 `executionId`，可按同一 `runId` 串联多个任务。登记阶段的配置错误会直接抛出。分派前拒绝时只返回最小状态和原因。
+
+| 观察值 | 应用应如何处理 |
+| --- | --- |
+| `blocked` | 核实任务名、输入引用、调用身份或输入大小。常见原因有 `SANDBOX_UNKNOWN_TASK`、`SANDBOX_INVALID_REQUEST`、`SANDBOX_FORBIDDEN`、`SANDBOX_INPUT_LIMIT`。预取消会返回 `SANDBOX_ABORTED` |
+| `failed` | 核对 `code` 和 `cleanupCode`。引擎不可用或缺少必要限制时返回 `SANDBOX_UNAVAILABLE`。其余错误码见下表 |
+| `succeeded` | 程序正常退出，输出检查及回收已完成。仍需独立验证业务结果 |
+| `cleanup` | `not-needed` 表示未请求创建。成功移除并复查标签后为 `confirmed`。无法确认则为 `unconfirmed`，即使执行成功也不提供输出 |
+
+清理独立计时，内置任务的 `cleanupTimeoutMs` 默认 5000 毫秒。应用遇到未确认清理时按 `elpis.execution=<executionId>` 标签在同一引擎查验并告警。宿主进程崩溃或 Docker 失联时需要运维回收。为 Docker 套接字和执行服务设置访问边界，不向普通用户暴露 Docker API。这条路径仅用于受信任务处理受限输入，未认证可承载任意敌对代码。其他工具、MCP 和普通 Skill 的执行环境保持原样。
+
+## 兼容 2.2 的外部适配器
+
+应用也可自行提供 `SandboxAdapter`。以下示例的授权、实际限额、隔离和回收由适配器及其后端实现，使用 `runInSandbox` 时不会自动启用上述容器。
 
 以下用简历工作室举例。现有 [MCP](#ai/mcp.md) 示例用常驻 Python 进程处理 `parse_resume(file_path)`。stdio 子进程继承宿主环境，单次 RPC 超时只结束请求等待。若要求每次解析只能读一份文档、限制资源并在完成后回收，可以从 Skill 显式调用 `runInSandbox`。
 
-## 在 Skill 中使用
+### 在 Skill 中使用适配器
 
 服务端先校验用户对文档的访问权限，取得外部服务可识别的短期引用。用 `run` 或 `streamRun` 的 `context` 传递它，避免把宿主路径、文件内容或凭证写入模型参数。
 
@@ -17,7 +80,7 @@ await orchestrator.run('resume-analyst', '解析本次上传的简历', {
 });
 ```
 
-下面的 `documentAdapter` 由业务项目实现。模型只触发 Skill，操作名、引用和资源预算由服务端决定。示例中的 8192 字节是框架侧的摘要上限；接入 Elpis Sandbox 时，适配器应按执行端固定预算提交任务（输出上限 256 KiB），并在返回模型前另行限制摘要大小。
+下面的 `documentAdapter` 由业务项目实现。模型只触发 Skill，操作名、引用和资源预算由服务端决定。此处将摘要限制在 8192 字节，适配器也应在读取过程中限制流量。
 
 ```ts
 // app/skills/parse-document.skill.ts
@@ -45,7 +108,7 @@ export default {
 
 将 `parse-document` 加入目标 Agent 的 `skills`。如果该 Agent 必须走外部隔离路径，请从它的 `tools` 中移除原 `parse_resume`，同时移除不再使用的本地解析器配置。注册 Skill 本身不会关闭已配置的 MCP 服务。现有应用不使用该接口时无需改动。
 
-## 适配器职责
+### 适配器职责
 
 ```ts
 import type { SandboxAdapter, SandboxRequest } from '@fsiaonma/elpis/nest';
@@ -67,7 +130,7 @@ export const documentAdapter: SandboxAdapter = {
 - 四个限额均为正安全整数。外部服务实施总时限 `timeoutMs`、CPU 时间 `cpuTimeMs`、内存 `memoryMb` 及输出 `maxOutputBytes` 限制，并负责文件、网络和进程隔离。无法满足要求时应拒绝执行。
 - 适配器只返回可进入 Trace 和模型上下文的文本摘要。框架收到完整文本后才检查 UTF-8 字节数，适配器还需在读取响应时限制累计字节数。原始输入、模型参数和成功返回值仍遵循现有 Trace 规则。
 
-## 超时、取消和清理
+### 适配器的超时、取消和清理
 
 执行和清理分别限时，`timeoutMs` 和 `cleanupTimeoutMs` 上限均为 2147483647 毫秒，后者默认 1000 毫秒。参数无效或预先取消时不分派。分派后无论执行结果如何，框架都会等待一次独立的清理请求。取消发生在清理期间时，清理继续，执行结果丢弃。
 

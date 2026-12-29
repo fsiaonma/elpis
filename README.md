@@ -4,10 +4,10 @@
 
 # Elpis
 
-**The full-stack framework for admin systems and the AI agents that work inside them.**
+**A full-stack framework for AI coding agents to build and maintain traditional systems and AI applications.**
 
-NestJS on the server, Vite + Vue 3 in the browser, and a LangGraph agent runtime in the same process.<br />
-You write modules, configuration and agents. Elpis scans, assembles, builds and runs them.
+Find business rules, trace callers and check changes against real executions and independent tests.<br />
+Traditional services need no model key. Applications can use NestJS, Vite, Vue 3 and LangGraph agents.
 
 [![npm version](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![npm downloads](https://img.shields.io/npm/dm/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
@@ -15,7 +15,7 @@ You write modules, configuration and agents. Elpis scans, assembles, builds and 
 [![Docs](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis/pages.yml?branch=main&label=docs)](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4fc08d?logo=vue.js&logoColor=white)
@@ -36,28 +36,45 @@ You write modules, configuration and agents. Elpis scans, assembles, builds and 
 
 ---
 
+## Try Elpis 3.0
+
+**Elpis 3.0.0** brings business rules, execution records and regression checks into one package. Before npm publication, use the verified archive below. The default npm install follows the published version. See [migration and rollback](./docs/guide/upgrade-3.0.md).
+
+Database users should test the jump from Knex 0.19 to 3.3 in a disposable copy. Check typed queries, native promises, transaction rollback and connection cleanup. Applications that import Knex directly must review their own dependencies and lockfile.
+
+In an empty directory, install a reviewed local archive. This example uses synthetic inventory and a fixed model response. No API key, database or Docker is required.
+
+```sh
+npm init -y
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+../node_modules/.bin/elpis capability show stock.read
+node check.js
+node agent.js
+```
+
+The service uses `@fsiaonma/elpis/core` to load its declaration, authorize the caller and select public fields. The agent calls the same code through a Skill. The first version reports success even when access is denied. The second uses the tool result. The example checks the actual read, public fields and full answer against a reviewed rule. See the [inventory example](./examples/stock/README.md), [AI maintenance guide](./docs/guide/ai-maintenance.md) and [benchmark limits](./docs/guide/benchmark-3.0.md).
+
+With Elpis 3.0, a traditional web service can call `serverStart({ aiRuntime: false })`. A standalone job can call `jobStart('report', { bootstrap: { aiRuntime: false } })`. Each choice applies to that application context. This skips built-in AI routes, Agent and Skill discovery, MCP and idle stores. Existing applications keep AI enabled by default. The installed dependencies stay the same.
+
+**Before upgrading from 2.2**, configure `ai.access` for non-local AI HTTP requests. Check projected answers, scoped threads and Trace visibility with your actual client. Keep the original lockfile and a tested rollback. The AI runtime now uses LangChain and LangGraph 1.x and Zod 4. Check your application's own dependency tree and run `npm audit --omit=dev`. Test Chat Completions, tool calls and embeddings against your gateway before rollout.
+
+In [48 independent one-shot trials](./docs/guide/benchmark-3.0.md) on synthetic maintenance tasks, 16 submissions passed. The trials did not establish that Elpis adds more value as model capability increases.
+
 ## Ecosystem
 
-Elpis is the framework. Around it are five Harness tools and eight apps, each in its own repository.
-
-**Official website:** <https://fsiaonma.github.io/elpis/> (documentation in Chinese)
+Elpis 3.0 ships all five Harness capabilities in `@fsiaonma/elpis`. The separate Harness projects are retained for historical reference and no longer maintained. No sibling checkout or external Harness service is required.
 
 ### Elpis Harness
 
-Understand the code, run the task, watch the run, judge the result.
+- **RepoMap** locates direct imports of a capability in the source directories you select.
+- **Context** checks citations in rules, decisions and tests and returns the lines relevant to a maintenance task.
+- **Observe** identifies the Skill, child run, deployment revision and execution error associated with a run ID.
+- **Eval** checks execution, business results and answers against one reviewed expectation across revisions.
+- **Sandbox** includes task registration, input authorization, container execution and cleanup receipts. Only explicit calls use local Docker.
 
-- **RepoMap**: <https://github.com/fsiaonma/elpis-repomap> · [Website](https://fsiaonma.github.io/elpis-repomap/) · [Demo](https://fsiaonma.github.io/elpis-repomap/gallery/)
-  - Turns a repository into an onboarding report whose claims cite lines of code
-- **Context**: <https://github.com/fsiaonma/elpis-context> · [Website](https://fsiaonma.github.io/elpis-context/) · [Demo](https://fsiaonma.github.io/elpis-context/gallery/)
-  - Builds an evidence-backed dossier of structure, rules and design decisions
-- **Sandbox**: <https://github.com/fsiaonma/elpis-sandbox> · [Website](https://fsiaonma.github.io/elpis-sandbox/) · [Demo](https://fsiaonma.github.io/elpis-sandbox/demo/)
-  - Runs registered agent tasks in disposable Linux containers with fixed limits
-- **Observe**: <https://github.com/fsiaonma/elpis-observe> · [Website](https://fsiaonma.github.io/elpis-observe/) · [Demo](https://fsiaonma.github.io/elpis-observe/demo/)
-  - Stores and visualizes agent and RAG traces, from plan to final answer
-- **Eval**: <https://github.com/fsiaonma/elpis-eval> · [Website](https://fsiaonma.github.io/elpis-eval/) · [Demo](https://fsiaonma.github.io/elpis-eval/demo/)
-  - Compares agent runs against assertions and evaluates RAG knowledge bases
-
-**All five on one bug:** <a href="https://fsiaonma.github.io/elpis/harness/index.html#/en">interactive demo</a> · [run it locally](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [integration guide](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+In this checkout, run `npm run build`, then `node dist/cli.js capability snapshot --check` to verify the example. Rescan the selected source directories with `node dist/cli.js capability impact project.query --strict`.
 
 ### Elpis Apps
 
@@ -80,8 +97,8 @@ Understand the code, run the task, watch the run, judge the result.
 
 ## Quick Start
 
-- Node.js 20.19+ (20.x) or 22.12+, and npm 9+
-- An API key for an OpenAI-compatible model that supports tool calling
+- Elpis 3.0 applications require Node.js 22.12.0 or later and use npm 9+. To build Elpis from the locked source tree, use Node 22.x from 22.22.3 or Node 24.x from 24.15.0.
+- The online agent below uses an API key for an OpenAI-compatible model with tool calling. The CLI, traditional services and the offline example above need no model key.
 - No database. The commands below are for macOS and Linux
 
 ### 1. Create a project
@@ -191,7 +208,7 @@ serverStart({
 
 ```bash
 export OPENAI_API_KEY=your-key
-npx tsc && IP=127.0.0.1 node server.js
+npx tsc && _ENV=local IP=127.0.0.1 node server.js
 ```
 
 ### 4. Ask it something
@@ -203,8 +220,10 @@ curl http://127.0.0.1:8080/api/ai/agent/run \
 ```
 
 - `data.output`: the answer
-- `data.steps`: every step the agent took
-- `data.runId`: the id for fetching the trace later
+- `data.steps` contains a public summary of the execution
+- `data.runId` identifies the run for server-side review
+
+Use the local single-turn demo only on a trusted machine with public sample data. Outside local mode, [configure ai.access](./docs/guide/upgrade-3.0.md) to resolve authenticated callers, isolate conversations, check permissions and filter answers.
 
 For server-sent events, call `/api/ai/agent/run/stream` instead.
 
@@ -317,7 +336,7 @@ Run the two processes in separate terminals, then open <http://127.0.0.1:8080>.
 
 ```bash
 node build.js                              # Vite dev server with HMR
-npx tsc && IP=127.0.0.1 node server.js     # Nest server
+npx tsc && _ENV=local IP=127.0.0.1 node server.js     # Nest server
 ```
 
 Edit, detail and delete work the same way. More: [schema-view options](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) · [full project setup](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
@@ -342,7 +361,7 @@ An admin system plus agents usually means two stacks and two deployments. Elpis 
 | **Server** | Module scanning, validation, request signing, project isolation, jobs |
 | **Front end** | Schema-driven pages, four menu types, model inheritance, i18n |
 | **Agents** | Skills, tools, MCP, RAG, threads, multi-agent delegation, SSE streaming |
-| **Quality** | Guardrails, argument validation, traces, eval assertions, sandbox adapter |
+| **Quality** | Guardrails, argument validation, traces, eval assertions, sandbox tasks and adapters |
 
 ## Architecture
 
@@ -379,7 +398,7 @@ Delegation through `invoke_agent` uses the same loop, with cycle detection and a
 | Load compiled `dist/` | No TypeScript loader in production | A compile step |
 | Agents inside the Nest process | Direct access to services | Shared process resources |
 | File storage by default | No database to start | Swap it before scaling out |
-| Separate Harness tools | A smaller framework | More services to run |
+| Opt-in Harness features in the 3.0 project | Local analysis and verification in ordinary apps | Applications select source directories and review citations |
 
 ### What you can replace
 
@@ -449,8 +468,8 @@ npx tsc && node job.js
 |---|---|
 | `POST /api/ai/agent/run` | Run an agent and return the result |
 | `POST /api/ai/agent/run/stream` | Stream `step`, `delta` and `done` events |
-| `GET /api/ai/trace/:runId` | Fetch the full trace of a run |
-| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | List registered agents and tools |
+| `GET /api/ai/trace/:runId` | Read an authorized summary within the caller’s scope |
+| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | List permitted agent and tool names |
 | `GET /api/project` · `GET /api/project/list` | Read project configuration |
 
 `/api` paths need a request signature. Pages add it through `$curl`. See the [request pipeline](https://fsiaonma.github.io/elpis/#server/pipeline.md).
@@ -509,14 +528,28 @@ No. It generates the interface. You write the endpoints as an ordinary Nest cont
 <details>
 <summary><b>Do I need the Harness projects?</b></summary>
 
-No. Tracing, assertions and the sandbox adapter are built in. Harness adds platforms on top.
+No. Elpis 3.0 can generate, query and verify local impact records and compare reviewed runs in your application.
 </details>
 
 <details>
 <summary><b>Does Elpis isolate code that agents run?</b></summary>
 
-Not by itself. Isolation comes from the service behind your adapter, such as Elpis Sandbox.
+Only registered tasks explicitly invoked through `createSandbox` run in disposable Linux containers. The server chooses the program, limits and authorization policy. Execution requires local Docker and a reviewed local image. No other Elpis project is required. Failures never trigger host execution. Existing `runInSandbox` adapters remain supported.
 </details>
+
+## Inspect capabilities in Elpis 3.0
+
+After building this checkout, start with `node dist/cli.js --help`. In an application with this build installed, use the local `elpis` binary. Run `elpis capability list`, then `elpis capability show <id>` and `elpis capability verify <id>` in the application root. Each command prints one JSON object.
+
+Opt in with an `elpis.capabilities.json` array of public declarations. Each entry has an `id`, `purpose`, `contract` and `implementation`. Add project-relative paths in `rules`, `evidence` and `verify` for the policy, previous results and independent test. Verification checks local files only. Review the suggested `verify:<id>` npm script before running it separately. The CLI never starts the application or grants access to its data.
+
+For change planning, try `elpis capability impact "adjust invoice totals"` or use an exact capability ID. The optional `elpis.impact.json` snapshot adds direct imports, reviewed rules, historical decisions and test locations. A matching snapshot covers only the files it cites. Use `queryCapabilityImpact` with a running application to check actual Agent and Skill registrations. For each Skill, pass an independent deployment label as the fourth argument to `queryCapability` or `queryCapabilityImpact`, e.g. `{ expectedRevision: 'inventory-v2' }`. A `matched` binding confirms the declared ID, implementation reference and revision. Check execution and authorization separately.
+
+In the V3-14 local build, run `elpis capability impact invoice.read --strict` to rescan the selected capability. Compare `coverage.recorded` with `impact.state` and read `coverage.scan` for scope and gaps. A new importer can invalidate a previously matching record. Exit code 3 means the current locations cannot be confirmed. Dynamic targets need review. Even a successful check excludes aliases, indirect calls, runtime behavior and directories outside the declared scope. See the [maintenance guide](./docs/guide/ai-maintenance.md).
+
+To generate a snapshot, add `"analysis": { "sources": ["src"] }` to each participating declaration. Select directories covering the implementation and its consumers. Optionally add entries such as `{ "category": "business_rule", "title": "Public fields", "quote": "unique text from the rules file" }` to `analysis.knowledge`. If the public title itself uniquely identifies the reviewed text in its source, omit `quote`. Run `elpis capability snapshot`, review the output and save it as `elpis.impact.json`. Use `elpis capability snapshot --check` to rescan for new importers. Both commands leave existing files untouched.
+
+Opt in on a Skill with `capability: { definition, revision }` to record a public capability ID, implementation reference and deployment revision on execution steps. Use `observeCapabilityRun` on an authorized trace and `compareCapabilityRuns` to check two revisions against the same reviewed expectation. For [strict checks](./docs/guide/ai-maintenance.md), specify the target, caller scope and exact answer in `rule.business`. Supply independent access records as `executions`. Missing records yield `incomparable`. In this checkout, `npm run verify:project.query` reproduces a successful call and a correct answer that conceal an extra field in the returned data.
 
 ## Contributing
 

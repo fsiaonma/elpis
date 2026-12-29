@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "project.query",
+      "snapshot": "afa1f4cfbdf6a43c888d52838d23d4c90a5b094b1370021b4c97ae2ab8c8ad0a",
+      "imports": [
+        {
+          "from": "examples/project-query/app/modules/project-query/project-query.module.ts",
+          "claimId": "dep-1",
+          "line": 3
+        }
+      ],
+      "knowledge": [
+        {
+          "category": "business_rule",
+          "title": "项目摘要的首页字段只在显式开启时返回",
+          "line": 50
+        },
+        {
+          "category": "decision",
+          "title": "保留旧菜单，摘要策略不覆盖旧路由",
+          "line": 46
+        },
+        {
+          "category": "business_scenario",
+          "title": "核对两路字段与模型回填",
+          "line": 174
+        }
+      ]
+    }
+  ]
+}

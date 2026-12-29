@@ -1,4 +1,3 @@
-import { OpenAIEmbeddings } from '@langchain/openai';
 import { ConfigService } from '../../../config/config.service';
 import { EmbeddingProvider } from '../../contracts';
 
@@ -64,6 +63,7 @@ export function resolveEmbedder(
 
   if (modelConfig.provider === 'openai-compatible') {
     const apiKey = assertApiKey(name, modelConfig.apiKey);
+    const { OpenAIEmbeddings } = require('@langchain/openai') as typeof import('@langchain/openai');
     const embeddings = new OpenAIEmbeddings({
       apiKey,
       model: modelConfig.model ?? name,

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-28",
+  "implementation": "a46078ff331001c10e2bb24024878ae78d736382",
+  "previousIntegrity": "sha512-2VX/BFFDSP+0jVJbxaRO6whYFiN7MtbJqYqpkqW74d4LY0gq4Yq/6ueK4oIlJrdl4UQuj1TJQQv/JeIG8I+jBQ==",
+  "integrity": "sha512-vQPW3T9Vc87f2LDydKX071qLa9bEa5NfN1B7GS0suOvuCRMa1XQwZY6DAkx9brCktLIfKtCv+h3BIGccuc1qhw==",
+  "node": [
+    "v22.22.0",
+    "v24.24.0"
+  ],
+  "synthetic": true,
+  "environment": "production config, loopback HTTP, two test sessions, fixed local model",
+  "comparison": {
+    "before": {
+      "promptVisible": true,
+      "sharedHistory": true,
+      "foreignTraceReadable": true,
+      "traceInputVisible": true,
+      "rawAnswer": true,
+      "rawStream": true,
+      "sameCallerRetainsHistory": true,
+      "signatureGuardEnforced": true
+    },
+    "after": {
+      "promptVisible": false,
+      "sharedHistory": false,
+      "foreignTraceReadable": false,
+      "traceInputVisible": false,
+      "rawAnswer": false,
+      "rawStream": false,
+      "sameCallerRetainsHistory": true,
+      "signatureGuardEnforced": true
+    }
+  }
+}

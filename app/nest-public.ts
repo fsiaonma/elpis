@@ -24,6 +24,17 @@ export {
   confirmedFeedbackCases,
   createFeedbackCandidates,
 } from './ai/eval/feedback';
+export { type CapabilityAttempt, observeCapabilityRun } from './ai/trace/capability';
+export {
+  type CapabilityRule,
+  type CapabilityExecution,
+  type CapabilityReview,
+  type CapabilityCheck,
+  type BusinessCapabilityCheck,
+  type CapabilityComparison,
+  capabilityReviewId,
+  compareCapabilityRuns,
+} from './ai/eval/capability-regression';
 export * from './ai/contracts';
 export {
   type SandboxAdapter,
@@ -34,7 +45,18 @@ export {
   SandboxError,
   runInSandbox,
 } from './ai/sandbox/sandbox';
-export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun } from './ai/store/store.interface';
+export {
+  createSandbox,
+  type SandboxTask,
+  type SandboxCall,
+  type SandboxReceipt,
+  type SandboxResult,
+  type SandboxTaskCode,
+} from './ai/sandbox/registry';
+export type { DockerOptions as SandboxDockerOptions } from './ai/sandbox/docker';
+export type { MemoryEntry, MemoryStore, ThreadCheckpoint, TraceRun, TraceStore, TraceStoreOptions } from './ai/store/store.interface';
+export { TraceService, type TraceStatus } from './ai/trace/trace.service';
+export type { AiAccessResolver, AiAction, AiHttpAccess, RunAccess } from './ai/access';
 export { type AgentDefinition } from './ai/agent/agent.interface';
 export {
   type SkillContext,
@@ -49,5 +71,16 @@ export { ToolRegistryService } from './ai/tool/tool-registry.service';
 export { LangGraphOrchestratorService } from './ai/runtime/langgraph/langgraph-orchestrator.service';
 export { RagModule } from './ai/rag/rag.module';
 export { RetrieverService } from './ai/rag/retriever.service';
-export type { CapabilityBinding, CapabilityDefinition, CapabilityView } from './capability';
-export { queryCapability } from './ai/capability-bindings';
+export type {
+  CapabilityBinding, CapabilityBindingOptions, CapabilityBindingVerification,
+  CapabilityDefinition, CapabilityView, RegistrationConflict,
+} from './capability/definition';
+export { queryCapability, queryCapabilityImpact } from './ai/capability-bindings';
+export { createCapabilitySnapshot, type CapabilityEvidence } from './capability/evidence';
+export type { CapabilityImpact, CapabilityImpactOptions } from './capability/impact';
+export { generateCapabilitySnapshot, type CapabilityAnalysis } from './capability/analysis';
+export { loadCapabilityDefinition } from './capability/manifest';
+export {
+  bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,
+} from './capability/execution';
+export { ProjectService } from './modules/project/project.service';

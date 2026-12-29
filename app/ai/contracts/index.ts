@@ -46,6 +46,8 @@ export interface ToolResultOptions {
 
 /** run / streamRun 的可选参数。 */
 export interface RunOptions {
+  /** 仅由服务端传入。未提供时保留原受信进程内调用。 */
+  access?: import('../access').RunAccess;
   threadId?: string;
   /** 调用方上下文，原样传给本次运行中的每个 Skill（含被委派的 Agent）。 */
   context?: Record<string, unknown>;
@@ -111,8 +113,15 @@ export interface ExecuteError {
   message: string;
 }
 
+export interface CapabilityStamp {
+  id: string;
+  implementation: string;
+  revision: string;
+}
+
 export interface ExecuteResult {
   success: boolean;
+  capability?: CapabilityStamp;
   result?: unknown;
   error?: ExecuteError;
   source?: 'builtin' | 'mcp';

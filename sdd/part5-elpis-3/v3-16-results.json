@@ -1,0 +1,473 @@
+{
+  "stage": "V3-16",
+  "date": "2026-12-29",
+  "branch": "v3.0.0",
+  "artifactCommit": "205218b074095bc427550965f2e2b58418ea841a",
+  "testCommit": "4c3c25f7df5ac16b87562074dfcddda93021ad9e",
+  "disposition": "local-trial-only",
+  "publish": false,
+  "archive": "fsiaonma-elpis-3.0.0-rc.2.tgz",
+  "sha512": "1abd91c5a1cd0d3769bc9342d633a96c517ddc0ff18d55e1f1cbed7a6b6686d848985f701645eb95b5522c363452c5124266852cda037bf9eb7b6ad98e0bdcc9",
+  "archives": {
+    "old": {
+      "version": "2.2.0",
+      "size": 553838,
+      "unpacked": 1138322,
+      "entries": 432,
+      "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "diffToRC2": {"removed": [], "added": 82, "changed": 104}
+    },
+    "rc0": {
+      "version": "3.0.0-rc.0",
+      "size": 619630,
+      "unpacked": 1368735,
+      "entries": 502,
+      "integrity": "sha512-HNUvfJ3esA4NtxQlDbJGn1Ao2hUHRoovS9Wl3NYSY2UYj1xTUIzDgXzIZIjad0IvgKCrqEpQAttvR8FUCqB9wA==",
+      "diffToRC2": {"removed": [], "added": 12, "changed": 130}
+    },
+    "rc2": {
+      "version": "3.0.0-rc.2",
+      "size": 658109,
+      "unpacked": 1514410,
+      "entries": 514,
+      "integrity": "sha512-Gr2RxaHNDTdpvJNC1jOpbFF93A/xjVXh8cvtemtmhthImF9wFkXrlbVSLDY0UsUSQmaFLNoDe/nre2rZjgvcyQ=="
+    },
+    "prev": {
+      "version": "3.0.0-rc.0",
+      "size": 656729,
+      "unpacked": 1511108,
+      "entries": 514,
+      "integrity": "sha512-p6nXq4XXf959pLEzl90oO2wdpjQRH6ItIHncvZwIu+iVqIDjx8tZLBGFPoFtSN7V9jwfYkpwoGE9TW0ufIxo0A==",
+      "diffToRC2": {"removed": [], "added": 0, "changed": 6}
+    }
+  },
+  "tests": {
+    "npm": "npm 10.9.4",
+    "platform": "darwin",
+    "arch": "arm64",
+    "baselinePassed": 360,
+    "final": [
+      {"node": "22.22.0", "workspace": "working-tree", "passed": 365, "failed": 0, "skipped": 0, "identicalArchive": true},
+      {"node": "24.24.0", "workspace": "clean-archive", "passed": 365, "failed": 0, "skipped": 0, "identicalArchive": true}
+    ],
+    "access": {
+      "initial": "missing response data on Node 22, cause unknown",
+      "comparison": [
+        {"node": "22.22.0", "perRequestPassed": 349, "perCasePassed": 350, "totalEach": 350},
+        {"node": "24.24.0", "perRequestPassed": 350, "perCasePassed": 350, "totalEach": 350}
+      ],
+      "installedAfterChange": {"roundsPerNode": 5, "passedPerRound": 21}
+    },
+    "site": {"pages": 5, "widths": [1440, 390, 320]},
+    "rollback": {"versions": ["2.2.0", "3.0.0-rc.2", "2.2.0"], "thread": "before|candidate|restored", "originalIntegrityRestored": true}
+  },
+  "sandbox": {
+    "cases": [
+      ["latency", "SANDBOX_FORBIDDEN", "not-needed"],
+      ["latency", "succeeded", "confirmed"],
+      ["fail", "SANDBOX_EXECUTION_FAILED", "confirmed"],
+      ["overflow", "SANDBOX_OUTPUT_LIMIT", "confirmed"],
+      ["wait", "SANDBOX_TIMEOUT", "confirmed"]
+    ],
+    "probe": {
+      "over200": 1,
+      "uid": 65534,
+      "gid": 65534,
+      "memory": 134217728,
+      "swap": 0,
+      "pids": 32,
+      "cpu": [24691, 100000],
+      "readOnly": true,
+      "interfaces": 0,
+      "noSocket": true,
+      "noMarker": true,
+      "capsDropped": true,
+      "noNewPrivileges": true,
+      "filtering": true
+    },
+    "remaining": 0
+  },
+  "field": {
+    "node": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "builds": [
+      {
+        "project": "resume",
+        "name": "locked",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 4996,
+        "build:modules": {"ms": 1733},
+        "build:prod": {"ms": 4848},
+        "templates": 5,
+        "tests": null,
+        "pass": true
+      },
+      {
+        "project": "resume",
+        "name": "candidate",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-Gr2RxaHNDTdpvJNC1jOpbFF93A/xjVXh8cvtemtmhthImF9wFkXrlbVSLDY0UsUSQmaFLNoDe/nre2rZjgvcyQ==",
+        "setupMs": 5607,
+        "build:modules": {"ms": 1615},
+        "build:prod": {"ms": 4161},
+        "templates": 5,
+        "tests": null,
+        "pass": true
+      },
+      {
+        "project": "radar",
+        "name": "locked",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 3904,
+        "build": {"ms": 1975},
+        "test": {"ms": 6834},
+        "tests": {"tests": 122, "pass": 122, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+        "pass": true
+      },
+      {
+        "project": "radar",
+        "name": "candidate",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-Gr2RxaHNDTdpvJNC1jOpbFF93A/xjVXh8cvtemtmhthImF9wFkXrlbVSLDY0UsUSQmaFLNoDe/nre2rZjgvcyQ==",
+        "setupMs": 4466,
+        "build": {"ms": 1827},
+        "test": {"ms": 6683},
+        "tests": {"tests": 122, "pass": 122, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+        "pass": true
+      }
+    ],
+    "rows": [
+      {
+        "project": "resume",
+        "group": "2.2",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 0,
+          "fields": [4, 5],
+          "deniedReads": 0,
+          "brief": ["failed", "succeeded"],
+          "bindingChecked": false,
+          "traceChecked": false
+        },
+        "ms": 1032
+      },
+      {
+        "project": "resume",
+        "group": "nest-vue",
+        "pass": true,
+        "observations": {"declarationBytes": 0, "fields": [4, 5], "deniedReads": 0, "brief": ["failed", "succeeded"]},
+        "ms": 397
+      },
+      {
+        "project": "resume",
+        "group": "core",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 476,
+          "fields": [4, 5],
+          "deniedReads": 0,
+          "brief": ["failed", "succeeded"],
+          "bindingChecked": true,
+          "traceChecked": false
+        },
+        "ms": 787
+      },
+      {
+        "project": "resume",
+        "group": "harness",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 770,
+          "imports": 6,
+          "references": 1,
+          "fields": [4, 5],
+          "deniedReads": 0,
+          "brief": ["failed", "succeeded"],
+          "bindingChecked": true,
+          "traceChecked": true
+        },
+        "ms": 1141
+      },
+      {
+        "project": "radar",
+        "group": "2.2",
+        "pass": true,
+        "observations": {"declarationBytes": 0, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 544
+      },
+      {
+        "project": "radar",
+        "group": "nest-vue",
+        "pass": true,
+        "observations": {"declarationBytes": 0, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 147
+      },
+      {
+        "project": "radar",
+        "group": "core",
+        "pass": true,
+        "observations": {"declarationBytes": 192, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 468
+      },
+      {
+        "project": "radar",
+        "group": "harness",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 623,
+          "imports": 1,
+          "references": 2,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": true
+        },
+        "ms": 1602
+      }
+    ],
+    "engineering": "passed",
+    "developerChoice": null,
+    "modelGain": null
+  },
+  "compat": {
+    "startedAt": "2026-12-28T16:50:31.695Z",
+    "integrity": "sha512-Gr2RxaHNDTdpvJNC1jOpbFF93A/xjVXh8cvtemtmhthImF9wFkXrlbVSLDY0UsUSQmaFLNoDe/nre2rZjgvcyQ==",
+    "passed": 12,
+    "failed": 1,
+    "originalGitStatesUnchanged": true,
+    "results": [
+      {
+        "project": "elpis-careermap",
+        "revision": "98bf5a8884*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test:world", "status": "pass"}
+        ]
+      },
+      {
+        "project": "elpis-careermap-mp",
+        "revision": "a29d9c837c",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test", "status": "pass"}
+        ]
+      },
+      {
+        "project": "elpis-context",
+        "revision": "69ee03d5a5*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 1},
+          {"name": "test", "status": "pass", "counts": {"tests": 231, "pass": 229, "fail": 0, "cancelled": 0, "skipped": 2, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-demo",
+        "revision": "f55bd6f1d4*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build:modules", "status": "pass"},
+          {"name": "build:prod", "status": "pass", "templates": 5},
+          {"name": "test", "status": "skip", "reason": "无测试脚本"}
+        ]
+      },
+      {
+        "project": "elpis-eval",
+        "revision": "a968e5dc3e*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 1},
+          {"name": "test", "status": "pass", "counts": {"tests": 26, "pass": 26, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-fitroom",
+        "revision": "2ed58695e2*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test:fitroom", "status": "pass"}
+        ]
+      },
+      {
+        "project": "elpis-lens",
+        "revision": "32e14cf8ef*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test", "status": "pass", "counts": {"tests": 42, "pass": 42, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-playlab",
+        "revision": "32b049a0af*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test:lab", "status": "pass"}
+        ]
+      },
+      {
+        "project": "elpis-radar",
+        "revision": "eebbf7bb83",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass"},
+          {"name": "test", "status": "pass", "counts": {"tests": 122, "pass": 122, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-rag",
+        "revision": "fd6341b48c*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 1},
+          {"name": "test", "status": "pass", "counts": {"tests": 2, "pass": 2, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-repomap",
+        "revision": "142de0391b*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass", "templates": 2},
+          {"name": "test", "status": "pass", "counts": {"tests": 239, "pass": 237, "fail": 0, "cancelled": 0, "skipped": 2, "todo": 0}},
+          {"name": "mcp:test", "status": "pass", "counts": {"tests": 6, "pass": 6, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-sandbox",
+        "revision": "f9f4520d02*",
+        "locked": "2.2.0",
+        "verdict": "regression",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass"},
+          {
+            "name": "test",
+            "status": "fail",
+            "counts": {"tests": 102, "pass": 95, "fail": 1, "cancelled": 0, "skipped": 6, "todo": 0},
+            "reason": "退出 1"
+          }
+        ],
+        "baseline": [
+          {"name": "install", "status": "pass", "version": "2.2.0"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build", "status": "pass"},
+          {"name": "test", "status": "pass", "counts": {"tests": 102, "pass": 96, "fail": 0, "cancelled": 0, "skipped": 6, "todo": 0}}
+        ]
+      },
+      {
+        "project": "elpis-wayplay",
+        "revision": "a1824802a2*",
+        "locked": "2.2.0",
+        "verdict": "pass",
+        "steps": [
+          {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+          {"name": "smoke", "status": "pass"},
+          {"name": "build:modules", "status": "pass"},
+          {"name": "build:prod", "status": "pass", "templates": 2},
+          {"name": "test:engine", "status": "pass"}
+        ]
+      }
+    ],
+    "diagnosticOnly": {
+      "project": "elpis-sandbox",
+      "change": "test/bootstrap.js A01 expected version 2.2.0 -> 3.0.0-rc.2 in a temporary copy",
+      "steps": [
+        {"name": "install", "status": "pass", "version": "3.0.0-rc.2"},
+        {"name": "smoke", "status": "pass"},
+        {"name": "build", "status": "pass"},
+        {"name": "test", "status": "pass", "counts": {"tests": 102, "pass": 96, "fail": 0, "cancelled": 0, "skipped": 6, "todo": 0}}
+      ]
+    }
+  },
+  "audit": {
+    "registry": "https://registry.npmjs.org/",
+    "omit": "dev",
+    "baselineIdenticalToCandidateLock": true,
+    "candidateLock": {"info": 0, "low": 1, "moderate": 5, "high": 11, "critical": 0, "total": 17},
+    "installed": {"info": 0, "low": 1, "moderate": 5, "high": 12, "critical": 0, "total": 18},
+    "installedFindings": [
+      {
+        "package": "@fsiaonma/elpis",
+        "severity": "high",
+        "via": ["@langchain/core", "@langchain/langgraph", "@langchain/openai", "knex", "zod"]
+      },
+      {"package": "@langchain/core", "severity": "high", "via": ["langsmith", "uuid", "zod"]},
+      {
+        "package": "@langchain/langgraph",
+        "severity": "high",
+        "via": ["@langchain/core", "@langchain/langgraph-checkpoint", "@langchain/langgraph-sdk", "uuid", "zod"]
+      },
+      {"package": "@langchain/langgraph-checkpoint", "severity": "moderate", "via": ["@langchain/core", "uuid"]},
+      {"package": "@langchain/langgraph-sdk", "severity": "moderate", "via": ["@langchain/core", "uuid"]},
+      {"package": "@langchain/openai", "severity": "high", "via": ["@langchain/core", "openai", "zod"]},
+      {"package": "braces", "severity": "high", "via": ["https://github.com/advisories/GHSA-grv7-fg5c-xmjg"]},
+      {"package": "debug", "severity": "low", "via": ["https://github.com/advisories/GHSA-gxpj-cx7g-858c"]},
+      {
+        "package": "decode-uri-component",
+        "severity": "high",
+        "via": ["https://github.com/advisories/GHSA-vcc3-ghjq-m6fr", "https://github.com/advisories/GHSA-qr28-fpjm-wq7f"]
+      },
+      {"package": "findup-sync", "severity": "moderate", "via": ["micromatch"]},
+      {"package": "knex", "severity": "high", "via": ["https://github.com/advisories/GHSA-4jv9-3563-23j3", "debug", "liftoff", "uuid"]},
+      {
+        "package": "langsmith",
+        "severity": "high",
+        "via": [
+          "https://github.com/advisories/GHSA-v34v-rq6j-cj6p",
+          "https://github.com/advisories/GHSA-fw9q-39r9-c252",
+          "https://github.com/advisories/GHSA-rr7j-v2q5-chgv",
+          "https://github.com/advisories/GHSA-3644-q5cj-c5c7",
+          "uuid"
+        ]
+      },
+      {"package": "liftoff", "severity": "moderate", "via": ["findup-sync"]},
+      {"package": "micromatch", "severity": "high", "via": ["https://github.com/advisories/GHSA-952p-6rrq-rcjv", "braces"]},
+      {"package": "openai", "severity": "high", "via": ["zod"]},
+      {"package": "source-map-resolve", "severity": "high", "via": ["decode-uri-component"]},
+      {"package": "uuid", "severity": "moderate", "via": ["https://github.com/advisories/GHSA-w5hq-g745-h8pq"]},
+      {"package": "zod", "severity": "high", "via": ["https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"]}
+    ]
+  }
+}

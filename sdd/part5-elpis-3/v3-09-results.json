@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-28",
+  "implementation": "79821658c55ac126c61d3930d224ac82500fc0d4",
+  "npm": "10.9.4",
+  "originalIntegrity": "sha512-HNUvfJ3esA4NtxQlDbJGn1Ao2hUHRoovS9Wl3NYSY2UYj1xTUIzDgXzIZIjad0IvgKCrqEpQAttvR8FUCqB9wA==",
+  "candidate": {
+    "filename": "fsiaonma-elpis-3.0.0-rc.0.tgz",
+    "integrity": "sha512-TKc0GDfkJTxLbDfvPFBHpe9TgMVAVMeTV23sjRhcyq194o19C/2PksEytR0APPiZSSqv3om576exT86BjuCmJg==",
+    "size": 620712,
+    "unpackedSize": 1370664,
+    "entryCount": 502
+  },
+  "productionAudit": {
+    "command": "npm audit --omit=dev --json --registry=https://registry.npmjs.org/",
+    "lockBefore": {
+      "info": 0,
+      "low": 1,
+      "moderate": 16,
+      "high": 26,
+      "critical": 3,
+      "total": 46
+    },
+    "lockAfter": {
+      "info": 0,
+      "low": 1,
+      "moderate": 5,
+      "high": 11,
+      "critical": 0,
+      "total": 17
+    },
+    "installedBefore": {
+      "info": 0,
+      "low": 1,
+      "moderate": 13,
+      "high": 20,
+      "critical": 1,
+      "total": 35
+    },
+    "installedAfter": {
+      "info": 0,
+      "low": 1,
+      "moderate": 5,
+      "high": 12,
+      "critical": 0,
+      "total": 18
+    },
+    "exampleLockPathsBefore": {
+      "critical": [
+        "express > proxy-addr@2.0.7",
+        "nodemon > update-notifier > boxen > term-size > execa > cross-spawn@5.1.0",
+        "vite@8.3.0"
+      ],
+      "high": [
+        "@langchain/core > langsmith@0.3.87",
+        "@langchain/core@0.3.80",
+        "@langchain/langgraph@0.2.74",
+        "@langchain/openai > openai@4.104.0",
+        "@langchain/openai@0.3.17",
+        "@nestjs/platform-express > multer@2.2.0",
+        "@nestjs/platform-express@12.0.1",
+        "axios > follow-redirects@1.5.10",
+        "axios@0.19.2",
+        "express > body-parser@2.3.0",
+        "glob > minimatch > brace-expansion@1.1.18",
+        "knex > liftoff > findup-sync > micromatch@3.1.10",
+        "knex@0.19.5",
+        "less > probe-image-size@7.4.0",
+        "mysql2@3.24.4",
+        "nodemon > chokidar > braces > snapdragon > source-map-resolve > decode-uri-component@0.2.2",
+        "nodemon > chokidar > braces > snapdragon > source-map-resolve@0.5.3",
+        "nodemon > chokidar > braces@2.3.2",
+        "nodemon > chokidar@2.1.8",
+        "nodemon > update-notifier > boxen > term-size > execa@0.7.0",
+        "nodemon > update-notifier > boxen > term-size@1.2.0",
+        "nodemon > update-notifier > boxen@1.3.0",
+        "nodemon > update-notifier@2.5.0",
+        "nodemon@1.19.4",
+        "vite > postcss > source-map-js@1.2.1",
+        "zod@3.25.76"
+      ],
+      "moderate": [
+        "@langchain/core > uuid@10.0.0",
+        "@langchain/langgraph > @langchain/langgraph-checkpoint@0.0.18",
+        "@langchain/langgraph > @langchain/langgraph-sdk@0.0.112",
+        "echarts@5.6.0",
+        "express > qs@6.16.0",
+        "jsonwebtoken > semver@7.8.5",
+        "knex > liftoff > findup-sync@3.0.0",
+        "knex > liftoff@3.1.0",
+        "moment@2.30.1",
+        "node-schedule > cron-parser@4.9.0",
+        "node-schedule@2.1.1",
+        "nodemon > chokidar > anymatch@2.0.0",
+        "nodemon > chokidar > readdirp@2.2.1",
+        "nodemon > update-notifier > latest-version > package-json > got@6.7.1",
+        "nodemon > update-notifier > latest-version > package-json@4.0.1",
+        "nodemon > update-notifier > latest-version@3.1.0"
+      ],
+      "low": [
+        "knex > debug@4.1.1"
+      ]
+    },
+    "exampleLockPathsAfter": {
+      "critical": [],
+      "high": [
+        "@langchain/core > langsmith@0.3.87",
+        "@langchain/core@0.3.80",
+        "@langchain/langgraph@0.2.74",
+        "@langchain/openai > openai@4.104.0",
+        "@langchain/openai@0.3.17",
+        "knex > liftoff > findup-sync > micromatch > braces@2.3.2",
+        "knex > liftoff > findup-sync > micromatch > snapdragon > source-map-resolve > decode-uri-component@0.2.2",
+        "knex > liftoff > findup-sync > micromatch > snapdragon > source-map-resolve@0.5.3",
+        "knex > liftoff > findup-sync > micromatch@3.1.10",
+        "knex@0.19.5",
+        "zod@3.25.76"
+      ],
+      "moderate": [
+        "@langchain/core > uuid@10.0.0",
+        "@langchain/langgraph > @langchain/langgraph-checkpoint@0.0.18",
+        "@langchain/langgraph > @langchain/langgraph-sdk@0.0.112",
+        "knex > liftoff > findup-sync@3.0.0",
+        "knex > liftoff@3.1.0"
+      ],
+      "low": [
+        "knex > debug@4.1.1"
+      ]
+    },
+    "installedExtraAfter": [
+      "@langchain/core",
+      "@langchain/langgraph",
+      "@langchain/openai",
+      "knex",
+      "zod"
+    ]
+  },
+  "docker": {
+    "image": "sha256:fb3e59925bd0d9a0bf78a4c0c387e1753275e94646c4ff650080dfe5cb3574da",
+    "sameResultFor": [
+      "original",
+      "workspace",
+      "candidate"
+    ],
+    "observed": {
+      "over200": 1,
+      "uid": 65534,
+      "gid": 65534,
+      "memory": 134217728,
+      "swap": 0,
+      "pids": 32,
+      "cpu": [
+        24691,
+        100000
+      ],
+      "readOnly": true,
+      "interfaces": 0,
+      "noSocket": true,
+      "noMarker": true,
+      "capsDropped": true,
+      "noNewPrivileges": true,
+      "filtering": true
+    },
+    "receipts": [
+      "latency SANDBOX_FORBIDDEN not-needed",
+      "latency succeeded confirmed",
+      "fail SANDBOX_EXECUTION_FAILED confirmed",
+      "overflow SANDBOX_OUTPUT_LIMIT confirmed",
+      "wait SANDBOX_TIMEOUT confirmed",
+      "Verified five cases. No containers remain for these execution IDs."
+    ]
+  },
+  "node": "v22.22.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "builds": [
+    {
+      "project": "resume",
+      "name": "locked",
+      "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "setupMs": 4589,
+      "build:modules": {
+        "ms": 1519
+      },
+      "build:prod": {
+        "ms": 4397
+      },
+      "templates": 5,
+      "tests": null,
+      "pass": true
+    },
+    {
+      "project": "resume",
+      "name": "candidate",
+      "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+      "integrity": "sha512-TKc0GDfkJTxLbDfvPFBHpe9TgMVAVMeTV23sjRhcyq194o19C/2PksEytR0APPiZSSqv3om576exT86BjuCmJg==",
+      "setupMs": 5287,
+      "build:modules": {
+        "ms": 1631
+      },
+      "build:prod": {
+        "ms": 5916
+      },
+      "templates": 5,
+      "tests": null,
+      "pass": true
+    },
+    {
+      "project": "radar",
+      "name": "locked",
+      "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+      "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "setupMs": 4156,
+      "build": {
+        "ms": 2223
+      },
+      "test": {
+        "ms": 5326
+      },
+      "tests": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "pass": true
+    },
+    {
+      "project": "radar",
+      "name": "candidate",
+      "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+      "integrity": "sha512-TKc0GDfkJTxLbDfvPFBHpe9TgMVAVMeTV23sjRhcyq194o19C/2PksEytR0APPiZSSqv3om576exT86BjuCmJg==",
+      "setupMs": 5770,
+      "build": {
+        "ms": 1677
+      },
+      "test": {
+        "ms": 4528
+      },
+      "tests": {
+        "tests": 122,
+        "pass": 122,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "pass": true
+    }
+  ],
+  "rows": [
+    {
+      "project": "resume",
+      "group": "2.2",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": false,
+        "traceChecked": false
+      },
+      "ms": 761
+    },
+    {
+      "project": "resume",
+      "group": "nest-vue",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ]
+      },
+      "ms": 374
+    },
+    {
+      "project": "resume",
+      "group": "core",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 476,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": false
+      },
+      "ms": 656
+    },
+    {
+      "project": "resume",
+      "group": "harness",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 770,
+        "imports": 6,
+        "references": 1,
+        "fields": [
+          4,
+          5
+        ],
+        "deniedReads": 0,
+        "brief": [
+          "failed",
+          "succeeded"
+        ],
+        "bindingChecked": true,
+        "traceChecked": true
+      },
+      "ms": 1096
+    },
+    {
+      "project": "radar",
+      "group": "2.2",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 536
+    },
+    {
+      "project": "radar",
+      "group": "nest-vue",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 0,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 109
+    },
+    {
+      "project": "radar",
+      "group": "core",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 192,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": false
+      },
+      "ms": 425
+    },
+    {
+      "project": "radar",
+      "group": "harness",
+      "pass": true,
+      "observations": {
+        "declarationBytes": 623,
+        "imports": 1,
+        "references": 2,
+        "mutationsCaught": 2,
+        "restored": true,
+        "restoredTests": 8,
+        "snapshotRenewed": true
+      },
+      "ms": 1278
+    }
+  ],
+  "engineering": "passed",
+  "developerChoice": null,
+  "modelGain": null
+}

@@ -1,6 +1,8 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import path from 'path';
 import glob from 'glob';
+import type { RegistrationConflict } from '../../capability/definition';
+import { RegistrationSources, relativeSource } from '../registration';
 import { SkillDefinition } from './skill.interface';
 
 function isSkillDefinition(value: unknown): value is SkillDefinition {
@@ -22,6 +24,7 @@ function isSkillDefinition(value: unknown): value is SkillDefinition {
 export class SkillScannerService implements OnModuleInit {
   private readonly skills = new Map<string, SkillDefinition>();
 
+  private readonly origins = new RegistrationSources('skill');
   private scanned = false;
 
   get isReady(): boolean {
@@ -35,6 +38,10 @@ export class SkillScannerService implements OnModuleInit {
 
   get(name: string): SkillDefinition | undefined {
     return this.skills.get(name);
+  }
+
+  conflict(name: string): RegistrationConflict | undefined {
+    return this.origins.conflict(name);
   }
 
   toToolsPayload(): Record<string, unknown>[] {
@@ -53,19 +60,21 @@ export class SkillScannerService implements OnModuleInit {
     const files = glob.sync(pattern);
 
     for (const file of files) {
+      const source = relativeSource(file);
       try {
         // eslint-disable-next-line @typescript-eslint/no-var-requires, global-require
         const mod = require(file) as { default?: unknown };
         const skill = mod.default ?? mod;
 
         if (!isSkillDefinition(skill)) {
-          console.warn(`[SkillScanner] skip invalid skill: ${file}`);
+          console.warn(`[SkillScanner] skip invalid skill: ${source}`);
           continue;
         }
 
+        this.origins.record(skill.name, source);
         this.skills.set(skill.name, skill);
-      } catch (error) {
-        console.warn(`[SkillScanner] failed to load: ${file}`, error);
+      } catch {
+        console.warn(`[SkillScanner] failed to load: ${source}`);
       }
     }
 

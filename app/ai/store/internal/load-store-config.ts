@@ -10,7 +10,7 @@ interface VectorStoreConfig {
 }
 
 interface StoreConfig {
-  trace?: string;
+  trace?: string | import('../store.interface').TraceStoreOptions;
   vector?: string | VectorStoreConfig;
 }
 
@@ -21,7 +21,7 @@ function getStoreConfig(configService: ConfigService): StoreConfig {
 
 export function resolveTraceStorePath(configService: ConfigService): string {
   const store = getStoreConfig(configService);
-  const tracePath = store.trace;
+  const tracePath = typeof store.trace === 'string' ? store.trace : store.trace?.path;
 
   if (typeof tracePath === 'string' && tracePath.trim() !== '') {
     return path.resolve(tracePath);

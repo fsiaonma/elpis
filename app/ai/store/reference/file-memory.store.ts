@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { writeJson } from './write-json';
 import { MemoryStore, ThreadCheckpoint } from '../store.interface';
 
 export class FileMemoryStore implements MemoryStore {
@@ -9,7 +10,7 @@ export class FileMemoryStore implements MemoryStore {
 
   async save(checkpoint: ThreadCheckpoint): Promise<void> {
     const filePath = this.resolvePath(checkpoint.threadId);
-    await fs.promises.writeFile(filePath, JSON.stringify(checkpoint, null, 2), 'utf-8');
+    await writeJson(filePath, checkpoint);
   }
 
   async load(threadId: string): Promise<ThreadCheckpoint | null> {

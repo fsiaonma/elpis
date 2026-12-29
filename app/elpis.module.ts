@@ -3,7 +3,6 @@ import { Module as NodeModule } from 'module';
 import { createRequire } from 'module';
 import * as fs from 'fs';
 import * as path from 'path';
-import { AiModule } from './ai/ai.module';
 import { FallbackModule } from './common/fallback/fallback.module';
 import { applyStaticAssets } from './common/middleware';
 import { ExtendModule } from './extend/extend.module';
@@ -69,13 +68,18 @@ function scanBusinessModules(strict: boolean): Type<unknown>[] {
 // 只在启动时扫描，避免导入包时就按错误的 cwd 加载业务模块。
 @Module({})
 export class ElpisModule {
-  static register(mode: 'server' | 'job' = 'server'): DynamicModule {
+  static register(mode: 'server' | 'job' = 'server', aiRuntime = true): DynamicModule {
+    if (typeof aiRuntime !== 'boolean') throw new TypeError('aiRuntime must be a boolean');
+    // 只在当前上下文需要时加载，保持旧应用的模块顺序和类令牌。
+    const ai = aiRuntime
+      ? [(runtimeRequire('./ai/ai.module') as typeof import('./ai/ai.module')).AiModule]
+      : [];
     const business = scanBusinessModules(mode === 'job');
     return {
       module: ElpisModule,
       imports: mode === 'job'
-        ? [ExtendModule, AiModule, ...business]
-        : [ExtendModule, ProjectModule, ViewModule, AiModule, ...business, FallbackModule],
+        ? [ExtendModule, ...ai, ...business]
+        : [ExtendModule, ProjectModule, ViewModule, ...ai, ...business, FallbackModule],
     };
   }
 

@@ -22,7 +22,7 @@
 | `s_t` | 当前毫秒时间戳 |
 | `s_sign` | `md5(`${SIGN_KEY}_${s_t}`)` |
 
-- 时间戳与服务端相差超过 **10 分钟**（600000ms）视为过期
+- 时间戳只接受十进制整数字符串，与服务端相差超过 **10 分钟**（600000ms）时拒绝，两个方向都检查。签名仅覆盖时间戳，身份、操作许可与防重复提交另行校验。
 - 校验失败返回 `{ success: false, code: 445, message: 'signature not correct or api timeout!!' }`
 - 前端 `$curl` 已自动签名；`SIGN_KEY` 与框架 `app/pages/common/curl.js` 中保持一致
 
@@ -97,8 +97,9 @@ new ValidationPipe({
 
 | 抛出 | 返回 |
 | --- | --- |
-| `HttpException`，响应体是含 `code` 的对象 | 原样返回该对象，HTTP 状态码沿用 |
-| `HttpException` 状态为 `403` / `302` | 不处理（交给 Guard 已经写好的响应，例如重定向） |
+| 已发送响应头或已经结束、断开的响应 | 不重复写入。手工发送响应头的组件负责结束连接 |
+| `HttpException` 状态为 `403` / `302` | 未发送时 403 返回固定拒绝 JSON 和业务码 `40301`，302 保留应用设置的 Location 并结束响应 |
+| 其他 `HttpException`，响应体是含 `code` 的对象 | 原样返回该对象，HTTP 状态码沿用 |
 | 渲染页面时模板不存在 | 302 重定向到 `homePage`；未配置 `homePage` 或缺失的就是 `homePage` 所在页面时，返回 500 说明页 |
 | 其他任何错误 | `{ success: false, code: 50000, message: '网络异常 请稍后重试' }`，并记录日志 |
 

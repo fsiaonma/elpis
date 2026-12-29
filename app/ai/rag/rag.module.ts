@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { StoreModule } from '../store/store.module';
+import { VectorStoreModule } from '../store/store.module';
 import { RetrieverService } from './retriever.service';
 
 @Module({
-  imports: [StoreModule],
+  imports: [VectorStoreModule],
   providers: [RetrieverService],
   exports: [RetrieverService],
 })

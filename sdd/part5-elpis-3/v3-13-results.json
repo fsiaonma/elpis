@@ -1,0 +1,637 @@
+{
+  "date": "2026-12-28",
+  "implementation": "20641b22b308572a21767bca383a1e7978bc8b0b",
+  "previousIntegrity": "sha512-vQPW3T9Vc87f2LDydKX071qLa9bEa5NfN1B7GS0suOvuCRMa1XQwZY6DAkx9brCktLIfKtCv+h3BIGccuc1qhw==",
+  "integrity": "sha512-hozW7kZatxv04JHw13LZZw8gFX1YrDUdnOGnMK/az41gBo9hCXuKvbidFY54isnYqqCbfb2YFLhZvjHN5GXJIQ==",
+  "productionInstall": {
+    "npm": "10.9.4",
+    "directDependencies": 37,
+    "addedPackagesEach": 470,
+    "matchingThirdPartyLockEntries": 495,
+    "previous": {
+      "archiveBytes": 647758,
+      "unpackedBytes": 1476492,
+      "files": 510,
+      "nodeModulesKiB": 281472
+    },
+    "current": {
+      "archiveBytes": 650167,
+      "unpackedBytes": 1486127,
+      "files": 510,
+      "nodeModulesKiB": 281476
+    }
+  },
+  "synthetic": true,
+  "sampleFields": [
+    "importMs",
+    "readyMs",
+    "rssMiB"
+  ],
+  "previous": "V3-12",
+  "current": "V3-13",
+  "localHttpAndSseBothVersions": {
+    "promptVisible": false,
+    "sharedHistory": false,
+    "foreignTraceReadable": false,
+    "traceInputVisible": false,
+    "rawAnswer": false,
+    "rawStream": false,
+    "sameCallerRetainsHistory": true,
+    "signatureGuardEnforced": true
+  },
+  "localEmbeddingRequestsPerNode": 2,
+  "baselineWorkspaceBeforeChange": {
+    "node": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "rows": [
+      {
+        "mode": "job",
+        "version": "current",
+        "setting": "default",
+        "modules": 1696,
+        "langchain": 284,
+        "openai": 122,
+        "aiModule": true,
+        "directories": [
+          "memory",
+          "trace",
+          "vector"
+        ],
+        "median": {
+          "importMs": 366,
+          "readyMs": 381,
+          "rssMiB": 138
+        },
+        "samples": [
+          [632, 648, 133],
+          [359, 375, 138],
+          [366, 381, 139]
+        ]
+      },
+      {
+        "mode": "job",
+        "version": "current",
+        "setting": "off",
+        "modules": 1696,
+        "langchain": 284,
+        "openai": 122,
+        "aiModule": true,
+        "directories": [
+          "memory",
+          "trace",
+          "vector"
+        ],
+        "median": {
+          "importMs": 358,
+          "readyMs": 374,
+          "rssMiB": 138
+        },
+        "samples": [
+          [387, 401, 133],
+          [355, 371, 138],
+          [358, 374, 138]
+        ]
+      },
+      {
+        "mode": "server",
+        "version": "current",
+        "setting": "default",
+        "modules": 1765,
+        "langchain": 284,
+        "openai": 122,
+        "aiModule": true,
+        "directories": [
+          "memory",
+          "trace",
+          "vector"
+        ],
+        "median": {
+          "importMs": 349,
+          "readyMs": 402,
+          "rssMiB": 145
+        },
+        "samples": [
+          [377, 443, 145],
+          [348, 402, 143],
+          [349, 401, 145]
+        ]
+      },
+      {
+        "mode": "server",
+        "version": "current",
+        "setting": "off",
+        "modules": 1765,
+        "langchain": 284,
+        "openai": 122,
+        "aiModule": true,
+        "directories": [
+          "memory",
+          "trace",
+          "vector"
+        ],
+        "median": {
+          "importMs": 355,
+          "readyMs": 410,
+          "rssMiB": 143
+        },
+        "samples": [
+          [364, 415, 143],
+          [349, 402, 143],
+          [355, 410, 145]
+        ]
+      }
+    ]
+  },
+  "productionConsumer": [
+    {
+      "node": "v22.22.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rows": [
+        {
+          "mode": "job",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1636,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 344,
+            "readyMs": 360,
+            "rssMiB": 138
+          },
+          "samples": [
+            [341, 357, 138],
+            [345, 362, 138],
+            [355, 371, 137],
+            [344, 360, 138],
+            [342, 358, 138]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "default",
+          "modules": 1400,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 244,
+            "readyMs": 325,
+            "rssMiB": 124
+          },
+          "samples": [
+            [239, 318, 124],
+            [244, 324, 123],
+            [248, 328, 124],
+            [244, 325, 123],
+            [248, 331, 124]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "off",
+          "modules": 969,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 246,
+            "readyMs": 254,
+            "rssMiB": 110
+          },
+          "samples": [
+            [240, 249, 111],
+            [240, 248, 110],
+            [253, 261, 111],
+            [250, 258, 110],
+            [246, 254, 110]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1705,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 347,
+            "readyMs": 402,
+            "rssMiB": 144
+          },
+          "samples": [
+            [342, 395, 144],
+            [351, 404, 143],
+            [347, 402, 145],
+            [354, 408, 144],
+            [345, 399, 143]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "default",
+          "modules": 1469,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 244,
+            "readyMs": 366,
+            "rssMiB": 137
+          },
+          "samples": [
+            [243, 366, 137],
+            [244, 372, 137],
+            [246, 365, 138],
+            [240, 365, 137],
+            [250, 372, 138]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "off",
+          "modules": 1038,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 250,
+            "readyMs": 297,
+            "rssMiB": 122
+          },
+          "samples": [
+            [253, 301, 124],
+            [250, 297, 121],
+            [238, 286, 123],
+            [240, 286, 122],
+            [250, 297, 122]
+          ]
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rows": [
+        {
+          "mode": "job",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1636,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 318,
+            "readyMs": 334,
+            "rssMiB": 143
+          },
+          "samples": [
+            [316, 331, 143],
+            [318, 330, 143],
+            [318, 334, 143],
+            [399, 414, 142],
+            [386, 401, 143]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "default",
+          "modules": 1400,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 283,
+            "readyMs": 377,
+            "rssMiB": 138
+          },
+          "samples": [
+            [219, 292, 138],
+            [247, 331, 138],
+            [363, 453, 138],
+            [283, 377, 137],
+            [316, 442, 138]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "off",
+          "modules": 969,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 264,
+            "readyMs": 277,
+            "rssMiB": 119
+          },
+          "samples": [
+            [215, 222, 119],
+            [230, 237, 119],
+            [264, 277, 119],
+            [285, 295, 119],
+            [278, 288, 119]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1705,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 396,
+            "readyMs": 446,
+            "rssMiB": 149
+          },
+          "samples": [
+            [324, 383, 150],
+            [325, 366, 149],
+            [453, 506, 150],
+            [396, 446, 149],
+            [412, 460, 146]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "default",
+          "modules": 1469,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 276,
+            "readyMs": 412,
+            "rssMiB": 140
+          },
+          "samples": [
+            [246, 356, 140],
+            [241, 346, 141],
+            [285, 412, 139],
+            [289, 420, 139],
+            [276, 426, 142]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "off",
+          "modules": 1038,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 277,
+            "readyMs": 323,
+            "rssMiB": 123
+          },
+          "samples": [
+            [223, 258, 123],
+            [225, 261, 123],
+            [277, 323, 124],
+            [286, 332, 121],
+            [295, 338, 123]
+          ]
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rows": [
+        {
+          "mode": "job",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1636,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 294,
+            "readyMs": 305,
+            "rssMiB": 143
+          },
+          "samples": [
+            [290, 301, 143],
+            [331, 343, 144],
+            [293, 304, 143],
+            [293, 304, 143],
+            [294, 305, 143],
+            [294, 305, 143],
+            [295, 306, 142],
+            [293, 304, 143],
+            [294, 305, 143]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "default",
+          "modules": 1400,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 206,
+            "readyMs": 276,
+            "rssMiB": 138
+          },
+          "samples": [
+            [204, 273, 138],
+            [207, 277, 138],
+            [206, 275, 137],
+            [205, 275, 138],
+            [207, 277, 137],
+            [205, 276, 138],
+            [205, 274, 137],
+            [207, 277, 138],
+            [209, 280, 137]
+          ]
+        },
+        {
+          "mode": "job",
+          "version": "current",
+          "setting": "off",
+          "modules": 969,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 206,
+            "readyMs": 214,
+            "rssMiB": 119
+          },
+          "samples": [
+            [209, 216, 118],
+            [206, 214, 119],
+            [205, 212, 119],
+            [206, 213, 119],
+            [207, 215, 119],
+            [206, 213, 118],
+            [209, 217, 119],
+            [205, 212, 119],
+            [207, 214, 118]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "previous",
+          "setting": "default",
+          "modules": 1705,
+          "langchain": 219,
+          "openai": 122,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 295,
+            "readyMs": 331,
+            "rssMiB": 150
+          },
+          "samples": [
+            [296, 332, 150],
+            [295, 331, 149],
+            [293, 329, 150],
+            [296, 333, 150],
+            [294, 330, 149],
+            [291, 328, 150],
+            [326, 362, 150],
+            [295, 332, 149],
+            [294, 330, 149]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "default",
+          "modules": 1469,
+          "langchain": 188,
+          "openai": 0,
+          "aiModule": true,
+          "directories": [
+            "memory",
+            "trace",
+            "vector"
+          ],
+          "median": {
+            "importMs": 207,
+            "readyMs": 302,
+            "rssMiB": 139
+          },
+          "samples": [
+            [205, 302, 139],
+            [205, 302, 142],
+            [207, 302, 139],
+            [209, 305, 139],
+            [206, 303, 139],
+            [202, 296, 139],
+            [207, 302, 139],
+            [207, 303, 139],
+            [207, 303, 139]
+          ]
+        },
+        {
+          "mode": "server",
+          "version": "current",
+          "setting": "off",
+          "modules": 1038,
+          "langchain": 0,
+          "openai": 0,
+          "aiModule": false,
+          "directories": [],
+          "median": {
+            "importMs": 207,
+            "readyMs": 241,
+            "rssMiB": 123
+          },
+          "samples": [
+            [207, 242, 124],
+            [215, 261, 123],
+            [207, 240, 123],
+            [210, 243, 122],
+            [207, 239, 123],
+            [208, 241, 123],
+            [207, 241, 123],
+            [207, 240, 123],
+            [205, 238, 123]
+          ]
+        }
+      ]
+    }
+  ]
+}

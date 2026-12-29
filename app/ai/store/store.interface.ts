@@ -1,6 +1,8 @@
 export interface TraceRun {
   runId: string;
   agentName?: string;
+  /** 仅服务端使用。旧记录和未绑定的进程内运行没有此字段。 */
+  owner?: string;
   input?: unknown;
   output?: string;
   steps: unknown[];
@@ -8,8 +10,19 @@ export interface TraceRun {
 }
 
 export interface TraceStore {
-  save(run: TraceRun): Promise<void>;
-  load(runId: string): Promise<TraceRun | null>;
+  save(run: TraceRun, signal?: AbortSignal): Promise<void>;
+  load(runId: string, signal?: AbortSignal): Promise<TraceRun | null>;
+}
+
+export interface TraceStoreOptions {
+  path?: string;
+  use?: new (config: import('../../config/config.service').ConfigService) => TraceStore;
+  timeoutMs?: number;
+  shutdownMs?: number;
+  retries?: number;
+  maxPending?: number;
+  maxRetained?: number;
+  maxBytes?: number;
 }
 
 export interface MemoryEntry {

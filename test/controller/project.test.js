@@ -1,5 +1,6 @@
 const assert = require('assert');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const net = require('net');
 const supertest = require('supertest');
@@ -7,9 +8,31 @@ const md5 = require('md5');
 
 const signKey = 'klx05hb3n1c9ujp8uhxbs2ikkiowp212';
 const st = Date.now();
-const demoDir = path.resolve(__dirname, '../../../elpis-demo');
 
-const describeFn = fs.existsSync(demoDir) ? describe : describe.skip;
+// 独立应用覆盖多个模型、项目继承与嵌套菜单，不读取或改动同级项目。
+function prepareApplication(dir) {
+	const write = (file, data) => {
+		const dest = path.join(dir, file);
+		fs.mkdirSync(path.dirname(dest), { recursive: true });
+		fs.writeFileSync(dest, 'module.exports = ' + JSON.stringify(data) + ';');
+	};
+	write('config/config.default.js', {});
+	write('config/config.local.js', {});
+	const menu = [
+		{ key: 'home', name: 'Home', menuType: 'module', moduleType: 'custom', customConfig: { path: '/home' } },
+		{ key: 'pages', name: 'Pages', menuType: 'group', subMenu: [
+			{ key: 'report', name: 'Report', menuType: 'module', moduleType: 'iframe', iframeConfig: { path: '/report' } },
+			{ key: 'list', name: 'List', menuType: 'module', moduleType: 'schema', schemaConfig: { api: '/list', schema: {} } }
+		] }
+	];
+	write('model/local/model.js', { name: 'Local', desc: 'Public', homePage: '/home', menu });
+	write('model/local/project/demo.js', { name: 'Demo' });
+	write('model/local/project/second.js', { name: 'Second', desc: 'Second project' });
+	write('model/admin/model.js', { name: 'Admin', desc: 'Admin', homePage: '/admin', menu: [
+		{ key: 'admin', name: 'Admin', menuType: 'module', moduleType: 'sider', siderConfig: { menu } }
+	] });
+	write('model/admin/project/console.js', { name: 'Console' });
+}
 
 // 取一个空闲端口。不用默认的 8080：本机若已有服务监听 127.0.0.1:8080，
 // 请求会打到那个服务上，断言随之失败。
@@ -24,26 +47,22 @@ function getFreePort() {
 	});
 }
 
-describeFn('测试 project 相关接口', function() {
+describe('测试 project 相关接口', function() {
 	this.timeout(60000);
 
 	let modelList;
 	const projectList = [];
 	let request;
 	let app;
+	let applicationDir;
 	const originalCwd = process.cwd();
-	const modulesDir = path.join(demoDir, 'dist/modules');
-	const modulesBak = path.join(demoDir, 'dist/modules.__test_bak__');
-	let modulesHidden = false;
 	const originalPort = process.env.PORT;
 	const originalIp = process.env.IP;
 
 	it('启动服务', async () => {
-		if (fs.existsSync(modulesDir)) {
-			fs.renameSync(modulesDir, modulesBak);
-			modulesHidden = true;
-		}
-		process.chdir(demoDir);
+		applicationDir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-controller-'));
+		prepareApplication(applicationDir);
+		process.chdir(applicationDir);
 		process.env.PORT = String(await getFreePort());
 		process.env.IP = '127.0.0.1';
 		const { bootstrap } = require('../../dist/main');
@@ -55,18 +74,18 @@ describeFn('测试 project 相关接口', function() {
 				projectList.push(project[pKey]);
 			}
 		});
+		assert.strictEqual(projectList.length, 3);
 		request = supertest(app.getHttpServer());
 	});
 
 	after(async function() {
-		if (app) {
-			await app.close();
-		}
-		process.chdir(originalCwd);
-		if (originalPort === undefined) { delete process.env.PORT; } else { process.env.PORT = originalPort; }
-		if (originalIp === undefined) { delete process.env.IP; } else { process.env.IP = originalIp; }
-		if (modulesHidden && fs.existsSync(modulesBak)) {
-			fs.renameSync(modulesBak, modulesDir);
+		try {
+			if (app) await app.close();
+		} finally {
+			process.chdir(originalCwd);
+			if (originalPort === undefined) { delete process.env.PORT; } else { process.env.PORT = originalPort; }
+			if (originalIp === undefined) { delete process.env.IP; } else { process.env.IP = originalIp; }
+			if (applicationDir) fs.rmSync(applicationDir, { recursive: true, force: true });
 		}
 	});
 
@@ -206,7 +225,7 @@ describeFn('测试 project 相关接口', function() {
 	});
 
 	it('GET /api/project/list with proj_key', async () => {
-		const { key: projKey } = projectList[Math.floor(Math.random() * projectList.length)];
+		const projKey = 'demo';
 		console.log(`---------- GET /api/project/list with proj_key: ${projKey}`);
 		const { modelKey } = projectList.find(item => item.key === projKey);
 

@@ -30,21 +30,9 @@ function createMemoryStore(configService: ConfigService): MemoryStore {
   return store;
 }
 
+// 单独使用检索时只初始化向量存储。完整运行时复用同一个 Provider。
 @Module({
   providers: [
-    {
-      provide: TRACE_STORE,
-      useFactory: (configService: ConfigService) => {
-        const tracePath = resolveTraceStorePath(configService);
-        return new FileTraceStore(tracePath);
-      },
-      inject: [ConfigService],
-    },
-    {
-      provide: MEMORY_STORE,
-      useFactory: createMemoryStore,
-      inject: [ConfigService],
-    },
     {
       provide: VECTOR_STORE,
       useFactory: (configService: ConfigService) => {
@@ -62,6 +50,36 @@ function createMemoryStore(configService: ConfigService): MemoryStore {
       inject: [ConfigService],
     },
   ],
-  exports: [TRACE_STORE, MEMORY_STORE, VECTOR_STORE],
+  exports: [VECTOR_STORE],
+})
+export class VectorStoreModule {}
+
+@Module({
+  imports: [VectorStoreModule],
+  providers: [
+    {
+      provide: TRACE_STORE,
+      useFactory: (configService: ConfigService) => {
+        const Store = configService.get('ai.store.trace.use') as import('./store.interface').TraceStoreOptions['use'];
+        if (Store !== undefined) {
+          if (typeof Store !== 'function') throw new TypeError('Invalid TraceStore constructor');
+          const store = new Store(configService);
+          if (typeof store.save !== 'function' || typeof store.load !== 'function') {
+            throw new TypeError('TraceStore must implement load and save');
+          }
+          return store;
+        }
+        const tracePath = resolveTraceStorePath(configService);
+        return new FileTraceStore(tracePath);
+      },
+      inject: [ConfigService],
+    },
+    {
+      provide: MEMORY_STORE,
+      useFactory: createMemoryStore,
+      inject: [ConfigService],
+    },
+  ],
+  exports: [TRACE_STORE, MEMORY_STORE, VectorStoreModule],
 })
 export class StoreModule {}

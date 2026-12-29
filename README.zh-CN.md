@@ -4,10 +4,10 @@
 
 # Elpis
 
-**同时做中后台和 AI Agent 的全栈框架。**
+**面向 AI 编程助手的全栈框架，用于开发和维护传统系统与 AI 应用。**
 
-服务端是 NestJS，前端是 Vite + Vue 3，基于 LangGraph 的 Agent 运行时跑在同一个进程里。<br />
-你写模块、配置和 Agent，扫描、装配、构建和运行交给 Elpis。
+AI 可以查到业务规则、追踪调用方，并用真实执行记录和独立测试验证改动。<br />
+传统业务无需模型密钥。应用可选用 NestJS、Vite、Vue 3 和 LangGraph 业务 Agent。
 
 [![npm 版本](https://img.shields.io/npm/v/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
 [![npm 下载量](https://img.shields.io/npm/dm/@fsiaonma/elpis?color=457bf8)](https://www.npmjs.com/package/@fsiaonma/elpis)
@@ -15,7 +15,7 @@
 [![文档部署](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis/pages.yml?branch=main&label=docs)](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml)
 [![许可证：MIT](https://img.shields.io/badge/license-MIT-22a876)](./LICENSE)
 
-![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.12%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-12-e0234e?logo=nestjs&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4fc08d?logo=vue.js&logoColor=white)
@@ -36,28 +36,45 @@
 
 ---
 
+## 试用 Elpis 3.0
+
+**Elpis 3.0.0** 在一个包内提供业务规则查询、执行记录和回归验证。发布到 npm 前，请使用下方已核验的本地归档。常规安装命令获取 npm 当前已发布版本。升级前阅读[迁移与回退](./docs/guide/upgrade-3.0.md)。
+
+在新的空目录使用已审核的本地归档。示例只使用合成库存和固定模型，无需密钥、数据库或 Docker。
+
+```sh
+npm init -y
+npm install --save-exact /path/to/fsiaonma-elpis-3.0.0.tgz
+cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cd stock
+../node_modules/.bin/elpis capability show stock.read
+node check.js
+node agent.js
+```
+
+普通服务通过 `@fsiaonma/elpis/core` 读取声明、授权并筛选字段。业务 Agent 经 Skill 调用同一实现。第一版在读取被拒和成功时都说“已完成”。第二版依据工具结果回答，示例会核对两轮实际访问、完整数据和回答。查看[库存示例](./examples/stock/README.md)、[AI 接手与验收](./docs/guide/ai-maintenance.md)和[工程基准与限制](./docs/guide/benchmark-3.0.md)。
+
+使用数据库的项目请先在副本验证 Knex 0.19 到 3.3 的迁移，复查查询类型、原生 Promise、事务回滚和连接释放。应用直接导入 Knex 时还要核对自己的依赖及锁文件。
+
+Elpis 3.0 支持按次启动。普通服务可用 `serverStart({ aiRuntime: false })`，报表任务可用 `jobStart('report', { bootstrap: { aiRuntime: false } })`。框架会跳过内置 AI 路由、Agent 与 Skill 扫描、MCP 和闲置存储。旧应用默认开启 AI，安装依赖保持不变。
+
+**从 2.2 升级前**，请为非本地 AI HTTP 配置 `ai.access`，用真实客户端复核回答投影、线程隔离和 Trace 可见性。保留原锁文件并演练回退。AI 运行时已升级到 LangChain 与 LangGraph 1.x、Zod 4。用应用自己的锁文件执行 `npm audit --omit=dev`，在实际网关复验 Chat Completions、工具调用与嵌入。
+
+[48 次单轮合成维护任务](./docs/guide/benchmark-3.0.md)中有 16 次独立验收通过，尚未证实模型能力提升会扩大 Elpis 的增量价值。
+
 ## 生态
 
-Elpis 是框架本身。围绕它有五个 Harness 工程工具和八个应用，每个项目都有独立仓库。
-
-**官网：**<https://fsiaonma.github.io/elpis/>
+Elpis 3.0 在 `@fsiaonma/elpis` 中交付以下五项能力。独立 Harness 项目停止维护，保留历史记录。使用框架无需同级仓库或外部 Harness 服务。
 
 ### Elpis Harness
 
-看懂代码、执行任务、观测过程、评判结果。
+- **RepoMap** 从应用指定的源码目录找出哪些文件直接引入一项能力，定位到源行。
+- **Context** 在规则、历史决策和测试中核对引文，为当前维护任务提供可复查的位置。
+- **Observe** 按运行 ID 找到实际分派的 Skill、子运行、版本和错误。
+- **Eval** 用经审核的同一份标准对照两个版本，分别检查执行、返回数据和回答。
+- **Sandbox** 内置任务登记、授权取数、容器执行与清理回执。只在显式调用时使用本机 Docker。
 
-- **RepoMap 代码仓库地图**：<https://github.com/fsiaonma/elpis-repomap> · [官网](https://fsiaonma.github.io/elpis-repomap/) · [演示](https://fsiaonma.github.io/elpis-repomap/gallery/)
-  - 把仓库变成上手报告，结论引用到具体代码行
-- **Context 项目知识档案**：<https://github.com/fsiaonma/elpis-context> · [官网](https://fsiaonma.github.io/elpis-context/) · [演示](https://fsiaonma.github.io/elpis-context/gallery/)
-  - 整理项目的结构、约定和设计原因，每条都有依据
-- **Sandbox Agent 执行沙箱**：<https://github.com/fsiaonma/elpis-sandbox> · [官网](https://fsiaonma.github.io/elpis-sandbox/) · [演示](https://fsiaonma.github.io/elpis-sandbox/demo/)
-  - 在一次性 Linux 容器里执行已登记的任务，资源上限固定
-- **Observe 链路观测平台**：<https://github.com/fsiaonma/elpis-observe> · [官网](https://fsiaonma.github.io/elpis-observe/) · [演示](https://fsiaonma.github.io/elpis-observe/demo/)
-  - 存储并可视化 Agent 和 RAG 的 Trace，从计划看到最终回答
-- **Eval AI 评测平台**：<https://github.com/fsiaonma/elpis-eval> · [官网](https://fsiaonma.github.io/elpis-eval/) · [演示](https://fsiaonma.github.io/elpis-eval/demo/)
-  - 用断言对比 Agent 的多次运行，也能评测 RAG 知识库
-
-**五个项目一起解决一个 bug：**<a href="https://fsiaonma.github.io/elpis/harness/index.html#/zh">交互演示</a> · [本地运行](https://github.com/fsiaonma/elpis/blob/main/examples/harness-integration/README.md) · [接入指南](https://fsiaonma.github.io/elpis/#guide/harness-integration.md)
+在本仓库运行 `npm run build` 后，用 `node dist/cli.js capability snapshot --check` 复核示例，再用 `node dist/cli.js capability impact "调整项目摘要的首页字段" --strict` 重扫该能力的来源。
 
 ### Elpis App
 
@@ -80,8 +97,8 @@ Elpis 是框架本身。围绕它有五个 Harness 工程工具和八个应用�
 
 ## 快速开始
 
-- Node.js 20.x（至少 20.19）或 22.12 及以上，npm 9 及以上
-- 一个兼容 OpenAI 接口、支持工具调用的模型的 API Key
+- Elpis 3.0 应用使用 Node.js 22.12.0 及以上、npm 9 及以上。按仓库锁文件构建框架时，建议选用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
+- 下方在线 Agent 教程需要支持工具调用的模型密钥。传统业务、CLI 和上面的离线示例无需密钥
 - 不需要数据库。以下命令适用于 macOS 和 Linux
 
 ### 1. 创建项目
@@ -190,7 +207,7 @@ serverStart({
 
 ```bash
 export OPENAI_API_KEY=your-key
-npx tsc && IP=127.0.0.1 node server.js
+npx tsc && _ENV=local IP=127.0.0.1 node server.js
 ```
 
 ### 4. 问它一个问题
@@ -202,8 +219,10 @@ curl http://127.0.0.1:8080/api/ai/agent/run \
 ```
 
 - `data.output`：回答
-- `data.steps`：Agent 执行的每一步
-- `data.runId`：用来查询这次运行的 Trace
+- `data.steps` 提供公开的执行摘要
+- `data.runId` 用于服务端核对运行记录
+
+本地单轮演示只适用于受控环境和公开数据。非本地环境请先[配置 ai.access](./docs/guide/upgrade-3.0.md)，由应用提供登录身份、授权、隔离范围和回答投影。
 
 想实时接收这些步骤，改用 `/api/ai/agent/run/stream`，它通过 SSE 推送。
 
@@ -316,7 +335,7 @@ frontendBuild(process.env._ENV || 'local');
 
 ```bash
 node build.js                              # Vite 开发服务，支持热更新
-npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
+npx tsc && _ENV=local IP=127.0.0.1 node server.js     # Nest 服务
 ```
 
 编辑、详情和删除的写法相同。更多：[schema-view 全部选项](https://fsiaonma.github.io/elpis/#frontend/schema-view.md) · [完整项目搭建](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
@@ -341,7 +360,7 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 | **服务端** | 模块扫描、参数校验、请求签名、项目隔离、分层配置、一次性任务 |
 | **前端** | 配置生成页面、四种菜单、model 与 project 继承、中英文界面 |
 | **Agent** | Skill、Tool、MCP、RAG、多轮对话、多 Agent 委派、SSE 流式输出 |
-| **质量** | 输入拦截、参数校验、Trace、评测断言、沙箱适配接口 |
+| **质量** | 输入拦截、参数校验、Trace、评测断言、沙箱任务和适配接口 |
 
 ## 技术方案
 
@@ -378,7 +397,7 @@ npx tsc && IP=127.0.0.1 node server.js     # Nest 服务
 | 加载编译后的 `dist/` | 生产环境不需要 TypeScript 加载器 | 启动前要先编译 |
 | Agent 跑在 Nest 进程内 | 直接使用业务服务，只部署一次 | Agent 和接口共享进程资源 |
 | 默认用文件存储 | 没有数据库也能启动 | 部署多个实例前要换成共享存储 |
-| Harness 工具独立维护 | 框架更小，工具也能单独使用 | 全部启用时要多运行几个服务 |
+| 3.0 的 Harness 能力在主项目按需启用 | 普通应用也能离线分析和复核 | 应用需指定源码范围并审核知识依据 |
 
 ### 可以替换的部分
 
@@ -448,8 +467,8 @@ npx tsc && node job.js
 |---|---|
 | `POST /api/ai/agent/run` | 运行 Agent 并返回结果 |
 | `POST /api/ai/agent/run/stream` | 运行 Agent，推送 `step`、`delta` 和 `done` 事件 |
-| `GET /api/ai/trace/:runId` | 查询一次运行的完整 Trace |
-| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | 列出已注册的 Agent 和工具 |
+| `GET /api/ai/trace/:runId` | 按归属和权限查询运行摘要 |
+| `GET /api/ai/agent/list` · `GET /api/ai/tool/list` | 列出获准查看的 Agent 和工具名称 |
 | `GET /api/project` · `GET /api/project/list` | 读取项目配置 |
 
 路径包含 `/api` 的请求需要签名，页面通过 `$curl` 自动加上。详见[请求链路](https://fsiaonma.github.io/elpis/#server/pipeline.md)。
@@ -506,14 +525,28 @@ npx tsc && _ENV=production node server.js  # 读取 config/config.prod.js
 <details>
 <summary><b>必须使用 Harness 的几个项目吗？</b></summary>
 
-不必。Trace、断言和沙箱适配接口都在框架里，Harness 是在此之上的平台。
+不必。Elpis 3.0可独立生成、查询与复核影响记录，也可在应用内完成运行定位和回归对照。
 </details>
 
 <details>
 <summary><b>Elpis 会隔离 Agent 执行的代码吗？</b></summary>
 
-框架本身不会。隔离由适配器背后的服务负责，例如 Elpis Sandbox。
+只有通过 `createSandbox` 显式调用的已登记任务才会进入一次性 Linux 容器。服务端固定程序、限额和授权规则。执行需要本机 Docker 和预先审核的本地镜像，无需其他 Elpis 项目。失败时不会改在宿主机运行。已有 `runInSandbox` 适配器仍可使用。
 </details>
+
+## 在 Elpis 3.0查询业务能力
+
+在本仓库构建后从 `node dist/cli.js --help` 开始。安装此版本归档的应用可使用项目内的 `elpis` 命令。在应用根目录运行 `elpis capability list` 按用途找 ID，再用 `elpis capability show <id>` 查询，`elpis capability verify <id>` 核对引用。每条命令输出一个 JSON 对象。
+
+按需在根目录提供 `elpis.capabilities.json` 数组，每项含公开的 `id`、`purpose`、`contract` 和 `implementation`。用 `rules`、`evidence`、`verify` 分别指向本地规则、历史证据和独立用例。核验只检查文件，建议的 `verify:<id>` npm 脚本需审查后单独运行。CLI 不启动应用，也不授予业务权限。
+
+跨模块改动可用 `elpis capability impact "调整项目摘要的首页字段"` 或直接传入能力 ID。可选的 `elpis.impact.json` 补充直接依赖、规则、历史决策和测试位置。快照一致性仅覆盖取证文件。在运行中的应用里给 `queryCapabilityImpact` 传入上下文，可同时核对 Agent 引用和 Skill 注册。用独立部署版本作为 `queryCapability` 或 `queryCapabilityImpact` 的第四个参数，如 `{ expectedRevision: 'inventory-v2' }`，可逐个检查 Skill 的能力 ID、实现引用和版本。`matched` 只证明装配元数据一致，执行和授权仍需另验。
+
+V3-14 本地修订包可用 `elpis capability impact project.query --strict` 一次重扫目标能力。对比 `coverage.recorded` 和 `impact.state`。新增调用方可能使原本一致的记录过期。退出 3 时暂停使用旧位置，检查 `coverage.scan` 和重扫错误。即便通过，别名、间接调用、范围外目录和真实运行仍需另验。见[接手指南](./docs/guide/ai-maintenance.md)。
+
+要生成快照，在对应声明中增加 `"analysis": { "sources": ["src"] }`。把 `src` 换成包含实现和调用方的源码目录。按需在 `analysis.knowledge` 添加 `{ "category": "business_rule", "title": "公开规则", "quote": "规则中的唯一原文" }`。公开标题本身就是来源中唯一的已审核原文时，可省略 `quote`。运行 `elpis capability snapshot`，审查输出后保存为 `elpis.impact.json`。用 `elpis capability snapshot --check` 重新扫描并发现新增调用方。两条命令都不会覆盖已有文件。
+
+应用可在 Skill 上配置 `capability: { definition, revision }`，将公开的能力 ID、实现引用和部署版本写入执行步骤。通过 `observeCapabilityRun` 定位已获准读取的运行，再用 `compareCapabilityRuns` 按同一份经审核的预期检查两个版本。启用[严格业务验收](./docs/guide/ai-maintenance.md)时，`rule.business` 指定目标对象、身份范围和完整回答，`executions` 提供独立的实际访问记录。缺少证据时保留不可判定。仓库内运行 `npm run verify:project.query` 可复现调用成功、回答正确却多返回字段的情况。
 
 ## 参与贡献
 

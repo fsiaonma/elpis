@@ -1,0 +1,330 @@
+{
+  "stage": "V3-18",
+  "date": "2026-12-29",
+  "branch": "v3.0.0",
+  "baseline": "13d6b6ca7d86f2ee17b5f0068f09729ba5d9bc28",
+  "spec": "862a78c9091ec895148aa053cbb6740a3bc6bb70",
+  "source": "d411917e23653a10cfdcbfd85b29630f3091d143",
+  "releaseApproved": false,
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "filename": "fsiaonma-elpis-3.0.0-rc.2.18.tgz",
+    "version": "3.0.0-rc.2.18",
+    "size": 660273,
+    "unpackedSize": 1525034,
+    "entryCount": 514,
+    "integrity": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A==",
+    "sha512": "94fe0e890faa089127241f705691f4ab8ec260c2fa11ddf44f4cfedc372f03e1e848b61a4842a9fea18ef7553cc549cc4e2ca1e8c355c6d5c63fb143357320fc"
+  },
+  "audit": {
+    "registry": "https://registry.npmjs.org/",
+    "command": "npm audit --omit=dev --json",
+    "previousLock": {
+      "exitCode": 1,
+      "lockSha256": "ea49035aa853cf0fc347fe04a0e7d4d8e80434f792b96e91e04509d8ef3c86ee",
+      "counts": {"info": 0, "low": 0, "moderate": 3, "high": 6, "critical": 0, "total": 9},
+      "flagged": [
+        "@langchain/core",
+        "@langchain/langgraph",
+        "@langchain/langgraph-checkpoint",
+        "@langchain/langgraph-sdk",
+        "@langchain/openai",
+        "langsmith",
+        "openai",
+        "uuid",
+        "zod"
+      ],
+      "productionVersions": {
+        "@langchain/core": ["0.3.80"],
+        "@langchain/langgraph": ["0.2.74"],
+        "@langchain/langgraph-checkpoint": ["0.0.18"],
+        "@langchain/langgraph-sdk": ["0.0.112"],
+        "@langchain/openai": ["0.3.17"],
+        "openai": ["4.104.0"],
+        "langsmith": ["0.3.87"],
+        "zod": ["3.25.76"],
+        "uuid": ["10.0.0", "10.0.0", "10.0.0", "10.0.0", "9.0.1"]
+      }
+    },
+    "candidateLock": {
+      "exitCode": 0,
+      "lockSha256": "e96f08966683eda1ff473f382cf67c4954c730855429cafdda931ec7d21b307a",
+      "counts": {"info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0},
+      "flagged": [],
+      "productionVersions": {
+        "@langchain/core": ["1.5.7"],
+        "@langchain/langgraph": ["1.8.2"],
+        "@langchain/langgraph-checkpoint": ["1.2.3"],
+        "@langchain/langgraph-sdk": ["1.18.3"],
+        "@langchain/openai": ["1.9.1"],
+        "openai": ["7.82.1"],
+        "langsmith": ["0.16.2"],
+        "zod": ["4.6.7"],
+        "uuid": []
+      }
+    },
+    "previousApp": {
+      "exitCode": 1,
+      "lockSha256": "8dd8361c01a571feae0d4ee9657fcd9f56899c77571cd35c877cc8b5d11c19a2",
+      "counts": {"info": 0, "low": 0, "moderate": 3, "high": 7, "critical": 0, "total": 10},
+      "flagged": [
+        "@fsiaonma/elpis",
+        "@langchain/core",
+        "@langchain/langgraph",
+        "@langchain/langgraph-checkpoint",
+        "@langchain/langgraph-sdk",
+        "@langchain/openai",
+        "langsmith",
+        "openai",
+        "uuid",
+        "zod"
+      ],
+      "productionVersions": {
+        "@langchain/core": ["0.3.80"],
+        "@langchain/langgraph": ["0.2.74"],
+        "@langchain/langgraph-checkpoint": ["0.0.18"],
+        "@langchain/langgraph-sdk": ["0.0.112"],
+        "@langchain/openai": ["0.3.17"],
+        "openai": ["4.104.0"],
+        "langsmith": ["0.3.87"],
+        "zod": ["3.25.76"],
+        "uuid": ["10.0.0", "9.0.1"]
+      }
+    },
+    "candidateApp": {
+      "exitCode": 0,
+      "lockSha256": "517409822511186ff371ca3e386ffa8c6aa183b70ce6fadf5d8d9bceaec6e660",
+      "counts": {"info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0},
+      "flagged": [],
+      "productionVersions": {
+        "@langchain/core": ["1.5.7"],
+        "@langchain/langgraph": ["1.8.2"],
+        "@langchain/langgraph-checkpoint": ["1.2.3"],
+        "@langchain/langgraph-sdk": ["1.18.3"],
+        "@langchain/openai": ["1.9.1"],
+        "openai": ["7.82.1"],
+        "langsmith": ["0.16.2"],
+        "zod": ["4.6.7"],
+        "uuid": []
+      }
+    },
+    "advisories": [
+      {"name": "langsmith", "id": "GHSA-v34v-rq6j-cj6p", "range": ">=0.3.41 <0.4.6", "severity": "moderate"},
+      {"name": "langsmith", "id": "GHSA-fw9q-39r9-c252", "range": "<=0.5.17", "severity": "moderate"},
+      {"name": "langsmith", "id": "GHSA-rr7j-v2q5-chgv", "range": "<=0.5.18", "severity": "moderate"},
+      {"name": "langsmith", "id": "GHSA-3644-q5cj-c5c7", "range": "<0.6.0", "severity": "high"},
+      {"name": "uuid", "id": "GHSA-w5hq-g745-h8pq", "range": "<11.1.1", "severity": "moderate"},
+      {"name": "zod", "id": "GHSA-mrhx-c7xc-m3w5", "range": "<4.6.6", "severity": "high"}
+    ]
+  },
+  "install": {
+    "lockPaths": {"added": 5, "removed": 28, "versionChanged": 10},
+    "prodAppPackages": {"previous": 337, "candidate": 310},
+    "cleanDeveloperInstall": 767
+  },
+  "tests": {
+    "npm": "10.9.4",
+    "platform": "darwin-arm64",
+    "baseline": 369,
+    "beforeUpdate": {"passed": 18, "failed": 1, "reason": "production dependency versions"},
+    "beforeProtocolFix": {"passed": 20, "failed": 1, "reason": "400 unsupported endpoint"},
+    "beforeGuide": {"passed": 0, "failed": 1},
+    "projectQueryNode22": 18,
+    "previousInstalledBehavior": 20,
+    "final": {
+      "22.22.0": {"focused": 238, "passed": 375, "failed": 0, "skipped": 0, "installed": 21},
+      "24.24.0": {"focused": 238, "passed": 375, "failed": 0, "skipped": 0, "installed": 21}
+    },
+    "sameArchiveBytes": true
+  },
+  "upgrades": {
+    "from2.2": {
+      "original": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+      "candidate": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A==",
+      "threadRestored": true,
+      "exports": {"root": [23, 36], "nest": [20, 33]}
+    },
+    "fromV317": [
+      {
+        "node": "v22.22.0",
+        "versions": ["3.0.0-rc.2.17", "3.0.0-rc.2.18", "3.0.0-rc.2.17"],
+        "answers": ["old", "old|candidate", "old|candidate|restored"],
+        "traces": 6,
+        "candidate": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A=="
+      },
+      {
+        "node": "v24.24.0",
+        "versions": ["3.0.0-rc.2.17", "3.0.0-rc.2.18", "3.0.0-rc.2.17"],
+        "answers": ["old", "old|candidate", "old|candidate|restored"],
+        "traces": 6,
+        "candidate": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A=="
+      }
+    ]
+  },
+  "mysql": {
+    "22.22.0": {
+      "mysql": "9.6.0",
+      "knex": "3.3.0",
+      "driver": "3.27.0",
+      "committed": true,
+      "rollback": true,
+      "rows": [["north", 6], ["south", 7]],
+      "ddlDenied": true,
+      "sessionsAfterClose": 0
+    },
+    "24.24.0": {
+      "mysql": "9.6.0",
+      "knex": "3.3.0",
+      "driver": "3.27.0",
+      "committed": true,
+      "rollback": true,
+      "rows": [["north", 6], ["south", 7]],
+      "ddlDenied": true,
+      "sessionsAfterClose": 0
+    }
+  },
+  "originalFieldExitCode": 1,
+  "originalField": {
+    "node": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "builds": [
+      {
+        "project": "resume",
+        "name": "locked",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 4646,
+        "build:modules": {"ms": 1554},
+        "build:prod": {"ms": 5462},
+        "templates": 5,
+        "tests": null,
+        "pass": true
+      },
+      {
+        "project": "resume",
+        "name": "candidate",
+        "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+        "integrity": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A==",
+        "setupMs": 6562,
+        "pass": false,
+        "stage": "build:modules failed"
+      },
+      {
+        "project": "radar",
+        "name": "locked",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-0XhsYziM+WIHOP+1GP4ugXC0JGnsfMJQlBPq9/Hru6A7L51V9yT7uwhrNMt6JJPN5XvhUH8xTIDzq1IepPm51g==",
+        "setupMs": 5766,
+        "build": {"ms": 2192},
+        "test": {"ms": 6546},
+        "tests": {"tests": 122, "pass": 122, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+        "pass": true
+      },
+      {
+        "project": "radar",
+        "name": "candidate",
+        "revision": "eebbf7bb834533a5643f90cb2bebc95bd15784a6",
+        "integrity": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A==",
+        "setupMs": 7736,
+        "build": {"ms": 3321},
+        "test": {"ms": 7615},
+        "tests": {"tests": 122, "pass": 122, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0},
+        "pass": true
+      }
+    ],
+    "rows": [
+      {
+        "project": "resume",
+        "group": "2.2",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 0,
+          "fields": [4, 5],
+          "deniedReads": 0,
+          "brief": ["failed", "succeeded"],
+          "bindingChecked": false,
+          "traceChecked": false
+        },
+        "ms": 935
+      },
+      {
+        "project": "radar",
+        "group": "2.2",
+        "pass": true,
+        "observations": {"declarationBytes": 0, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 528
+      },
+      {
+        "project": "radar",
+        "group": "nest-vue",
+        "pass": true,
+        "observations": {"declarationBytes": 0, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 145
+      },
+      {
+        "project": "radar",
+        "group": "core",
+        "pass": true,
+        "observations": {"declarationBytes": 192, "mutationsCaught": 2, "restored": true, "restoredTests": 8, "snapshotRenewed": false},
+        "ms": 489
+      },
+      {
+        "project": "radar",
+        "group": "harness",
+        "pass": true,
+        "observations": {
+          "declarationBytes": 623,
+          "imports": 1,
+          "references": 2,
+          "mutationsCaught": 2,
+          "restored": true,
+          "restoredTests": 8,
+          "snapshotRenewed": true
+        },
+        "ms": 1674
+      }
+    ],
+    "engineering": "incomplete",
+    "developerChoice": null,
+    "modelGain": null
+  },
+  "isolatedMigration": {
+    "revision": "f55bd6f1d481145f1dbfe13bf086a385d3963da1",
+    "integrity": "sha512-lP4OiQ+qCJEnJB9wVpH0q47CYML6Ed30T0z+3DcvA+HoSLYaSEKp/qGO91U8xUnMTiyh6MNVxtXGP7FDNXMg/A==",
+    "setupMs": 8456,
+    "errors": ["TS2345", "TS2339", "TS2345", "TS2339", "TS7006", "TS2345", "TS2345"],
+    "sameJavaScript": true,
+    "templates": 5,
+    "additionalGroups": {
+      "nest-vue": {"declarationBytes": 0, "fields": [4, 5], "deniedReads": 0, "brief": ["failed", "succeeded"]},
+      "core": {
+        "declarationBytes": 476,
+        "fields": [4, 5],
+        "deniedReads": 0,
+        "brief": ["failed", "succeeded"],
+        "bindingChecked": true,
+        "traceChecked": false
+      },
+      "harness": {
+        "declarationBytes": 770,
+        "imports": 6,
+        "references": 1,
+        "fields": [4, 5],
+        "deniedReads": 0,
+        "brief": ["failed", "succeeded"],
+        "bindingChecked": true,
+        "traceChecked": true
+      }
+    }
+  },
+  "otherGitStatesUnchanged": 13,
+  "notRun": [
+    "external model or tracing service",
+    "production data",
+    "developer dependency audit",
+    "Docker live suite",
+    "full application matrix",
+    "publish or push"
+  ]
+}

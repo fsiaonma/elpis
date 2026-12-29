@@ -40,17 +40,17 @@ module.exports = {
     client: 'mysql2',
     connection: {
       host: 'localhost',
-      port: '3306',
+      port: 3306,
       database: 'my_db',
-      user: 'root',
-      password: 'your-password',
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
     },
     pool: { min: 5, max: 20 },
   },
 };
 ```
 
-业务仓库需要安装对应驱动：`npm install mysql2`。
+框架已声明 mysql2。业务直接导入 Knex 或驱动时，在应用中显式声明对应依赖。用最小权限账号并在启动前检查必需的连接配置。数据库修订版从 Knex 0.19 升级至 3.3，详见[迁移清单](#guide/upgrade-3.0.md)。
 
 **2. 引入 ExtendModule**
 
@@ -80,7 +80,9 @@ export class UserService {
   constructor(private readonly databaseProvider: DatabaseProvider) {}
 
   private get db() {
-    return this.databaseProvider.db!; // 未配置 db 时为 undefined
+    const db = this.databaseProvider.db;
+    if (!db) throw new Error('Database is not configured');
+    return db;
   }
 
   async getList({ page, size, nickname }: { page: number; size: number; nickname?: string }) {
@@ -98,7 +100,7 @@ export class UserService {
   }
 
   async create(user: { username: string; nickname?: string }) {
-    await this.db('t_user').insert({ ...user, status: 1 });
+    await this.db('t_user').insert({ username: user.username, nickname: user.nickname, status: 1 });
   }
 
   async remove(userId: string) {
@@ -107,6 +109,25 @@ export class UserService {
   }
 }
 ```
+
+## 从 Knex 0.19 迁移查询过滤器
+
+DatabaseProvider 仍可直接调用。旧应用若手写过 `where: (...args: unknown[]) => unknown` 一类类型，升级后可能在 `.modify()`、`.first()` 或 `.orderBy()` 附近出现 TS2345、TS2339。先检查最早的参数类型错误。新构造器只接受特定形式的参数。优先用内联回调让 TypeScript 推断类型。复用过滤器时只声明实际用到的参数，保留原查询的返回类型。
+
+```ts
+const filter = <T extends {
+  andWhere: {
+    (column: string, value: string): T;
+    (column: string, operator: 'like', value: string): T;
+  };
+}>(q: T) => q.andWhere('tenant', 'north').andWhere('sku', 'like', 'A%');
+
+const restrict = (q: { where: (column: string, operator: 'like', value: string) => unknown }) => {
+  q.where('sku', 'like', 'A%');
+};
+```
+
+示例用固定合成值展示两种签名。真实应用从已授权的服务端上下文取得租户，校验筛选值及分页范围，限制列名和操作符。分别编译列表和聚合查询，复验分页、同名跨租户记录及拒绝路径。保留严格检查，避免把整个查询改为 `any`。
 
 ## 读取配置：ConfigService
 

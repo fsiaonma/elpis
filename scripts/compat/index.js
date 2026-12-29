@@ -3,6 +3,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { discover, select, git, target } = require('./projects');
+const { takeArchive } = require('./candidate-archive');
 const { verify, verdict } = require('./verify');
 
 const root = path.resolve(__dirname, '../..');
@@ -53,7 +54,17 @@ function render(report) {
 	return lines.join('\n') + '\n';
 }
 
+function pack(temp) {
+	const [info] = JSON.parse(execFileSync('npm', ['pack', '--offline', '--json', '--pack-destination', temp,
+		'--cache', path.join(temp, 'cache')], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
+	if (info.name !== target || !info.integrity) throw new Error('未得到 Elpis 归档');
+	return { version: info.version, integrity: info.integrity, file: path.join(temp, info.filename) };
+}
+
 async function main(args) {
+	const archive = takeArchive(args);
+	if (process.exitCode) return;
+	if (archive && !['--project', '--all'].includes(args[0])) throw new Error('请指定 --project 或 --all');
 	const list = discover(path.dirname(root));
 	const projects = select(list, args);
 	if (!projects.length) {
@@ -68,12 +79,9 @@ async function main(args) {
 		fs.mkdirSync(base, { recursive: true });
 		const out = fs.mkdtempSync(path.join(base, new Date().toISOString().replace(/[:.]/g, '-') + '-'));
 		console.log('报告目录', out);
-		const [info] = JSON.parse(execFileSync('npm', ['pack', '--offline', '--json', '--pack-destination', temp,
-			'--cache', path.join(temp, 'cache')], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
-		if (info.name !== target || !info.integrity) throw new Error('未得到 Elpis 归档');
-		const candidate = { version: info.version, integrity: info.integrity, file: path.join(temp, info.filename) };
+		const candidate = archive || pack(temp);
 		const report = {
-			version: info.version, integrity: info.integrity, startedAt: new Date().toISOString(),
+			version: candidate.version, integrity: candidate.integrity, startedAt: new Date().toISOString(),
 			revision: revision(root), total: projects.length,
 			node: process.version, npm: 'npm ' + execFileSync('npm', ['-v'], { encoding: 'utf8' }).trim(),
 			results: [],

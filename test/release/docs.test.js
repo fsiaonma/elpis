@@ -13,6 +13,61 @@ const pages = ['changelog.md', ...fs.readdirSync(docs, { recursive: true })
 	.filter(file => file.endsWith('.md')).map(file => file.split(path.sep).join('/'))].sort();
 
 describe('文档发布产物', () => {
+	it('V3-08 候选包、预览、单包接入、复验报告和试装入口一致', () => {
+		const { version } = require('../../package.json');
+		const window = {};
+		vm.runInNewContext(read('docs.bundle.js'), { window });
+		assert.match(version, /^3\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?$/);
+		assert.equal(window.ELPIS_VERSION, version);
+		if (version.includes('-rc.')) assert.equal(window.ELPIS_PREVIEW, true);
+		const guide = window.DOCS_BUNDLE['guide/upgrade-3.0.md'];
+		assert.ok(guide.includes('fsiaonma-elpis-' + version + '.tgz'));
+		for (const section of ['发布前试装', '兼容性清单', '回退']) assert.ok(guide.includes('## ' + section));
+		assert.ok(window.DOCS_BUNDLE['guide/ai-maintenance.md'].includes('capability snapshot --check'));
+		assert.ok(window.DOCS_BUNDLE['guide/benchmark-3.0.md'].includes('独立选型'));
+		assert.ok(read('app.js').includes('href="#guide/upgrade-3.0.md"'));
+		assert.ok(read('app.js').includes('href="#guide/upgrade-3.0.md#发布前试装"'));
+		assert.doesNotMatch(read('app.js'), /github\.io\/elpis-(sandbox|eval|repomap|context|observe)\//);
+	});
+
+	it('V3-18 迁移指南列明 AI 生产锁版本、网关协议与应用复验', () => {
+		const { packages } = require('../../package-lock.json');
+		const guide = read('guide/upgrade-3.0.md');
+		for (const dep of ['@langchain/core', '@langchain/langgraph', '@langchain/openai', 'langsmith', 'openai', 'zod']) {
+			const locked = dep + '@' + packages['node_modules/' + dep].version;
+			assert.ok(guide.includes('`' + locked + '`'), locked);
+		}
+		for (const term of ['openai-compatible', '/chat/completions', '/embeddings']) {
+			assert.ok(guide.includes(term) && read('ai/llm.md').includes(term), term);
+		}
+		assert.ok(guide.includes('npm audit --omit=dev'));
+	});
+
+	it('V3-17 数据库迁移说明与生产依赖一致，保留旧版的风险边界', () => {
+		const guide = read('guide/upgrade-3.0.md');
+		assert.ok(guide.includes('knex@' + require('knex/package.json').version));
+		for (const term of ['Knex.Config', 'Bluebird', 'mysql2', '事务', 'GHSA-4jv9-3563-23j3']) {
+			assert.ok(guide.includes(term), term);
+		}
+		assert.doesNotMatch(read('guide/quick-start.md'), /当前版本的 Knex 类型声明在严格检查下会报错/);
+	});
+
+	it('V3-08 工程基准逐项引用原报告，选型与模型增益没有被补成通过', () => {
+		const report = require('../../sdd/part5-elpis-3/v3-07-results.json');
+		const page = read('guide/benchmark-3.0.md');
+		assert.equal(report.engineering, 'passed');
+		assert.strictEqual(report.developerChoice, null);
+		assert.strictEqual(report.modelGain, null);
+		for (const build of report.builds) assert.ok(page.includes(build.revision));
+		for (const [group, label] of Object.entries({
+			'nest-vue': '普通业务', '2.2': 'Elpis 2.2.0', core: '3.0 Core', harness: 'Core + Harness'
+		})) {
+			const [a, b] = ['resume', 'radar'].map(project =>
+				report.rows.find(item => item.project === project && item.group === group && item.pass));
+			assert.ok(page.includes(`| ${label} | ${a.ms} ms | ${b.ms} ms | ${a.observations.declarationBytes} / ${b.observations.declarationBytes} |`));
+		}
+	});
+
 	it('包、锁文件、更新日志及官网入口版本一致，首页能进入升级指南', () => {
 		const { version } = require('../../package.json');
 		const lock = require('../../package-lock.json');
@@ -20,7 +75,7 @@ describe('文档发布产物', () => {
 		assert.equal(lock.packages[''].version, version);
 		const window = {};
 		vm.runInNewContext(read('docs.bundle.js'), { window });
-		const heading = read('changelog.md').match(/^## (\d+\.\d+\.\d+) · (.+)$/m);
+		const heading = read('changelog.md').match(/^## (\d+\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?) · (.+)$/m);
 		assert.equal(heading[1], version);
 		assert.equal(window.ELPIS_PREVIEW, heading[2] === '待发布');
 		for (const asset of ['docs.bundle.js', 'app.js', 'styles.css']) {

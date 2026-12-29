@@ -1269,6 +1269,9 @@ code, pre, kbd { font-family: var(--font-mono); }
   .doc-pager a { max-width: none; }
   .term-badge { display: none; }
 }
+@media (max-width: 360px) {
+  .hero-install b { display: block; margin-bottom: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

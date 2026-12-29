@@ -1,0 +1,16 @@
+--- a/app/modules/resume/resume.service.ts
++++ b/app/modules/resume/resume.service.ts
+@@ -792,5 +792,5 @@
+     const searchKeyword = keyword || fileName;
+
+-    const applyFilters = <T extends { andWhere: (...args: unknown[]) => T }>(
++    const applyFilters = <T extends { andWhere: { (column: string, value: string): T; (column: string, operator: 'like', value: string): T } }>(
+       query: T,
+     ) => {
+@@ -896,5 +896,5 @@
+     level?: string;
+   }) {
+-    return (query: { where: (...args: unknown[]) => unknown }) => {
++    return (query: { where: (column: string, operator: 'like', value: string) => unknown }) => {
+       if (filters.title && filters.title.trim() !== '') {
+         query.where('title', 'like', `%${filters.title.trim()}%`);

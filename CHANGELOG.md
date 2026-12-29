@@ -1,5 +1,59 @@
 # Elpis 更新日志
 
+## 3.0.0 · 待发布
+
+Elpis 3.0 面向 AI 编程助手开发和维护传统系统与 AI 应用。归档中的状态记录打包时点。实际发布须核对 npm 版本和完整性。
+
+- 一个包内提供 RepoMap、Context、Observe、Eval 与 Sandbox。独立 Harness 项目停止维护。内置 Sandbox 显式执行时使用本机 Docker，不允许宿主回退。
+- 普通服务和 Job 可通过 `aiRuntime: false` 关闭内置 AI。应用可从 `@fsiaonma/elpis/core` 复用业务能力。CLI 支持定位、影响分析和证据复核。
+- **从 2.2 升级**请准备 Node.js 22.12.0 或更高版本。核对 Knex 3、LangChain 和 LangGraph 1、Zod 4 的类型、驱动、网关和应用锁。非本地 AI HTTP 需配置 `ai.access`，核验线程与 Trace 归属、返回字段、SSE 终态和存储结果。
+- 按[升级与回退指南](./docs/guide/upgrade-3.0.md)在隔离副本验证授权、业务行为、备份和回退。以下各 RC 条目保留原始验收背景。
+
+## 3.0.0-rc.2.19 · 待发布
+
+本地 RC2 可靠性修订，包含 V3-17、V3-18 的依赖修订。未发布到 npm。
+
+- 签名时间按双向 10 分钟窗口校验。未发送的 403、302 异常明确结束，断连后的迟到授权不能启动运行。限制个性化响应缓存。
+- SSE 等待可写事件，传输失败不补发终态。会话提交失败不交付成功回答。文件记忆先写临时文件再替换。Trace 读取可随请求取消。
+- 按[升级与回退指南](./docs/guide/upgrade-3.0.md)复核代理、业务授权、断流与存储。客户端缺少终态时先核实业务结果。
+
+## 3.0.0-rc.2.18 · 待发布
+
+RC2 的本地 AI 依赖安全修订版，包含上一版的数据库修订。未发布到 npm。
+
+- 升级 LangChain、LangGraph、OpenAI SDK、LangSmith 与 Zod，移除旧 AI 依赖链引入的 uuid 版本。应用需按自身锁文件重新审计。
+- `openai-compatible` 继续使用 Chat Completions。保留自定义模型与嵌入接口、工具授权、Elpis 文件会话和 Trace 格式。按[升级与回退指南](./docs/guide/upgrade-3.0.md)在隔离副本检验网关协议、类型和历史数据。
+
+## 3.0.0-rc.2.17 · 待发布
+
+RC2 的本地数据库安全修订版。原归档保留，试装前核对版本和 SHA-512。
+
+- 数据库依赖由 Knex 0.19.5 升至 3.3.0，保留 mysql2、原有 `db` 配置和可选的 DatabaseProvider。未配置数据库的应用仍可直接启动。
+- 使用数据库的应用请按[升级与回退指南](./docs/guide/upgrade-3.0.md)复核类型、原生 Promise、查询结果、事务和连接关闭。应用锁中仍可能有独立的旧版依赖。AI 依赖风险另行处理。
+
+## 3.0.0-rc.2 · 待发布
+
+本地候选版，尚未发布到 npm。从 2.2.0 试装及回退请看 [3.0 迁移指南](./docs/guide/upgrade-3.0.md)。本版继续在一个包里支持传统系统和 AI 应用。
+
+### RC2 试装前
+
+- 应用最低 Node.js 版本改为 22.12.0。源码开发另查迁移指南的工具链要求。确认文件名、SHA-512 和安装锁中的完整性，保留旧版本与存储备份。
+- 非本地 AI HTTP 需要应用提供 `ai.access`。请检查权限、会话归属、精简的步骤和回答投影。生产依赖告警仍待解决。
+- [独立开发对照](./docs/guide/benchmark-3.0.md)中，48 次合成任务有 16 次通过。单轮结果不足以确认跨模型收益或开发者选型。
+
+### 从 2.2.0 升级的累计变化
+
+- 用 `@fsiaonma/elpis/core` 读取业务声明、绑定应用的授权和字段投影。原有根入口、Nest 入口及 Express 类型扩展保留。
+- 新增 `elpis capability` 命令。AI 可在启动应用前查声明、核对来源、重建快照并发现新增调用方。真实注册需在应用上下文验证。见 [AI 接手指南](./docs/guide/ai-maintenance.md)。
+- RepoMap、Context、Observe、Eval 和 Sandbox 随包提供。声明文件支持 .d.ts、.d.mts 与 .d.cts。Skill 可附带能力与版本信息，旧 Trace 仍可读取。内置 Sandbox 仅在显式执行获准任务时使用本机 Docker，保留旧适配器。
+- 增加无密钥的库存示例、开发依赖模式和升级回退复验。两个应用的工程对照及限制见[基准报告](./docs/guide/benchmark-3.0.md)。
+- V3-09 本地修订升级 Axios、Vite、Nest、Express、mysql2 和 Moment。保留前端 `curl` 旧查询格式。使用 nodemon、echarts 或 node-schedule 的应用需自行声明依赖。原 RC0 与本地修订包使用不同校验值，剩余依赖风险见迁移指南。
+- V3-10 增加[严格业务验收](./docs/guide/ai-maintenance.md)。按独立审核的对象、身份范围、完整结果和回答核对取数记录与 Trace。旧审核和片段断言保持原有行为。
+- V3-11 增加注册冲突定位。查询可选传入 `{ expectedRevision }` 核实当前 Skill 的能力 ID、实现引用和版本。同一 Agent 同名时按分派优先级仅向模型提供 Skill。保留旧查询形状和同名工具包装用法。
+- V3-12 收紧内置 AI HTTP 访问，非本地需要应用配置 `ai.access`。隔离会话和委派，列表、步骤与 Trace 按权限返回摘要。新增 Trace 写入回执、限时、重试和关闭等待。上线前请看[迁移清单](./docs/guide/upgrade-3.0.md)。
+- V3-13 支持 Server 和 Job 启动时显式关闭内置 AI 运行时，保留业务模块、Core 和签名校验。单独导入 `RagModule` 只装配向量存储。原应用默认开启 AI，安装依赖不变。
+- V3-14 新增 `capability impact <id-or-task> --strict`，按目标重扫并报告范围、缺口和耗时。原快速查询保留。补充字面量延迟导入及类型引用，支持用唯一的公开标题定位引文。已有 v1 记录可读，新增引用须审核后再更新。
+
 ## 2.2.0 · 2026-12-22
 
 从 2.1.6 升级时，现有项目可以沿用原配置、包入口、HTTP 和 SSE 协议。建议先在测试环境运行生产构建并验证会话续写，再逐项启用新能力。安装、验收和回退步骤见 [2.2.0 升级指南](./docs/guide/upgrade-2.2.md)。

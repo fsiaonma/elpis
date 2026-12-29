@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-28",
+  "implementation": "dde26eabc05950e967480b57a67b59332669184f",
+  "previousIntegrity": "sha512-TKc0GDfkJTxLbDfvPFBHpe9TgMVAVMeTV23sjRhcyq194o19C/2PksEytR0APPiZSSqv3om576exT86BjuCmJg==",
+  "integrity": "sha512-WUSLitRXO4F52+HwQheI++4k0W2mwMjuPvl8IXv0d2KErZj4BCaYC33KEDzV/mshZkWf0/LWRloBtDtYvT7hvQ==",
+  "node": "v22.22.0",
+  "synthetic": true,
+  "legacyReportsMatch": true,
+  "rows": [
+    {
+      "name": "correct",
+      "legacy": "fixed",
+      "strict": "fixed",
+      "after": "passed"
+    },
+    {
+      "name": "wrong-object",
+      "legacy": "fixed",
+      "strict": "still-failed",
+      "after": "target-mismatch"
+    },
+    {
+      "name": "wrong-scope",
+      "legacy": "fixed",
+      "strict": "still-failed",
+      "after": "scope-mismatch"
+    },
+    {
+      "name": "negation",
+      "legacy": "fixed",
+      "strict": "still-failed",
+      "after": "answer-mismatch"
+    },
+    {
+      "name": "prefix",
+      "legacy": "fixed",
+      "strict": "still-failed",
+      "after": "answer-mismatch"
+    },
+    {
+      "name": "extra-field",
+      "legacy": "still-failed",
+      "strict": "still-failed",
+      "after": "result-mismatch"
+    },
+    {
+      "name": "missing-access",
+      "legacy": "fixed",
+      "strict": "incomparable"
+    },
+    {
+      "name": "duplicate-access",
+      "legacy": "fixed",
+      "strict": "incomparable"
+    },
+    {
+      "name": "wrong-deployment",
+      "legacy": "fixed",
+      "strict": "incomparable"
+    },
+    {
+      "name": "retry",
+      "legacy": "incomparable",
+      "strict": "incomparable"
+    },
+    {
+      "name": "delegated-repeat",
+      "legacy": "fixed",
+      "strict": "incomparable"
+    },
+    {
+      "name": "scope-regression",
+      "legacy": "still-passed",
+      "strict": "regression",
+      "after": "scope-mismatch"
+    },
+    {
+      "name": "same-version",
+      "legacy": "incomparable",
+      "strict": "incomparable"
+    }
+  ]
+}

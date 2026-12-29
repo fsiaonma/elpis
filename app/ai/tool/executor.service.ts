@@ -1,8 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import { safeExecutionError } from '../access';
+import { delegationContext } from '../runtime/delegation/delegation.context';
 import { ExecuteError, ExecuteResult, PlanAction } from '../contracts';
 import { GuardrailService } from '../guardrail/guardrail.service';
 import { SkillScannerService } from '../skill/skill-scanner.service';
 import { SkillContext } from '../skill/skill.interface';
+import { captureSkillCapability } from '../skill/capability';
 import { ToolRegistryService } from './tool-registry.service';
 
 export interface ExecutorContext {
@@ -52,6 +55,9 @@ export class ExecutorService {
       return this.executeTool(name, action.args ?? {}, context);
     }
 
+    if (delegationContext.getStore()?.access) {
+      return { success: false, error: { code: 'GUARDRAIL_BLOCKED', message: 'Access denied' } };
+    }
     return {
       success: false,
       error: {
@@ -94,19 +100,24 @@ export class ExecutorService {
     const blocked = this.rejectInvalidArguments(skill.inputSchema, args, context);
     if (blocked) return blocked;
 
+    const capability = captureSkillCapability(skill, name);
     try {
       const result = await skill.execute(args, { ...context.skillContext });
       return {
         success: true,
         result,
+        ...(capability ? { capability } : {}),
         ...(skill.result ? { resultOptions: skill.result } : {}),
       };
     } catch (error) {
       return {
         success: false,
+        ...(capability ? { capability } : {}),
         error: {
           code: 'SKILL_ERROR',
-          message: error instanceof Error ? error.message : 'skill execution failed',
+          message: delegationContext.getStore()?.access
+            ? safeExecutionError(error, 'skill execution failed')
+            : error instanceof Error ? error.message : 'skill execution failed',
         },
       };
     }
@@ -152,7 +163,9 @@ export class ExecutorService {
         source: tool.source,
         error: {
           code: 'TOOL_ERROR',
-          message: error instanceof Error ? error.message : 'tool execution failed',
+          message: delegationContext.getStore()?.access
+            ? safeExecutionError(error, 'tool execution failed')
+            : error instanceof Error ? error.message : 'tool execution failed',
         },
       };
     }

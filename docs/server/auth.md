@@ -1,6 +1,6 @@
 # 鉴权与 Guard
 
-框架只负责接口签名（防篡改、防重放），**用户登录态由业务实现**。推荐做法是：全局 Guard + `@Public()` 装饰器。
+框架检查接口签名和时间窗。签名只覆盖时间戳，不能保证请求内容完整，也不能阻止窗口内重复提交。**用户登录态、业务授权和写操作去重由应用实现**。推荐做法是：全局 Guard + `@Public()` 装饰器。
 
 ## 1. `@Public()` 装饰器
 
@@ -63,7 +63,7 @@ export class AuthTokenGuard implements CanActivate {
         );
       }
 
-      // 页面：重定向到登录页；302 会被全局异常过滤器忽略
+      // 页面先发送登录重定向，全局异常过滤器不会重复响应。
       res.redirect(302, `/view/auth/login?callback=${url}`);
       throw new HttpException('', HttpStatus.FOUND);
     }

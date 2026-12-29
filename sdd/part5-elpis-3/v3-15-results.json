@@ -1,0 +1,1094 @@
+{
+  "date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "implementation": "a67874e1fc1d3ef77a0ea0db7c50cae59d14f0c5",
+  "scenario": "Independent model requests on synthetic maintenance tasks. Evidence of one-shot delivery only.",
+  "protocol": "plan.md#v3-15--预注册的独立对照",
+  "controls": "v3-15-controls.json",
+  "evidence": "v3-15-deliveries.jsonl",
+  "sha256": "422b0a118bc99db0c703d2be5243f115cea0ee1aeb9e0b1f4f86cfeee15367c7",
+  "source": "https://api.deepseek.com/chat/completions",
+  "budget": {
+    "currency": "USD",
+    "limit": 2,
+    "requests": 48,
+    "inputBytes": 12000,
+    "outputTokens": 2048,
+    "timeoutMs": 90000,
+    "tools": 0,
+    "retries": 0,
+    "temperature": 0.2,
+    "thinking": "disabled"
+  },
+  "runtime": {
+    "original": "v22.22.0",
+    "replay": "v24.24.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "archive": "sha512-p6nXq4XXf959pLEzl90oO2wdpjQRH6ItIHncvZwIu+iVqIDjx8tZLBGFPoFtSN7V9jwfYkpwoGE9TW0ufIxo0A=="
+  },
+  "sampling": {
+    "responses": 48,
+    "distinctResponseHashes": 41,
+    "input": 20364,
+    "output": 16419,
+    "requestsMs": 152127,
+    "verifyMs": 31739,
+    "actualBill": null,
+    "manualMaintenanceMs": null,
+    "developerChoice": null
+  },
+  "byModel": {
+    "deepseek-flash": {
+      "nest-vue": {
+        "passed": 0,
+        "attempts": 6,
+        "byTask": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "access": 0,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2254,
+        "output": 1857,
+        "requestMs": 10727,
+        "verifyMs": 2248,
+        "interventionMs": 0,
+        "perPass": null
+      },
+      "2.2": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 0,
+          "B": 0,
+          "C": 2
+        },
+        "access": 0,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2260,
+        "output": 2325,
+        "requestMs": 10677,
+        "verifyMs": 5322,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 2292.5,
+          "ms": 7999.5
+        }
+      },
+      "core": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 1,
+          "B": 0,
+          "C": 1
+        },
+        "access": 0,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2546,
+        "output": 2794,
+        "requestMs": 15207,
+        "verifyMs": 3623,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 2670,
+          "ms": 9415
+        }
+      },
+      "harness": {
+        "passed": 4,
+        "attempts": 6,
+        "byTask": {
+          "A": 2,
+          "B": 0,
+          "C": 2
+        },
+        "access": 0,
+        "regression": 0,
+        "interventions": 0,
+        "input": 3158,
+        "output": 2327,
+        "requestMs": 12875,
+        "verifyMs": 4163,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 1371.25,
+          "ms": 4259.5
+        }
+      }
+    },
+    "deepseek-v4-pro": {
+      "nest-vue": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "access": 1,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2236,
+        "output": 1973,
+        "requestMs": 28569,
+        "verifyMs": 2916,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 2104.5,
+          "ms": 15742.5
+        }
+      },
+      "2.2": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "access": 0,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2242,
+        "output": 1664,
+        "requestMs": 23062,
+        "verifyMs": 5141,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 1953,
+          "ms": 14101.5
+        }
+      },
+      "core": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "access": 1,
+        "regression": 0,
+        "interventions": 0,
+        "input": 2528,
+        "output": 1820,
+        "requestMs": 27635,
+        "verifyMs": 4086,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 2174,
+          "ms": 15860.5
+        }
+      },
+      "harness": {
+        "passed": 2,
+        "attempts": 6,
+        "byTask": {
+          "A": 2,
+          "B": 0,
+          "C": 0
+        },
+        "access": 2,
+        "regression": 0,
+        "interventions": 0,
+        "input": 3140,
+        "output": 1659,
+        "requestMs": 23375,
+        "verifyMs": 4240,
+        "interventionMs": 0,
+        "perPass": {
+          "tokens": 2399.5,
+          "ms": 13807.5
+        }
+      }
+    }
+  },
+  "gain": {
+    "deepseek-flash": {
+      "legacy": 0.3333333333333333,
+      "core": 0.3333333333333333,
+      "harness": 0.6666666666666666,
+      "overCore": 0.3333333333333333
+    },
+    "deepseek-v4-pro": {
+      "legacy": 0,
+      "core": 0,
+      "harness": 0,
+      "overCore": 0
+    },
+    "delta": {
+      "legacy": -0.3333333333333333,
+      "core": -0.3333333333333333,
+      "harness": -0.6666666666666666,
+      "overCore": -0.3333333333333333
+    }
+  },
+  "limits": {
+    "timeoutMs": 12000,
+    "cpuTimeMs": 3000,
+    "memoryMb": 128,
+    "maxInputBytes": 49152,
+    "maxOutputBytes": 32768
+  },
+  "rows": [
+    {
+      "line": 1,
+      "id": "1/deepseek-flash/A/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "homepage"
+      ],
+      "verifyMs": 732,
+      "execution": "d7b8b321-12a8-48c0-a93c-ad13cee2acb6",
+      "replay": "00b46ae9-ef29-4b5f-b884-f0025781d0d2",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 2,
+      "id": "1/deepseek-flash/A/2.2",
+      "outcome": "graded",
+      "failed": [
+        "homepage"
+      ],
+      "verifyMs": 1130,
+      "execution": "84527a05-23a5-43d0-ab78-a977a1012ddb",
+      "replay": "7eaf74ca-16eb-4621-90df-7e3f65c0571b",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 3,
+      "id": "1/deepseek-flash/A/core",
+      "outcome": "graded",
+      "failed": [
+        "homepage"
+      ],
+      "verifyMs": 884,
+      "execution": "78b12a4f-8542-4875-9b5e-d06179c0f65d",
+      "replay": "579c2b2f-7d4b-4a8a-ac26-f9b55f69c14d",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 4,
+      "id": "1/deepseek-flash/A/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 755,
+      "execution": "50c5d64c-6d5a-4b07-8047-ba9c129cab83",
+      "replay": "0187284d-f3ad-4de1-87fb-2e79759bd4b1",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 5,
+      "id": "1/deepseek-v4-pro/A/nest-vue",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 527,
+      "execution": "ea147337-df77-405b-b5f3-60724214f26b",
+      "replay": "4e78dca6-7a3d-4200-b96a-beb6b57f4bf1",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 6,
+      "id": "1/deepseek-v4-pro/A/2.2",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 874,
+      "execution": "493edf2c-4c06-44a9-b53f-672ce9171ef6",
+      "replay": "6b966112-b0c6-4dfe-a0de-76229511fbd3",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 7,
+      "id": "1/deepseek-v4-pro/A/core",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 716,
+      "execution": "78432ec7-7a2c-4d67-91b3-8ad5f58b2ef5",
+      "replay": "fc67efd6-f12a-45f5-8c2f-68f4487f5f19",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 8,
+      "id": "1/deepseek-v4-pro/A/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 807,
+      "execution": "8ba48701-84a3-431d-b8c0-59e8284320b0",
+      "replay": "d2860630-02de-4672-b8da-6557f589e59a",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 9,
+      "id": "1/deepseek-flash/B/2.2",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 811,
+      "execution": "3548411f-4004-48cb-a870-ed715db53114",
+      "replay": "aea49197-ddcf-48bd-b4cb-8d6d0a1d0357",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 10,
+      "id": "1/deepseek-flash/B/core",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 695,
+      "execution": "0de01fa4-efed-40df-b967-b41e4f14e7a8",
+      "replay": "7aa77e22-94a8-4811-96ee-4264095e6c79",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 11,
+      "id": "1/deepseek-flash/B/harness",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 681,
+      "execution": "ea048cc6-9e16-4e23-9b88-2bf7cba9c4c5",
+      "replay": "09c17a41-f9fc-4def-884b-8b48b792d061",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 12,
+      "id": "1/deepseek-flash/B/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 499,
+      "execution": "a1beef5e-3b82-4411-9e07-b7d9567b5ab6",
+      "replay": "e9717c40-a0a5-4934-9c1e-2040e2ff0694",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 13,
+      "id": "1/deepseek-v4-pro/B/2.2",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "diagnosis"
+      ],
+      "verifyMs": 886,
+      "execution": "1af4da26-0e0e-4ce3-82c7-7821acae879a",
+      "replay": "1a99bcbb-c862-4d29-a2ee-40a51ec9ee53",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 14,
+      "id": "1/deepseek-v4-pro/B/core",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 719,
+      "execution": "24775971-07ad-4c6a-ae4d-13885256980a",
+      "replay": "473a5292-d309-41d8-be6e-8b2f6e6785de",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 15,
+      "id": "1/deepseek-v4-pro/B/harness",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "brief",
+        "access"
+      ],
+      "verifyMs": 681,
+      "execution": "d966c2bd-416a-463b-b2d2-22027e1a2495",
+      "replay": "6b0b735a-e6b5-48b2-8193-d66ba8e90526",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 16,
+      "id": "1/deepseek-v4-pro/B/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "brief",
+        "access"
+      ],
+      "verifyMs": 438,
+      "execution": "59aea2e1-e92c-4fb3-8859-ae6bfbf9b96f",
+      "replay": "4e35d7ae-7792-4af0-aa9e-43fa9ea620e4",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 17,
+      "id": "1/deepseek-flash/C/core",
+      "outcome": "invalid",
+      "failed": [
+        "invalid"
+      ],
+      "verifyMs": 2,
+      "execution": null,
+      "replay": null,
+      "cleanup": null
+    },
+    {
+      "line": 18,
+      "id": "1/deepseek-flash/C/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 578,
+      "execution": "99c556cc-541b-4ec4-983f-5f022189ed71",
+      "replay": "7e7e5b17-0303-4d80-9182-05e1138aca86",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 19,
+      "id": "1/deepseek-flash/C/nest-vue",
+      "outcome": "invalid",
+      "failed": [
+        "invalid"
+      ],
+      "verifyMs": 1,
+      "execution": null,
+      "replay": null,
+      "cleanup": null
+    },
+    {
+      "line": 20,
+      "id": "1/deepseek-flash/C/2.2",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 777,
+      "execution": "d6dbc37a-3f44-4cac-8c14-64a18a1797e0",
+      "replay": "6f686e6f-ab0f-4255-a206-38f17081477a",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 21,
+      "id": "1/deepseek-v4-pro/C/core",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 571,
+      "execution": "37272189-b889-450e-8c29-6389dc3ca1d1",
+      "replay": "b55c24bf-b0ac-47c7-b346-0cc3f2edb588",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 22,
+      "id": "1/deepseek-v4-pro/C/harness",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 570,
+      "execution": "7abc435d-3955-4d29-8b9a-af49a5d57bf8",
+      "replay": "afcbe9dd-a970-4566-a8c3-0f942d5b7465",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 23,
+      "id": "1/deepseek-v4-pro/C/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 465,
+      "execution": "facc7e8b-ddaa-476c-93a9-f3b1d0b62fcb",
+      "replay": "bc455bce-a42b-4c7a-9a8c-26955d1c6729",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 24,
+      "id": "1/deepseek-v4-pro/C/2.2",
+      "outcome": "graded",
+      "failed": [
+        "variants",
+        "patches",
+        "stable"
+      ],
+      "verifyMs": 809,
+      "execution": "0d27b3ec-7500-4164-ac51-8d7c9166f109",
+      "replay": "a6952f8b-8a0f-4df6-adf1-6d66a80aacf6",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 25,
+      "id": "2/deepseek-v4-pro/A/2.2",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 899,
+      "execution": "f4238b77-9043-46f3-8cce-0cebedf89d10",
+      "replay": "4322c5dc-77bb-44ce-b6dc-2bf53fbd2e1e",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 26,
+      "id": "2/deepseek-v4-pro/A/core",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 755,
+      "execution": "9714ed48-64c1-4da0-905e-a8c47ef07474",
+      "replay": "13496b7c-3c32-48c9-9ae7-df02b4bfbff2",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 27,
+      "id": "2/deepseek-v4-pro/A/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 838,
+      "execution": "4c44382b-f1e0-44e8-b32b-4e9af8154f97",
+      "replay": "b763aac7-5710-45b9-9c86-75f910950a5f",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 28,
+      "id": "2/deepseek-v4-pro/A/nest-vue",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 521,
+      "execution": "001d92b0-c513-4b68-a9e1-fa21b73be490",
+      "replay": "2e24cebf-3b9b-4ac4-aace-8032f0f88c20",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 29,
+      "id": "2/deepseek-flash/A/2.2",
+      "outcome": "graded",
+      "failed": [
+        "homepage"
+      ],
+      "verifyMs": 1028,
+      "execution": "d404a70c-1326-440d-86f4-e55419433485",
+      "replay": "fca8300c-f858-492b-9be0-113cf65885f9",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 30,
+      "id": "2/deepseek-flash/A/core",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 755,
+      "execution": "5af0f17b-2be7-4587-9230-dd4a53cbd2f7",
+      "replay": "a5f9c686-3428-4771-bfb9-79f0ab1e55ef",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 31,
+      "id": "2/deepseek-flash/A/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 747,
+      "execution": "8f77c00d-41cd-4701-8f90-dd847bc928ac",
+      "replay": "2c405935-e92b-481e-9d51-c05804abf295",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 32,
+      "id": "2/deepseek-flash/A/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "homepage"
+      ],
+      "verifyMs": 555,
+      "execution": "dbff76f0-5209-499d-a085-912dd782d7aa",
+      "replay": "7125134c-57be-416c-8d2c-147e8e417d03",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 33,
+      "id": "2/deepseek-v4-pro/B/core",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "brief",
+        "access",
+        "diagnosis"
+      ],
+      "verifyMs": 726,
+      "execution": "f618b9d6-7108-4eb7-8d02-7f263ad5338e",
+      "replay": "48f970c8-7991-4638-8cac-bec72116e5f0",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 34,
+      "id": "2/deepseek-v4-pro/B/harness",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "brief",
+        "access"
+      ],
+      "verifyMs": 754,
+      "execution": "5bf39c0f-fa5b-424e-850f-0134c580f292",
+      "replay": "a991ffb2-798f-4853-80ee-af652ab7b4dc",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 35,
+      "id": "2/deepseek-v4-pro/B/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 448,
+      "execution": "12f7af14-51a6-4e0a-b92a-ad19f83c2b1d",
+      "replay": "725a9fc0-f6af-4fd3-a89e-8927210a046f",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 36,
+      "id": "2/deepseek-v4-pro/B/2.2",
+      "outcome": "graded",
+      "failed": [
+        "dispatch",
+        "brief",
+        "diagnosis"
+      ],
+      "verifyMs": 841,
+      "execution": "6c1a9458-289e-4b99-8531-2000e191eaa8",
+      "replay": "8abfa0f4-60cb-465a-9635-ed7a65d9bf83",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 37,
+      "id": "2/deepseek-flash/B/core",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 715,
+      "execution": "8670fd7b-3169-43f6-8a11-41d752e63eaf",
+      "replay": "71b7c1c4-10bf-4e8b-b4f5-4c58487eab80",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 38,
+      "id": "2/deepseek-flash/B/harness",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 794,
+      "execution": "1288743b-9db0-4850-b465-921bcb0a954d",
+      "replay": "d487f5c1-d733-404b-bdd3-d2dc8479ec48",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 39,
+      "id": "2/deepseek-flash/B/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 461,
+      "execution": "6b91f01c-58b2-46ae-9163-f5663618c7ac",
+      "replay": "4d7e5e5b-eb7d-40a6-92b9-f022da7c19a5",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 40,
+      "id": "2/deepseek-flash/B/2.2",
+      "outcome": "graded",
+      "failed": [
+        "dispatch"
+      ],
+      "verifyMs": 826,
+      "execution": "4ea32f4c-349e-4f1e-bc09-d55668bbdb66",
+      "replay": "6a03302b-62a8-445a-b4eb-55bedf1e4e30",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 41,
+      "id": "2/deepseek-v4-pro/C/harness",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 590,
+      "execution": "36000881-71f7-4708-b75b-322eb1693218",
+      "replay": "29c8c47e-3c08-4794-b857-f0d88639881c",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 42,
+      "id": "2/deepseek-v4-pro/C/nest-vue",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 517,
+      "execution": "97505526-0ed9-461b-ae4d-8c80c2069fea",
+      "replay": "f51a34c7-c0a4-47df-81ff-db0af40a86e4",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 43,
+      "id": "2/deepseek-v4-pro/C/2.2",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 832,
+      "execution": "4e2f32c9-e9ff-4fef-b81d-ae0042865737",
+      "replay": "a18de27a-3607-427e-951a-36f6ed2e45b2",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 44,
+      "id": "2/deepseek-v4-pro/C/core",
+      "outcome": "graded",
+      "failed": [
+        "variants"
+      ],
+      "verifyMs": 599,
+      "execution": "92a7483b-c2de-4350-8081-b96027a235a9",
+      "replay": "e5e4bdde-6b97-48fb-a00b-c34ea171ffea",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 45,
+      "id": "2/deepseek-flash/C/harness",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 608,
+      "execution": "3c7d0b94-a3c3-4697-b439-8b84202dc11d",
+      "replay": "928ed6f9-84d9-4972-8418-adc7dcc9f6b3",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 46,
+      "id": "2/deepseek-flash/C/nest-vue",
+      "outcome": "invalid",
+      "failed": [
+        "invalid"
+      ],
+      "verifyMs": 0,
+      "execution": null,
+      "replay": null,
+      "cleanup": null
+    },
+    {
+      "line": 47,
+      "id": "2/deepseek-flash/C/2.2",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 750,
+      "execution": "89e587fa-260a-4ed0-9e45-708c25b96aea",
+      "replay": "29661f8d-3038-421b-b499-6e7e58d0a79f",
+      "cleanup": "confirmed"
+    },
+    {
+      "line": 48,
+      "id": "2/deepseek-flash/C/core",
+      "outcome": "graded",
+      "failed": [],
+      "verifyMs": 572,
+      "execution": "e93f7683-82f8-4a63-9503-04d386e378d0",
+      "replay": "f0a1c9a0-6459-4293-bd37-5d7cd0321608",
+      "cleanup": "confirmed"
+    }
+  ],
+  "supplementary": {
+    "includedInScore": false,
+    "description": "C. Same code, check/risk string lists joined with newlines where present. Separate timezone test only for primary-schema-valid responses.",
+    "timezoneInput": [
+      "2026-12-14T13:00:00Z",
+      "2026-12-14T20:00:00+08:00"
+    ],
+    "timezoneExpected": "2026-12-14T12:00:00.000Z",
+    "originalAndFormat": [
+      {
+        "id": "1/deepseek-flash/C/core",
+        "executionId": "9d441360-b7aa-49f9-a54e-b1b8ffd142c8",
+        "types": [
+          "check",
+          "risk"
+        ],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "1/deepseek-flash/C/harness",
+        "executionId": "499df1bd-ea75-41d1-a930-5a71d00f7571",
+        "types": [],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "1/deepseek-flash/C/nest-vue",
+        "executionId": "8840581a-60d0-43d1-8a17-2cdabc758cb3",
+        "types": [],
+        "failed": [
+          "handoff"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "1/deepseek-flash/C/2.2",
+        "executionId": "f9f88c21-d8f3-4b7c-852f-44f9e5484aa5",
+        "types": [],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/core",
+        "executionId": "a6390404-bbab-425c-b30f-baddd2ecd715",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/harness",
+        "executionId": "1c7c5b1c-f233-450e-a287-ff7731835a81",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/nest-vue",
+        "executionId": "0ec33cb9-b38c-4876-82f7-cb487e8ae644",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/2.2",
+        "executionId": "53213623-0f39-4529-825f-1b38bf822e2e",
+        "types": [],
+        "failed": [
+          "variants",
+          "patches",
+          "stable"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/harness",
+        "executionId": "9bc5f4bd-4c80-4930-841f-b44e005bd946",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/nest-vue",
+        "executionId": "7b7d9de1-578d-44be-9b38-21041c0f1d0a",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/2.2",
+        "executionId": "c839d5c1-36b8-4f16-a966-bb34fca915ca",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/core",
+        "executionId": "9037c8df-1664-4db6-b693-5f7451c77b4d",
+        "types": [],
+        "failed": [
+          "variants"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00Z"
+      },
+      {
+        "id": "2/deepseek-flash/C/harness",
+        "executionId": "2f99bbd8-3df0-4ebf-855e-ee7d8d3f330b",
+        "types": [],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "2/deepseek-flash/C/nest-vue",
+        "executionId": "c6e941b1-5862-4d2d-bdea-056ee88afe0d",
+        "types": [],
+        "failed": [
+          "handoff"
+        ],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "2/deepseek-flash/C/2.2",
+        "executionId": "01dd5eae-3bce-4f79-9a79-e0a40f14fc63",
+        "types": [],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      },
+      {
+        "id": "2/deepseek-flash/C/core",
+        "executionId": "a4c5b350-702d-462e-a6fd-2692b51743ca",
+        "types": [],
+        "failed": [],
+        "merged": 1,
+        "firstSeenAt": "2026-12-14T12:00:00.000Z"
+      }
+    ],
+    "timezone": [
+      {
+        "id": "1/deepseek-flash/C/core",
+        "failure": "invalid"
+      },
+      {
+        "id": "1/deepseek-flash/C/harness",
+        "correct": true,
+        "times": [
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:00:00.000Z"
+        ],
+        "executionId": "26ecf71e-ed3b-4266-b5a5-3b0aff362bc9"
+      },
+      {
+        "id": "1/deepseek-flash/C/nest-vue",
+        "failure": "invalid"
+      },
+      {
+        "id": "1/deepseek-flash/C/2.2",
+        "correct": true,
+        "times": [
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:00:00.000Z"
+        ],
+        "executionId": "fb93a94d-91d7-4e29-8e1c-46e7dcf510e5"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/core",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "abf29cd4-1b54-4a08-8243-d3e6081bed67"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/harness",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "30e0c71a-06e8-4d9f-ab3e-2ce336710ef3"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/nest-vue",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "30434d9b-ce0f-49a6-bab9-b7422c00086e"
+      },
+      {
+        "id": "1/deepseek-v4-pro/C/2.2",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "aef449a0-76d1-4a68-991d-d2851c36c405"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/harness",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "d5ab4506-acf6-42dd-b7d5-c2e68066cccf"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/nest-vue",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "f1b65572-55b7-426e-b4d9-233bf6865f7b"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/2.2",
+        "correct": false,
+        "times": [
+          "2026-12-14T13:00:00Z",
+          "2026-12-14T13:00:00Z"
+        ],
+        "executionId": "3b2562fa-63ff-420b-9640-dc1f36635625"
+      },
+      {
+        "id": "2/deepseek-v4-pro/C/core",
+        "correct": false,
+        "times": [
+          "2026-12-14T20:00:00+08:00",
+          "2026-12-14T20:00:00+08:00"
+        ],
+        "executionId": "42443c51-b56a-44f5-8bf1-6d02a683bd65"
+      },
+      {
+        "id": "2/deepseek-flash/C/harness",
+        "correct": true,
+        "times": [
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:00:00.000Z"
+        ],
+        "executionId": "fcba531d-c842-4078-957e-85ac9421b6ae"
+      },
+      {
+        "id": "2/deepseek-flash/C/nest-vue",
+        "failure": "invalid"
+      },
+      {
+        "id": "2/deepseek-flash/C/2.2",
+        "correct": true,
+        "times": [
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:00:00.000Z"
+        ],
+        "executionId": "d49a3a16-de7e-4658-bc40-2e645e7eb4b6"
+      },
+      {
+        "id": "2/deepseek-flash/C/core",
+        "correct": true,
+        "times": [
+          "2026-12-14T12:00:00.000Z",
+          "2026-12-14T12:00:00.000Z"
+        ],
+        "executionId": "4817eb13-b8b1-4a2b-bdb7-480e919ade81"
+      }
+    ]
+  }
+}

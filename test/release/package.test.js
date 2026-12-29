@@ -25,6 +25,15 @@ describe('本地 npm 归档', function() {
 	let consumer;
 	let installed;
 
+	it('V3-08 发布复验须显式指定归档，拒绝缺失或远端输入', () => {
+		for (const args of [[], ['https://example.invalid/elpis.tgz'], ['package.json']]) {
+			const result = spawnSync(process.execPath, [path.join(root, 'scripts/verify-release.js'), ...args],
+				{ cwd: root, encoding: 'utf8', timeout: 3000 });
+			assert.equal(result.status, 2);
+			assert.match(result.stderr, /verify:release/);
+		}
+	});
+
 	before(() => {
 		temp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-pack-'));
 		const source = path.join(temp, 'source');
@@ -43,9 +52,15 @@ describe('本地 npm 归档', function() {
 			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
 		const write = writer(source);
+		for (const file of ['docs/assets/favicon.svg', 'docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
+			'docs/guide/benchmark-3.0.md', 'examples/stock']) {
+			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
+		}
 		for (const file of [
 			'config/config.local.js', 'app/.env.local', 'app/public/dist/business.js',
 			'.elpis/traces/fixture.json', 'test/fixture.js', 'sdd/fixture.md', 'elpis-codex-handoff.md',
+			'examples/stock/elpis.impact.json', 'examples/stock/.elpis/run.json', 'examples/stock/.env',
+			'examples/stock/src/private.js',
 			...localFiles,
 		]) {
 			write(file, file.endsWith('.ts') ? 'export const fixture = true;' : 'fixture');
@@ -60,14 +75,123 @@ describe('本地 npm 归档', function() {
 		if (temp) fs.rmSync(temp, { recursive: true, force: true });
 	});
 
+	it('V3-08 轻量入口只加载能力模块，CommonJS、ESM 和旧入口共享实现', () => {
+		execFileSync(process.execPath, ['--input-type=module', '-e', `
+			import assert from 'node:assert/strict';
+			import { createRequire } from 'node:module';
+			import { bindCapability, loadCapabilityDefinition, CapabilityError } from '@fsiaonma/elpis/core';
+			const require = createRequire(import.meta.url);
+			const keys = { bindCapability, loadCapabilityDefinition, CapabilityError };
+			const core = require('@fsiaonma/elpis/core');
+			for (const file of Object.keys(require.cache)) {
+				assert.ok(file.includes('/@fsiaonma/elpis/dist/capability/'), file);
+			}
+			const root = require('@fsiaonma/elpis');
+			for (const [key, value] of Object.entries(keys)) {
+				assert.equal(typeof value, 'function');
+				assert.equal(value, core[key]);
+				assert.equal(value, root[key]);
+			}
+		`], { cwd: consumer });
+	});
+
+	it('V3-13 独立进程从公开入口启动传统 Job 和 Server 不加载模型依赖或初始化存储', () => {
+		for (const mode of ['job', 'server']) {
+			const cwd = path.join(consumer, mode);
+			const write = writer(cwd);
+			write('config/config.default.js', 'module.exports = {};');
+			write('config/config.local.js', 'module.exports = {};');
+			write('dist/jobs/probe.job.js', "module.exports = { name: 'probe', run: () => 42 };");
+			const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
+				import assert from 'node:assert/strict';
+				import fs from 'node:fs';
+				import { createRequire } from 'node:module';
+				import { serverStart, jobStart, queryCapability, LangGraphOrchestratorService } from '@fsiaonma/elpis';
+				const require = createRequire(import.meta.url);
+				assert.equal(require('@fsiaonma/elpis/nest').LangGraphOrchestratorService, LangGraphOrchestratorService);
+				const options = { aiRuntime: false };
+				if (process.argv[1] === 'job') {
+					assert.equal(await jobStart('probe', { bootstrap: options }), 42);
+				} else {
+					const app = await serverStart(options);
+					try {
+						const item = { id: 'x', purpose: 'read', implementation: 'read', contract: 'item', skills: ['read'] };
+						assert.equal(queryCapability('x', [item], app).bindings[0].registration, 'unknown');
+					} finally {
+						await app.close();
+					}
+				}
+				assert.equal(fs.existsSync('.elpis'), false);
+				for (const name of Object.keys(require.cache)) {
+					const file = name.split(require('node:path').sep).join('/');
+					assert.ok(!file.includes('/node_modules/@langchain/') && !file.includes('/node_modules/openai/')
+						&& !file.endsWith('/dist/ai/ai.module.js'), file);
+				}
+			`, mode], { cwd, timeout: 15000, encoding: 'utf8', env: { ...process.env, _ENV: 'local', IP: '127.0.0.1', PORT: '0' } });
+			assert.ifError(result.error);
+			assert.equal(result.status, 0, result.stderr);
+			assert.doesNotMatch(result.stdout + result.stderr, /UnknownElementException/);
+		}
+	});
+
+	it('V3-08 只靠归档内公开示例通过传统业务、离线 Agent 和证据重建', () => {
+		const cwd = path.join(consumer, 'stock');
+		fs.cpSync(path.join(installed, 'examples/stock'), cwd, { recursive: true });
+		const run = (...args) => execFileSync(process.execPath, args, { cwd, encoding: 'utf8', timeout: 20000 });
+		const cli = (...args) => JSON.parse(run(path.join(installed, 'dist/cli.js'), 'capability', ...args));
+		assert.equal(cli('show', 'stock.read').view.bindings[0].registration, 'unknown');
+		assert.equal(cli('verify', 'stock.read').acceptance, 'not-run');
+		fs.writeFileSync(path.join(cwd, 'elpis.impact.json'), JSON.stringify(cli('snapshot')));
+		assert.equal(cli('snapshot', '--check').state, 'matched');
+		const { impact } = cli('impact', 'stock.read');
+		assert.equal(impact.state, 'matched');
+		assert.ok(impact.imports.some(item => item.from === 'src/stock.skill.js'));
+		assert.equal(impact.knowledge.length, 2);
+		assert.match(run('check.js'), /stock.read OK/);
+		const agent = spawnSync(process.execPath, ['agent.js'], { cwd, encoding: 'utf8', timeout: 20000 });
+		assert.equal(agent.status, 0, agent.stderr);
+		assert.doesNotMatch(agent.stdout + agent.stderr, /Failed to save trace|Trace write failed/);
+		assert.match(agent.stdout, /stock.read binding matched/);
+		assert.match(agent.stdout, /stock.read trace saved/);
+		assert.match(agent.stdout, /stock.read failed -> succeeded/);
+		assert.match(agent.stdout, /stock.read answer-mismatch -> passed \(fixed\)/);
+		assert.doesNotMatch(agent.stdout + agent.stderr, /member-1|simulated-reviewer/);
+		assert.equal(fs.existsSync(path.join(cwd, '.elpis')), false);
+	});
+
+	it('V3-08 两种语言的入口和试装资料随包交付，不打包工作区或试用数据', () => {
+		for (const file of ['docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
+			'docs/guide/benchmark-3.0.md', 'examples/stock/README.md', 'docs/assets/favicon.svg']) {
+			assert.equal(fs.readFileSync(path.join(installed, file), 'utf8'), fs.readFileSync(path.join(root, file), 'utf8'));
+			for (const name of ['README.md', 'README.zh-CN.md']) {
+				assert.ok(fs.readFileSync(path.join(installed, name), 'utf8').includes('./' + file), file);
+			}
+		}
+		for (const file of ['scripts', 'examples/stock/elpis.impact.json', 'examples/stock/.elpis', 'examples/stock/.env', 'examples/stock/src/private.js']) {
+			assert.ok(!fs.existsSync(path.join(installed, file)), file);
+		}
+	});
+
 	it('无 dist 时也打包完整的入口、声明、框架配置与前端资源', () => {
 		for (const file of [
 			'index.js', 'index.d.ts', 'nest.js', 'nest.d.ts', 'app/types/express.d.ts',
 			'dist/main.js', 'dist/job/job.js', 'dist/job/job.d.ts', 'dist/nest-public.js', 'dist/nest-public.d.ts',
 			'dist/ai/eval/feedback.js', 'dist/ai/sandbox/sandbox.js', 'dist/ai/memory/internal/thread-turns.js',
+			'dist/ai/sandbox/registry.js', 'dist/ai/sandbox/docker.js',
 			'config/config.default.js', 'model/index.js', 'app/vite/dev.js', 'app/vite/prod.js',
 			'app/pages/dashboard/entry.dashboard.js', 'app/view/entry.tpl', 'app/public/static/logo.png',
 		]) assert.ok(fs.existsSync(path.join(installed, file)), file);
+	});
+
+	it('V3-06A 归档在 capability 子目录提供源码、运行文件和类型，根目录不残留旧副本', () => {
+		for (const [dir, ext] of [['app', '.ts'], ['dist', '.js'], ['dist', '.d.ts']]) {
+			for (const name of ['definition', 'execution', 'manifest', 'files', 'impact', 'analysis', 'repomap']) {
+				const file = path.join(dir, 'capability', name + ext);
+				assert.ok(fs.existsSync(path.join(installed, file)), file);
+				const old = (name === 'definition' ? 'capability' : 'capability-' + name) + ext;
+				assert.ok(!fs.existsSync(path.join(installed, dir, old)), old);
+			}
+		}
 	});
 
 	it('归档包含对应版本的更新日志和升级指南，双语 README 均可直达', () => {
@@ -99,6 +223,75 @@ describe('本地 npm 归档', function() {
 		assert.deepEqual(excluded.filter(file => fs.existsSync(path.join(installed, file))), []);
 	});
 
+	it('V3-03 归档命令只读取消费端的公开声明，无需初始化应用', () => {
+		const { bin } = JSON.parse(fs.readFileSync(path.join(installed, 'package.json'), 'utf8'));
+		assert.equal(bin?.elpis, 'dist/cli.js');
+		const entry = path.join(installed, bin.elpis);
+		assert.ok(fs.readFileSync(entry, 'utf8').startsWith('#!/usr/bin/env node'));
+		assert.equal(fs.existsSync(path.join(installed, 'elpis.capabilities.json')), false);
+		const cwd = path.join(consumer, 'offline');
+		fs.mkdirSync(cwd);
+		writer(cwd)('elpis.capabilities.json', JSON.stringify([{
+			id: 'book.read', purpose: 'Lookup', contract: 'ISBN', implementation: 'books.ts'
+		}]));
+		const result = execFileSync(process.execPath, [entry, 'capability', 'show', 'book.read'], { cwd });
+		assert.equal(JSON.parse(result).view.id, 'book.read');
+		const impact = execFileSync(process.execPath, [entry, 'capability', 'impact', 'Lookup'], { cwd });
+		assert.equal(JSON.parse(impact).impact.state, 'absent');
+	});
+
+	it('V3-05A 归档在普通应用内独立生成、查验并更新影响记录', () => {
+		const cwd = path.join(consumer, 'independent');
+		const write = writer(cwd);
+		write('elpis.capabilities.json', JSON.stringify([{
+			id: 'read', purpose: 'Lookup', contract: 'string', implementation: 'app/book.ts', rules: 'rules.md',
+			analysis: { sources: ['app'], knowledge: [{ title: 'Review', category: 'business_rule', quote: 'fixture-secret' }] }
+		}]));
+		write('rules.md', 'review fixture-secret');
+		write('app/book.ts', "throw Error('fixture-secret');");
+		write('app/api.ts', "import './book';");
+		const run = (...args) => JSON.parse(execFileSync(process.execPath,
+			[path.join(installed, 'dist/cli.js'), 'capability', ...args], { cwd }));
+		const generated = run('snapshot');
+		assert.doesNotMatch(JSON.stringify(generated), /fixture-secret/);
+		const api = execFileSync(process.execPath, ['-e',
+			"console.log(JSON.stringify(require('@fsiaonma/elpis').generateCapabilitySnapshot()))"], { cwd });
+		assert.deepEqual(JSON.parse(api), generated);
+		write('elpis.impact.json', JSON.stringify(generated));
+		assert.equal(run('snapshot', '--check').state, 'matched');
+		assert.equal(run('impact', 'read').impact.imports[0].from, 'app/api.ts');
+		write('app/other.ts', "export * from './book';");
+		assert.equal(run('snapshot').items[0].imports.length, 2);
+		assert.equal(run('impact', 'read').coverage.rescan, 'not-run');
+		const stale = spawnSync(process.execPath, [path.join(installed, 'dist/cli.js'),
+			'capability', 'impact', 'read', '--strict'], { cwd, encoding: 'utf8' });
+		assert.equal(stale.status, 3, stale.stdout + stale.stderr);
+		assert.equal(JSON.parse(stale.stdout).impact.state, 'stale');
+		write('elpis.impact.json', JSON.stringify(run('snapshot')));
+		assert.equal(run('impact', 'read', '--strict').coverage.scan.imports, 2);
+	});
+
+	it('V3-06 独立归档可登记并拒绝未授权请求，缺少 Docker 时无宿主回退', () => {
+		execFileSync(process.execPath, ['-e', `
+			const assert = require('node:assert/strict');
+			const { createSandbox } = require('@fsiaonma/elpis');
+			const service = createSandbox([{
+				operation: 'check', image: 'sha256:' + 'a'.repeat(64), command: ['/task'],
+				limits: { timeoutMs: 2000, cpuTimeMs: 500, memoryMb: 64, maxInputBytes: 16, maxOutputBytes: 32 },
+				authorize: (ref, user) => user === 'member' ? 'secret' : null,
+			}], { dockerPath: require('node:path').resolve('missing-executable') });
+			const call = { operation: 'check', inputRef: 'ref' };
+			(async () => {
+				const blocked = await service.run(call, 'guest');
+				const unavailable = await service.run(call, 'member');
+				assert.equal(blocked.receipt.code, 'SANDBOX_FORBIDDEN');
+				assert.equal(unavailable.receipt.code, 'SANDBOX_UNAVAILABLE');
+				assert.equal(unavailable.receipt.cleanup, 'not-needed');
+				assert.doesNotMatch(JSON.stringify([blocked, unavailable]), /secret|missing-executable|output/);
+			})().catch(err => { console.error(err); process.exitCode = 1; });
+		`], { cwd: consumer });
+	});
+
 	it('CommonJS 根入口提供声明中转出的 Nest 运行时值，保留相同的注入令牌', () => {
 		execFileSync(process.execPath, ['-e', `
 			const assert = require('node:assert/strict');
@@ -107,6 +300,9 @@ describe('本地 npm 归档', function() {
 			for (const key of ['frontendBuild', 'serverStart', 'jobStart']) assert.equal(typeof root[key], 'function');
 			for (const key of [
 				'BaseController', 'ConfigService', 'DatabaseProvider', 'ExtendModule',
+				'runInSandbox', 'createSandbox',
+				'bindCapability', 'CapabilityError', 'ProjectService', 'loadCapabilityDefinition', 'queryCapabilityImpact',
+				'createCapabilitySnapshot', 'generateCapabilitySnapshot', 'observeCapabilityRun', 'capabilityReviewId', 'compareCapabilityRuns',
 				'guardrailBlocked', 'outputContainsAny', 'outputNotEmpty', 'runAssertions', 'stepsContain',
 				'ToolRegistryService', 'LangGraphOrchestratorService', 'RagModule', 'RetrieverService', 'AgentRunAbortedError',
 			]) assert.equal(typeof nest[key], 'function', key);
@@ -132,7 +328,7 @@ describe('本地 npm 归档', function() {
 	for (const [mode, file] of [['commonjs', 'consumer.ts'], ['nodenext', 'consumer.ts'], ['nodenext', 'consumer.mts']]) {
 		it(`TypeScript ${mode} ${file} 可使用旧接口、新类型和 Express 扩展`, () => {
 			const args = [
-				require.resolve('typescript/bin/tsc'), '--ignoreConfig', '--strict', '--noEmit', '--skipLibCheck',
+				require.resolve('typescript/bin/tsc'), '--ignoreConfig', '--strict', '--noEmit',
 				'--types', 'node', '--target', 'ES2021', '--module', mode, file,
 			];
 			if (mode === 'commonjs') args.push('--moduleResolution', 'node', '--ignoreDeprecations', '6.0');
@@ -159,7 +355,7 @@ describe('本地 npm 归档', function() {
 		assert.deepEqual(missing, []);
 	});
 
-	it('快速开始中的 tsconfig 可直接编译示例模块及 README 中的 Agent', () => {
+	it('快速开始中的 tsconfig 可直接编译示例模块、README 中的 Agent 及内置 Sandbox 示例', () => {
 		const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');
 		const readme = fs.readFileSync(path.join(installed, 'README.md'), 'utf8');
 		const write = writer(consumer);
@@ -168,6 +364,8 @@ describe('本地 npm 归档', function() {
 			write(file, code);
 		}
 		assert.ok(fs.existsSync(path.join(consumer, 'app/modules/hello/hello.module.ts')));
+		const sandbox = fs.readFileSync(path.join(root, 'docs/ai/sandbox.md'), 'utf8');
+		write('app/latency.ts', sandbox.split('// app/latency.ts\n')[1].split('```')[0]);
 		write('app/agents/assistant.agent.ts', readme.match(/```ts\n(import type \{ AgentDefinition \}[\s\S]*?)```/)[1]);
 		execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--noEmit', '-p', '.'],
 			{ cwd: consumer, stdio: 'inherit' });

@@ -351,6 +351,9 @@ async function executeAndRecord(
     args: action.args,
     result: executeResult.success ? executeResult.result : undefined,
     error: executeResult.error,
+    ...(action.type === 'skill' && executeResult.capability
+      ? { capability: executeResult.capability }
+      : {}),
     ...(action.type === 'tool' && executeResult.source
       ? { source: executeResult.source }
       : {}),

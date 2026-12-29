@@ -1,52 +1,62 @@
 # Trace 与 Eval
 
-## Trace：每次运行的完整记录
+## 服务端记录和公开摘要
 
-每次运行都会生成 `runId`。Trace 记录输入和已经产生的步骤，正常结束时还会记录最终输出。异常或取消的运行可能没有 `output`。
+`runId` 标识一次运行。完整记录含输入、执行步骤及可用的输出，供受信服务端复验。文件默认保存在 `.elpis/trace`。应用应限制目录、备份和自定义 Store 的访问，设置保留期限。不要将私有数据直接拼入模型请求或公开响应。
 
-```js
-ai: {
-  store: {
-    trace: './data/trace',   // 默认 .elpis/trace
-  },
-}
-```
-
-查询：
-
-```text
-GET /api/ai/trace/:runId
-```
+`GET /api/ai/trace/:runId` 先按 [ai.access](#ai/api.md) 核准读取，再核对运行 ID 与归属摘要。未获准、归属不符、无记录或无法读取统一返回 `40401`。旧文件缺少归属，继续由获准的服务端按原格式读取。公开步骤不含输入、结果、规划内容、原始异常或子运行详情。子运行另查。以下为同一进程中有写入回执时的摘要示意。
 
 ```json
 {
   "success": true,
   "data": {
     "runId": "6f1c…",
-    "agentName": "project-assistant",
-    "input": "查询 jd 项目配置",
-    "createdAt": "2026-11-02T08:00:00.000Z",
     "steps": [
       { "type": "plan", "iteration": 1, "startedAt": 1793577600000, "endedAt": 1793577600125 },
-      { "type": "skill", "iteration": 1, "name": "project-query", "startedAt": 1793577600126, "endedAt": 1793577600151, "args": { "projKey": "jd" }, "result": { "name": "京东" } },
+      { "type": "skill", "iteration": 1, "name": "project-query", "startedAt": 1793577600126, "endedAt": 1793577600151 },
       { "type": "observe", "iteration": 1 },
       { "type": "plan", "iteration": 2, "startedAt": 1793577600152, "endedAt": 1793577600260 },
       { "type": "final", "iteration": 2 }
-    ],
-    "output": "jd 项目是京东电商系统……"
-  }
+    ]
+  },
+  "metadata": { "trace": { "execution": "completed", "persistence": "saved" } }
 }
 ```
 
-上例只展示部分字段。`plan`、`skill` 和 `tool` 的 `startedAt`、`endedAt` 是 Unix 毫秒时间戳。上例首次规划耗时 125 毫秒，Skill 耗时 25 毫秒。并发调用分别计时，时间区间可以重叠。历史步骤可能缺少计时字段，读取时不补写。两者相等时保留 0 毫秒。
+时间为 Unix 毫秒，允许 0 毫秒和并行重叠，旧步骤没有计时时不补写。
 
-运行中可以查询已记录的步骤。运行结束并写入存储后，记录不再占用进程内存，查询时从存储读取。同一次运行的写入按顺序进行，文件存储先写临时文件再改名。
+## 确认保存
 
-不存在时返回 `code: 40401`。可以基于该接口做一个 Trace 查看页（通过 `router.js` 挂一个 custom 页面）。
+服务端和 Job 可在运行结束后使用 `TraceService`。先核准访问，再读取完整记录。不要把这个内部管理接口直接暴露给前端。
+
+```js
+const { TraceService } = require('@fsiaonma/elpis/nest');
+const traces = ctx.get(TraceService);
+const status = await traces.flush(runId);
+if (status?.persistence !== 'saved') throw Error('Trace not confirmed');
+const trace = await traces.load(runId);
+if (!trace) throw Error('Trace unavailable');
+```
+
+- `status(runId)` 即时返回副本。`flush(runId)` 等待已经排队的写入，不会结束业务或保证未来的写入。运行结束后再等待。进程只保留最近 1024 个终态回执。重启、超出范围或历史文件没有回执时返回 `undefined`，HTTP 也不补写状态。
+- `execution` 取 `running`、`completed`、`failed`、`cancelled`。它描述编排器的执行收尾，业务正确性、会话写入和前端交付仍要另验。`persistence` 取 `pending`、`saved`、`failed`。只有最终快照由 Store 确认后才报告 `saved`。活动中或失败后读到的内存副本不能证明保存。
+- 写入失败的 `reason` 为 `store`、`timeout`、`capacity`、`size`、`serialization` 或 `shutdown`。明确失败的最终写入可重试，超时不会并发重写。未确认结果需要另行调查，框架不保证进程崩溃后的重放。历史文件可能是中间快照。
+- `ai.store.trace` 仍可用路径字符串。使用对象可设置 `path` 和下表选项，也可通过 `use` 提供接收 ConfigService 的存储类。实现 `TraceStore.save(run, signal?)` 和 `load(runId, signal?)`。同一运行串行合并写入，适配器须按 ID 幂等替换，保留归属和步骤。文件适配器先写临时文件再改名。
+
+| 参数 | 默认值 | 范围和行为 |
+| --- | --- | --- |
+| timeoutMs | 5000 | 每次读写等待 1～300000 ms |
+| shutdownMs | 2000 | Nest 关闭时停止读，给写入 1～300000 ms 收尾 |
+| retries | 1 | 最终保存明确失败后再试 0～3 次 |
+| maxPending | 64 | 读、写分别最多 1～4096 项，超过即拒绝 |
+| maxRetained | 32 | 失败后保留 0～1024 条快照，优先淘汰最早项 |
+| maxBytes | 16777216 | 单个 JSON 快照及失败缓存总字节上限，1～268435456 |
+
+HTTP 读取断开会通知当前 Trace 读取的 Store。服务端也可传入 `TraceService.load(runId, signal)` 取消等待。取消读取不会撤销运行或中止独立保存。自定义适配器应响应取消。忽略取消的操作在真正结束前持续占用名额。框架能限制等待和新操作数量，无法强制中断同步代码、第三方 I/O 或撤回已提交的写入。字节上限用于序列化后的快照，不限制业务本身的内存。
 
 ## Eval：回归评测
 
-改 prompt、换模型之后，用一组固定用例快速验证 Agent 行为有没有退化。
+改 prompt、换模型之后，用一组固定用例快速验证 Agent 行为有没有退化。HTTP 回放需在应用侧配置专用测试身份与许可。跨轮测试要使用稳定范围，检查子步骤和业务返回字段需取受信服务端记录。
 
 ### 写用例
 
@@ -131,7 +141,7 @@ runAssertions(result, {
 ```js
 const { createFeedbackCandidates, confirmedFeedbackCases } = require('@fsiaonma/elpis/nest');
 
-// 实际接入时取 GET /api/ai/trace/:runId 返回的 data。
+// 在服务端完成授权后用 TraceService.load(runId) 读取完整记录。
 const trace = {
   runId: 'run-42',
   agentName: 'support',
@@ -176,6 +186,12 @@ function buildSuite(candidates, reviews) {
 上例确认后得到单轮用例，`input` 为「退货期限？」，`assert` 为 `{ outputContainsAny: ['签收后 7 天'] }`。原回答无法通过该断言，包含期望片段的回答可以通过。这个断言只检查文本，工具调用或更复杂的业务条件需另外验证。
 
 将审核后的 `cases` 合入应用的回归集即可使用下方评测脚本。候选应单独保存，避免被 `casesGlob` 扫描。两个函数都不写文件、不修改 Trace，也不会自动发布用例。
+
+### 按业务标准比较两个部署
+
+要判断实际查了哪个对象、调用者用了哪组权限或回答是否完整正确，请在 `compareCapabilityRuns` 中传入经审核的 `rule.business` 和服务端取数记录 `executions`。执行器的参数记录只说明收到了什么请求。反馈中的 `expectedText` 仍是片段，严格回答另用 `business.answer` 精确核验。见[业务验收用法](../guide/ai-maintenance.md)。
+
+每轮只接受一次可定位的直接 Skill 调用和一条对应的取数记录。按执行失败、身份范围不符、对象不符、完整 JSON 结果不符、回答不符的顺序给出主要判定。成功取得两轮结论后，`BusinessCapabilityCheck` 还保留各项匹配结果。比较器不把访问标记回写到模型、Trace 或报告。审核缺失、记录不全或重复时不要宣称已修复。
 
 ### 运行
 

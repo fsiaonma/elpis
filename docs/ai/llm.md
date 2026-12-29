@@ -4,7 +4,9 @@
 
 ## OpenAI 兼容模型
 
-绝大多数厂商都提供 OpenAI 兼容接口，直接配置即可：
+提供 `openai-compatible` 时，`baseURL` 指向服务根地址（含需要的版本前缀）。聊天使用 `/chat/completions`，即使模型别名含有 `codex`，也不会自动切到 `/responses`。请先在已授权的测试网关验证所选模型支持的工具、用量和取消行为。只支持 Responses 的服务可用下方自定义 Provider 接入。
+
+密钥从服务端环境读取。若使用外部跟踪，须另外审核请求、工具结果和回答的可见范围与脱敏策略。
 
 ```js
 module.exports = {
@@ -181,4 +183,4 @@ ai: {
 
 ## Embedding 模型
 
-RAG 使用的向量模型在 `ai.embedding` 中配置，结构与 `ai.llm` 一致，自定义时实现 `EmbeddingProvider.embed(texts): Promise<number[][]>`。见 [RAG](#ai/rag.md)。
+`openai-compatible` 嵌入使用 `/embeddings`。模型或网关变化时请复核向量维度与既有索引。RAG 使用的向量模型在 `ai.embedding` 中配置，结构与 `ai.llm` 一致，自定义时实现 `EmbeddingProvider.embed(texts): Promise<number[][]>`。见 [RAG](#ai/rag.md)。
