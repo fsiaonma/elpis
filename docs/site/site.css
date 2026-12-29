@@ -18,6 +18,9 @@
 .site :is(h1,h2,h3,p) {margin:0}
 .site svg {width:1.18em; height:1.18em; flex:none}
 .site .wrap {width:min(86%,1280px); margin-inline:auto}
+@media(min-width:761px) {
+  .site[data-sky-src] .wrap {width:clamp(86%, 100% - 160px, 90%)}
+}
 .site-nav, .site-nav :is(nav, a, div) {display:flex; align-items:center}
 .site-nav {height:84px; position:relative; z-index:2; gap:clamp(56px,6vw,100px); font-size:15px; font-weight:500}
 .site-nav a {gap:8px; min-height:42px; color:#c5cfe2}

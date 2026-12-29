@@ -35,6 +35,21 @@ run(async (open, base) => {
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), view+' '+width);
     }
   }
+  for (const view of ['', 'en/home/']) {
+    await p.goto(base+view);
+    for (const width of [1728, 1920]) {
+      await p.setViewportSize({width, height:962});
+      const {left, right, offsets} = await p.evaluate(() => {
+        const nav = document.querySelector('.site-nav').getBoundingClientRect();
+        const offsets = ['.intro', '.showcase', '.workflow', '.layers', 'footer.wrap']
+          .map(selector => document.querySelector(selector).getBoundingClientRect().left);
+        return {left:nav.left, right:document.documentElement.clientWidth-nav.right, offsets};
+      });
+      assert.ok(left >= width * .04 && left <= width * .06, view+' '+width+' left margin '+left);
+      assert.ok(Math.abs(left-right)<1 && offsets.every(x => Math.abs(x-left)<1));
+    }
+  }
+  console.log('Wide homepages, aligned navigation, hero and sections');
   await p.goto(base);
   await p.locator('.go a').first().press('Enter');
   await p.waitForSelector('#md h1');

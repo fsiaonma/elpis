@@ -64,3 +64,9 @@
 ### WEB-11 · 公开 CI、部署和线上实测
 
 [PR #4](https://github.com/fsiaonma/elpis/pull/4) 两项公开 CI 通过，main 合并为 f170acf 且 Pages 部署成功。线上 29/29 文件比对和三项 Chrome 验收全部通过。[部署证据](web-11.md)记录了上线前反例、命令、视口与实测边界、既有 Node.js 20 告警和回退方式。此项仅提交验收工具与记录。
+
+### WEB-09 补充 · 宽屏首页
+
+- [x] 缩小宽屏首页留白，核对导航、主标题和应用区对齐及窄屏兼容。
+
+在 1728 × 962 视口先复现单侧 224 px 留白。调整中英文首页内容容器后，实测为 86.4 px，导航、介绍、应用区及后续区块左侧对齐。独立应用页和 Harness 页的内容宽度不变。Chrome 运行 scripts/website 下 mobile、home、gallery、harness、routes，新增两种桌面宽度的双语回归通过，原 40 组布局、星空切换与降级、历史入口均通过。npm run build、重复 docs:build、verify:content、lint、文档专项 47 项及 npm test 464 项通过。本次仅本地验收，手机为模拟视口。
