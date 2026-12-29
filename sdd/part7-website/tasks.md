@@ -176,3 +176,10 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 本地 npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、官网专项 12 项与 npm test 469 项通过。
 - Chrome 运行 scripts/website 下 mobile、home、gallery、harness、routes 通过。覆盖 92 组布局、56 页路由、四段切换与静态降级。另用 1050 × 695 视口实跑一轮，记录 1,922 帧，人物、引路星和镜头中心均在横向 59% 至 87% 区间。检查上下文恢复及文档往返。未测实体手机和其他浏览器。
+
+### WEB-03 与 WEB-08 · 首页品牌口号
+
+- [x] 确认首页口号、技术定位和双语排版，复查窄屏与文档跳转。
+
+- 新增口号回归在旧模板失败。双语模板更新后，官网 13 项、本地 npm test 470 项、npm run build、npm run docs:build、npm run lint、npm run verify:content 及 git diff --check 通过。
+- 合入文档侧栏样式后复跑 scripts/website/home.cjs 和 mobile.cjs。Chrome 在 320 至 1920 px 的 92 组页面布局上验证两行口号、技术定位、应用与指南跳转。未在实体手机验证。未调整星空脚本、README 和文档标题。
