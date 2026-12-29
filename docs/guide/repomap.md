@@ -4,7 +4,7 @@
 
 ## 建立一份可核对的基线
 
-在[刚复制的库存示例](#guide/ai-maintenance.md#从库存例子开始)里执行。已按[3.0 新能力](#guide/whats-new.md)建立快照的读者可直接跳到下一节。
+在[刚复制的库存示例](#guide/ai-maintenance.md#从库存例子开始)里执行。已按[实践指南](#guide/ai-maintenance.md#变更前查影响)建立快照的读者可直接跳到下一节。
 
 ```sh
 ../node_modules/.bin/elpis capability snapshot > candidate.json
@@ -23,7 +23,7 @@ cp candidate.json elpis.impact.json
 
 ## 增加一个原记录里没有的调用方
 
-下面只在样例的 `src` 下创建一个文件，若已有同名文件会拒绝覆盖。无需执行新增文件。
+下面只在样例的 `src` 下创建一个文件，若已有同名文件会拒绝覆盖。无需执行新增文件。练习[让编程助手分析已有变更](#guide/collaboration.md#分析已有变更)时，先执行第一行就停下，保留旧快照，把后两条命令交给助手核对。
 
 ```sh
 node -e "require('node:fs').writeFileSync('src/report.js',\"const { stock } = require('./stock');\n\",{flag:'wx'})"

@@ -255,6 +255,24 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 .markdown-body pre:hover .copy-btn, .copy-btn:focus-visible { opacity: 1; }
 .copy-btn:hover { background: rgba(56, 189, 248, 0.22); color: #fff; }
+.markdown-body pre.prompt {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--surface-hover); border-color: var(--border-strong);
+}
+.markdown-body pre.prompt code {
+  min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  color: var(--text); font: 15px/1.8 var(--font-sans);
+}
+.markdown-body .prompt .copy-btn {
+  position: static; flex: none; padding: 6px 12px; opacity: 1;
+  color: var(--sky); background: var(--surface-solid); border-color: var(--border-strong);
+  font: 600 13px/1.5 var(--font-sans);
+}
+.markdown-body .prompt .copy-btn:hover { border-color: var(--sky); }
+@media (max-width: 640px) {
+  .markdown-body pre.prompt { flex-direction: column; gap: 8px; }
+  .markdown-body .prompt .copy-btn { align-self: flex-end; }
+}
 .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .markdown-body .table-wrap {
   margin: 18px 0; border: 1px solid var(--border); border-radius: 12px;

@@ -159,6 +159,33 @@ describe('本地 npm 归档', function() {
 		assert.equal(fs.existsSync(path.join(cwd, '.elpis')), false);
 	});
 
+	it('DX-04 普通服务能先独立通过，增加两个文件后再由 Agent 复用', () => {
+		const cwd = path.join(consumer, 'service');
+		fs.mkdirSync(path.join(cwd, 'src'), { recursive: true });
+		const copy = file => fs.copyFileSync(path.join(installed, 'examples/stock', file),
+			path.join(cwd, file), fs.constants.COPYFILE_EXCL);
+		const run = file => execFileSync(process.execPath, [file], { cwd, encoding: 'utf8', timeout: 20000 });
+		const base = ['README.md', 'check.js', 'elpis.capabilities.json', 'src/stock.js'];
+		base.forEach(copy);
+		assert.match(run('check.js'), /stock\.read OK/);
+		const additions = ['src/stock.skill.js', 'agent.js'];
+		const guide = fs.readFileSync(path.join(installed, 'docs/guide/ai-maintenance.md'), 'utf8');
+		const section = guide.split('## 从普通服务接入 Agent\n')[1]?.split('\n## ')[0];
+		assert.ok(section, '需要从普通服务开始的分步接入说明');
+		const blocks = [...section.matchAll(/```sh\n([\s\S]*?)```/g)].map(match => match[1]);
+		assert.equal(blocks.length, 2);
+		for (const file of base) assert.ok(blocks[0].includes(file), file);
+		for (const file of additions) {
+			assert.ok(!blocks[0].includes(file) && blocks[1].includes(file), file);
+			copy(file);
+		}
+		assert.match(run('check.js'), /stock\.read OK/);
+		assert.match(run('agent.js'), /stock\.read answer-mismatch -> passed \(fixed\)/);
+		for (const file of base) {
+			assert.deepEqual(fs.readFileSync(path.join(cwd, file)), fs.readFileSync(path.join(installed, 'examples/stock', file)));
+		}
+	});
+
 	it('V3-08 两种语言的入口和试装资料随包交付，不打包工作区或试用数据', () => {
 		for (const file of ['docs/guide/upgrade-3.0.md', 'docs/guide/ai-maintenance.md',
 			'docs/guide/benchmark-3.0.md', 'examples/stock/README.md', 'docs/assets/favicon.svg']) {

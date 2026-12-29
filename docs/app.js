@@ -9,7 +9,7 @@
       items: [
         { path: 'index.md', label: '框架总览' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
-        { path: 'guide/collaboration.md', label: '如何与 AI 协作' },
+        { path: 'guide/collaboration.md', label: '如何与 AI 协作', keywords: '编程助手 对话 如何提问' },
         { path: 'guide/whats-new.md', label: '3.0 新能力' },
       ],
     },
@@ -459,6 +459,11 @@
       const btn = document.createElement('button');
       btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = '复制';
       btn.dataset.copy = code.textContent;
+      if (currentDocPath === 'guide/collaboration.md' && lang === 'text') {
+        pre.classList.add('prompt');
+        btn.textContent = '复制这段话';
+        btn.dataset.copy = code.textContent.trimEnd();
+      }
       pre.appendChild(btn);
     });
     container.querySelectorAll('table').forEach((table) => {

@@ -278,3 +278,36 @@ describe('DX-03 官网阅读路径', () => {
 		assert.match(site, /blob\/v3\.0\.0\/CHANGELOG\.md/);
 	});
 });
+
+describe('DX-04 编程助手协作', () => {
+	const guide = read('guide/collaboration.md');
+	const paths = [
+		['创建传统应用', 'guide/quick-start.md', ['aiRuntime: false', 'Mina', '签名', '445']],
+		['分析已有变更', 'guide/repomap.md', ['--strict', 'stale', 'src/report.js', 'check.js']],
+		['给应用增加 Agent', 'guide/ai-maintenance.md#从普通服务接入-agent',
+			['read-stock', '零读取', 'answer-mismatch', 'A1 库存 7']]
+	];
+
+	for (const [title, target, evidence] of paths) {
+		it(title + '的提问和确认分开复制，能找到练习和判断依据', () => {
+			const section = guide.split('### ' + title + '\n')[1]?.split(/\n##+ /)[0];
+			assert.ok(section, title);
+			const turns = [...section.matchAll(/^```text\n([\s\S]*?)\n```$/gm)];
+			assert.equal(turns.length, 2);
+			assert.match(turns[0][1], /只读/);
+			assert.match(turns[0][1], /等我确认/);
+			assert.match(turns[1][1], /确认/);
+			assert.ok(section.includes('](#' + target + ')'), target);
+			for (const text of evidence) assert.ok(section.includes(text), text);
+		});
+	}
+
+	it('保留原入口，协作页的练习能反查对应对话', () => {
+		for (const title of ['先选一个任务', '第一次对话']) assert.ok(guide.includes('## ' + title + '\n'));
+		for (const [title, target] of paths) {
+			const link = '#guide/collaboration.md#' + title.toLowerCase().replaceAll(' ', '-');
+			assert.ok(guide.includes(link), link);
+			assert.ok(read(target.split('#')[0]).includes(link), link);
+		}
+	});
+});

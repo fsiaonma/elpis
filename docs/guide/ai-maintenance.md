@@ -23,6 +23,43 @@ node agent.js
 | `stock.read failed -> succeeded` | 第一版助手两次都说完成。服务端先拒绝、再授权，只有第二次读到库存。 |
 | `stock.read answer-mismatch -> passed (fixed)` | 对比两版获准读取的运行。修复版依据工具结果回答 A1 库存为 7。 |
 
+## 从普通服务接入 Agent
+
+这是一条独立练习，配合[给应用增加 Agent 的对话](https://fsiaonma.github.io/elpis/#guide/collaboration.md#给应用增加-agent)使用。先在空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis@3.0.0`。已经安装过的读者可以回到含 `node_modules/` 的练习根目录。只在新建的 `service/` 中操作，不修改安装包。
+
+**先验证普通服务。** 读过随包的 `examples/stock/` 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。
+
+```sh
+mkdir service && cd service &&
+sample=../node_modules/@fsiaonma/elpis/examples/stock &&
+mkdir src &&
+cp "$sample/README.md" "$sample/check.js" "$sample/elpis.capabilities.json" . &&
+cp "$sample/src/stock.js" src/ &&
+node check.js
+```
+
+看到 `stock.read OK` 后停在 `service/`。此时声明已提到 `read-stock`，目录里还没有 Skill 和 Agent。打开 `src/stock.js` 核对授权、取数和返回字段，再审查随包的两个待加文件。让助手操作时，下面的步骤交给它执行一次即可。
+
+**确认后增加入口。** 在同一个 `service/` 中执行。若目标文件已存在，先检查来源和内容，不要覆盖。
+
+```sh
+sample=../node_modules/@fsiaonma/elpis/examples/stock
+test ! -e src/stock.skill.js && test ! -e agent.js &&
+cp -n "$sample/src/stock.skill.js" src/ &&
+cp -n "$sample/agent.js" . &&
+node check.js && node agent.js
+```
+
+`src/stock.skill.js` 把服务端调用者交给原来的 `stock.invoke`。`agent.js` 用临时 Job 装配 `clerk`，用固定模型触发真实 Skill 调用，结束后清理临时应用。普通测试仍应通过。
+
+| 看 `agent.js` 的哪一步 | 可核对的结果 |
+| --- | --- |
+| `verify` 检查注册、版本和实际步骤 | `binding matched`。再看 `reads() - previous`，无权为 0，有权为 1。 |
+| `savedTrace` 等待保存并按运行 ID 读回 | `trace saved`。执行完成和记录保存各有断言。 |
+| `main` 对比两个获准版本 | 第一次已读到 7 却只说“已完成”。按实际结果回答后，出现 `answer-mismatch -> passed (fixed)`。 |
+
+数字和返回字段由脚本断言，终端只输出摘要。这里的身份与审核决定是模拟值，未验证真实用户登录或线上模型。接入自己的系统前另查[应用授权](https://fsiaonma.github.io/elpis/#ai/api.md#接入受信身份)。
+
 ## 让编程助手查清依据
 
 Elpis 3.0 把五项维护能力放在同一个包里。这里直接执行本地样例脚本。你也可以按问题深入阅读。
@@ -31,7 +68,7 @@ Elpis 3.0 把五项维护能力放在同一个包里。这里直接执行本地�
 - 让两个入口通过 [Core](https://fsiaonma.github.io/elpis/#guide/core.md) 共用授权。需要限制任务执行环境时另行配置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md)。
 - 用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 查一次实际执行，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 比较修复前后的回答。
 
-继续在 `stock` 目录运行。实际项目请切换到声明所在应用的根目录，使用应用自己的 CLI。
+下面使用开头的 `stock/` 完整示例。若刚做完分步接入练习，可留在已加完两个文件的 `service/`，两份副本任选其一。实际项目请切换到声明所在应用的根目录，使用应用自己的 CLI。
 
 ```sh
 CLI=../node_modules/.bin/elpis

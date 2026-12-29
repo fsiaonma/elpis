@@ -1,6 +1,6 @@
 # AI Agent 总览
 
-这里的 Agent 在应用内执行用户请求。若你想让编程助手接手现有代码，请先看 [如何与 AI 协作](#guide/collaboration.md)。要让两种入口共用一份权限逻辑，参阅 [Core](#guide/core.md)。
+这里的 Agent 在应用内执行用户请求。想让编程助手帮你接入已有服务，可以先试试[增加 Agent 的两轮对话](#guide/collaboration.md#给应用增加-agent)。要让两种入口共用一份权限逻辑，参阅 [Core](#guide/core.md)。
 
 <img src="assets/agent-loop.svg" alt="Agent 运行循环" />
 
