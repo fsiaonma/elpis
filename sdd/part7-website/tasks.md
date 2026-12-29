@@ -183,3 +183,10 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 新增口号回归在旧模板失败。双语模板更新后，官网 13 项、本地 npm test 470 项、npm run build、npm run docs:build、npm run lint、npm run verify:content 及 git diff --check 通过。
 - 合入文档侧栏样式后复跑 scripts/website/home.cjs 和 mobile.cjs。Chrome 在 320 至 1920 px 的 92 组页面布局上验证两行口号、技术定位、应用与指南跳转。未在实体手机验证。未调整星空脚本、README 和文档标题。
+
+### WEB-02 星光汇聚终章
+
+- [x] 先增加正式版起点、五段切换和预览入口隔离的回归用例，再接入确认过的终章，验证中英文页面、完整回环与静态降级。
+
+- 新增 WEB-02 回归在旧版 64 秒时钟上首先失败。接入 80 秒终章后，npm run build、npm run docs:build、官网 13 项、npm test 471 项、npm run lint、npm run verify:content 和 git diff --check 通过。首页预算内资源共 444572 字节，星空脚本 gzip 后 16936 字节。
+- Chrome 执行 scripts/website/ 的 home、mobile、routes、gallery、harness 脚本通过。双语五段标签、首帧为 0、终章粒子、暂停与降级正常。另用临时脚本记录到自然播放从 79.9795 秒回到 0.0128 秒。1440×900 和 390×844 的 WebGL 第 0、80 秒画面逐像素一致。移动端使用模拟视口，实体机性能未测。
