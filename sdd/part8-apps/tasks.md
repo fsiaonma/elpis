@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [方案](plan.md)
 
-已完成 13/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
+已完成 14/20，按编号顺序推进。下方逐项记录命令、结果、未覆盖项和风险。
 
 | 编号 | 交付 | 验收依据 | 状态 |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 | APP-11 | Elpis Lens 正式版 | 安装、锁、构建和原业务测试 | 通过 |
 | APP-12 | 八项业务声明与规则 | 8 个声明与实现可核对 | 通过 |
 | APP-13 | 编程助手接手与影响分析 | 严格覆盖、更新和失效反例 | 通过 |
-| APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 待办 |
+| APP-14 | 业务执行、Trace、Observe 与 Eval | 真实函数、拒绝、错误、修复和落盘 | 通过 |
 | APP-15 | 旧 Harness 复核和迁移 | 五项职责与新旧边界 | 待办 |
 | APP-16 | 官网 Harness 栏目与交互案例 | 双语交互与旧深链 | 待办 |
 | APP-17 | 八个应用网站与 README | 8 个站点与示例入口 | 待办 |
@@ -80,3 +80,7 @@ radar ce9222b、demo 9f60171、fitroom 12806d3、wayplay a00084a、careermap 149
 ### APP-13 · 编程助手接手与影响分析
 
 radar 25c66ed、demo 85320e2、fitroom f511cd6、wayplay 3be4550、careermap 35d1da4、playlab 38e6cd2、rag 8bcaafe、lens 1fef0a4。npm run verify:impact 通过。核对真实入口及规则行，重扫声明目录内的直接引用。隔离副本新增调用方后，快速检查仍 matched、严格扫描 stale（退出 3），移除后恢复 matched。别名、包、目录外及间接引用需另查。合计 23 处。初扫 7 项缺口，补齐契约和服务端依赖目录。Lens 原测试动态加载造成严格检查不可用，改用静态依赖，保留原启动入口。npm run build、npm test 42/42 通过。
+
+### APP-14 · 业务执行、Trace、Observe 与 Eval
+
+radar 3f1b5c9、demo c2b8acc、fitroom 8113ada、wayplay 5a1d9d8、careermap db9793e、playlab 1265a99、rag 30325ae、lens 15e05fd。原声明没有可执行的验收 Skill。npm run verify:business 和 npm run verify:impact 通过。scripts/business/replay.cjs 在临时 Job 装配真实 Skill、固定模型和合成对象。核对注册和版本，拒绝时零读取，授权后实调业务，四次 Trace flush 和回读通过。Observe 复核步骤，Eval 区分错误回答与修复（answer-mismatch → passed），错范围、对象、字段、缺取数记录或无审核均不得通过。审核和版本为测试值，不替代线上模型或生产授权。
