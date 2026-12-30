@@ -100,7 +100,23 @@ function start([mode, name, flag, ...rest]) {
   files.set('elpis.capabilities.json', json(definitions));
   meta.scripts.delivery = (mode === 'web' ? 'npm run build:modules && ' : '') + 'node check.js && node delivery.cjs';
   files.set('package.json', json(meta));
-  files.set('delivery.cjs',read('starter/delivery.cjs'));
+  // The application owns the reviewed fixture. Keep the runner in the installed package.
+  const review = mode === 'web' ? {
+    id:'hello.read',revision:'hello-v1',expected:{
+      service:[{text:'Hello, Mina'},{text:'Hello, Ada'}], authorization:[445,true,true],
+      data:[{text:'Hello, Mina'},{text:'Hello, Ada'}], effects:[0,1,1]
+    }
+  } : {
+    id:'stock.read',revision:'inventory-v2',expected:{
+      service:{sku:'A1',available:7}, authorization:0, data:['A1'], effects:1,
+      dispatch:'succeeded', answer:'A1 库存 7'
+    }
+  };
+  files.set('delivery.cjs', `// 合成示例的独立预期。请勿根据实测结果修改。
+const path = require('node:path');
+const run = require(path.join(path.dirname(require.resolve('@fsiaonma/elpis')), 'starter/delivery.cjs'));
+run(${JSON.stringify(review,null,2)});
+`);
   files.set('AGENTS.md', handoff(mode,definitions[0].id));
   files.set('.gitignore', 'node_modules/\ndist/\n.elpis/\n.env*\n*.log\n');
   if (fs.lstatSync(name, {throwIfNoEntry:false})) throw new Error('Target already exists: ' + name);

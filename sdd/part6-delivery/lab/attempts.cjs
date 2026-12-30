@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict');
 const {protocol,score,history}=require('./baseline.cjs');
-const candidate='sha512-J8hw/ys3AkCjPV/rLroIyhbPcRVy+0rLB0U+R8tKeU05ymafKc9WDVwVGyyKtuXqCbGuNW1my6q26yJ+GzWZOA==';
+// Preserve the first batch separately. Do not pool historical attempts.
+const candidate='sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==';
+const originalCandidate='sha512-J8hw/ys3AkCjPV/rLroIyhbPcRVy+0rLB0U+R8tKeU05ymafKc9WDVwVGyyKtuXqCbGuNW1my6q26yJ+GzWZOA==';
 const slots=Array.from({length:protocol.repeats},(_,i)=>protocol.fixed.map(k=>k+(i+1))).flat();
 function grade(rows) {
   history();
@@ -34,5 +36,5 @@ function grade(rows) {
     seconds:total('seconds'),tools:total('tools'),tokens:total('tokens'),minutes:total('minutes'),
     target:!rows.length?null:failed?false:summary.missing || rows.some(r=>!r.reviewed)?null:true};
 }
-module.exports={candidate,slots,grade};
+module.exports={originalCandidate,candidate,slots,grade};
 if(require.main===module) console.log(JSON.stringify(grade(JSON.parse(require('node:fs').readFileSync(0))),null,2));

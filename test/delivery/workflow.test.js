@@ -16,6 +16,9 @@ for(const mode of ['agent','web']) it('VD-02A '+mode+' generated workflow withou
     const file=name=>path.join(cwd,name);
     assert.ok(require(file('package.json')).scripts.delivery);
     assert.match(fs.readFileSync(file('AGENTS.md'),'utf8'),/npm run delivery/);
+    const delivery=fs.readFileSync(file('delivery.cjs'),'utf8');
+    assert.doesNotMatch(delivery,/planCapabilityChecks|readDeliveryKnowledge|createDeliveryInspector/);
+    assert.ok(delivery.includes(mode==='web'?'Hello, Mina':'A1 库存 7'));
     fs.mkdirSync(file('node_modules/@fsiaonma'),{recursive:true});
     fs.symlinkSync(root,file('node_modules/@fsiaonma/elpis'),'junction');
     if(mode==='web'){

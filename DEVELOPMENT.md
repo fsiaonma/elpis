@@ -58,18 +58,27 @@ node node_modules/@fsiaonma/elpis/starter/skills.cjs --write
 
 ## 用候选包交接一次业务变更
 
+候选模板随项目提供独立示例预期和一个 `npm run delivery` 入口。使用前先核对应用指令、脚本和包的来源。首次建立影响快照须经人工复核。
+
+1. **发现**　从 `sdd/README.md` 定位 AC，按 `capability impact <id> --strict` 核对范围。
+2. **排查**　获准后运行交付检查。按输出的入口、requestId 或 runId 找当前合成请求，检查 finding 和 gaps。
+3. **验证**　用相同预期重跑检查。failed 表示发现错误，incomplete 表示仍缺证据。passed 只适用于本次服务端示例，页面、实际身份和真实模型仍须另验。
+4. **改进**　保留失败反例，分别复测受影响、相邻和拒绝路径。按权限在项目任务中记录脱敏结果、版本和撤销办法，让新会话按同一入口复验。
+
+### 已有应用的可选接入
+
 以下接口只适用于含这些导出的本地候选包，正式 3.0.0 不提供。应用在服务端从 `@fsiaonma/elpis/nest` 引入。它们没有注册新的路由，也不会自动运行项目脚本。以下示例中的 `definitions` 为完整应用声明，`ctx` 为已启动的应用上下文。
 
 ```js
 const { queryCapabilityImpact, planCapabilityChecks } = require('@fsiaonma/elpis/nest');
-const impact = queryCapabilityImpact('stock.read', definitions, ctx, { strict: true });
+const impact = queryCapabilityImpact('stock.read', definitions, ctx, { strict: true, expectedRevision });
 const plan = planCapabilityChecks(impact, [{
   id: 'AC-01', behavior: ['dispatch', 'answer'], rollback: '恢复上一版应用和锁文件'
 }]);
 console.log(plan.checks, plan.gaps, plan.limits);
 ```
 
-1. 先复核扫描范围与缺口。`discoverDeliveryChanges(files, definitions, views, baseline)` 接受获准读取的相对路径与源码文本映射、完整声明、按独立部署版本查询的绑定视图、上次审核的引用清单。对照新增和移除项。路由只代表语法候选。审核后由应用另存 candidate，保留旧清单以便撤销。
+1. 先复核扫描范围与缺口。`discoverDeliveryChanges(files, definitions, views, baseline)` 接受已授权的目录数组或获准读取的相对路径与源码文本映射、完整声明、按独立部署版本查询的绑定视图、上次审核的引用清单。对照新增和移除项。路由只代表语法候选。审核后由应用另存 candidate，保留旧清单以便撤销。
 2. `readDeliveryKnowledge` 从应用维护的规则历史选择指定业务版本、角色和能力的有效依据。每次交接和回放都重新鉴权。冲突时保留 gaps。撤回后由应用清理已派生文件、缓存和回放集。
 3. 按[运行核查](skills/elpis-observe/SKILL.md)接入 `createDeliveryInspector`。开发工具仅提交关联 ID。服务端的 `readDeliveryRun` 检查实际授权、版本与同次 Trace。禁止把请求体直接当作调用上下文。普通 HTTP 路径不传 ai 和 traces。
 4. `assessDelivery(plan, revision, null, actual, loadReview)` 由服务端按能力和部署版本独立取得已审记录，含 id、revision、ruleVersion、reviewId、reviewer、完整 expectations。按 rule 和 kind 核对。第三项允许沿用旧预期投影，缺独立读取时只返回 incomplete。actual 另含能力 id、revision、实测 value、测试数 count 和通过标记 passed。对象、字段及计数由受信测试读取。结果为 incomplete 时先补证。排查库存答错时保留原失败，勿修改预期迁就错误输出。

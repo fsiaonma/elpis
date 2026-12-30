@@ -33,9 +33,24 @@ try {
       }
     `,entry);
   }
-  // Only the test runner and HTTP client are shared. Elpis must resolve from the installation.
+  // Only test tooling is shared. Check the installed declarations with a real consumer.
+  fs.writeFileSync(path.join(dir,'consumer.ts'), `
+    import { replayDeliveryModels, reviewDeliveryChange, type DeliveryChange, type ReplayOptions } from '@fsiaonma/elpis/nest';
+    async function apply(options: ReplayOptions, change: Omit<DeliveryChange, 'replay'>) {
+      const replay = await replayDeliveryModels(options);
+      const decision: 'exercise'|'recommend'|'hold'|'block' = replay.decision;
+      return {decision, result:reviewDeliveryChange({...change,replay})};
+    }
+  `);
+  run(process.execPath,path.join(root,'node_modules/typescript/bin/tsc'),'--strict','--skipLibCheck',
+    '--module','Node16','--target','ES2021','--noEmit','consumer.ts');
+  fs.symlinkSync(path.join(root,'node_modules/typescript'),path.join(dir,'node_modules/typescript'),'junction');
+  if(!fs.existsSync(path.join(dir,'node_modules/@types/node'))) {
+    fs.mkdirSync(path.join(dir,'node_modules/@types'),{recursive:true});
+    fs.symlinkSync(path.join(root,'node_modules/@types/node'),path.join(dir,'node_modules/@types/node'),'junction');
+  }
   fs.symlinkSync(path.join(root,'node_modules/supertest'),path.join(dir,'node_modules/supertest'),'junction');
-  for (const name of ['checks','run','acceptance','inspect','discover','repair','feedback','knowledge','replay']) {
+  for (const name of ['workflow','checks','run','acceptance','inspect','discover','repair','feedback','knowledge','replay']) {
     const file='test/delivery/'+name+'.test.js';
     fs.cpSync(path.join(root,file),path.join(dir,file));
   }
