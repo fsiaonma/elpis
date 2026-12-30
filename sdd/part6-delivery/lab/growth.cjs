@@ -20,13 +20,23 @@ module.exports=function growth({snapshots=[],events=null}={}) {
     assert.ok(kinds.includes(r.kind) && r.person?.trim() && r.project?.trim() && t>=Date.parse(start.utc) &&
       t<=Date.now() && t<Date.parse(timeline.at(-1).date)+day);
   }
-  const approved=records.filter(r=>r.kind!=='case' || r.publicConsent===true);
+  const named=s=>typeof s==='string' && !!s.trim();
+  const cases=records.filter(r=>r.kind==='case');
+  const known=r=>r.publicConsent===true && named(r.revision) && Array.isArray(r.authors)
+    && r.authors.includes(r.person) && r.authors.every(named);
+  const incomplete=cases.some(r=>!known(r));
+  const reruns=records.filter(r=>r.kind==='rerun' && r.passed===true && named(r.revision)).filter(r=>{
+    const sources=cases.filter(c=>c.project===r.project);
+    return sources.some(c=>c.revision===r.revision && Date.parse(c.utc)<=Date.parse(r.utc))
+      && sources.every(c=>known(c)
+      && !c.authors.includes(r.person) && c.person!==r.person);
+  });
+  const approved=records.filter(r=>r.kind==='case'?known(r):r.kind!=='rerun').concat(reruns);
   const counts=Object.fromEntries(kinds.map(kind=>[kind,events===null?null:new Set(approved
     .filter(r=>r.kind===kind).map(r=>['case','project'].includes(kind)?r.project:r.person)).size]));
-  const replicated=approved.some(r=>r.kind==='case' && approved.some(other=>other.kind==='rerun'
-    && other.project===r.project && other.person!==r.person && Date.parse(other.utc)>=Date.parse(r.utc)));
+  const replicated=reruns.length>0;
   const complete=timeline.every(s=>s.stars!==null);
-  return {source:start.source,timeline,counts,external:replicated?true:!complete||events===null?null:false};
+  return {source:start.source,timeline,counts,external:replicated?true:!complete||incomplete||events===null?null:false};
 };
 if(require.main===module) console.log(JSON.stringify(module.exports(process.argv[2]?
   JSON.parse(require('node:fs').readFileSync(process.argv[2])):{}),null,2));

@@ -10,11 +10,19 @@ it('VD-16 no interpolation, estimate or double-counting',()=>{
   assert.equal(blank.timeline[3].date,'2027-03-30');
   assert.equal(blank.external,null);
   const utc='2026-12-30T08:05:19Z';
-  const event={kind:'case',project:'project',person:'a',utc,reviewed:true,publicConsent:true};
+  const event={kind:'case',authors:['a'],revision:'r1',passed:true,project:'project',person:'a',utc,reviewed:true,publicConsent:true};
   const events=[event,event,{...event,kind:'rerun'}];
   assert.equal(run(events).counts.case,1);
   assert.notEqual(run(events).external,true);
   assert.equal(run([...events,{...event,person:'b',kind:'rerun'}]).external,true);
+  const coauthors=[event,{...event,person:'b',authors:['a','b']}];
+  const replay={...event,kind:'rerun',person:'b'};
+  assert.notEqual(run([...coauthors,replay]).external,true);
+  assert.equal(run([...coauthors,replay]).counts.rerun,0);
+  assert.equal(run([...coauthors,{...replay,person:'third'}]).external,true);
+  for(const patch of [{passed:false},{revision:'r2'}])
+    assert.notEqual(run([event,{...replay,...patch}]).external,true);
+  assert.equal(run([{...event,authors:undefined},replay]).external,null);
   assert.throws(()=>run([], [{utc,stars:636}]));
   assert.throws(()=>run([], [{utc:'2027-01-28T12:00:00Z',stars:999}]));
 });
