@@ -84,3 +84,4 @@ export {
   bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,
 } from './capability/execution';
 export { ProjectService } from './modules/project/project.service';
+export * from './delivery/checks';
