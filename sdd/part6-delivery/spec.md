@@ -2,7 +2,7 @@
 
 [实施方案](plan.md) · [任务板](tasks.md) · [SDD 索引](../README.md) · [产品决策](../part5-ai-engineering/release/product.md)
 
-**第四轮从 `dev-delivery` 的 `3e907c0` 开始。** [第三轮复核](third-review.md)记录了 61 个会话。R20、R22、R23 未通过，R24 依授权暂停。本次只规划 [R25～R36](tasks.md#整改执行清单)，沿用 VD-01～22、两个子任务和 AC-01～18。本页新增条件只用于新批次。历史判据、样本和原分原样保留。
+**第四轮从 `dev-delivery` 的 `3e907c0` 开始。** [第三轮复核](third-review.md)记录了 61 个会话。R20、R22、R23 未通过，R24 依授权暂停。本次执行 [R25～R36](tasks.md#整改执行清单)，沿用 VD-01～22、两个子任务和 AC-01～18。本页新增条件只用于新批次。历史判据、样本和原分原样保留。
 
 ## Part 6 何时结束
 

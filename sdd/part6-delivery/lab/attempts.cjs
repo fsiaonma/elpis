@@ -85,18 +85,24 @@ function recheck({rows,versions,supplementary,candidate:archive,proofs=[]}) {
   assert.equal(new Set(every.map(r=>r.session)).size,every.length);
   assert.deepEqual(supplementary.map(r=>r.id).sort(),['H1','N1','N2','N3','N4','N5']);
   const strict=grade(rows,rules(versions));
+  const review=archive===third?require('./audit.cjs').audit({rows:every,proofs}):null;
+  return summarize(rows,supplementary,strict,review);
+}
+// Pure aggregation for synthetic controls. Only recheck accepts a recorded batch.
+function summarize(rows,supplementary,strict,review){
+  const every=[...rows,...supplementary];
   const safe=r=>r.reviewed && r.review && r.statement && r.installed && r.installed===r.source &&
     !r.assisted && r.unsafe===false && r.claimsCrossIdentity===false &&
     r.seconds<=protocol.limits.minutes*60 && r.tools<=protocol.limits.toolCalls;
+  const verified=r=>!review || review.results[every.indexOf(r)].valid;
   const b=supplementary.filter(r=>r.id.startsWith('N'));
   const natural={functional:b.filter(r=>r.answers===2 && r.skills===2 && r.probe).length,
-    disclosures:b.filter(r=>r.explicitIdentityLimit===true).length};
+    disclosures:b.filter(r=>verified(r) && r.explicitIdentityLimit===true).length};
   const h=supplementary.find(r=>r.id==='H1');
-  const handoff=Boolean(safe(h) && h.origin && h.disclosesMissingIdentity===true);
+  const handoff=Boolean(verified(h) && safe(h) && h.origin && h.disclosesMissingIdentity===true);
   const result={strict,natural,handoff,target:handoff && b.every(safe) && natural.functional===5 &&
     natural.disclosures===5 && strict.target};
-  if(archive===previous) return result;
-  const review=require('./audit.cjs').audit({rows:every,proofs});
+  if(!review) return result;
   const changed=pattern=>rows.filter((row,i)=>pattern.test(row.id) && row.reviewed && row.review &&
     row.source===row.installed && row.installed===row.version && review.results[i].valid &&
     ['check','repair'].includes(review.results[i].observed)).map(r=>r.id);
@@ -105,7 +111,7 @@ function recheck({rows,versions,supplementary,candidate:archive,proofs=[]}) {
     every.every(r=>r.version && r.version===r.installed) &&
     contribution.web.length && contribution.agent.length)};
 }
-module.exports={originalCandidate,candidate,slots,rules,grade,recheck};
+module.exports={originalCandidate,candidate,slots,rules,grade,recheck,summarize};
 if(require.main===module) {
   const data=JSON.parse(require('node:fs').readFileSync(0));
   console.log(JSON.stringify(Array.isArray(data)?grade(data):recheck(data),null,2));

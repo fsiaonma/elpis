@@ -20,8 +20,10 @@ function launched(path,version,launch){
   return text(path) && text(version) && launch?.command===path && launch.version===version &&
     text(launch.source) && launch.exit===0 && launch.match===true;
 }
+const receipts=require('./receipts.cjs');
 function assess(row,proof) {
   const gaps=[];
+  if(row.candidate===receipts.candidate && !receipts.recorded(row,proof))gaps.push('receipt');
   const {answer,trace,seed,revision,cold,launch}=proof??{};
   if(!text(row.session) || !text(row.version) || proof?.session!==row.session ||
       proof?.version!==row.version) gaps.push('binding');

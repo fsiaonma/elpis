@@ -66,10 +66,13 @@ function pilot(rows){
 }
 module.exports=pilot;
 module.exports.calibrate=calibrate;
+const {verified}=require('./receipts.cjs');
+module.exports.verified=verified;
 function replay(batch){
   assert.equal(batch.candidate,plan.candidate);
   assert.equal(batch.seal,hash(readFileSync(require.resolve('../sessions/r23-plan.json'))));
-  for(const row of batch.rows){
+  for(const [i,row] of batch.rows.entries()){
+    assert.ok(verified(row,i),'missing or conflicting independent receipt '+(i+1));
     assert.equal(row.verifiedTwice,true);
     assert.equal(row.tokens,row.usage.input_tokens+row.usage.output_tokens);
     assert.equal(row.originalTestsRetained,true);

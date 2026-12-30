@@ -100,7 +100,12 @@ it('R22 counts independently corroborated changes in both project types, never a
     return {session:r.session,version:r.version,answer:{scope:r.id,source:r.statement,claims:r.claims},
       trace:{actor:'assistant',source:r.events,complete:true,command:'delivery --plan',at:2,output:'missing caller'}};
   });
-  const score=()=>attempts.recheck(batch);
+  const score=()=>{
+    const {rows,supplementary,proofs}=batch;
+    const controls=[...rows,...supplementary].map(r=>({...r,candidate:'synthetic'}));
+    const review=require('../../sdd/part6-delivery/lab/audit.cjs').audit({rows:controls,proofs});
+    return attempts.summarize(rows,supplementary,attempts.grade(rows,attempts.rules(batch.versions)),review);
+  };
   assert.equal(score().target,false);
   for(const [index,kind] of [['A1','check'],['B1','repair']]){
     const row=batch.rows.find(r=>r.id===index);
@@ -109,6 +114,7 @@ it('R22 counts independently corroborated changes in both project types, never a
       at:3,kind,review:'independent rerun',diff:'checked change',before:false,after:true};
   }
   assert.equal(score().target,true);
+  assert.equal(attempts.recheck(batch).target,false); // controls cannot certify an archived run
   batch.proofs.find(p=>p.trace.action?.kind==='repair').trace.action.at=1;
   assert.equal(score().target,false);
 });
