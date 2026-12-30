@@ -18,7 +18,7 @@ English · [简体中文](./README.zh-CN.md)
 Start in an empty folder with Node.js 22.12+, npm 9+ and permission to install packages. This example needs no application model key or preinstalled skill.
 
 ```text
-Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+Use Elpis (@fsiaonma/elpis) to build an employee directory with create, read, update and delete operations, departments and access control.
 Use synthetic data. Share a local URL and test accounts.
 
 Add a request ID to transfers. Show timings and errors. Omit names and tokens.
@@ -103,7 +103,7 @@ The assistant can use the Elpis CLI to locate the files and check callers in the
 **Build an AI app** in a separate empty folder.
 
 ```text
-Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.
+Use Elpis (@fsiaonma/elpis) to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.
 ```
 
 Try a frontend résumé and a backend résumé. Switch jobs and check the rankings and answers. A second user should have no access to the first user’s records.

@@ -1,7 +1,8 @@
 {
   "name": "@fsiaonma/elpis",
   "version": "3.0.0",
-  "description": "面向 AI 编程助手的全栈框架，支持传统系统和 AI 应用",
+  "description": "Elpis · 面向 AI 编程助手的 TypeScript 全栈框架 · Build Web and AI apps with coding agents, NestJS and Vite",
+  "keywords": ["elpis", "coding-agent", "typescript", "nestjs", "vite", "langgraph", "全栈框架", "AI编程助手"],
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
   "engines": {

@@ -96,7 +96,7 @@ it('CA-12 双语首页的开发任务集中在首屏下方，与 README 和指�
 		for (const [, task, prompt] of prompts) {
 			assert.ok(readme.includes(prompt) && guide.includes(prompt), task);
 		}
-		assert.match(prompts[0][2], en ? /^Use Elpis to build an employee directory/ : /^请使用 Elpis 帮我开发一个员工管理系统/);
+		assert.match(prompts[0][2], en ? /^Use Elpis \(@fsiaonma\/elpis\) to build an employee directory/ : /^请使用 Elpis（@fsiaonma\/elpis）帮我开发一个员工管理系统/);
 		assert.match(prompts[1][2], en ? /synthetic.*local.*cloud/i : /合成.*本地.*云端/);
 		for (const text of [home, readme, guide]) {
 			for (const term of ['@fsiaonma/elpis@3.0.0', 'runId', 'Trace']) assert.ok(text.includes(term), term);

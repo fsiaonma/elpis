@@ -49,10 +49,10 @@ function request(task, label, text, tr) {
 function scenarios({guide, tr}) {
   const tasks = [
     ['staff', tr('新建员工管理系统','Build an employee directory'), tr('空目录','Empty folder'),
-      tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."),
+      tr("请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis (@fsiaonma/elpis) to build an employee directory with create, read, update and delete operations, departments and access control."),
       tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')],
     ['resume', tr('新建简历分析应用','Build a résumé analyzer'), tr('空目录','Empty folder'),
-      tr("请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。", "Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services."),
+      tr("请使用 Elpis（@fsiaonma/elpis）帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。", "Use Elpis (@fsiaonma/elpis) to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services."),
       tr('上传前端和后端各一份简历。切换职位，核对分数和回答。','Upload frontend and backend résumés. Switch jobs and check the scores and answers.')],
     ['recommend', tr('增加候选人推荐','Rank candidates'), tr('简历项目 · 新会话','Résumé project · New session'),
       tr("请给现有系统增加候选人推荐功能。按职位对简历排序，复用已有的匹配规则和权限检查，确保原来的上传、匹配和对话仍能使用。", "Add candidate recommendations to this project. Rank résumés for a job using the existing scoring and access rules. Check that uploads, matching and chat still work."),
@@ -75,7 +75,7 @@ function scenarios({guide, tr}) {
       <p class="task-check">${icon('tick')}${check}</p>
     </article>`).join('\n    ')}
   </div>
-  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。找不到框架时，指定 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. If needed, specify ')}<b>@fsiaonma/elpis@3.0.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
+  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。本指南使用 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. This guide uses ')}<b>@fsiaonma/elpis@3.0.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
 </section>`;
 }
 

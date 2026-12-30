@@ -9,7 +9,8 @@ const {environment} = require('../../../scripts/compat/verify');
 const {candidate} = require('./attempts.cjs');
 const root = path.resolve(__dirname,'../../..');
 const archive = candidateArchive(process.argv[2]);
-assert.equal(archive.integrity,candidate,'Review the new archive and freeze a separate trial before running it');
+const current=require('./recheck.json').candidate;
+assert.ok([current,candidate].includes(archive.integrity),'Review the new archive and freeze a separate trial before running it');
 const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'elpis-part6-')));
 try {
   const env = environment(dir,process.env.npm_config_cache || path.join(os.homedir(),'.npm'));
@@ -87,7 +88,8 @@ try {
     fs.symlinkSync(path.join(root,'node_modules/@types/node'),path.join(dir,'node_modules/@types/node'),'junction');
   }
   fs.symlinkSync(path.join(root,'node_modules/supertest'),path.join(dir,'node_modules/supertest'),'junction');
-  for (const name of ['workflow','checks','run','acceptance','inspect','discover','repair','feedback','knowledge','replay']) {
+  const additional=archive.integrity===current?['access','project','dispatch']:[];
+  for (const name of [...additional,'workflow','checks','run','acceptance','inspect','discover','repair','feedback','knowledge','replay']) {
     const file='test/delivery/'+name+'.test.js';
     fs.cpSync(path.join(root,file),path.join(dir,file));
   }
