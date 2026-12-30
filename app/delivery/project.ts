@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { readDefinitions } from '../capability/manifest';
 import { checkFile, localCheck } from '../capability/files';
 import { describeCapability } from '../capability/definition';
+import { inspectImpact } from '../capability/impact';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
 import { assessDelivery, type DeliveryReview, type DeliveryResult } from './acceptance';
@@ -60,6 +61,24 @@ function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
   return refs;
 }
 
+// Only scan declared source directories. Candidates never replace the approved impact snapshot.
+export function developmentPlan(id:string, definitions:AnalysisDefinition[]=readDefinitions()) {
+  const view=describeCapability(id,definitions);
+  const {impact,coverage}=inspectImpact(id,definitions,undefined,true);
+  const def=definitions.find(d=>d.id===id)!;
+  const gaps=new Set<string>(view.gaps);
+  if(impact.state!=='matched') gaps.add(impact.state);
+  const callers=new Set<string>();
+  if(def.analysis?.sources && coverage.rescan==='completed') {
+    const scan=discoverDeliveryChanges(def.analysis.sources,[def],[]);
+    for(const gap of scan.gaps) gaps.add(gap);
+    for(const ref of scan.candidate) if(ref.kind==='caller') callers.add(ref.file);
+  } else gaps.add('sources');
+  return {id,acceptance:'not-run',impact:impact.state,candidateCallers:[...callers],
+    limits:coverage.limits,gaps:[...gaps],local:localCheck(view),
+    next:'review candidate callers and local tests, obtain authorization, rerun the regression before formal review'};
+}
+
 // Only the explicit delivery command loads application code. No paths or scripts from the manifest.
 async function checkProject(id: string) {
   const stop=(gap:string) => ({state:'incomplete',gaps:[gap],next:'review elpis.delivery.cjs and approved evidence'});
@@ -76,7 +95,9 @@ async function checkProject(id: string) {
     if (!project?.revision?.trim()) return stop('revision');
     const {revision,rollback,context}=project;
     const report=queryCapabilityImpact(id,definitions,context,{strict:true,expectedRevision:revision});
-    if (report.impact.state!=='matched') return stop(report.impact.state);
+    if (report.impact.state!=='matched') return {
+      ...stop(report.impact.state),development:developmentPlan(id,definitions)
+    };
     const approval=await project.loadReview();
     if (approval?.id!==id || approval.revision!==revision || !approval.reviewId?.trim() ||
       !approval.reviewer?.trim() || !approval.ruleVersion?.trim() || !approval.expectations?.length) return stop('review');

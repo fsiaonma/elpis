@@ -231,6 +231,8 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 
 ### 在自己的能力上验收
 
+修改后用本地 `elpis delivery <id> --plan` 只读核对候选调用方、覆盖缺口和本地测试。快照过期时经授权可单独运行局部回归，正式验收仍须重审，不能自行覆盖原快照。
+
 在应用根目录用已安装的 elpis 运行 `capability verify employee.transfer`。文件检查始终是 `acceptance: not-run`。先看 delivery.local 中的测试文件和命令。优先使用能力脚本，suite 只说明有项目测试。审查脚本、前后钩子和数据权限后单独运行，记录实际覆盖的原例、相邻对象和拒绝用例。缺少审核依据时保留缺口。项目已有 `elpis.delivery.cjs` 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 `elpis delivery employee.transfer`。模板也支持 `node delivery.cjs employee.transfer`。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。
 
 应用提供业务事实和审核来源。以下是接入已有应用的结构示例，路径和函数由应用提供。

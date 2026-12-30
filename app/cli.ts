@@ -46,11 +46,14 @@ function main(args: string[]) {
   if (!args.length || (args.length === 1 && group === '--help')) {
     return output({
       manifest, commands,
-      delivery: 'elpis delivery <id> runs reviewed application code in elpis.delivery.cjs. Obtain authorization first.',
+      delivery: 'elpis delivery <id> runs reviewed application code in elpis.delivery.cjs. Obtain authorization first. Use elpis delivery <id> --plan for read-only local checks.',
       impact: 'Quick checks recorded files only. Use capability impact <id-or-task> --strict to rescan the selected sources. Review coverage limits even on success.',
       snapshot: 'Set analysis.sources to local source directories. Review the generated JSON before saving elpis.impact.json. Use --check to rescan.',
       verification: 'Checks local files only. Review the suggested npm script before running it separately.',
     });
+  }
+  if (group==='delivery' && args.length===3 && id==='--plan' && /^[a-z0-9][a-z0-9._-]*$/i.test(action)) {
+    return output(require('./delivery/project').developmentPlan(action));
   }
   if (group==='delivery' && args.length===2 && /^[a-z0-9][a-z0-9._-]*$/i.test(action)) {
     return require('./delivery/project').runProject(action);

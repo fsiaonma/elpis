@@ -65,3 +65,36 @@ for(const ai of [true,false]) it('R15 finds and reuses an existing '+(ai?'skill'
     assert.equal(read(['capability','verify',def.id],3).delivery.local.command,null);
   });
 });
+
+for(const ai of [true,false]) it('R16 keeps local '+(ai?'agent':'web')+' checks available while formal review is stale',function(){
+  this.timeout(20000);
+  fixture(ai,({cwd,exec,write,read,def,good})=>{
+    const plan=()=>read(['delivery',def.id,'--plan']);
+    const snapshot=()=>write('elpis.impact.json',JSON.stringify(read(['capability','snapshot'])));
+    write('elpis.delivery.cjs',"require('node:fs').writeFileSync('loaded','yes');module.exports=()=>({revision:'v1'})");
+    assert.equal(plan().impact,'absent');
+    snapshot();
+    assert.equal(plan().impact,'matched');
+    const original=fs.readFileSync(path.join(cwd,'elpis.impact.json'),'utf8');
+    write('app/new.js',"module.exports=require('./service');");
+    write('app/service.js',ai?"module.exports=()=> 'wrong';":"module.exports=(actor,id)=>id;");
+    const candidate=plan();
+    assert.ok(candidate.candidateCallers.includes('app/new.js'));
+    assert.equal(candidate.impact,'stale');
+    assert.equal(candidate.acceptance,'not-run');
+    assert.ok(!fs.existsSync(path.join(cwd,'loaded')));
+    const [bin,...args]=candidate.local.command;
+    exec(args,1,bin);
+    const report=read(['delivery',def.id],2);
+    assert.equal(report.development.impact,'stale');
+    write('app/service.js',good);
+    exec(args,0,bin);
+    assert.equal(read(['delivery',def.id],2).state,'incomplete');
+    assert.equal(fs.readFileSync(path.join(cwd,'elpis.impact.json'),'utf8'),original);
+    snapshot();
+    assert.equal(plan().impact,'matched');
+    assert.equal(read(['delivery',def.id],2).state,'incomplete');
+    write('elpis.impact.json',original);
+    assert.equal(plan().impact,'stale');
+  });
+});
