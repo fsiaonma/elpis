@@ -72,6 +72,6 @@ console.log(plan.checks, plan.gaps, plan.limits);
 1. 先复核扫描范围与缺口。`discoverDeliveryChanges(files, definitions, views, baseline)` 接受获准读取的相对路径与源码文本映射、完整声明、按独立部署版本查询的绑定视图、上次审核的引用清单。对照新增和移除项。路由只代表语法候选。审核后由应用另存 candidate，保留旧清单以便撤销。
 2. `readDeliveryKnowledge` 从应用维护的规则历史选择指定业务版本、角色和能力的有效依据。每次交接和回放都重新鉴权。冲突时保留 gaps。撤回后由应用清理已派生文件、缓存和回放集。
 3. 按[运行核查](skills/elpis-observe/SKILL.md)接入 `createDeliveryInspector`。开发工具仅提交关联 ID。服务端的 `readDeliveryRun` 检查实际授权、版本与同次 Trace。禁止把请求体直接当作调用上下文。普通 HTTP 路径不传 ai 和 traces。
-4. `assessDelivery(plan, revision, reviewed, actual)` 按 rule 和 kind 匹配。reviewed 的 value 由独立审核方确定。actual 另含能力 id、revision、实测 value、测试数 count 和通过标记 passed。对象、字段及计数由受信测试读取。结果为 incomplete 时先补证。排查库存答错时保留原失败，勿修改预期迁就错误输出。
+4. `assessDelivery(plan, revision, null, actual, loadReview)` 由服务端按能力和部署版本独立取得已审记录，含 id、revision、ruleVersion、reviewId、reviewer、完整 expectations。按 rule 和 kind 核对。第三项允许沿用旧预期投影，缺独立读取时只返回 incomplete。actual 另含能力 id、revision、实测 value、测试数 count 和通过标记 passed。对象、字段及计数由受信测试读取。结果为 incomplete 时先补证。排查库存答错时保留原失败，勿修改预期迁就错误输出。
 5. `confirmDeliveryRepair` 结合受审反馈、前后执行记录、相邻对象及拒绝路径判定修复。`replayDeliveryModels` 只向执行器传场景 ID、快照 ID 和模型。每次用等价隔离副本，在调用前限制费用和时长、禁止外部写入。按独立规则提取标准化事实。fixture 只做演练，未经真实授权与复核不得使用 reviewed。
 6. `triageDeliveryFeedback` 先按获准运行去重，复核者再给出同因问题编号。`reviewDeliveryChange` 只返回变更或撤回建议。应用须另外审核回放报告与版本关联、风险、回退和观察窗口。不要把用户反馈、模型建议或单个状态字符串直接当作审核记录。

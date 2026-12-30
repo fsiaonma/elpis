@@ -9,10 +9,22 @@ describe('VD-05 mandatory verification', () => {
   const cases = Object.entries(spec).flatMap(([rule,items]) =>
     Object.entries(items).map(([kind,value]) => ({rule,kind,value})));
   const plan = {id:'hr',gaps:[],checks:cases.map(({rule,kind})=>({rule,kind}))};
-  const records = cases.map(c => ({...c,id:'hr',revision:'v2',count:1,passed:true}));
+  const approval = {id:'hr',revision:'v2',ruleVersion:'hr-v1',reviewId:'ref-1',reviewer:'independent',
+    expectations:structuredClone(cases)};
+  const records = structuredClone(cases).map(c => ({...c,id:'hr',revision:'v2',count:1,passed:true}));
   function verdict(rows=records, expected=cases) {
-    return assessDelivery(plan,'v2',expected,rows).state;
+    return assessDelivery(plan,'v2',expected,rows,()=>approval).state;
   }
+  it('requires the independently reviewed scope even when all supplied projections omit the same check',()=>{
+    const cut={...plan,checks:plan.checks.slice(1)};
+    assert.equal(assessDelivery(cut,'v2',cases.slice(1),records.slice(1),()=>approval).state,'incomplete');
+    assert.equal(assessDelivery(plan,'v2',cases,records).state,'incomplete');
+    for(const patch of [{revision:'v1'},{id:'other'},{reviewId:''},{reviewer:''},{ruleVersion:''}]){
+      assert.equal(assessDelivery(plan,'v2',cases,records,()=>({...approval,...patch})).state,'incomplete');
+    }
+    assert.equal(assessDelivery(plan,'v2',records,records,()=>approval).state,'incomplete');
+    assert.equal(assessDelivery({...plan,gaps:['binding']},'v2',cases,records,()=>approval).state,'incomplete');
+  });
   it('rejects false answers, forbidden side effects, extra objects and fields', () => {
     for (const [rule,kind,value] of [
       ['stock','answer','库存 39'],['denied','effects',{writes:1,notifications:0}],
@@ -59,6 +71,15 @@ it('VD-05 service passes while real Job detects a 39 answer for 7', function() {
       });
       assert.equal(evidence.state,'observed');
       assert.equal(evidence.dispatch,allowed?'succeeded':'failed');
+      if(allowed){
+        const {assessDelivery}=require('@fsiaonma/elpis');
+        const checks=[{rule:'stock',kind:'answer'}];
+        const expected=[{...checks[0],value:'A1 库存 7'}];
+        const verdict=assessDelivery({id:'stock.read',checks,gaps:[]},revision,expected,
+          [{...checks[0],id:'stock.read',revision,count:1,passed:true,value:trace.output}],
+          ()=>({id:'stock.read',revision,reviewId:'stock-1',ruleVersion:'r1',reviewer:'lab',expectations:expected}));
+        assert.equal(verdict.state,revision==='inventory-v1'?'failed':'passed');
+      }
       console.log('observed job',evidence.dispatch);
     `;
     const instrumented=source.replace('const result = await runtime.run','const started = Date.now(); const result = await runtime.run')
