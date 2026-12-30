@@ -109,3 +109,14 @@ it('R12 verifies both observed matrices and refuses changed inputs, missing tria
   data.records[0].initial='different';
   assert.throws(()=>study(data));
 });
+
+it('R24 stops before allocating either batch when the frozen pilot cannot discriminate',()=>{
+  const report=study.preflight();
+  assert.equal(report.eligible,false);
+  assert.deepEqual(report.mixed,[]);
+  assert.deepEqual(report.limits,[48,48]);
+  assert.deepEqual(report.allocations,[0,0]);
+  assert.equal(report.signal,null);
+  assert.equal(report.maintenance,null);
+  assert.throws(()=>study({rows:require('../../sdd/part6-delivery/sessions/r23.json').rows}));
+});

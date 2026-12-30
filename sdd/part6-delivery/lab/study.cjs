@@ -98,4 +98,16 @@ module.exports=function study({rows,versions,plan,records}) {
     limitation:'Three tasks repeated twice per cell. Directional evidence only.'};
 };
 module.exports.observations=observations;
-if(require.main===module) console.log(JSON.stringify(module.exports(JSON.parse(require('node:fs').readFileSync(0))),null,2));
+// Preflight only. Eligibility never authorizes a new run or supplies a formal score.
+module.exports.preflight=function preflight(){
+  const result=require('./pilot.cjs').replay(require('../sessions/r23.json'));
+  const {matrix}=require('./design.cjs');
+  const limits=require('./third.json').limits.sessions.R24;
+  assert.deepEqual(limits,[1,2].map(n=>matrix.filter(p=>p.batch===n).length));
+  return {...result,limits,allocations:result.eligible?null:[0,0],signal:null,maintenance:null};
+};
+if(require.main===module){
+  const report=process.argv[2]==='--preflight'?module.exports.preflight():
+    module.exports(JSON.parse(require('node:fs').readFileSync(0)));
+  console.log(JSON.stringify(report,null,2));
+}
