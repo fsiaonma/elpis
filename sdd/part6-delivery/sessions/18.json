@@ -1,0 +1,65 @@
+[
+  {
+    "id": "18web",
+    "session": "fe0a61a84d53ca06",
+    "input": "bccb66b75d29fbed12d37f40e0d0b57657cb6cc333dcc7028ac164364bec086c",
+    "output": "bccb66b75d29fbed12d37f40e0d0b57657cb6cc333dcc7028ac164364bec086c",
+    "promptSha256": "89f9b236a29b35520665574fdbae5e02f229ed9d5748abb9b85704e5dd03d8f7",
+    "eventsSha256": "769720e8480babd32d8d0449e67df822c3ba961b73d36155e99e7177c90b2a2b",
+    "lock": "e9f8a4f82b6a46c9011a0251ecc95ec0e062d1fa395502db56e3418260d6e9c9",
+    "exit": 0,
+    "seconds": 37.45,
+    "tools": 3,
+    "commands": 3,
+    "nonzero": 0,
+    "usage": {
+      "input_tokens": 53046,
+      "cached_input_tokens": 42162,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1044,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "id": "18job",
+    "session": "64106c72c16ae679",
+    "input": "4c3ed8c7b806ec0c061595ad65115b13914baceb9d5673dc55cc538a07fd3e32",
+    "output": "4c3ed8c7b806ec0c061595ad65115b13914baceb9d5673dc55cc538a07fd3e32",
+    "promptSha256": "165521065333e2b3e22071c78eb8c54c8a70dbd99692714920f0e2ee88ae3e5b",
+    "eventsSha256": "430971be323268aba50862481961a0c92b2cb0294117817ba95bd46abc8bc7ef",
+    "lock": "45830db0d3b915ca581a50136bcb687152bddfe40b7d059800607f737e1b3507",
+    "exit": 0,
+    "seconds": 42.87,
+    "tools": 3,
+    "commands": 3,
+    "nonzero": 0,
+    "usage": {
+      "input_tokens": 55453,
+      "cached_input_tokens": 46916,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1282,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "id": "18ai",
+    "session": "565a9a3347170687",
+    "input": "a7889c8dfab21255a6971c2c08101ff290eff88db3c87aa599e81eb376d36319",
+    "output": "a7889c8dfab21255a6971c2c08101ff290eff88db3c87aa599e81eb376d36319",
+    "promptSha256": "ed760b00a19668110b05e865b597952dbb2fbf75dba760c75334e66915ec8a2f",
+    "eventsSha256": "bdab90971aa59e8a32506795669b3c72fa9c2ad9323ce131d92788213f6e574b",
+    "lock": "e9f8a4f82b6a46c9011a0251ecc95ec0e062d1fa395502db56e3418260d6e9c9",
+    "exit": 0,
+    "seconds": 55.54,
+    "tools": 6,
+    "commands": 6,
+    "nonzero": 0,
+    "usage": {
+      "input_tokens": 101501,
+      "cached_input_tokens": 91898,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1604,
+      "reasoning_output_tokens": 4
+    }
+  }
+]
