@@ -91,3 +91,4 @@ export * from './delivery/inspect';
 export * from './delivery/repair';
 export * from './delivery/discover';
 export * from './delivery/knowledge';
+export * from './delivery/replay';
