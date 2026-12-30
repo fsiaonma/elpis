@@ -228,3 +228,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 
 - 用户批准公开复现案例并准备招募。仅从公开基线 `4d33231` 创建 `case/resume-branch-b` 分支，单独提交两份 README 与[复现步骤](https://github.com/fsiaonma/elpis-rehearsal/blob/443e035f449155a9ace6dc94184e45f12304b694/docs/resume-branch-b.md)。远端 `443e035` 确认，匿名下载与本地文档逐字节一致。`main` 仍为 `4d33231`，未发布本地服务改动。新副本按相同锁离线安装，`npm run build`、`npm test` 42/42、`REHEARSAL_TEST_PORT=29748 npm run verify:restart` 两项通过。
 - [交接与试用准备](op-09.md)沿用 DX-26 和 Part 6 现有脚本。对原空样本核算 `cohort` 与 `reuse`，参与 0/5，两个目标均为 null。`growth` 未增加事件或推算未来读数。未联系他人、收集身份或代替非作者填报，实际复跑及回访、费用与人工耗时未知。
+
+### 2026-12-31 · OP-10 来源核对与 12 个候选场景，真实反馈和模型实验待验
+
+- 见[来源与处理流程](op-10.md)和[候选清单](op-10-cases.json)。Radar 研究与复核运行号分开，预演业务答复没有直接暴露运行号，呈光试用编号与反馈序号不代表 Elpis 执行和部署。未读取真实用户资料，不按时间猜测关联，不扩大统计授权。无两批经独立审核的真实反馈。
+- [专项](test_10.cjs)沿用 `triageDeliveryFeedback` 和 `replayDeliveryModels`。缺候选表时 1/3，补齐后 `node --test sdd/part7-production/test_10.cjs` 3/3。十条合成引用包含三次权限拒绝、三次缺证、一次重复、一次驳回及同一运行的两项不同问题。两应用各六个选题，四类各三项。授权或隔离审批不足时 12 对均不可比，执行器调用为零。没有将合成对照算作模型实测，费用和人工分钟未知。维持 R36 暂停。
+- 主仓 `e2592e5` 隔离副本 `npm ci --offline --ignore-scripts`、`npm run build`、`npm test` 628/628 通过，`node_modules/.bin/mocha test/delivery/{cohort,reuse,growth,feedback,replay}.test.js` 13/13 通过。主仓本轮仅变更 Part 7 资料与独立检查。
