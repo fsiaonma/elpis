@@ -117,6 +117,10 @@ AC-16。两模板原先均缺交付命令。新增 npm run delivery、应用指�
 
 AC-11。先复现错能力不能定位，支持服务端一次绑定只读查询。模板直接检查本机签名请求与真实 Job，错能力、错 Skill、未分派和残缺证据分开。npm run build 与 mocha test/delivery/{inspect,run,workflow,acceptance}.test.js 14 例通过。历史查询仍按 VD-04 单独处理。模板只保留当前进程信息，关闭时移除调用即可。四类故障和阻塞有夹具覆盖，尚无独立助手 4/4 实测。
 
+### VD-19 · 复验 · 待验
+
+AC-12。先复现空 @Get() 和前缀漏报，再复用受限目录扫描和静态语法解析。按引用关联声明与测试，行号仅定位。npm run build、mocha test/delivery/discover.test.js test/capability/{freshness,standalone}.test.js 17 例与 workflow 2 例通过。模板实跑 GET /api/hello，主仓 project.query 找到 GET /api/project-summary，扫描范围外测试和运行绑定仍列缺口。动态与间接调用须复核，不改基线。人工录入与分钟对照缺测。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。

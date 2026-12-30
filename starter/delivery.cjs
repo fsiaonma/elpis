@@ -1,6 +1,6 @@
 // Local synthetic examples only. No model credentials, arbitrary scripts or automatic approval.
 process.env._ENV='local';
-const {serverStart, createDeliveryInspector, queryCapabilityImpact, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
+const {serverStart, createDeliveryInspector, queryCapabilityImpact, discoverDeliveryChanges, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
 const definitions=require('./elpis.capabilities.json');
 const {id}=definitions[0];
 const web=id==='hello.read';
@@ -79,14 +79,17 @@ async function main(){
     return;
   }
   const {entry,runId,incident,requestId,facts}=web?await webChecks():await agentChecks(impact);
+  const discovery=discoverDeliveryChanges(definitions[0].analysis.sources,definitions,[impact.view]);
+  const routes=discovery.candidate.filter(c=>c.kind==='entry' && c.capability===id).map(c=>c.name);
   const plan=planCapabilityChecks(impact,[{id:rule,behavior:Object.keys(expected),rollback:'restore reviewed source and lock'}]);
+  if(web && !routes.includes(entry)) plan.gaps.push('route');
   if(incident?.finding!=='no-fault-observed') plan.gaps.push('inspect');
   const actual=Object.entries(facts).map(([kind,value])=>({id,revision,rule,kind,value,count:1,passed:true}));
   const result=assessDelivery(plan,revision,null,actual,()=>({
     id,revision,ruleVersion:'starter-1',reviewId:'example-only',reviewer:'fixture',
     expectations:Object.entries(expected).map(([kind,value])=>({rule,kind,value}))
   }));
-  console.log(JSON.stringify({id,revision,entry,runId,requestId,finding:incident?.finding,scope:'synthetic server checks',rules:plan.rules,
+  console.log(JSON.stringify({id,revision,entry,runId,requestId,routes,scanLimits:discovery.gaps,finding:incident?.finding,scope:'synthetic server checks',rules:plan.rules,
     ...result,next:result.state==='passed'?'verify remaining SDD conditions':'review failed or missing checks'}));
   if(result.state!=='passed') process.exitCode=1;
 }
