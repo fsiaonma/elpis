@@ -82,6 +82,20 @@ it('VD-04 scopes real Elpis HTTP evidence and never promotes a historical read',
     const read=patch=>readDeliveryRun({...source,...patch});
     assert.equal((await read()).state,'observed');
     assert.equal((await read({ai:{...ai,id:'order.read'}})).state,'wrong-capability');
+    const {createDeliveryInspector}=require('@fsiaonma/elpis/nest');
+    const local=(mode,patch={})=>createDeliveryInspector({entry:'POST /api/ai/agent/run',source:{...source,...patch}},
+      {mode,directory:path.join(tmp,'history')})('one');
+    const wrong={ai:{...ai,id:'order.read'}};
+    assert.equal((await local('record',wrong)).reason,'wrong-capability');
+    const offline={...wrong,traces:undefined,fetch:()=>assert.fail()};
+    const replay=await local('inspect',offline);
+    assert.equal(replay.history,true);
+    assert.equal(replay.reason,'wrong-capability');
+    assert.equal((await local('inspect',{...offline,authorize:()=>false})).reason,'denied');
+    assert.equal((await local('inspect',{...offline,access:{...access,authorize:()=>false}})).reason,'denied');
+    assert.equal((await local('inspect',{...offline,expectedRevision:'v2'})).reason,'version');
+    const [stored]=fs.readdirSync('history');
+    assert.doesNotMatch(fs.readFileSync(path.join('history',stored),'utf8'),/secret|tenant|wrong-capability|finding/);
     assert.equal((await read({access:{...access,scope:'tenant:b'}})).state,'denied');
     assert.equal((await read({access:{...access,authorize:()=>false}})).state,'denied');
     assert.equal((await read({app:'other'})).state,'denied');

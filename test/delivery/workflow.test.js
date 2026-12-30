@@ -36,7 +36,17 @@ for(const mode of ['agent','web']) it('VD-02A '+mode+' generated workflow withou
       if(skills) run([path.join(root,'starter/skills.cjs'),'--write']);
       fs.writeFileSync(target,fault);
       run(['check.js']);
-      assert.match(run(['delivery.cjs'],false),/"state":"failed"/);
+      const output=run(['delivery.cjs','--record'],false);
+      assert.match(output,/"state":"failed"/);
+      const failed=JSON.parse(output.trim().split('\n').at(-1));
+      assert.equal(require(file('package.json')).scripts['delivery:inspect'],'node delivery.cjs --inspect');
+      const request=failed.requestId||failed.runId;
+      assert.ok(request);
+      fs.writeFileSync(target,'throw Error("must not execute again")');
+      const incident=JSON.parse(run(['delivery.cjs','--inspect',request]));
+      assert.equal(incident.finding,mode==='web'?'refused':'answer');
+      assert.equal(incident.history,true);
+      assert.equal(JSON.parse(run(['delivery.cjs','--inspect','../missing'],false)).finding,'blocked');
       fs.writeFileSync(target,normal);
       assert.match(run(['delivery.cjs']),/"state":"passed"/);
     }

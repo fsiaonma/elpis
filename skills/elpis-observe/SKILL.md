@@ -9,6 +9,8 @@ description: 在 Elpis（@fsiaonma/elpis）应用中定位慢请求、错误、A
 
 ## 查一次异常
 
+项目有 `delivery:inspect` 时，先审核脚本和数据授权。用 `npm run delivery:inspect -- <请求号或运行号>` 查原请求的最小事实。核对 history、版本和范围。遇到 blocked 停止，不用新样例替代原请求。模板的本机合成身份不代表实际用户。
+
 - 先确定环境、部署版本、时间窗和关联标识。Web 请求从响应中的请求 ID 查服务端入口、业务结果码、总耗时和已记录的下游耗时。对齐单位，注意重试、并行和跨机时钟。HTTP 200、SSE 首帧或 done 不能证明业务完成。没有分段计时时只说明慢在哪个已测区间，不猜数据库或模型。
 - Agent 要用显式映射的 runId。不要用时间接近、同名用户或同一会话替代关联。核对 aiRuntime、Trace Store 与实际部署。若有业务 ID，用已安装的本地 elpis capability show 找声明。文件存在不证明运行时已绑定。
 - 仅在有权的服务端上下文查记录。新运行在原上下文检查 TraceService.flush(runId) 的执行与持久化状态，再 load(runId) 并核对 ID。历史运行直接核对留存记录。saved 但读不到时报告留存缺口，复查空存储、过期策略及实例配置。不得补造步骤。

@@ -3,6 +3,8 @@ process.env._ENV='local';
 const {serverStart, createDeliveryInspector, queryCapabilityImpact, discoverDeliveryChanges, readDeliveryKnowledge, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
 
 module.exports = function run({id,revision,expected}) {
+  const args=process.argv.slice(2);
+  const directory=require('node:path').resolve('.elpis','inspection');
   const fromApp = require('node:module').createRequire(require('node:path').resolve('package.json'));
   const definitions=fromApp('./elpis.capabilities.json');
   const definition=definitions.find(item=>item.id===id);
@@ -41,16 +43,22 @@ module.exports = function run({id,revision,expected}) {
     } finally {await app.close();}
   }
 
-  // Short-lived and local. No network listener for diagnostics or identity from model input.
+  // A separate process can reopen explicit, synthetic receipts. No diagnostic listener.
   function localInspector({entry,requestId,ms,reads,outcome='ok',subject='local',traces,trace}){
+    const lookup=args[0]==='--inspect';
     const channel=web?'http':'job';
     const row={app:id,requestId,channel,owner:subject,revision,entry,ms,reads,writes:0,notifications:0,
       outcome,runId:trace?.runId};
     const source={app:id,channel,subject,expectedRevision:revision,traces,
-      authorize:key=>key.requestId===requestId,fetch:()=>row,authorizeTrace:runId=>runId===trace?.runId,
+      authorize:key=>key.requestId===requestId,fetch:()=>row,authorizeTrace:runId=>runId===requestId,
       ai:web?undefined:{id,implementation:definition.implementation,skill:'read-stock'}};
+    const local=(lookup || args[0]==='--record')?{
+      mode:lookup?'inspect':'record',directory,
+      answer:web?undefined:{project:()=>/^A1 库存 [0-9]+$/.test(trace?.output)?trace.output:undefined,
+        expected:expected.answer}
+    }:undefined;
     return createDeliveryInspector({entry:web?'GET /api/hello':'check',source,
-      answer:()=>Promise.resolve({actual:trace.output,expected:expected.answer})})(requestId);
+      answer:()=>Promise.resolve({actual:trace.output,expected:expected.answer})},local)(requestId);
   }
 
   async function agentChecks(impact){
@@ -67,6 +75,13 @@ module.exports = function run({id,revision,expected}) {
 
   async function main(){
     if (!definition || !['stock.read','hello.read'].includes(id)) throw Error('Unexpected sample');
+    if(args[0]==='--inspect' && args.length===2) {
+      const report=await localInspector({requestId:args[1],subject:web?'local':'member-1'});
+      console.log(JSON.stringify(report));
+      if(report.finding==='blocked') process.exitCode=2;
+      return;
+    }
+    if(args.length && (args.length!==1 || args[0]!=='--record')) throw Error();
     const impact=queryCapabilityImpact(id,definitions,undefined,{strict:true});
     if(impact.impact.state!=='matched'){
       console.log(JSON.stringify({id,state:'incomplete',gaps:[impact.impact.state],next:'review capability snapshot'}));

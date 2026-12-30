@@ -1,3 +1,4 @@
+import { capture, historical, type LocalInspection } from './local';
 import { isDeepStrictEqual } from 'node:util';
 import { readDeliveryRun, type DeliverySource } from './run';
 
@@ -11,15 +12,18 @@ export interface IncidentScope {
 /** Expose only the returned function to the development tool. The application binds the scope. */
 export function createDeliveryInspector(resolve:
   ((requestId: string) => IncidentScope | null | Promise<IncidentScope | null>) |
-  (Omit<IncidentScope,'source'> & {source: Omit<DeliverySource,'requestId'>})) {
-  return async (requestId: string) => {
+  (Omit<IncidentScope,'source'> & {source: Omit<DeliverySource,'requestId'>}), local?: LocalInspection) {
+  async function inspect(requestId: string) {
     const blocked = (reason: string) => ({finding:'blocked', reason, next:'check scope, deployment and evidence'});
     try {
       if (typeof requestId !== 'string' || !requestId.trim()) return blocked('request');
-      const scope = typeof resolve === 'function' ? await resolve(requestId)
+      let scope = typeof resolve === 'function' ? await resolve(requestId)
         : {...resolve, source:{...resolve.source, requestId}};
       if (!scope || scope.source.requestId !== requestId || !scope.entry?.trim()) return blocked('scope');
-      const run = await readDeliveryRun(scope.source);
+      if (local?.mode === 'inspect') scope = historical(scope,local);
+      const recording = local?.mode === 'record' ? capture(scope,local) : undefined;
+      const run = await readDeliveryRun(recording?.live ?? scope.source);
+      if (['observed','wrong-skill','wrong-capability','not-dispatched'].includes(run.state)) recording?.save();
       if (run.state === 'wrong-capability' || run.state === 'wrong-skill' || run.state === 'not-dispatched') {
         return {finding:'dispatch', requestId, reason:run.state, next:'check capability bindings and recorded steps'};
       }
@@ -39,5 +43,9 @@ export function createDeliveryInspector(resolve:
     } catch {
       return blocked('unavailable');
     }
+  }
+  return async (requestId: string) => {
+    const report = await inspect(requestId);
+    return local?.mode === 'inspect' ? {...report,history:true} : report;
   };
 }

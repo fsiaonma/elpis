@@ -220,3 +220,11 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 按[协作指南](https://fsiaonma.github.io/elpis/#guide/collaboration.md)说明允许读取和修改的范围。
 
 > 核对当前分支和工作区，先读应用的 AGENTS.md 与 SDD。找出 stock.read 的所有已知入口。确认北仓库存权限、最小返回字段和拒绝时读取次数。先审查现有命令，再在隔离环境运行普通与 Agent 两种检查。报告已验证事实、覆盖缺口和复验步骤。没有授权不得操作线上数据。
+
+### 本地历史请求
+
+审核生成项目的脚本后，对合成数据显式运行 `npm run delivery -- --record`。保留输出中的 requestId 或 runId。换进程后运行 `npm run delivery:inspect -- <id>`，按该次请求的入口、分派与授权投影重新判断。查不到时保留缺口。读取不会重跑业务或启动服务。
+
+受控应用在服务端给已有 `createDeliveryInspector(scope, options)` 传入固定私有目录 directory 和 mode。首次仅在获准后用 record，后续用 inspect。沿用同一应用、主体、通道和当前授权策略，AI HTTP 每次重新解析 ai.access，Job 必须有可信 authorizeTrace 关联。选填 answer.project 只允许放行经审批的合成标量，expected 由独立规则提供。检查 history 标记，保存回执只说明原运行。当次查询不能证明当前部署仍通过。
+
+本地目录由受信服务管理，模型和普通调用者不得指定、读写或替换目录。模板仅用本地合成数据，.elpis/inspection 不纳入源码或交接，按授权期限清理。文件记录不充当独立审核或生产审计。
