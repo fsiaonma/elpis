@@ -47,7 +47,7 @@ const result=run(actor,{ids:['a'],id:'a',date:'2026-04-01'},io);
 assert.deepEqual(${{export:'result[0].total,2',knowledge:'result.body,"ok"',refund:'result,"sent"',report:'result.amount,1'}[topic]});\n`);
   write('elpis.capabilities.json',JSON.stringify([{id,purpose,implementation:'src/service.js',entries:['src/entry.js'],
     skills:isAI?['lookup']:[],contract:'authorized request',rules:'policy.md',evidence:'history.md',
-    verify:'src/basic.test.js',analysis:{sources:['src']}}],null,2));
+    verify:'src/basic.test.js',analysis:{sources:['src'],knowledge:[{category:'business_rule',title:rule}]}}],null,2));
   write('run.cjs',fs.readFileSync(path.join(__dirname,'run.cjs')));
   const good='module.exports='+fn.toString()+';\n';
   const bad=good.replace(...bug);

@@ -3,6 +3,7 @@ import { readDefinitions } from '../capability/manifest';
 import { checkFile, localCheck, verifyReferences } from '../capability/files';
 import { describeCapability } from '../capability/definition';
 import { inspectImpact, resolveId } from '../capability/impact';
+import type { Note } from '../capability/evidence';
 import { sourceFile } from '../capability/repomap';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
@@ -90,7 +91,8 @@ function selectWork(query:string, definitions:AnalysisDefinition[]) {
 export function developmentPlan(query:string, definitions:AnalysisDefinition[]=readDefinitions()) {
   const id=selectWork(query,definitions);
   const view=describeCapability(id,definitions);
-  const {impact,coverage}=inspectImpact(id,definitions,undefined,true);
+  const notes:Note[]=[];
+  const {impact,coverage}=inspectImpact(id,definitions,undefined,true,items=>notes.push(...items));
   const def=definitions.find(d=>d.id===id)!;
   const gaps=new Set<string>(view.gaps);
   if(impact.state!=='matched') gaps.add(impact.state);
@@ -110,10 +112,19 @@ export function developmentPlan(query:string, definitions:AnalysisDefinition[]=r
   gaps.add(candidates.length?'handoff:unreviewed':'handoff:unverified');
   const handoff={state:'unverified',candidates,
     next:'confirm current policy, identity limits and prior denial tests with the application owner'};
-  return {id,entries:view.entries,references,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
+  const local=localCheck(view);
+  // Only current citations, never the text of a stale snapshot. A matching
+  // public title links a candidate test, not an assertion about its semantics.
+  const regressions=notes.filter(n=>n.category==='business_rule').map(({title,line})=>{
+    const tests=notes.filter(n=>n.category==='business_scenario' && n.title===title);
+    return {rule:title,source:view.rules,line,callers:[...callers],test:local.test,
+      state:tests.length?'review-linked-check':'no-linked-check',
+      testLines:tests.map(t=>t.line),command:local.command};
+  });
+  return {id,entries:view.entries,references,regressions,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
     review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
     impact:impact.state,candidateCallers:[...callers],
-    limits:coverage.limits,gaps:[...gaps],local:localCheck(view),
+    limits:coverage.limits,gaps:[...gaps],local,
     next:'review candidate callers and local tests, obtain authorization, rerun the regression before formal review'};
 }
 

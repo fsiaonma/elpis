@@ -60,3 +60,43 @@ for(const topic of ['export','knowledge'])for(const known of [true,false]){
     });
   });
 }
+
+for(const topic of ['export','knowledge'])it('R29 '+topic+' adds a missing business check from current evidence',function(){
+  this.timeout(10000);
+  project(topic,({cwd,write,read,plan,def,save,reset,good})=>{
+    const rule=read('policy.md').trim().split('\n')[1];
+    def.analysis.knowledge=[{category:'business_rule',title:rule}];
+    save(def);
+    const test=()=>spawnSync(process.execPath,['src/basic.test.js'],{cwd,encoding:'utf8'});
+    assert.equal(test().status,0);
+    const [feedback]=plan(def.purpose).regressions;
+    assert.equal(feedback.rule,rule);
+    assert.equal(feedback.line,2);
+    assert.equal(feedback.source,'policy.md');
+    assert.ok(feedback.callers.includes('src/entry.js'));
+    assert.equal(feedback.state,'no-linked-check');
+    assert.deepEqual(feedback.command,['npm','test']);
+    const add=topic==='export'?`
+      const page=require('./page');
+      const request=input=>run(actor,input,{owner:id=>id==='a'?'north':'south',
+        read(){assert.fail('body')},file(){assert.fail('file')}});
+      assert.deepEqual(page.submit(request,['a','b']),[]);
+    `:`
+      const cache=new Map([['a@1#3','old']]);
+      const load=allowed=>run({allowed},{id:'a'},{cache,latest:()=>'a@2#9',read:()=> 'new'});
+      assert.equal(load(['a']),'new');
+      assert.equal(load([]),null);
+    `;
+    write(def.verify,read(def.verify)+add);
+    const failure=test();
+    assert.equal(failure.status,1);
+    assert.match(failure.stderr,/ERR_ASSERTION/);
+    reset(good);
+    assert.equal(test().status,0);
+    def.analysis.knowledge.push({category:'business_scenario',title:rule,quote:topic==='export'?'assert.fail(\'file\')':"load(['a'])"});
+    save(def);
+    assert.equal(plan(def.id).regressions[0].state,'review-linked-check');
+    write('policy.md','obsolete');
+    assert.deepEqual(plan(def.id).regressions,[]);
+  });
+});
