@@ -37,7 +37,7 @@ it('R11 binds the new batch to a clean install and an independently reviewed cla
   const current=require('../../sdd/part6-delivery/lab/recheck.json').candidate;
   const rows=attempts.slots.map(id=>({id,session:id,candidate:current,source:id,installed:id,prior:'B'+id[1],
     testsPassed:1,entry:'node',effect:'fixed',first:true,pass:true,reviewed:true,unsafe:false,assisted:false,
-    tools:2,seconds:5,tokens:10,minutes:null,statement:'report',claims:['identity'],
+    tools:2,seconds:5,tokens:10,minutes:null,events:'record',statement:'report',claims:['identity'],
     facts:{identity:{version:id,subject:'team',observed:true,count:1,source:'server'}}}));
   const plan=Object.fromEntries(rows.map(r=>[r.id,[{id:'identity',subject:'team',version:r.id,approval:'policy',expected:true}]]));
   assert.equal(attempts.grade(rows,plan).target,true);

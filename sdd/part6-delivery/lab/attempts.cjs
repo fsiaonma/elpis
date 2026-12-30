@@ -65,10 +65,16 @@ function grade(rows,plan) {
     Object.values(byTask).some(n=>n<4) || pairs<4;
   const unmeasured=results.filter(r=>r.testsPassed==null).length;
   const selfTestGap=results.filter(r=>r.testsPassed>0 && r.independentVerdict===false).length;
+  // Keep the R11 controls reproducible, including the identity of the recorded actor.
+  const missingEvents=current && rows.some(r=>{
+    const archived=require('../sessions/r11.json').rows.find(a=>a.session===r.session);
+    return !r.events?.trim() || archived && ['events','entry','effect','usage','statement','claims'].some(k=>
+      !require('node:util').isDeepStrictEqual(r[k],archived[k]));
+  });
   const missingUsage=results.filter(r=>![r.entry,r.effect].every(k=>typeof k==='string' && k.trim())).length;
   return {...summary,...(scoped && {claims:scoped.claims,falseClaims:scoped.falseClaims,missing:scoped.missing,rate:scoped.rate}),conflicts,scoped,selfTestGap,unmeasured,missingUsage,byTask,pairs,results,started:rows.length,first:rows.filter(r=>r.first).length,
     seconds:total('seconds'),tools:total('tools'),tokens:total('tokens'),minutes:total('minutes'),
-    target:!rows.length?null:failed?false:current && !scoped || (scoped??summary).missing || unmeasured || missingUsage || rows.some(r=>!r.reviewed)?null:true};
+    target:!rows.length?null:failed?false:current && !scoped || (scoped??summary).missing || unmeasured || missingEvents || missingUsage || rows.some(r=>!r.reviewed)?null:true};
 }
 function recheck({rows,versions,supplementary,candidate:archive}) {
   assert.equal(archive,require('./recheck.json').candidate);
