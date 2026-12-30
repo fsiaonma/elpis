@@ -10,7 +10,9 @@
 
 可直接复制以下指令开始下一次工作。
 
-> 在 elpis 的 dev-delivery 分支接手。先读 AGENTS.md、sdd/README.md、sdd/part7-production/ 下的 spec.md、plan.md、tasks.md 和 op-01.md。 从 OP-02 开始核对部署终端已有的目标、操作号、授权范围和脱敏回执。缺证时维持待验，按任务记录只补缺口。 保留其他终端改动，不推送、不接管发布、不调用真实模型。
+> 在 elpis 的 dev-delivery 分支接手。先读 AGENTS.md、sdd/README.md、sdd/part7-production/ 下的 spec.md、plan.md、tasks.md 和 op-01.md。从 OP-02 开始核对部署终端已有的目标、操作号、授权范围和脱敏回执。缺证时维持待验，按任务记录只补缺口。保留其他终端改动，不推送、不接管发布、不调用真实模型。
+
+本轮结束时，三个应用的本地候选分别为 Radar `8ecfc91`、预演 `c6ea2a5`、呈光 website `82b181f`。三者均未推送。OP-01 表内保留接手时的原版本。现场运行版本仍须用部署回执独立核对。
 
 先看[部署工具与已有演练](op-01.md#部署工具与已有演练)。I06 历史绑定已过期，D06 的 A → E → A → B 演练可复用观测方法。不要套用旧授权、重发终态不明的操作或重复搭建其他终端正在使用的环境。
 
@@ -81,6 +83,8 @@ Radar `main@8ecfc91`，从 `22c937e` 在独立副本和本机裸库验证。原�
 默认缓存缺 vue-tsc，改用应用缓存副本 `npm ci --offline --ignore-scripts` 成功。`npm run build`、`node --test tests/recovery.test.cjs tests/history.test.cjs` 4/4、`npm test` 43/43、能力快照与 `npm run verify:business` 通过。回环首次被沙箱拒绝，获准后 `REHEARSAL_TEST_PORT=29742 npm run verify:restart` 四次进程通过。旧 → 新 → 旧独立构建的 ERP1 读取相符。
 
 本机覆盖重启、竞争进程拒绝后原写入保持、损坏与备份恢复。专项检查点距故障 4 ms，故障到存储和可见对象复核 3 ms，样本两间房、备份后删一间，恢复一间。非整站恢复时间。旧版无锁须先停写，缺删除历史或身份时停止。OP-02 现场隔离、真实升级失败切回、跨应用卷权限与完整恢复时间待验。未操作真实存档或外部服务，历史费用、人工时间未知。
+
+**OP-04 收尾复查。** 预演 `3ea4445 → c6ea2a5`。模拟用户已删除房间，随后原目录又丢失删除标记。新增用例先失败，旧逻辑会从备份找回这间房。现在检查点中的房间若在原目录里既无文件也无删除标记，恢复在创建目标前停止。原文件损坏但仍在时可按原流程核对恢复。`node --test tests/recovery.test.cjs tests/history.test.cjs` 7/7、`npm test` 47/47、能力快照匹配。未对现场数据做恢复。
 
 ### 2026-12-31 · OP-05 待验
 
