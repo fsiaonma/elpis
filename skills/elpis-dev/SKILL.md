@@ -33,6 +33,8 @@ description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全�
 
 ## 接手和排错
 
+接手新增入口时，先从已有规格、验收记录和 README 核对旧能力是否只有单人演示、是否缺账户隔离。把影响范围、原有拒绝用例、当前有效依据和未决身份限制写入本次任务与交付说明。handoff.candidates 只供追查，空列表不能排除间接调用。缺证、过期或撤权时停止依赖旧授权的操作。
+
 在应用目录从本地 node_modules/.bin/elpis --help 开始。按 capability list、show、verify 和 impact <id> --strict 查依据。先检查 coverage，再看 impact.state。旧快照只生成候选，审核后才替换。离线 verify 不执行业务测试。
 
 按授权从 runId 找 Trace，核实实际注册、部署版本、读取对象和允许字段，最后核对回答。证据不足时指出未知项。先补能重现错误的测试，再验证修复和原有拒绝路径。交付启动、停止、回退方法和仍未验证的行为。

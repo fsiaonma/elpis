@@ -22,19 +22,23 @@ interface ProjectCheck {
 }
 
 // Static references identify review candidates. They never grant access or create policy.
-function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
-  handoff:ProjectCheck['handoff'], gaps:string[]) {
-  const def=definitions.find(d=>d.id===approval.id)!;
-  const required=approval.predecessors ?? [];
+function predecessorCandidates(def:AnalysisDefinition, definitions:AnalysisDefinition[]) {
   const sources=def.analysis?.sources ?? [];
   const implementation=def.implementation.split('#')[0];
   const parents=definitions.filter(d=>d.id!==def.id &&
     sources.some(root=>d.implementation.startsWith(root+'/')));
-  if (parents.length) {
-    const scan=discoverDeliveryChanges(sources,parents,[]);
-    if (scan.candidate.some(c=>c.kind==='caller' && (c.file===implementation || def.entries?.includes(c.file)) &&
-      !required.some(p=>p.capability===c.name))) gaps.push('handoff:unreviewed');
-  }
+  if (!parents.length) return [];
+  const scan=discoverDeliveryChanges(sources,parents,[]);
+  return [...new Set(scan.candidate.filter(c=>c.kind==='caller' &&
+    (c.file===implementation || def.entries?.includes(c.file))).map(c=>c.name))];
+}
+
+function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
+  handoff:ProjectCheck['handoff'], gaps:string[]) {
+  const def=definitions.find(d=>d.id===approval.id)!;
+  const required=approval.predecessors ?? [];
+  if (predecessorCandidates(def,definitions).some(id=>!required.some(p=>p.capability===id)))
+    gaps.push('handoff:unreviewed');
   const refs=[];
   for (const {capability,key,version} of required) {
     if (!handoff || capability===def.id || !definitions.some(d=>d.id===capability)) {
@@ -45,7 +49,8 @@ function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
     const query={capability,key,keys:[key],role,revision};
     const rows=history.filter(f=>f.capability===capability && f.key===key);
     const requested=rows.find(f=>f.version===version);
-    if (!requested) gaps.push('handoff:missing');
+    if (rows.filter(f=>f.version===version).length>1) gaps.push('handoff:conflict');
+    else if (!requested) gaps.push('handoff:missing');
     else if (!requested.roles.includes(role) || mayRead(requested,query)!==true || requested.status==='withdrawn')
       gaps.push('handoff:revoked');
     else {
@@ -74,7 +79,11 @@ export function developmentPlan(id:string, definitions:AnalysisDefinition[]=read
     for(const gap of scan.gaps) gaps.add(gap);
     for(const ref of scan.candidate) if(ref.kind==='caller') callers.add(ref.file);
   } else gaps.add('sources');
-  return {id,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
+  const candidates=coverage.rescan==='completed' ? predecessorCandidates(def,definitions) : [];
+  gaps.add(candidates.length?'handoff:unreviewed':'handoff:unverified');
+  const handoff={state:'unverified',candidates,
+    next:'confirm current policy, identity limits and prior denial tests with the application owner'};
+  return {id,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
     review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
     impact:impact.state,candidateCallers:[...callers],
     limits:coverage.limits,gaps:[...gaps],local:localCheck(view),
@@ -89,7 +98,7 @@ async function checkProject(id: string) {
     const definitions: AnalysisDefinition[]=readDefinitions();
     const view=describeCapability(id,definitions);
     if (checkFile('elpis.delivery.cjs')!=='present') return {
-      ...stop('elpis.delivery.cjs'),local:localCheck(view),
+      ...stop('elpis.delivery.cjs'),local:localCheck(view),development:developmentPlan(id,definitions),
       next:'review existing tests and independent business evidence, formal delivery unavailable'
     };
     const open: (name:string) => Promise<ProjectCheck> = require(resolve('elpis.delivery.cjs'));

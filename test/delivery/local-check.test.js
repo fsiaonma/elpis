@@ -98,3 +98,23 @@ for(const ai of [true,false]) it('R16 keeps local '+(ai?'agent':'web')+' checks 
     assert.equal(plan().impact,'stale');
   });
 });
+
+it('R18 surfaces predecessor candidates and unresolved scope even without an adapter',function(){
+  this.timeout(8000);
+  fixture(true,({def,write,read,save})=>{
+    const parent={...def,id:'resume.read',implementation:'app/prior.js',skills:[]};
+    write('app/prior.js','module.exports=value=>value;');
+    write('app/service.js',"module.exports=require('./prior');");
+    write('elpis.capabilities.json',JSON.stringify([def,parent]));
+    for(const plan of [read(['delivery',def.id,'--plan']),read(['delivery',def.id],2).development]){
+      assert.equal(plan.handoff.state,'unverified');
+      assert.deepEqual(plan.handoff.candidates,[parent.id]);
+      assert.ok(plan.gaps.includes('handoff:unreviewed'));
+    }
+    save();
+    const incomplete=read(['delivery',def.id,'--plan']);
+    assert.equal(incomplete.handoff.state,'unverified');
+    assert.ok(incomplete.gaps.includes('handoff:unverified'));
+    assert.deepEqual(incomplete.handoff.candidates,[]);
+  });
+});
