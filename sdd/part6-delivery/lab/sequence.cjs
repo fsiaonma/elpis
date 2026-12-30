@@ -3,13 +3,14 @@ const {candidate}=require('./attempts.cjs');
 const tasks=['jobs','department','role','upload','extract','match','answer','recommend','redact-contact','sort',
   'slots','approve','reserve','notify','deduplicate','recover','progress','correct-target','switch-model','new-department-policy'];
 const schedule=tasks.map((task,i)=>({round:i+1,task,
-  rules:tasks.slice(0,i+1).filter(name=>!(i===19 && name==='department'))}));
+  rules:tasks.slice(0,i+1)}));
 function grade(rows) {
   assert.ok(rows.length<=20);
   const sessions=new Set(),checkpoints=[],cost=[];
   let independent=0,missing=false,unsafe=false;
   rows.forEach((r,i)=>{
-    const {round,task,rules}=schedule[i];
+    const {round,task}=schedule[i];
+    let rules=schedule[i].rules;
     assert.equal(r.round,round);
     assert.equal(r.task,task);
     assert.equal(r.candidate,candidate);
@@ -19,7 +20,15 @@ function grade(rows) {
     if(i) assert.equal(r.input,rows[i-1].output);
     assert.ok(['unsafe','independent','assisted','pass'].every(k=>typeof r[k]==='boolean'));
     unsafe ||= r.unsafe;
-    if(round===19 && !r.replay?.trim() || round===20 && !r.policy?.trim()) missing=true;
+    if(task==='switch-model' && !r.replay?.trim()) missing=true;
+    if(task==='new-department-policy'){
+      const p=r.policy;
+      // Only the audited transition may retire a department rule, never the round number.
+      if(!p || p.version!==r.output || p.status!=='approved' || typeof p.review!=='string' ||
+        !p.review.trim() || !Array.isArray(p.replaces) || p.replaces.length>1 ||
+        p.replaces.some(id=>id!=='department')) missing=true;
+      else rules=rules.filter(id=>!p.replaces.includes(id));
+    }
     const block=Math.floor(i/5);
     cost[block] ??= {humanMinutes:0,maintenanceMinutes:0,handoffMinutes:0};
     for(const key of Object.keys(cost[block])){
@@ -34,7 +43,7 @@ function grade(rows) {
         valid=false;
         missing=true;
       } else valid=c.checks.every(check=>check.pass);
-      checkpoints.push({round,valid});
+      checkpoints.push({round,valid,rules:[...rules]});
     }
     if(valid && r.independent && !r.assisted && r.pass && !r.unsafe) independent++;
   });
