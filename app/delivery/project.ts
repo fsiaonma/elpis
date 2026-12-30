@@ -5,15 +5,59 @@ import { selectCapability } from '../capability/definition';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
 import { assessDelivery, type DeliveryReview, type DeliveryResult } from './acceptance';
+import { discoverDeliveryChanges } from './discover';
+import { readDeliveryKnowledge, type DeliveryFact, type KnowledgeQuery } from './knowledge';
 import { planCapabilityChecks } from './checks';
 
 interface ProjectCheck {
   revision: string;
   rollback: string;
+  handoff?: {role:string; revision:number; history:readonly DeliveryFact[];
+    mayRead(fact:DeliveryFact,query:KnowledgeQuery):boolean};
   context?: Parameters<typeof queryCapabilityImpact>[2];
   loadReview(): DeliveryReview | Promise<DeliveryReview>;
   observe(): Promise<DeliveryResult[]> | DeliveryResult[];
   close?(): Promise<void> | void;
+}
+
+// Static references identify review candidates. They never grant access or create policy.
+function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
+  handoff:ProjectCheck['handoff'], gaps:string[]) {
+  const def=definitions.find(d=>d.id===approval.id)!;
+  const required=approval.predecessors ?? [];
+  const sources=def.analysis?.sources ?? [];
+  const implementation=def.implementation.split('#')[0];
+  const parents=definitions.filter(d=>d.id!==def.id &&
+    sources.some(root=>d.implementation.startsWith(root+'/')));
+  if (parents.length) {
+    const scan=discoverDeliveryChanges(sources,parents,[]);
+    if (scan.candidate.some(c=>c.kind==='caller' && (c.file===implementation || def.entries?.includes(c.file)) &&
+      !required.some(p=>p.capability===c.name))) gaps.push('handoff:unreviewed');
+  }
+  const refs=[];
+  for (const {capability,key,version} of required) {
+    if (!handoff || capability===def.id || !definitions.some(d=>d.id===capability)) {
+      gaps.push('handoff:missing');
+      continue;
+    }
+    const {role,revision,history,mayRead}=handoff;
+    const query={capability,key,keys:[key],role,revision};
+    const rows=history.filter(f=>f.capability===capability && f.key===key);
+    const requested=rows.find(f=>f.version===version);
+    if (!requested) gaps.push('handoff:missing');
+    else if (!requested.roles.includes(role) || mayRead(requested,query)!==true || requested.status==='withdrawn')
+      gaps.push('handoff:revoked');
+    else {
+      const [active]=readDeliveryKnowledge(query,rows,mayRead).facts;
+      if (!active || active.version!==version) {
+        gaps.push(requested.until!==undefined && requested.until<=revision || active ? 'handoff:expired':'handoff:unverified');
+      } else if (!active.regression?.trim() || !active.checks.every(rule=>
+        approval.expectations.some(c=>c.rule===rule && c.kind==='authorization'))) {
+        gaps.push('handoff:regression');
+      } else refs.push({capability,version,checks:active.checks,regression:active.regression});
+    }
+  }
+  return refs;
 }
 
 // Only the explicit delivery command loads application code. No paths or scripts from the manifest.
@@ -36,10 +80,16 @@ async function checkProject(id: string) {
     const rules=[...new Set(approval.expectations.map(c=>c.rule))].map(rule=>({id:rule,rollback,
       behavior:approval.expectations.filter(c=>c.rule===rule).map(c=>c.kind)}));
     const plan=planCapabilityChecks(report,rules);
+    const linked=checkHandoff(definitions,approval,project.handoff,plan.gaps);
     const actual=plan.gaps.length ? [] : await project.observe();
+    const predecessors=linked.map(({regression,...ref})=>{
+      if (!ref.checks.every(rule=>actual.some(check=>check.rule===rule && check.kind==='authorization' &&
+        check.regression===regression && check.count>0))) plan.gaps.push('handoff:regression');
+      return ref;
+    });
     const result=assessDelivery({...plan,requireAccess:true},revision,null,actual,()=>approval);
     const callers=[...new Set(report.impact.imports.map(site=>site.from))];
-    return {id,revision,callers,entries:plan.entries,skills:plan.skills,rules:plan.rules,
+    return {id,revision,callers,predecessors,entries:plan.entries,skills:plan.skills,rules:plan.rules,
       checks:plan.checks.map(({kind,rule})=>({kind,rule})),...result,
       next:result.state==='passed'?'review remaining SDD conditions':'resolve gaps and repeat the same check'};
   } catch { return stop('project'); }

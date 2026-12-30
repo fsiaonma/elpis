@@ -8,6 +8,7 @@ export interface DeliveryResult extends DeliveryExpectation {
   id: string;
   revision: string;
   count: number;
+  regression?: string;
   passed: boolean;
 }
 export interface DeliveryReview {
@@ -17,6 +18,7 @@ export interface DeliveryReview {
   reviewId: string;
   reviewer: string;
   expectations: readonly DeliveryExpectation[];
+  predecessors?: readonly {capability:string; key:string; version:number}[];
 }
 
 /** Ordered cases supplied by the application. Subject is a trusted, opaque test identity. */

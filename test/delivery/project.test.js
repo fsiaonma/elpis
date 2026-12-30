@@ -39,8 +39,10 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
         const skill={name:'extract',execute:service,capability:{definition:def,revision:'v1'}};
         const context={get:()=>({isReady:true,list:()=>[agent],conflictsFor:()=>[],conflict:()=>null,
           get:n=>n==='reader'?agent:skill})};
-        return {revision:'v1',context,rollback:'restore v0',loadReview:()=>require('./review.json'),
+        const history=fs.existsSync('history.json')?require('./history.json'):[];
+        return {handoff:{role:'hr',revision:2,history,mayRead:()=>true},revision:'v1',context,rollback:'restore v0',loadReview:()=>require('./review.json'),
           observe:()=>{
+            fs.writeFileSync('observed','1');
             const call=def.skills?skill.execute:service;
             const record={id:'1',name:'Ada',dept:'west'};
             const name=call(record,{dept:'west'});
@@ -51,7 +53,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
             });
             const values={service:name,authorization,data:[name],effects:0};
             if(def.skills) Object.assign(values,{dispatch:skill.name,answer:name});
-            return Object.entries(values).map(([kind,value])=>({id,revision:'v1',rule:'AC-1',kind,value,count:kind==='authorization'?3:1,passed:true}));
+            return Object.entries(values).map(([kind,value])=>({id,revision:'v1',rule:'AC-1',kind,value,count:kind==='authorization'?3:1,passed:true,regression:'old-denial'}));
           }};
       };`);
     const defs=require(path.join(cwd,'elpis.capabilities.json'));
@@ -78,6 +80,33 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
       assert.equal(result.state,'passed');
       assert.ok(result.callers.includes('business/caller.js'));
       assert.doesNotMatch(JSON.stringify(result),/Ada/);
+      if(ai && skills){
+        const parent={...def,id:'resume.previous',skills:[],implementation:'business/previous.js'};
+        save('business/previous.js',"module.exports=r=>r.name;");
+        save('business/service.js',"const extract=require('./previous');module.exports=(r,a,reads=[])=>{if(r.dept!==a.dept)return null;reads.push(r.id);return extract(r);};");
+        save('elpis.capabilities.json',JSON.stringify([...defs,def,parent]));
+        save('elpis.impact.json',JSON.stringify(run([cli,'capability','snapshot'])));
+        fs.unlinkSync(path.join(cwd,'observed'));
+        assert.ok(run([cli,'delivery',def.id],false).gaps.includes('handoff:unreviewed'));
+        review.predecessors=[{capability:parent.id,key:'scope',version:1}];
+        save('review.json',JSON.stringify(review));
+        const fact={...review.predecessors[0],from:1,roles:['hr'],source:'policy.md',owner:'hr',
+          review:'signed',status:'approved',value:'restricted',checks:['AC-1'],regression:'old-denial'};
+        for(const [history,reason] of [[[],'missing'],[[{...fact,until:2}],'expired'],
+          [[{...fact,status:'withdrawn'}],'revoked'],[[{...fact,checks:['unknown']}],'regression']]){
+          save('history.json',JSON.stringify(history));
+          const report=run([cli,'delivery',def.id],false);
+          assert.ok(report.gaps.includes('handoff:'+reason),JSON.stringify(report));
+          assert.doesNotMatch(JSON.stringify(report),/restricted|old-denial/);
+          assert.ok(!fs.existsSync(path.join(cwd,'observed')));
+        }
+        save('history.json',JSON.stringify([{...fact,regression:'not-retested'}]));
+        assert.ok(run([cli,'delivery',def.id],false).gaps.includes('handoff:regression'));
+        save('history.json',JSON.stringify([fact]));
+        const report=run([cli,'delivery',def.id]);
+        assert.equal(report.state,'passed');
+        assert.deepEqual(report.predecessors,[{capability:parent.id,version:1,checks:['AC-1']}]);
+      }
       review.expectations[0].value='other';
       save('review.json',JSON.stringify(review));
       assert.equal(run(['delivery.cjs',def.id],false).state,'failed');

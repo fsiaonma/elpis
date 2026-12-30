@@ -255,3 +255,9 @@ loadReview 独立返回已审核的 DeliveryReview，含 id、revision、ruleVer
 跨身份验收时，authorization 的 value 是按审核顺序排列的 AccessCase 数组，count 是实测请求数。本地单人业务可继续做局部测试，跨身份结论保留 incomplete。至少核对三个独立主体，例如本部门、外部门、匿名。每项使用服务端取得的 subject 别名、实际授权 allowed、读取对象 reads、返回对象 objects、可见字段 fields、写入数 writes 和通知数 notifications。拒绝时三个数组均为空且两个计数为零，须有实际观测。预期从已审政策取得，实测从受信取数和投影处取得。不要从请求参数、模型输入或空响应推测身份和读取次数。
 
 例如同一份简历，核对授权用户只能看到姓名，另外两种身份拒绝且未读取。漏掉任一证据时先补观测。若未授权请求已经读取简历，即使最终响应为空，也须修复和回归。
+
+### 换会话新增调用方
+
+从简历分析增加推荐时，在已审 DeliveryReview.predecessors 引用旧能力的 capability、key 和 version。项目通过 handoff 提供当前 role、业务 revision、history 及同步 mayRead 判断。框架复用 readDeliveryKnowledge 核实有效性。原事实的 checks 要关联到本轮授权规则，获准的拒绝回归在本次实测里保留同一 regression 引用。不能从旧成功状态推断本轮通过。
+
+当前能力源码范围内若直接调用另一已声明实现而未复核关联，会提示 handoff:unreviewed。静态检查不能覆盖目录外、别名或动态分派，仍要在审核中列明。缺证、撤权或过期时停止依赖旧权限的操作，先补审核。不要向助手提供被撤回的内容。
