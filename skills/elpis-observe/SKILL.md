@@ -29,3 +29,5 @@ description: 在 Elpis（@fsiaonma/elpis）应用中定位慢请求、错误、A
 在应用中查找 createDeliveryInspector 的注册处与受信开发命令。先核对调用权限和运行实例，只传请求 ID。没有接入时沿用上方流程。服务端从应用会话绑定主体、预期版本和路由，authorize 核准后 fetch 读取该请求的最小记录。入口用路由模板或 Job 名，禁止放入查询参数。AI 记录由同一运行的 TraceService 复核，answer 从受信实际回答和已审预期分别提取可比事实。
 
 结果中的 finding 指向首个可核对环节，next 提示下一步。blocked 时先补证，refused 时复查拒绝后零副作用，no-fault-observed 仍需独立业务检查。不要在客户端构造身份或把本地入口开放给公网。
+
+生成项目若提供 `npm run delivery`，先看应用指令、SDD 和本地脚本，仅获准时运行。从输出中的请求或运行标识核对实际入口、分派与版本。缺证或仅局部通过不得关闭任务。

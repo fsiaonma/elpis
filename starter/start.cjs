@@ -81,6 +81,9 @@ function handoff(mode, id) {
 
 verify 只检查引用。审查脚本后运行 npm run verify:${id} 和 npm test。
 ${usage}
+快照经审核后，核对 delivery.cjs 再运行 npm run delivery。查看能力、版本、运行、失败项和缺口。
+incomplete 时先补证。failed 时保留原例，修复后复跑并把脱敏结果与回退步骤交给下一会话。
+示例仅验证服务端路径，Web 仍需独立核对页面。禁止把示例预期当作新业务的审核。
 记录未验证行为。用版本控制恢复源码和锁文件，按锁重装并重新构建。不要提交密钥或运行数据。
 `;
 }
@@ -95,7 +98,9 @@ function start([mode, name, flag, ...rest]) {
   const definitions = JSON.parse(files.get('elpis.capabilities.json'));
   addHandoff(files, mode, definitions[0]);
   files.set('elpis.capabilities.json', json(definitions));
+  meta.scripts.delivery = (mode === 'web' ? 'npm run build:modules && ' : '') + 'node check.js && node delivery.cjs';
   files.set('package.json', json(meta));
+  files.set('delivery.cjs',read('starter/delivery.cjs'));
   files.set('AGENTS.md', handoff(mode,definitions[0].id));
   files.set('.gitignore', 'node_modules/\ndist/\n.elpis/\n.env*\n*.log\n');
   if (fs.lstatSync(name, {throwIfNoEntry:false})) throw new Error('Target already exists: ' + name);

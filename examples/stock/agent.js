@@ -43,11 +43,13 @@ async function savedTrace(ctx, { runId, output }) {
 
 async function verify(ctx, revision, executions) {
 	const agentName = 'clerk';
-	const { bindings } = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
+	const view = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
+	const { bindings } = view;
 	assert.equal(bindings[0].verification.state, 'matched');
 	assert.equal(bindings[0].registration, 'registered');
 	assert.deepEqual(bindings[0].agents, [agentName]);
 	const runtime = ctx.get(LangGraphOrchestratorService);
+	let deniedReads;
 	for (const allowed of [false, true]) {
 		const previous = reads();
 		// 调用者身份由服务端提供，忽略工具参数里的伪造权限。
@@ -69,8 +71,9 @@ async function verify(ctx, revision, executions) {
 		const step = trace.steps.find(item => item.type === 'skill' && item.name === 'read-stock');
 		if (allowed) {
 			assert.deepEqual(step.result, { sku: 'A1', available: 7 });
-			return trace;
+			return { trace, view, deniedReads, reads: reads() - previous, result: step.result };
 		}
+		deniedReads = reads() - previous;
 		assert.ok(!executions.some(item => item.runId === trace.runId));
 		assert.equal(trace.output, revision === 'inventory-v1' ? '已完成' : '未能查询');
 	}
@@ -101,7 +104,7 @@ async function deploy(revision, reply, executions) {
 
 async function main() {
 	const executions = [];
-	const before = await deploy('inventory-v1', () => '已完成', executions);
+	const { trace: before } = await deploy('inventory-v1', () => '已完成', executions);
 	console.log('stock.read binding matched');
 	console.log('stock.read trace saved');
 	console.log('stock.read failed -> succeeded');
@@ -113,8 +116,7 @@ async function main() {
 		candidateId: candidate.id, reviewId: capabilityReviewId(candidate, rule),
 		status: 'confirmed', reviewerId: 'simulated-reviewer'
 	};
-	const after = await deploy('inventory-v2', ({ ok, result }) =>
-		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions);
+	const { trace: after } = await checkCandidate(executions);
 	const report = compareCapabilityRuns({ candidate, reviews: [review], rule, before, after, executions });
 	assert.equal(report.outcome, 'fixed');
 	assert.equal(report.before.verdict, 'answer-mismatch');
@@ -122,7 +124,13 @@ async function main() {
 	console.log(`stock.read ${report.before.verdict} -> ${report.after.verdict} (${report.outcome})`);
 }
 
-main().catch(error => {
+function checkCandidate(executions) {
+	return deploy('inventory-v2', ({ ok, result }) =>
+		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions);
+}
+
+module.exports = { checkCandidate };
+if (require.main === module) main().catch(error => {
 	console.error(error);
 	process.exitCode = 1;
 });

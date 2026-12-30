@@ -33,6 +33,7 @@
     "starter/start.cjs",
     "starter/guide.cjs",
     "starter/handoff.cjs",
+    "starter/delivery.cjs",
     "docs/guide/quick-start.md",
     "docs/guide/crud.md",
     "docs/guide/assistant.md",

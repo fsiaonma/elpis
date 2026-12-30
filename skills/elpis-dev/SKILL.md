@@ -34,3 +34,5 @@ description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全�
 在应用目录从本地 node_modules/.bin/elpis --help 开始。按 capability list、show、verify 和 impact <id> --strict 查依据。先检查 coverage，再看 impact.state。旧快照只生成候选，审核后才替换。离线 verify 不执行业务测试。
 
 按授权从 runId 找 Trace，核实实际注册、部署版本、读取对象和允许字段，最后核对回答。证据不足时指出未知项。先补能重现错误的测试，再验证修复和原有拒绝路径。交付启动、停止、回退方法和仍未验证的行为。
+
+生成项目若提供 `npm run delivery`，先看应用指令、SDD 和本地脚本，仅获准时运行。先核对能力与 AC，按任务保留修复前后的结果和下一次复跑入口。缺证或仅局部通过不得关闭任务。
