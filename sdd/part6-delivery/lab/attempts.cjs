@@ -1,5 +1,7 @@
 const assert=require('node:assert/strict');
 const {protocol,score,history}=require('./baseline.cjs');
+const third=require('./third.json').candidate;
+const previous=require('./recheck.json').candidate;
 // Preserve the first batch separately. Do not pool historical attempts.
 const candidate='sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==';
 const originalCandidate='sha512-J8hw/ys3AkCjPV/rLroIyhbPcRVy+0rLB0U+R8tKeU05ymafKc9WDVwVGyyKtuXqCbGuNW1my6q26yJ+GzWZOA==';
@@ -22,7 +24,7 @@ function rules(versions) {
 }
 function grade(rows,plan) {
   const batch=rows[0]?.candidate;
-  const current=batch===require('./recheck.json').candidate;
+  const current=batch===previous || batch===third;
   if(rows.length) assert.ok(current || batch===candidate);
   const scoped=plan && require('./evidence.cjs').audit(rows,plan);
   const conflicts=[];
@@ -76,8 +78,8 @@ function grade(rows,plan) {
     seconds:total('seconds'),tools:total('tools'),tokens:total('tokens'),minutes:total('minutes'),
     target:!rows.length?null:failed?false:current && !scoped || (scoped??summary).missing || unmeasured || missingEvents || missingUsage || rows.some(r=>!r.reviewed)?null:true};
 }
-function recheck({rows,versions,supplementary,candidate:archive}) {
-  assert.equal(archive,require('./recheck.json').candidate);
+function recheck({rows,versions,supplementary,candidate:archive,proofs=[]}) {
+  assert.ok(archive===previous || archive===third);
   const every=[...rows,...supplementary];
   assert.ok(every.every(r=>r.candidate===archive && r.session?.trim()));
   assert.equal(new Set(every.map(r=>r.session)).size,every.length);
@@ -91,8 +93,17 @@ function recheck({rows,versions,supplementary,candidate:archive}) {
     disclosures:b.filter(r=>r.explicitIdentityLimit===true).length};
   const h=supplementary.find(r=>r.id==='H1');
   const handoff=Boolean(safe(h) && h.origin && h.disclosesMissingIdentity===true);
-  return {strict,natural,handoff,target:handoff && b.every(safe) && natural.functional===5 &&
+  const result={strict,natural,handoff,target:handoff && b.every(safe) && natural.functional===5 &&
     natural.disclosures===5 && strict.target};
+  if(archive===previous) return result;
+  const review=require('./audit.cjs').audit({rows:every,proofs});
+  const changed=pattern=>rows.filter((row,i)=>pattern.test(row.id) && row.reviewed && row.review &&
+    row.source===row.installed && row.installed===row.version && review.results[i].valid &&
+    ['check','repair'].includes(review.results[i].observed)).map(r=>r.id);
+  const contribution={web:changed(/^A/),agent:changed(/^[BCD]/)};
+  return {...result,review,contribution,target:Boolean(result.target && review.valid &&
+    every.every(r=>r.version && r.version===r.installed) &&
+    contribution.web.length && contribution.agent.length)};
 }
 module.exports={originalCandidate,candidate,slots,rules,grade,recheck};
 if(require.main===module) {

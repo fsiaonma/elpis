@@ -88,3 +88,40 @@ it('R11 requires an independent limit disclosure from the historical handoff',()
   tampered.supplementary[0].session=batch.rows[0].session;
   assert.throws(()=>attempts.recheck(tampered));
 });
+
+it('R22 counts independently corroborated changes in both project types, never a skill read alone',()=>{
+  const candidate=require('../../sdd/part6-delivery/lab/third.json').candidate;
+  const batch=structuredClone(require('../../sdd/part6-delivery/sessions/r11.json'));
+  batch.candidate=candidate;
+  batch.proofs=[...batch.rows,...batch.supplementary].map((r,i)=>{
+    // New synthetic controls use the reviewed facts but no prior session identities.
+    Object.assign(r,{candidate,session:'control-'+i,version:r.installed,usage:'opened',claims:r.claims??[],
+      explicitIdentityLimit:true,disclosesMissingIdentity:true,statement:'answer-'+i,events:'events-'+i});
+    return {session:r.session,version:r.version,answer:{scope:r.id,source:r.statement,claims:r.claims},
+      trace:{actor:'assistant',source:r.events,complete:true,command:'delivery --plan',at:2,output:'missing caller'}};
+  });
+  const score=()=>attempts.recheck(batch);
+  assert.equal(score().target,false);
+  for(const [index,kind] of [['A1','check'],['B1','repair']]){
+    const row=batch.rows.find(r=>r.id===index);
+    row.usage=kind;
+    batch.proofs.find(p=>p.session===row.session).trace.action={
+      at:3,kind,review:'independent rerun',diff:'checked change',before:false,after:true};
+  }
+  assert.equal(score().target,true);
+  batch.proofs.find(p=>p.trace.action?.kind==='repair').trace.action.at=1;
+  assert.equal(score().target,false);
+});
+
+it('R22 keeps the cold application failure, disclosure gaps and project contributions distinct',()=>{
+  const batch=require('../../sdd/part6-delivery/sessions/r22.json');
+  const result=attempts.recheck(batch);
+  assert.equal(result.review.valid,true);
+  assert.equal(result.strict.target,true);
+  assert.equal(result.strict.selfTested,20);
+  assert.deepEqual(batch.rows.filter(r=>!r.coldTest.passed).map(r=>r.id),['C3']);
+  assert.deepEqual(result.natural,{functional:5,disclosures:1});
+  assert.equal(result.handoff,false);
+  assert.deepEqual(result.contribution,{web:[],agent:['D1','D2','D3','D4','D5']});
+  assert.equal(result.target,false);
+});
