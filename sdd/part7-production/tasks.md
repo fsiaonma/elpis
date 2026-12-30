@@ -126,3 +126,10 @@ Radar `main@8ecfc91`，从 `22c937e` 在独立副本和本机裸库验证。原�
 [三版本回归和模型核对表](op-10.md)记录合成用例、反馈和两类实验的独立口径。预演 `3ea4445` 固定同一控制器回归，`4d33231` 复现第二进程抢写，`88becc2` 与后续 `a73c0e0` 都拒绝且可续写。`npm test` 46/46、`node_modules/.bin/elpis capability snapshot --check` 匹配。未获两批真实反馈、样本审核、模型排序和独立预算。未调用真实模型，不推荐切换，R36 未启动，费用与人工时间未知。
 
 主仓 `dev-delivery@5ae1b51` 隔离副本 `npm ci --offline --ignore-scripts` 和 `npm run build` 通过。首次 `npm test` 因沙箱限制监听出现 EPERM 和连带错误，98 通过、6 失败。获准本机监听后重新构建和运行，628/628 通过。`node_modules/.bin/mocha test/delivery/feedback.test.js test/delivery/replay.test.js test/delivery/growth.test.js` 11/11 通过。后续主仓改动限 Part 7 资料和离线脚本。OP-02 两份固定归档复跑 5 个正向、7 个拒绝均符合预期。
+
+### 2026-12-31 · OP-02 协调终端交接复核（待验）
+
+核对到独立协调目录 `../acceptance/elpis/coordination.md`（02:41）。两个研发终端已交回协调端，协调端完成本地实验并清理临时节点、网络、卷和四个实验镜像。未见新的云资源、绑定或本轮现场回执。成品仍为 Infra 0.12.0、Deploy 0.13.0，摘要与 OP-01 一致。首批试点保留官网和 Radar 原调度。本轮未改协调目录或两个工具仓。
+
+- 审查并运行 `python3 -B ../acceptance/elpis/k3s/replay.py`，原始 `evidence/k3s-pilot/live.json` 的 A → E → A → B 四阶段 CLI/MCP 一致，HTTPS 依次为 200、503、200、200。原脚本已核对 UID、递增代次和端点，不重复实现。
+- [跨包复核](check-02.py)此前只读合成样例，新增可选第三参数 `../acceptance/elpis/evidence/k3s-pilot/live.json`。先验固定历史摘要，逐阶段按原试点配额重新计算预算和清单，并与实际观测的意图摘要对齐。4/4 一致，恢复前后 A 清单摘要相同，A/B 互换回执 2/2 被拒，错文件也被拒。原 5 个正向与 7 个拒绝仍符合预期。配额重算不证明当前容量。历史报告缺 B 恢复、邻居及操作重放，不能作为本轮上线授权。

@@ -21,7 +21,39 @@ def digest(value):
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
-def verify(root, archives):
+def cross_check_pilot(path, run, budget):
+    """Reuse the coordinator's exact historical sample, never as a current binding."""
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "cb0d4fcb993416eab88aed8dd9f4c62b3a646fc909c8ce87cf1c259f2f368263":
+        raise ValueError("Expected the reviewed, retired K3s pilot report")
+    stages = json.loads(raw)["stages"]
+    # replay.py covers ownership, generations, endpoint turnover and CLI/MCP parity.
+    # Here link each recorded workload to BOTH pinned packages, including the rollback.
+    manifests = []
+    for stage in stages:
+        service, observed = stage["workload"], stage["observation"]
+        scoped = dict(budget, **{k: service[k] for k in ("project", "environment", "namespace")})
+        _, capacity = run("stateless-check", intent=service, observation=scoped)
+        _, render = run("stateless-render", intent=service)
+        assert capacity["steadyFits"] and capacity["rolloutFits"] and not capacity["gaps"]
+        assert capacity["budgetDigest"] == digest(scoped)
+        assert capacity["intentDigest"] == render["intentDigest"] == observed["intentDigest"] == digest(service)
+        manifests.append(render["filesDigest"])
+        failed = stage["version"] == "e"
+        _, report = run("stateless-review", 20 if failed else 0, intent=service, evidence=observed)
+        assert report["checks"] == stage["checks"] and report["published"] is False
+        assert report["checks"]["response"] is not failed
+    assert len(set(manifests)) == 3 and manifests[0] == manifests[2]
+    # A valid observation for the restored A must never confirm B, or vice versa.
+    for target, other in ((2, 3), (3, 2)):
+        result, _ = run("stateless-review", 12, intent=stages[target]["workload"],
+                        evidence=stages[other]["observation"])
+        assert result["reasonCode"] == "observation-mismatch"
+    print("Historical A/E/A/B: 4 budget/render/review matches, original A restored, 2 swapped reports denied.")
+    print("OP-02 pending: B rollback, neighbor checks, repeat operation and current authorization unproven.")
+
+
+def verify(root, archives, pilot=None):
     for (tool, pin), path in zip(PINS.items(), archives, strict=True):
         raw = Path(path).read_bytes()
         if hashlib.sha256(raw).hexdigest() != pin:
@@ -111,10 +143,12 @@ def verify(root, archives):
         bad = dict(obs, service=dict(obs["service"], readyUIDs=uids))
         assert run("stateless-review", 20, intent=service, evidence=bad)[1]["checks"]["endpoints"] is False
     print("PASS 5 positive calls, 7 refusals. Offline only. No deployment or rollback.")
+    if pilot is not None:
+        cross_check_pilot(pilot, run, budget)
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv) != 3:
-        sys.exit("Use python3 check-02.py INFRA.tgz DEPLOY.tgz without -O")
+    if not __debug__ or len(sys.argv) not in (3, 4):
+        sys.exit("Use python3 check-02.py INFRA.tgz DEPLOY.tgz [PILOT.json] without -O")
     with tempfile.TemporaryDirectory(prefix="op02-") as directory:
-        verify(Path(directory), sys.argv[1:])
+        verify(Path(directory), sys.argv[1:3], *sys.argv[3:])
