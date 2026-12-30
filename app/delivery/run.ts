@@ -69,10 +69,13 @@ export async function readDeliveryRun(source: DeliverySource) {
     if (trace.summary && status && trace.summary.execution !== status.execution) return unknown;
     const { attempts, complete } = scanCapabilityRun(trace);
     if (!complete) return unknown;
+    // The binding can be wrong while the authorized request metadata is still valid.
+    const mismatch = <T extends 'wrong-capability' | 'not-dispatched' | 'wrong-skill'>(state: T) =>
+      ({state, run:{...summary,runId}});
     const target = attempts.filter(a => a.id === ai.id);
     if (!target.length) {
       if (!status || attempts.length > 1) return unknown;
-      return attempts.length ? {state:'wrong-capability'} as const : {state:'not-dispatched'} as const;
+      return mismatch(attempts.length ? 'wrong-capability' : 'not-dispatched');
     }
     const belongs = (call: typeof attempts[number], binding: DispatchBinding) => binding.delegate
       ? call.path.length === 2 && call.agentName === binding.delegate : call.runId === runId;
@@ -81,12 +84,12 @@ export async function readDeliveryRun(source: DeliverySource) {
       if (call.id === ai.id) continue;
       const index = extras.findIndex(b => b.id === call.id && b.skill === call.skill &&
         b.implementation === call.implementation && call.revision === expectedRevision && belongs(call,b));
-      if (index < 0) return {state:'wrong-capability'} as const;
+      if (index < 0) return mismatch('wrong-capability');
       extras.splice(index,1);
     }
     const step = target[target.length - 1];
     if (target.some(a => a.revision !== expectedRevision || a.implementation !== ai.implementation)) return version;
-    if (target.some(a => a.skill !== ai.skill)) return {state:'wrong-skill'} as const;
+    if (target.some(a => a.skill !== ai.skill)) return mismatch('wrong-skill');
     const retries = ai.retries ?? 0;
     if (!Number.isSafeInteger(retries) || target.length > retries + 1 ||
       target.some(a => !belongs(a,ai) || a.runId !== step.runId) ||

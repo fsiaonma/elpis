@@ -91,6 +91,9 @@ it('VD-04 scopes real Elpis HTTP evidence and never promotes a historical read',
     const replay=await local('inspect',offline);
     assert.equal(replay.history,true);
     assert.equal(replay.reason,'wrong-capability');
+    assert.deepEqual([replay.run?.entry,replay.run?.revision,replay.run?.runId],
+      ['POST /api/ai/agent/run','v1',runId]);
+    assert.doesNotMatch(JSON.stringify(replay),/secret|tenant|stock\.js/);
     assert.equal((await local('inspect',{...offline,authorize:()=>false})).reason,'denied');
     assert.equal((await local('inspect',{...offline,access:{...access,authorize:()=>false}})).reason,'denied');
     assert.equal((await local('inspect',{...offline,expectedRevision:'v2'})).reason,'version');

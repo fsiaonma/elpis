@@ -25,7 +25,7 @@ export function createDeliveryInspector(resolve:
       const run = await readDeliveryRun(recording?.live ?? scope.source);
       if (['observed','wrong-skill','wrong-capability','not-dispatched'].includes(run.state)) recording?.save();
       if (run.state === 'wrong-capability' || run.state === 'wrong-skill' || run.state === 'not-dispatched') {
-        return {finding:'dispatch', requestId, reason:run.state, next:'check capability bindings and recorded steps'};
+        return {finding:'dispatch', requestId, run:run.run, reason:run.state, next:'check capability bindings and recorded steps'};
       }
       if (run.state !== 'observed') return blocked(run.state);
       if (run.entry !== scope.entry) return {finding:'route',run,next:'check the registered entry'};

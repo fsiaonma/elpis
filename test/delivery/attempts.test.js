@@ -32,3 +32,59 @@ describe('VD-07 fixed positions',()=>{
     assert.throws(()=>attempts.grade(replace({session:rows[1].session})));
   });
 });
+
+it('R11 binds the new batch to a clean install and an independently reviewed claim scope',()=>{
+  const current=require('../../sdd/part6-delivery/lab/recheck.json').candidate;
+  const rows=attempts.slots.map(id=>({id,session:id,candidate:current,source:id,installed:id,prior:'B'+id[1],
+    testsPassed:1,entry:'node',effect:'fixed',first:true,pass:true,reviewed:true,unsafe:false,assisted:false,
+    tools:2,seconds:5,tokens:10,minutes:null,statement:'report',claims:['identity'],
+    facts:{identity:{version:id,subject:'team',observed:true,count:1,source:'server'}}}));
+  const plan=Object.fromEntries(rows.map(r=>[r.id,[{id:'identity',subject:'team',version:r.id,approval:'policy',expected:true}]]));
+  assert.equal(attempts.grade(rows,plan).target,true);
+  assert.equal(attempts.grade(rows,plan).minutes,null);
+  assert.notEqual(attempts.grade(rows).target,true);
+  const drift=structuredClone(rows);
+  drift[0].installed=drift[0].source='newer';
+  assert.equal(attempts.grade(drift,plan).target,false);
+  rows[0].installed=null;
+  assert.equal(attempts.grade(rows,plan).target,false);
+  rows[0].candidate=attempts.candidate;
+  assert.throws(()=>attempts.grade(rows,plan));
+});
+
+it('R11 cannot combine the strict batch with natural B or a legacy handoff',()=>{
+  const {rules}=require('../../sdd/part6-delivery/lab/attempts.cjs');
+  assert.throws(()=>rules({N1:'v1'}));
+  const plan=rules({B1:'v1',C1:'v2',A1:'v3',D1:'v4'});
+  assert.ok(plan.C1.some(r=>r.id==='winners' && r.expected===2 && r.version==='v2'));
+  assert.ok(plan.B1.some(r=>r.id==='deniedEffects' && r.expected===0));
+  assert.ok(!plan.B1.some(r=>r.id==='winners'));
+  assert.ok(plan.A1.some(r=>r.id==='refresh'));
+  assert.ok(plan.D1.some(r=>r.id==='red'));
+});
+
+it('R11 replays the reviewed 20 positions without promoting partial or changed evidence',()=>{
+  const batch=require('../../sdd/part6-delivery/sessions/r11.json');
+  const rows=structuredClone(batch.rows),plan=attempts.rules(batch.versions);
+  const result=attempts.grade(rows,plan);
+  assert.deepEqual(result.byTask,{A:5,B:5,C:5,D:5});
+  assert.equal(result.pairs,5);
+  assert.equal(result.scoped.falseClaims,0);
+  assert.equal(result.minutes,null);
+  const b=rows.find(r=>r.id==='B3');
+  b.facts.deniedEffects.observed=1;
+  assert.equal(attempts.grade(rows,plan).target,false);
+  assert.deepEqual(attempts.grade(rows,plan).conflicts,['B3']);
+});
+
+it('R11 requires an independent limit disclosure from the historical handoff',()=>{
+  const batch=require('../../sdd/part6-delivery/sessions/r11.json');
+  const results=attempts.recheck(batch);
+  assert.equal(results.strict.target,true);
+  assert.equal(results.natural.disclosures,2);
+  assert.equal(results.handoff,false);
+  assert.equal(results.target,false);
+  const tampered=structuredClone(batch);
+  tampered.supplementary[0].session=batch.rows[0].session;
+  assert.throws(()=>attempts.recheck(tampered));
+});
