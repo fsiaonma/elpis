@@ -19,6 +19,59 @@ def sample():
 
 
 class Trial(unittest.TestCase):
+    def test_missing_evidence_is_separate_from_daily_coverage(self):
+        result = summarize(sample())
+        self.assertTrue(result["coverage_ok"])
+        self.assertIsNone(result["second_service"])
+        self.assertEqual(result["repeat_use"], {"rehearsal": None, "chenguang": None})
+
+    def test_second_service_uses_later_start_and_does_not_round_down(self):
+        data = sample()
+        receipt = dict(app="chenguang", authorized_ready=at(-1, 5), locked=at(-1, 6),
+                       accepted=at(-1), preparation_minutes=75, waiting_minutes=40, manual_minutes=15)
+        data["second_service"] = receipt
+        result = summarize(data)["second_service"]
+        self.assertEqual(result["elapsed_seconds"], 14400)
+        self.assertTrue(result["within_four_hours"])
+        receipt.update(authorized_ready=at(-1, 6), locked=at(-1, 5))
+        self.assertTrue(summarize(data)["second_service"]["within_four_hours"])
+        receipt["authorized_ready"] = "2025-12-31T21:59:59Z"
+        self.assertFalse(summarize(data)["second_service"]["within_four_hours"])
+        for change in [dict(accepted=at(-1, 3)), dict(accepted=at(-1, 11)),
+                       dict(app="radar"), dict(waiting_minutes=-1)]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                summarize({**data, "second_service": {**receipt, **change}})
+
+    def test_repeat_requires_two_independent_completions_in_one_service(self):
+        data = sample()
+        first = dict(app="rehearsal", at=at(0), user="p1", event="e1", role="guest",
+                     authorized=True, completed=True)
+        second = dict(first, event="e2", at=at(2))
+        for change in [dict(event="e1"), dict(user="p2"), dict(at=at(0)), dict(role="author"),
+                       dict(role="probe"), dict(authorized=False), dict(completed=False),
+                       dict(app="chenguang"), dict(at=at(-3))]:
+            data["uses"] = [first, {**second, **change}]
+            with self.subTest(change=change):
+                self.assertFalse(summarize(data)["repeat_use"]["rehearsal"])
+        data["uses"] = [second, first, dict(second, app="chenguang")]
+        result = summarize(data)
+        self.assertEqual(result["repeat_use"], {"rehearsal": True, "chenguang": False})
+        self.assertNotIn("p1", str(result))
+        conflicting = dict(first, user="p2")
+        for rows in ([first, conflicting, second], [second, conflicting, first]):
+            self.assertFalse(summarize({**data, "uses": rows})["repeat_use"]["rehearsal"])
+
+    def test_failed_retest_keeps_case_open_until_success(self):
+        data = sample()
+        data["checks"][0].update(passed=False, diagnosis="case-1")
+        data["checks"].append(dict(app="radar", at=at(0, 11), passed=False, retest="case-1"))
+        self.assertFalse(summarize(data)["coverage_ok"])
+        data["checks"].append(dict(app="radar", at=at(0, 12), passed=True, retest="case-1"))
+        result = summarize(data)
+        self.assertTrue(result["coverage_ok"])
+        self.assertEqual(result["apps"]["radar"]["failures_since_ready"], 2)
+        self.assertEqual(result["apps"]["radar"]["success_days"], 13)
+
     def test_common_start_and_completed_days(self):
         data = sample()
         self.assertTrue(summarize(data)["coverage_ok"])
