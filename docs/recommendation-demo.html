@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多了一个字段 · Elpis / One field too many</title>
+<style>
+*{box-sizing:border-box}body{max-width:870px;margin:auto;padding:clamp(16px,4vw,42px);background:#101928;color:#f3f7ff;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+a,small,b{color:#86e0cb}h1{font-size:clamp(26px,5vw,42px);line-height:1.18;margin:.6em 0}
+p{margin:5px 0}span[lang=en],p[lang=en]{color:#becde1}code,pre{color:#fcda95;white-space:pre-wrap}
+ol{padding:0;list-style:none}li,pre{margin:.6em 0;padding:15px 18px;background:#17263b;border-radius:8px}
+li{border-left:4px solid #344c6e}li.active{border-color:#86e0cb;background:#133536}button{font:inherit;background:#86e0cb;color:#101928;border:0;padding:9px 18px;border-radius:24px;cursor:pointer}
+</style>
+<nav><a href="stock-demo.html">← 3.0.0 库存示例 / Stock</a></nav>
+<h1>候选人找对了，手机号也跟着出来了<br><span lang="en">Right candidate. One field too many.</span></h1>
+<p>本地预览 · 合成数据 · 两组独立复跑</p>
+<p lang="en">Local preview · synthetic data · two implementations</p>
+<p><button hidden>▶ 40 秒演示 / 40 s walkthrough</button></p>
+<ol>
+<li><b>00 – 09</b>　<code>local = true</code>
+<p>面试官找到了本部门的 A。两组按编号验证，局部检查都通过。</p>
+<p lang="en">Both local checks find the requested candidate A in the right department.</p></li>
+<li><b>09 – 20</b>　<code>failed</code>
+<p>独立规则只允许编号与部门。普通项目逐字段比较发现多余字段。Elpis 将失败关联到 <code>candidate.recommend / AC-02 / data</code>。</p>
+<p lang="en">The plain check catches an extra field. Elpis also identifies the affected rule and data check. Both fail.</p></li>
+<li><b>20 – 30</b>　<code>passed · deniedReads = 0</code>
+<p>修复返回字段，按原规则重跑。两组都通过。跨部门请求拒绝且零读取，另一部门的正常查询仍通过。</p>
+<p lang="en">Return only ID and department. Both pass, unauthorized requests read nothing, and the other department still works.</p></li>
+<li><b>30 – 40</b>　<code>node recommendation-demo.cjs</code>
+<p>新进程重跑能再次看到修复前后结果。真实 Coding Agent 换会话接手、时间节省和模型增益尚未验证。</p>
+<p lang="en">A new process reproduces both results. Independent agent handoff, time savings and model gains remain untested.</p></li>
+</ol>
+<h2>本地复跑 / Reproduce</h2>
+<p>在空目录保存<a href="recommendation-demo.cjs" download>对照脚本 / Script</a>，使用 Node 22.12+。先核对本地归档。正式 3.0.0 缺少本轮接口。</p>
+<p lang="en">Save the script in an empty directory. Use Node 22.12+ and the verified local preview archive. The public 3.0.0 package lacks these checks.</p>
+<pre>npm init -y
+npm install --ignore-scripts "$ARCHIVE"
+node recommendation-demo.cjs
+node recommendation-demo.cjs</pre>
+<p>归档完整性 / Archive integrity</p>
+<pre>sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==</pre>
+<p>缺少归档或校验不符时停止。回退只需丢弃临时副本。</p>
+<p lang="en">Stop if the archive is missing or does not match. Discard the temporary copy to undo.</p>
+<script>
+const button=document.querySelector('button'), rows=[...document.querySelectorAll('li')];
+button.hidden=false;
+button.onclick=()=>{
+  button.disabled=true;
+  const start=Date.now();
+  const timer=setInterval(()=>{
+    const seconds=Math.floor((Date.now()-start)/1000);
+    const current=[9,20,30,40].findIndex(end=>seconds<end);
+    rows.forEach((row,i)=>{
+      if(i===current&&!row.classList.contains('active')) row.scrollIntoView({block:'nearest'});
+      row.classList.toggle('active',i===current);
+    });
+    button.textContent=Math.min(seconds,40)+' / 40 s';
+    if(seconds>=40){clearInterval(timer);button.disabled=false;button.textContent='↻ 重播 / Replay';}
+  },200);
+};
+</script>
+</html>
