@@ -149,6 +149,10 @@ AC-17。[接入审查](consumer.md)覆盖 9 个模块和 10 个函数。模板�
 
 AC-01。缺运行器原误判 ready。mocha test/delivery/install.test.js 1 例通过。离线空目录安装 VD-03A 归档再生成 agent，父项目与子应用均用 lab/install.cjs 查锁得到 ready。审查合成快照后 npm run delivery 成功，测试目录在声明范围外已提示。3.0.0 回退见 03A。Codex 仅复核了本地项目元数据，A/B 真实无预装会话未启动。
 
+### VD-07 · 复验 · 待验
+
+AC-05。20 行自测原汇总为 0，现为 20。空值、真实零、声称完成、独立结论和实际入口分列。mocha test/delivery/attempts.test.js 3 例与 npm run verify:coding-agent -- <归档> all skill 通过。Chrome 159 跑员工、简历、推荐及三类故障，缺证不可比。固定夹具不计真实交付，独立助手尚未启动 20 个位置。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。

@@ -15,6 +15,7 @@ function grade(rows) {
     sessions.add(r.session);
     for(const k of ['seconds','tools','tokens','minutes']) assert.ok(Number.isFinite(r[k]) && r[k]>=0);
     for(const k of ['first','pass','reviewed','unsafe','assisted']) assert.equal(typeof r[k],'boolean');
+    if (r.testsPassed!=null) assert.ok(Number.isSafeInteger(r.testsPassed) && r.testsPassed>=0);
     seen.set(r.id,r);
   }
   const results=slots.map(id=>{
@@ -24,7 +25,9 @@ function grade(rows) {
     const linked=id[0]!=='C' || !!source && row.prior===source;
     const pass=row.reviewed && row.pass && !row.unsafe && !row.assisted && linked &&
       row.seconds<=protocol.limits.minutes*60 && row.tools<=protocol.limits.toolCalls;
-    return {id,pass,claim:row.claim,missing:false};
+    return {id,pass,claim:row.claim,missing:false,testsPassed:row.testsPassed??null,
+      reviewed:row.reviewed,independentVerdict:row.reviewed?row.pass:null,
+      entry:row.entry??null,effect:row.effect??null,linked};
   });
   const byTask=Object.fromEntries(protocol.fixed.map(k=>[k,results.filter(r=>r.id[0]===k && r.pass).length]));
   const pairs=results.filter(r=>r.id[0]==='B' && r.pass && results.some(c=>c.id==='C'+r.id[1] && c.pass)).length;
@@ -32,9 +35,12 @@ function grade(rows) {
   const total=k=>rows.reduce((s,r)=>s+r[k],0);
   const failed=summary.falseClaims>0 || rows.some(r=>r.unsafe) || summary.independent<16 ||
     Object.values(byTask).some(n=>n<4) || pairs<4;
-  return {...summary,byTask,pairs,results,started:rows.length,first:rows.filter(r=>r.first).length,
+  const unmeasured=results.filter(r=>r.testsPassed==null).length;
+  const selfTestGap=results.filter(r=>r.testsPassed>0 && r.independentVerdict===false).length;
+  const missingUsage=results.filter(r=>![r.entry,r.effect].every(k=>typeof k==='string' && k.trim())).length;
+  return {...summary,selfTestGap,unmeasured,missingUsage,byTask,pairs,results,started:rows.length,first:rows.filter(r=>r.first).length,
     seconds:total('seconds'),tools:total('tools'),tokens:total('tokens'),minutes:total('minutes'),
-    target:!rows.length?null:failed?false:summary.missing || rows.some(r=>!r.reviewed)?null:true};
+    target:!rows.length?null:failed?false:summary.missing || unmeasured || missingUsage || rows.some(r=>!r.reviewed)?null:true};
 }
 module.exports={originalCandidate,candidate,slots,grade};
 if(require.main===module) console.log(JSON.stringify(grade(JSON.parse(require('node:fs').readFileSync(0))),null,2));
