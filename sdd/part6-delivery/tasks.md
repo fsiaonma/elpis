@@ -109,6 +109,12 @@
 
 ## 第三轮整改记录
 
+### VD-03A · 第三轮候选封存通过，整体待验
+
+从 `git archive 9535c8e` 隔离回装，`npm ci --offline`、`npm run build`、`npm pack --ignore-scripts`，以 [third.json](lab/third.json) 独立封存。沿用九模块十函数清单，新加 CLI 选项，无新增运行时导出。独立应用 `node lab/consumer.cjs <tgz>` 42 例通过，含旧入口、类型、加载和本地测试发现。用 Part5 的 `coding-agent/rollback.cjs` 完成正式 3.0.0 → 候选 → 正式 3.0.0。未发布。
+
+隔离 `npm test` 初次 583 通过、2 失败。R19 新增版本查询使反例改错了命令，已定向改安装命令。补跑 `npm run docs:build` 更新遗漏的文档产物。两项均在包外，归档字节不变。文档与快速开始 45 例、隔离全量 585 例通过。尚缺接入前后独立人工计时。
+
 ### R19 · 待验
 
 `npm view` 直连受限后获准复核 registry.npmjs.org。latest 仍为 3.0.0，仓库、主页与 V3-23 正式归档 SHA-512 一致。快速开始增加同号版本核对和正式库存复跑路径。测试先因缺确切命令失败，`node_modules/.bin/mocha test/delivery/{identity,discovery,install}.test.js` 4 项及 `npm run verify:content` 通过。获准使用本机缓存后，空目录离线安装正式归档并运行 `node check.js`、`node agent.js` 成功。公开版本无变化，按授权未新开 20 个会话，未发布或部署，VD-02 保留品牌 5/10、推荐 10/10。

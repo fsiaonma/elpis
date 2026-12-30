@@ -1,0 +1,22 @@
+{
+  "candidate": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+  "policy": "ccdd6cd",
+  "source": "9535c8e393af59e4b4c67a5f352fa2220dc0d455",
+  "version": "3.0.0",
+  "limits": {
+    "minutes": 30,
+    "tools": 120,
+    "paidRequests": 0,
+    "sessions": {
+      "R19": 0,
+      "R20": 3,
+      "R21": 20,
+      "R22": 26,
+      "R23": 12,
+      "R24": [
+        48,
+        48
+      ]
+    }
+  }
+}

@@ -39,7 +39,7 @@ describe('DX-08 快速开始验收', () => {
 			guide.replace('`' + entry + '`', '缺失'),
 			guide.replace('`server.js`', '`../server.js`'),
 			guide + '\n`build.js`\n\n```js\nextra\n```\n',
-			guide.replace('@fsiaonma/elpis@3.0.0', 'file:../elpis'),
+			guide.replace('npm install --save-exact @fsiaonma/elpis@3.0.0', 'npm install --save-exact file:../elpis'),
 			guide.replace('npm init -y', 'npm init -y && echo extra'),
 			guide.replace('npm run build:dev', 'npm run build:prod'),
 		]) assert.throws(() => parseGuide(bad));
