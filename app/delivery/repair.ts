@@ -24,5 +24,5 @@ export function confirmDeliveryRepair(input: RepairEvidence) {
   if (!adjacent.target?.trim() || adjacent.target === rule.business.target || adjacent.expected === undefined ||
       !isDeepStrictEqual(adjacent.expected,adjacent.actual) || denied.outcome !== 'forbidden' ||
       denied.reads !== 0 || denied.writes !== 0 || denied.notifications !== 0) return {state:'regression'} as const;
-  return {state:'verified',reviewId:comparison.reviewId,from:comparison.before.verdict,to:comparison.after.verdict} as const;
+  return {state:'verified',baseline,revision,capability:rule.capabilityId,runId:input.before.runId,reviewId:comparison.reviewId,from:comparison.before.verdict,to:comparison.after.verdict} as const;
 }
