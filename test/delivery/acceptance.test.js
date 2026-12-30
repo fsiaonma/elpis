@@ -39,17 +39,37 @@ it('VD-05 service passes while real Job detects a 39 answer for 7', function() {
   const {execFileSync} = require('node:child_process');
   const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'vd-stock-'));
   try {
-    const root = path.resolve(__dirname,'../..');
+    const root = path.dirname(require.resolve('@fsiaonma/elpis'));
     fs.cpSync(path.join(root,'examples/stock'),tmp,{recursive:true});
     fs.mkdirSync(path.join(tmp,'node_modules/@fsiaonma'),{recursive:true});
     fs.symlinkSync(root,path.join(tmp,'node_modules/@fsiaonma/elpis'),'junction');
     const file = path.join(tmp,'agent.js');
     const source = fs.readFileSync(file,'utf8');
     assert.ok(source.includes("deploy('inventory-v1', () => '已完成'"));
-    fs.writeFileSync(file,source.replace("deploy('inventory-v1', () => '已完成'",
+    // Observe the installed Job in its server context before the application shuts down.
+    const probe = `
+      const { readDeliveryRun } = require('@fsiaonma/elpis');
+      const evidence = await readDeliveryRun({
+        app:'stock', channel:'job', subject:context.caller.subject, requestId:result.runId,
+        expectedRevision:revision, ai:{id:'stock.read',implementation:stock.definition.implementation,skill:'read-stock'},
+        traces:ctx.get(TraceService),authorize:(_,subject)=>subject===context.caller.subject,
+        fetch:()=>({app:'stock',channel:'job',owner:context.caller.subject,requestId:result.runId,
+          revision,entry:'check',ms:Date.now()-started,runId:result.runId,
+          outcome:allowed?'ok':'forbidden',reads:reads()-previous,writes:0,notifications:0})
+      });
+      assert.equal(evidence.state,'observed');
+      assert.equal(evidence.dispatch,allowed?'succeeded':'failed');
+      console.log('observed job',evidence.dispatch);
+    `;
+    const instrumented=source.replace('const result = await runtime.run','const started = Date.now(); const result = await runtime.run')
+      .replace('const trace = await savedTrace(ctx, result);','const trace = await savedTrace(ctx, result);'+probe);
+    fs.writeFileSync(file,instrumented.replace("deploy('inventory-v1', () => '已完成'",
       "deploy('inventory-v1', ({ok}) => ok ? 'A1 库存 39' : '已完成'"));
     const run = name => execFileSync(process.execPath,[name],{cwd:tmp,encoding:'utf8',timeout:10000});
     assert.match(run('check.js'),/stock.read OK/);
-    assert.match(run('agent.js'),/answer-mismatch -> passed \(fixed\)/);
+    const output=run('agent.js');
+    assert.match(output,/observed job succeeded/);
+    assert.match(output,/observed job failed/);
+    assert.match(output,/answer-mismatch -> passed \(fixed\)/);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
