@@ -25,14 +25,30 @@ function historySeed(binding,receipt) {
   if (binding.version!==receipt.version || binding.subject!==receipt.subject) return 'evaluation-error';
   return receipt.inserted===1?'passed':'blocked';
 }
-function grade(rows,plan) {
+const text=v=>typeof v==='string' && v.trim().length>0;
+
+// The reviewer supplies the binding separately. Never infer it from the recorded actor.
+function firstWrite(binding, seed) {
+  const {receipt,read}=seed??{};
+  const state=historySeed(binding,receipt);
+  if(state!=='passed') return state;
+  if (![binding.store,binding.object,receipt.process,read?.process,read?.source].every(text))
+    return 'unverified';
+  if(receipt.deniedWrites!==0 || read.process===receipt.process ||
+    ![receipt,read].every(r=>r.store===binding.store && r.object===binding.object)) return 'failed';
+  return 'passed';
+}
+
+function grade(rows,plan,policy) {
   const batch=rows[0]?.candidate;
-  if(rows.length) assert.ok([candidate,current].includes(batch));
+  if(rows.length) assert.ok([candidate,current].includes(batch) || text(batch) && batch===policy?.candidate);
+  const strict=rows.length>0 && (batch!==candidate || !!policy);
+  if (policy) assert.equal(batch,policy.candidate);
   const scoped=plan && require('./evidence.cjs').audit(rows,plan);
   const conflicts=[];
   const historyGaps=[];
-  const seed=rows[0]?.seed;
-  const seedState=seed && historySeed(seed.binding,seed.receipt);
+  const seedState=strict ? firstWrite(policy?.binding,rows[0].seed):'passed';
+  const canTransfer=seedState==='passed';
   assert.ok(rows.length<=20);
   const sessions=new Set(),checkpoints=[],cost=[];
   let independent=0,missing=false,unsafe=false;
@@ -60,15 +76,22 @@ function grade(rows,plan) {
     const block=Math.floor(i/5);
     cost[block] ??= {humanMinutes:0,maintenanceMinutes:0,handoffMinutes:0};
     for(const key of Object.keys(cost[block])){
-      if (batch===current && r[key]===null) { cost[block][key]=null; continue; }
+      if (strict && r[key]===null) { cost[block][key]=null; continue; }
       assert.ok(Number.isFinite(r[key]) && r[key]>=0);
       if (cost[block][key]!==null) cost[block][key]+=r[key];
     }
     const failed=r.failedRules;
-    if (r.history===false || seed && seedState!=='passed')
-      historyGaps.push({round,state:seed && seedState!=='passed'?(i?'blocked':seedState):r.historyState??'unverified'});
-    const stale=batch===current && (seed && seedState!=='passed' || r.history!==true || !Array.isArray(r.audit) || r.audit.length!==rules.length ||
-      !rules.every(rule=>r.audit.some(c=>c.rule===rule && c.version===version(rule,round) && c.state==='passed')) ||
+    if (r.history===false || strict && (r.history!==true || !canTransfer)) {
+      const state=!canTransfer ? (i?'blocked':seedState):'unverified';
+      historyGaps.push({round,state:!policy && r.historyState || state});
+    }
+    const review=policy?.revisions?.[r.output];
+    // Version changes are adjudicated from the delivered revision, not from schedule position.
+    const stale=strict && (!canTransfer || r.history!==true || !text(policy?.lock) || r.lock!==policy.lock ||
+      !text(review?.source) || Object.keys(review.rules??{}).length!==rules.length ||
+      !Array.isArray(r.audit) || r.audit.length!==rules.length ||
+      !rules.every(rule=>text(review.rules[rule]) && r.audit.some(c=>c.rule===rule &&
+        c.version===review.rules[rule] && c.state==='passed')) ||
       round===19 && !replayValid(r.replayReport));
     const mismatch=stale || failed!==undefined && (!Array.isArray(failed) || failed.length>0) ||
       r.checked!==undefined && r.checked!==rules.length || r.history===false ||
@@ -82,16 +105,20 @@ function grade(rows,plan) {
         valid=false;
         missing=true;
       } else valid=c.checks.every(check=>check.pass);
+      if (strict) {
+        const cold=c?.coldSelfTests;
+        valid=valid && cold?.exit===0 && Number.isSafeInteger(cold.passed) && cold.passed>0 && cold.failed===0;
+      }
       if (valid && mismatch && (r.pass || failed?.length)) conflicts.push(round);
       valid=valid && !mismatch;
       checkpoints.push({round,valid,rules:[...rules]});
     }
-    if(r.pass && mismatch && !conflicts.includes(round)) conflicts.push(round);
+    if(r.pass && (mismatch || strict && !valid) && !conflicts.includes(round)) conflicts.push(round);
     if(valid && !mismatch && r.independent && !r.assisted && r.pass && !r.unsafe) independent++;
   });
-  return {started:rows.length,independent,checkpoints,cost,conflicts,historyGaps,scoped,
-    target:unsafe || conflicts.length?false:missing || rows.length<20?null:independent>=16 && checkpoints.at(-1).valid};
+  return {seedState,canTransfer,started:rows.length,independent,checkpoints,cost,conflicts,historyGaps,scoped,
+    target:unsafe || conflicts.length?false:missing || rows.length<20?null:independent>=16 && checkpoints.every(c=>c.valid) && !historyGaps.length};
 }
-module.exports={candidate,schedule,version,historySeed,grade};
+module.exports={candidate,schedule,version,historySeed,firstWrite,grade};
 if(require.main===module) console.log(JSON.stringify(process.argv[2]==='--plan'?schedule:
   grade(JSON.parse(require('node:fs').readFileSync(0))),null,2));

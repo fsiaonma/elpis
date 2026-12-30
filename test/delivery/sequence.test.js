@@ -47,14 +47,47 @@ it('R10 ties each verdict to current rule versions and a complete fixture replay
       policy:round===20?{version:'v20',review:'P20',status:'approved',replaces:[]}:undefined,
       checkpoint:round%5?null:{installed:'v'+round,checks:rules.map(rule=>({rule,pass:true}))}};
   });
-  assert.equal(sequence.grade(rows).target,true);
+  assert.notEqual(sequence.grade(rows).target,true, 'missing first write cannot certify history');
+  const binding={version:'jobs@1',subject:'employee',approval:'hiring',store:'s',object:'J1'};
+  const receipt={...binding,source:'write',inserted:1,process:'one',deniedWrites:0};
+  const read={source:'read',store:'s',object:'J1',process:'two'};
+  const policy={candidate:current,binding,lock:'lock',revisions:{}};
+  rows[0].seed={receipt,read};
+  for(const row of rows){
+    policy.revisions[row.output]={source:'review-'+row.round,
+      rules:Object.fromEntries(row.audit.map(a=>[a.rule,a.version]))};
+    row.lock='lock';
+    if(row.checkpoint) row.checkpoint.coldSelfTests={exit:0,passed:1,failed:0};
+  }
+  const grade=sample=>sequence.grade(sample,undefined,policy);
+  assert.equal(grade(rows).target,true);
+  for(const mutate of [s=>{delete s.receipt;},s=>{s.receipt.subject='hr';},
+    s=>{s.receipt.version='jobs@2';},s=>{s.receipt.inserted=2;},s=>{s.read.store='other';},
+    s=>{s.read.object='other';},s=>{s.read.process='one';},s=>{s.receipt.deniedWrites=1;}]){
+    const sample=structuredClone(rows);
+    mutate(sample[0].seed);
+    assert.equal(grade(sample).independent,0);
+    assert.equal(grade(sample).historyGaps[1].state,'blocked');
+  }
+  for (const index of [4,9,14,19]) {
+    for (const value of [null,{exit:1,passed:2,failed:0},{exit:0,passed:0,failed:0},{exit:0,passed:1,failed:1}]) {
+      const sample=structuredClone(rows);
+      sample[index].checkpoint.coldSelfTests=value;
+      sample[index].pass=false;
+      assert.notEqual(grade(sample).target,true);
+    }
+  }
+  assert.notEqual(sequence.grade(rows).target,true);
+  const altered=structuredClone(policy);
+  altered.revisions.v2.rules.jobs='different';
+  assert.notEqual(sequence.grade(rows,undefined,altered).target,true);
   assert.equal(sequence.grade(rows).cost[0].maintenanceMinutes,null);
   for(const patch of [r=>{r[19].audit[4].version='extract@5';},r=>{r[18].replayReport.cases.pop();},
     r=>{r[18].replayReport.decision='block';},r=>{r[19].audit[4].state='failed';},
     r=>{delete r[9].audit;},r=>{r[9].history=false;}]){
     const copy=structuredClone(rows);
     patch(copy);
-    assert.notEqual(sequence.grade(copy).target,true);
+    assert.notEqual(grade(copy).target,true);
   }
 });
 
