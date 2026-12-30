@@ -14,7 +14,14 @@ export function createDeliveryInspector(resolve:
   ((requestId: string) => IncidentScope | null | Promise<IncidentScope | null>) |
   (Omit<IncidentScope,'source'> & {source: Omit<DeliverySource,'requestId'>}), local?: LocalInspection) {
   async function inspect(requestId: string) {
-    const blocked = (reason: string) => ({finding:'blocked', reason, next:'check scope, deployment and evidence'});
+    const blocked = (reason: string) => {
+      const next = reason==='connection' ? 'stop and obtain permission for the local authorization service' :
+        reason==='denied' ? 'ask the application owner to review authorization before retrying' :
+        reason==='version' ? 'verify the expected deployment revision with the application owner' :
+        'check the authorization service and approved evidence with the owner; do not replay';
+      return {finding:'blocked', reason, next};
+    };
+    if (local?.connection==='forbidden') return blocked('connection');
     try {
       if (typeof requestId !== 'string' || !requestId.trim()) return blocked('request');
       let scope = typeof resolve === 'function' ? await resolve(requestId)

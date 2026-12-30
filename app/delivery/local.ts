@@ -10,6 +10,8 @@ import type { IncidentScope } from './inspect';
 export interface LocalInspection {
   mode: 'record' | 'inspect';
   directory: string;
+  /** Application restriction, checked before resolving the scope or opening a local service. */
+  connection?: 'forbidden';
   /** Explicitly approved, non-sensitive projection only. Raw answers are never copied by default. */
   answer?: { project: (runId:string) => string | number | undefined; expected: string | number };
 }
@@ -62,6 +64,7 @@ export function historical(scope: IncidentScope, local: LocalInspection): Incide
         const stat = fstatSync(file);
         if (!stat.isFile() || stat.size>65536) return null;
         stored = JSON.parse(readFileSync(file,'utf8'));
+        if (!stored?.row || typeof stored.row !== "object") return null;
         return {...stored.row,owner:source.subject};
       } finally { closeSync(file); }
     },
