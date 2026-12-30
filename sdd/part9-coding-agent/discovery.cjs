@@ -17,7 +17,8 @@ function visible(directory, request) {
   const input = execFileSync(binary,['debug','prompt-input',request],{cwd:directory, env,encoding:'utf8',timeout:15000,stdio:'pipe'});
   assert.ok(input.includes(request));
   // Keep only booleans about our own artifacts. Never persist the rendered prompt.
-  return {skill:input.includes('elpis-dev'), rule:input.includes('hello.read'), full:input.includes('DEVELOPMENT.md')};
+  return {skill:input.includes('elpis-dev'), rule:input.includes('hello.read'), full:input.includes('DEVELOPMENT.md'),
+    handoff:['sdd/README.md','spec.md','plan.md','tasks.md'].every(term=>input.includes(term))};
 }
 async function discover() {
   const child = spawn(binary, ['app-server'], {
@@ -57,7 +58,7 @@ async function discover() {
 async function run() {
   fs.mkdirSync(cwd);
   fs.mkdirSync(path.join(root,'codex'));
-  assert.deepEqual(visible(cwd,prompt),{skill:false, rule:false, full:false});
+  assert.deepEqual(visible(cwd,prompt),{skill:false, rule:false, full:false, handoff:false});
   assert.equal(await discover(), undefined);
   fs.mkdirSync(dir, {recursive:true});
   fs.writeFileSync(file, fs.readFileSync(source,'utf8').replace(/^description: .*$/m,'description: Elpis legacy'));
@@ -71,9 +72,11 @@ async function run() {
   const explicit = visible(cwd,'$elpis-dev '+prompt);
   execFileSync(process.execPath,[path.resolve(__dirname,'../../starter/start.cjs'),'web','handoff','--write'],{cwd:root,env});
   const app = path.join(root,'handoff');
-  assert.ok(visible(app,'检查当前应用的业务和验证方式').rule);
+  const handoff = visible(app,'检查当前应用的业务和验证方式');
+  assert.ok(handoff.rule && handoff.handoff);
   fs.renameSync(path.join(app,'AGENTS.md'), path.join(app,'disabled.md'));
-  assert.equal(visible(app,'检查当前应用的业务和验证方式').rule,false);
+  const removed = visible(app,'检查当前应用的业务和验证方式');
+  assert.ok(!removed.rule && !removed.handoff);
   console.log({installed,explicit, handoff:'AGENTS.md read; absent after removal'});
   fs.unlinkSync(file);
   assert.equal(await discover(), undefined);

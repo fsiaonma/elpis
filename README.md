@@ -43,7 +43,9 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 **Using the npm release?** The full request above works as a starting point with 3.0.0. The four skills and two starters are available in the 3.1.0 preview source and have not shipped to npm.
 
-**Continue in a new session.** Both the Web and offline agent starters generate AGENTS.md, a capability manifest and tests. The next session can find the rules and rerun the checks.
+**Start from a brief.** Ask Codex to implement transfer approvals from docs/transfers.md. The development skill first turns the brief into a spec, a plan and testable tasks (SDD). Small edits can go straight to verification.
+
+**Continue in a new session.** Both starters generate AGENTS.md, a capability manifest and tests. Follow sdd/README.md to the tasks, verification history and next step.
 
 [Try the starters](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) · [Local setup](./DEVELOPMENT.md) · [Development skill](./skills/elpis-dev/SKILL.md)
 

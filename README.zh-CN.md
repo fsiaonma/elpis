@@ -43,7 +43,9 @@
 
 **从正式版开始**　npm 3.0.0 可以直接用上面的完整需求。四个 Skill 和两种起步模板随 3.1.0 预览源码提供，尚未发布到 npm。
 
-**换个会话继续**　Web 和离线 Agent 模板会生成 AGENTS.md、业务声明与测试。新会话可以从文件里找到规则和复跑方式。
+**从需求文档开始**　给 Codex 一句「按 docs/调岗.md 增加调岗审批」。开发 Skill 会先整理需求、方案和验收任务（SDD）。小改动直接验证。
+
+**换个会话继续**　Web 和离线 Agent 模板会生成 AGENTS.md、业务声明与测试。通过 sdd/README.md 找到任务、验证记录和下一步。
 
 [试用模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md) · [本地安装说明](./DEVELOPMENT.md) · [查看开发 Skill](./skills/elpis-dev/SKILL.md)
 

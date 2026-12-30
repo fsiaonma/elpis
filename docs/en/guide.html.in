@@ -98,6 +98,8 @@ Use synthetic data. Share a local URL and test accounts.</code></pre>
 <section><h2>Check access</h2><pre class="request"><code>$elpis-security Test a read-only account’s delete request. Did any records change?</code></pre><p>Check both the denial and the write count. The employee should still be there.</p></section>
 <section><h2>Verify a fix</h2><pre class="request"><code>$elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix.</code></pre><p>The same test should fail before the fix and pass after it. The read-only role still cannot edit.</p></section>
 </div>
+<details><summary>How do the four skills share a requirement?</summary>
+<p>Ask the development skill to implement the transfer brief. For task T-02, condition AC-02 requires a rejected read-only submission with zero writes. Trace the request, check write counts and rerun the same case. Missing counts leave the check unverified. Append redacted evidence to tasks.md only when authorized. In read-only mode propose the update. Preserve history and reopen affected tasks when the rules change.</p></details>
 <details><summary>Hand off to a new session</summary>
 <p>Have Codex merge start, stop, log lookup, permission, test and rollback instructions into AGENTS.md. Preserve team rules. Check that a new session can rerun the tests.</p></details>
 <details><summary>Project instructions for an existing capability</summary>
@@ -128,6 +130,10 @@ Review scripts before authorized use. Never read secrets or unapproved traces.</
 <p>Check the candidate archive first. The published 3.0.0 ignores this option and may store full content. Use synthetic data to test. Restore your privacy settings before rolling back.</p>
 <p>If retention is permitted, set ai.store.trace to { mode: 'summary', path: '.elpis/audit' } on the server. Restrict directory access. Use fixed, non-sensitive names and register the Skill binding and revision.</p>
 <p>As an authorized operator, flush and load the same runId after completion. A read-back mismatch fails the save. Check dispatch with Observe and compare trusted data access records and the live answer separately. Summaries are unavailable through the browser Trace endpoint. Manage memory, logs and expiration separately.</p></details>
+<h2>Start with a business requirement</h2>
+<p>Ask Codex to implement transfer approvals from docs/transfers.md and confirm open permission questions before coding. The development skill uses spec-driven development (SDD) for new features and changes across modules or access boundaries. Small fixes can go straight to checks.</p>
+<p>Open sdd/README.md. Follow the feature to spec.md for acceptance criteria, plan.md for affected callers, authorization and rollback, and tasks.md for tests and evidence. For example, AC-02 requires a denied read-only request with zero writes or notifications. T-01 reproduces the failure. T-02 fixes it and retests both denied and authorized requests.</p>
+<p>Each starter generates an unverified example for its own sample. The coding assistant interprets your brief. Keep existing Spec Kit feature directories and IDs. No extra command or installation is required.</p>
 <h2>1. Preview the files</h2>
 <p>From the <a href="https://github.com/fsiaonma/elpis">Elpis source root</a> with Node.js 22.12+ and npm 9+, run these commands. Both should show <code>write: false</code>. The script is absent from the published 3.0.0 package.</p>
 {{guide/codex-3.1:0:sh}}
@@ -144,7 +150,7 @@ Review scripts before authorized use. Never read secrets or unapproved traces.</
 {{guide/codex-3.1:3:sh}}
 <h2>4. Continue in a new session</h2>
 <p><a href="#guide/assistant.md">Set up the project skills</a> and start with $elpis-dev, or just send this request.</p>
-<pre class="request"><code>Read AGENTS.md, elpis.capabilities.json and check.js without editing. Find the entry point, access rules, tests and callers. Flag anything you cannot verify.</code></pre>
+<pre class="request"><code>Read AGENTS.md, sdd/README.md, elpis.capabilities.json and check.js without editing. Find the task, entry point, access rules, tests and callers. Check which evidence still applies, identify the next task and flag gaps.</code></pre>
 <p><b>Check the answer separately.</b> Both original résumé apps discarded their traces. Even with summaries enabled, verify the actual record, returned fields and answer. Mark missing evidence as unverified.</p>
 </article>
 <article id="guide/quick-start.md" data-title="Quick start · Web app">

@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**[Part 9 · 面向 Coding Agent 的应用开发体验](part9-coding-agent/tasks.md) 18 项任务全部通过。** [CA-08](part9-coding-agent/ca08.md) 按修复后的应用复验计。 3.1.0 预览新增[监控、权限和回归 Skill](part9-coding-agent/skills.md)，与开发 Skill 一起按项目安装。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
+**[Part 9 · 面向 Coding Agent 的应用开发体验](part9-coding-agent/tasks.md) 19 项任务全部通过。** [CA-19](part9-coding-agent/tasks.md#ca-19--sdd-融入应用开发与交接) 将需求、规格、方案、任务和验证记录接入应用模板与四个项目 Skill。 [CA-08](part9-coding-agent/ca08.md) 按修复后的应用复验计。 3.1.0 预览新增[监控、权限和回归 Skill](part9-coding-agent/skills.md)，与开发 Skill 一起按项目安装。开发前先读 [AGENTS.md](../AGENTS.md) 和当前阶段的规格、计划及验收板。
 
 [Part 8 · 应用生态升级与 Harness 实践](part8-apps/tasks.md) 已完成 20/20，见[线上验收](part8-apps/live.md)。[Part 7 已完成](part7-website/web-11.md)。[Part 6](part6-dx/tasks.md) 暂停在 26/28。
 

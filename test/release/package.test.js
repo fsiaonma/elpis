@@ -81,6 +81,58 @@ describe('本地 npm 归档', function() {
 		if (temp) fs.rmSync(temp, { recursive: true, force: true });
 	});
 
+	for (const [mode, id] of [['web', 'hello.read'], ['agent', 'stock.read']]) {
+		it('CA-19 ' + mode + ' 从归档生成 SDD，规则变化使快照过期，任务记录可独立交接', () => {
+			const name = 'sample-' + mode;
+			const cwd = path.join(consumer, name);
+			const start = (...flags) => JSON.parse(execFileSync(process.execPath,
+				[path.join(installed, 'starter/start.cjs'), mode, name, ...flags], { cwd: consumer, encoding: 'utf8' }));
+			const preview = start();
+			assert.ok(!fs.existsSync(cwd));
+			const dir = 'sdd/001-' + id.replace('.', '-');
+			for (const file of ['sdd/README.md', ...['spec','plan','tasks'].map(s => dir + '/' + s + '.md')]) {
+				assert.ok(preview.files.includes(file), file);
+			}
+			assert.deepEqual(start('--write').files, preview.files);
+			const read = file => fs.readFileSync(path.join(cwd, file), 'utf8');
+			const [def] = JSON.parse(read('elpis.capabilities.json'));
+			assert.equal(def.id, id);
+			assert.equal(def.rules, dir + '/spec.md');
+			assert.ok(read('AGENTS.md').includes('sdd/README.md'));
+			assert.ok(read('sdd/README.md').includes(dir.slice(4) + '/tasks.md'));
+			assert.ok(read('README.md').includes(def.rules));
+			const spec = read(def.rules);
+			const plan = read(dir + '/plan.md');
+			const tasks = read(dir + '/tasks.md');
+			assert.ok(spec.includes(def.contract) && plan.includes(def.implementation));
+			assert.ok(tasks.includes('npm run verify:' + id) && tasks.includes(def.verify));
+			assert.doesNotMatch(tasks, /\[x\]/i);
+			assert.match(spec, mode === 'web' ? /445/ : /成本只留在服务端/);
+			const conditions = text => [...new Set(text.match(/AC-\d+/g))].sort();
+			assert.deepEqual(conditions(spec), ['AC-01','AC-02','AC-03']);
+			assert.deepEqual(conditions(tasks), conditions(spec));
+			for (const file of ['sdd/README.md',def.rules,dir + '/plan.md',dir + '/tasks.md']) {
+				for (const [,link] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
+					assert.ok(fs.statSync(path.resolve(cwd,path.dirname(file),link)).isFile(),link);
+				}
+			}
+			const cli = (args, status = 0) => {
+				const result = spawnSync(process.execPath, [path.join(installed, 'dist/cli.js'), 'capability', ...args], { cwd, encoding: 'utf8' });
+				assert.equal(result.status, status, result.stderr || result.stdout);
+				return JSON.parse(result.stdout);
+			};
+			assert.equal(cli(['verify', id]).acceptance, 'not-run');
+			const snapshot = cli(['snapshot']);
+			assert.ok(snapshot.items[0].knowledge.some(note => note.category === 'business_rule'));
+			writer(cwd)('elpis.impact.json', JSON.stringify(snapshot));
+			writer(cwd)(dir + '/tasks.md', tasks + '\nT-01 仍待验证\n');
+			assert.equal(cli(['impact', id, '--strict']).impact.state, 'matched');
+			writer(cwd)(def.rules, spec + '\n新约束要求重新审核\n');
+			assert.equal(cli(['impact', id, '--strict'], 3).impact.state, 'stale');
+			assert.deepEqual(JSON.parse(read('elpis.impact.json')), snapshot);
+		});
+	}
+
 	it('CA-04/10 独立归档支持创建和面试进度三类错误回归', function() {
 		const stage = path.join(consumer, 'handoff');
 		fs.mkdirSync(stage);

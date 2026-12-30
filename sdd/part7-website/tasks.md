@@ -256,3 +256,9 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 两轮改动一起通过 [Deploy docs](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml) 发布。以合并提交对应的运行结果为准。用 `node sdd/part7-website/verify-live.cjs` 比对线上资源，再检查双语首屏、桌面标语、窄屏布局与八张正面预览。
 - [PR #23](https://github.com/fsiaonma/elpis/pull/23) 首轮远端 Chrome 在 360 px 下可以单行显示中文，原断言固定要求两行。改为按两个分句的实测总宽度与容器宽度判断，保留桌面单行、英文两行和无溢出检查。
+
+### WEB-05 · 应用卡片简介
+
+- [x] 精简八条双语简介并检查首页和应用页各断点，随 CA-19 交付。
+- 首轮 Chrome 在 320 px 复现八条中文简介换行。第一次缩短后仍有一条在 1191 px 四列布局换行，再次精简后通过。保留字号、预览和链接，无裁切或省略号。
+- 运行 `node scripts/website/gallery.cjs` 核对中英文首页与应用页各 11 种视口宽度，352 次单行检查和 32 次演示打开通过。`node scripts/website/mobile.cjs` 的 104 组布局通过，使用模拟视口。构建、文档生成、lint、归档内容校验、差异检查、官网专项 13 项、应用专项 6 项与 `npm test` 493 项通过。

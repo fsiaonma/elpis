@@ -303,6 +303,13 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 </code></pre>
 <p>同一测试修复前失败、修复后通过。只读账号仍不能修改数据。</p>
 <details>
+<summary>有需求文档时，四个 Skill 怎样协作？</summary>
+
+<p>给开发助手一句「按 docs/调岗.md 实现调岗审批」。涉及新业务、跨模块或权限变更时，助手先把验收条件写进 spec.md，在 plan.md 里核对入口与影响范围，再将 tasks.md 的任务逐项关联到条件。已有 Spec Kit 项目沿用原目录。小修正直接验证。</p>
+<p>例如 T-02 对应 AC-02「只读提交被拒，写入为零」。运行核查定位请求，权限检查核对写入计数，质量回归复跑同一个样例。拿不到写入记录时保留未验证。获准写入时把脱敏证据追加到同一任务，只读时只给建议。规则变化时保留原记录并重开任务。</p>
+</details>
+
+<details>
 <summary>交给下一个会话</summary>
 
 <p>请 Codex 将启动、停止、查日志、权限规则、测试和回退方法合并到现有 AGENTS.md，保留原有约定。新会话只看项目文件，复跑一次调岗测试。</p>
@@ -313,6 +320,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 
 <p>以下假设项目已将调岗登记为 employee.transfer。按本地清单替换 ID，缺少声明时先<a href="#guide/capability.md">登记一项真实业务</a>。</p>
 <pre><code class="language-md">在含 elpis.capabilities.json 的应用根目录工作。核对分支、锁文件、授权范围，保留已有改动。
+从 sdd/README.md 或已有功能索引查找规格、方案和任务。核实最近证据和下一步后继续。
 只使用已安装的本地 CLI。缺失时说明原因，不自动下载。
 - ./node_modules/.bin/elpis --help
 - ./node_modules/.bin/elpis capability list
@@ -355,6 +363,18 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 </ol>
 </details>
 
+<h2 id="guide/codex-3.1.md#从一份业务需求开始">从一份业务需求开始</h2>
+<p>假设调岗规则写在应用的 docs/调岗.md。可以把下面这句话交给使用开发 Skill 的 Codex。</p>
+<blockquote>
+<p>请按 docs/调岗.md 增加审批。先列出需要我决定的权限问题，确认后再开发。</p>
+</blockquote>
+<p>助手会用规格驱动开发（SDD）整理这次变更。打开 sdd/README.md，沿着同一行查看三个文件。</p>
+<ul>
+<li><strong>spec.md</strong> 记录需求来源与验收条件。例如 AC-02 要求只读用户提交被拒，写入和通知均为零。</li>
+<li><strong>plan.md</strong> 记录实际调用方、授权和回退方案。已有能力声明时，先查 <a href="#guide/repomap.md">RepoMap</a> 的覆盖范围。</li>
+<li><strong>tasks.md</strong> 按条件列出测试、实现和复验任务。例如 T-01 先用只读身份复现 AC-02，T-02 修复后重跑，同时验证有权提交。</li>
+</ul>
+<p>Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。</p>
 <h2 id="guide/codex-3.1.md#1-先预览文件">1. 先预览文件</h2>
 <p>使用 Node.js 22.12+、npm 9+。在包含 starter/start.cjs 的 <a href="https://github.com/fsiaonma/elpis">Elpis 源码</a>根目录运行。正式 3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
 <pre><code class="language-sh">node starter/start.cjs web my-web
@@ -381,8 +401,9 @@ npm test
 </code></pre>
 <h2 id="guide/codex-3.1.md#4-在新会话接手">4. 在新会话接手</h2>
 <p><a href="#guide/assistant.md">配置项目 Skill</a> 后可用 $elpis-dev 接手项目。没有安装时，也可以直接发下面的需求。</p>
-<pre><code class="language-text">请先只读查看 AGENTS.md、elpis.capabilities.json 和 check.js。
-指出业务入口、权限规则和测试命令。列出改动会影响的调用方，标明还无法确认的部分。
+<pre><code class="language-text">请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
+找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
+告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
 </code></pre>
 <p><strong>验收提醒</strong>　最初两份简历应用都把运行记录丢弃了。启用摘要后，仍需分别核对实际读了哪份简历、返回了什么、回答是否正确。缺少证据时标为未验证。<a href="#guide/ai-maintenance.md">查看如何核验回答</a>。</p>
 </article>

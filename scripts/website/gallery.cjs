@@ -28,6 +28,22 @@ run(async (open, base) => {
     const width = path.startsWith('en/') ? 320 : 1440;
     await viewer.setViewportSize({ width, height: 800 });
     await viewer.goto(base + path);
+    await viewer.evaluate(() => document.fonts.ready);
+    for (const viewport of [320, 390, 600, 601, 760, 761, 1024, 1190, 1191, 1440, 1524]) {
+      await viewer.setViewportSize({ width: viewport, height: 800 });
+      const wrapped = await viewer.locator('.app-card .purpose').evaluateAll(items => items
+        .filter(item => {
+          const range = document.createRange();
+          range.selectNodeContents(item);
+          const text = range.getBoundingClientRect();
+          const style = getComputedStyle(item);
+          const available = item.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          return text.height > parseFloat(style.lineHeight) + 1 || text.width > available + 1;
+        })
+        .map(item => item.innerText));
+      assert.deepEqual(wrapped, [], `${path || '/'} at ${viewport}px: ${wrapped.join(' / ')}`);
+    }
+    await viewer.setViewportSize({ width, height: 800 });
     const dialog = viewer.getByRole('dialog');
     const frame = viewer.locator('.app-viewer iframe');
     assert.equal(await frame.count(), 0);

@@ -41,14 +41,14 @@ export function renderProjectLogo(key) {
 }
 
 export const applications = [
-  { id: 'demo', summary: 'Match the skills in a résumé to the requirements of a job.', purpose: '从简历里提取技能证据，对照岗位查看匹配度。', logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-  { id: 'fitroom', summary: 'Arrange furniture to scale and check walkways against a budget.', purpose: '按户型、尺寸和预算摆放家具，检查通行空间。', logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
-  { id: 'wayplay', summary: 'Plan each travel day on a map and adjust stops and costs.', purpose: '按天串起目的地，在地图上调整路线和预算。', logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
-  { id: 'careermap', summary: 'Explore career choices and compare the paths they open up.', purpose: '试走不同的职业路径，比较每次选择带来的变化。', logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
-  { id: 'playlab', summary: 'Experiment with a concept by changing the inputs in a live animation.', purpose: '把一个抽象原理变成可调参数的互动动画。', logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
-  { id: 'rag', summary: 'Ask questions about your documents and check the cited passages.', purpose: '围绕上传的文档提问，沿引用回到原文核对答案。', logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-  { id: 'radar', summary: 'Follow AI news, hiring trends and open source projects.', purpose: '浏览每日 AI 资讯，追踪就业趋势和开源项目。', logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
-  { id: 'lens', summary: 'Watch a browser agent use a product and review where it struggled.', purpose: '让智能体在浏览器里试用产品，回看遇到的问题。', logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
+  { id: 'demo', summary: 'Match résumés to jobs.', purpose: '查看简历与岗位的匹配度。', logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+  { id: 'fitroom', summary: 'Arrange furniture to scale.', purpose: '按户型摆放家具，预留通道。', logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+  { id: 'wayplay', summary: 'Map trips and plan costs.', purpose: '在地图上规划路线和预算。', logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+  { id: 'careermap', summary: 'Compare career paths.', purpose: '比较不同职业路径的得失。', logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
+  { id: 'playlab', summary: 'Try interactive simulations.', purpose: '调节参数，用动画看懂原理。', logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
+  { id: 'rag', summary: 'Check answers against docs.', purpose: '向文档提问，查阅原文出处。', logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
+  { id: 'radar', summary: 'Follow AI and open source.', purpose: '追踪 AI 资讯和开源动态。', logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
+  { id: 'lens', summary: 'Replay agent test runs.', purpose: '回放智能体试用产品的过程。', logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
 ];
 
 // Public, deliberately small projections from the reviewed application examples.

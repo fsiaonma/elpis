@@ -22,3 +22,7 @@ Agent 参考随包 examples/stock/agent.js。按各自 runId 回读获准读取�
 使用 compareCapabilityRuns 时保留原 candidate，核对独立审核的 reviews 与当前 rule 对应，并传入可比的 before、after 和真实 executions。不得照搬示例里的模拟审核。未审核、版本或证据不可比时保留 not-reviewed 或 incomparable，不能宣称 fixed。只有同一预期下的失败转为通过才算修复。复测其他对象和无权路径。
 
 交付可复跑命令、环境、逐项预期与实际、通过/失败/跳过与原因、未覆盖风险。区分基线失败、新回归、仍失败和已修复。建议下一项最小验证，不自动发布。
+
+## 关联开发任务
+
+从应用指令或 sdd/README.md 找到同一功能的 spec.md、plan.md 和 tasks.md（含已有 Spec Kit 目录）。将确认过的每条验收条件 AC- 映射到任务 T- 和独立用例，指出无用例或无审核的条件。获准写回时按任务追加版本、命令、预期、实际、脱敏证据和下一步。保留旧记录，回归时重开相关任务。只有任务范围内所有条件均已实测通过才勾选。只读时提供建议记录，没有任务时照常回归。

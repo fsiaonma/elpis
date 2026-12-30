@@ -32,6 +32,7 @@
     "starter/skills.cjs",
     "starter/start.cjs",
     "starter/guide.cjs",
+    "starter/handoff.cjs",
     "docs/guide/quick-start.md",
     "docs/guide/crud.md",
     "docs/guide/assistant.md",

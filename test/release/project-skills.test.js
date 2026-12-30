@@ -31,6 +31,24 @@ describe('Part 9 · 项目内 Codex Skills', () => {
 		}
 	});
 
+	it('CA-19 现有四个 Skill 共用任务记录，安装不改已有需求或 Spec Kit', () => {
+		const existing = ['sdd/README.md','specs/012-transfer/tasks.md','.specify/memory/constitution.md','AGENTS.md'];
+		for (const file of existing) {
+			fs.mkdirSync(path.dirname(path.join(cwd,file)), {recursive:true});
+			fs.writeFileSync(path.join(cwd,file),'keep ' + file);
+		}
+		assert.equal(run('--write').status,0);
+		for (const file of existing) assert.equal(fs.readFileSync(path.join(cwd,file),'utf8'),'keep ' + file);
+		assert.deepEqual(fs.readdirSync(path.join(cwd,'.agents/skills')).sort(),[...names].sort());
+		for (const name of names) {
+			const skill = fs.readFileSync(target(name),'utf8');
+			for (const term of ['spec.md','tasks.md','只读','AC-','T-']) assert.ok(skill.includes(term),name+' '+term);
+			if (name === 'elpis-dev') {
+				for (const term of ['需求文档','Spec Kit','plan.md','coverage','重开']) assert.ok(skill.includes(term),term);
+			}
+		}
+	});
+
 	it('CA-17 预检全部目录，保留最后一项本地修改，不留下半套安装', () => {
 		const last = target(names.at(-1));
 		fs.mkdirSync(path.dirname(last),{recursive:true});
