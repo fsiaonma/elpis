@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { readDefinitions } from '../capability/manifest';
 import { checkFile, localCheck, verifyReferences } from '../capability/files';
-import { describeCapability } from '../capability/definition';
+import { describeCapability, type CapabilityView } from '../capability/definition';
 import { inspectImpact, resolveId } from '../capability/impact';
 import type { Note } from '../capability/evidence';
 import { sourceFile } from '../capability/repomap';
@@ -87,6 +87,21 @@ function selectWork(query:string, definitions:AnalysisDefinition[]) {
   return resolveId(query,definitions);
 }
 
+// A handoff describes a tested boundary, never a reusable permission.
+function identitySummary(view:CapabilityView, callers:string[], gaps:readonly string[], ruleVersion?:string) {
+  const state=gaps.includes('handoff:revoked')?'revoked':ruleVersion?'tested-scope':'unresolved';
+  return {
+    state,ruleVersion,
+    source:checkFile(view.rules)==='present'?view.rules:null,
+    affected:[...new Set([...view.entries,...callers])],
+    regression:checkFile(view.verify)==='present'?view.verify:null,
+    question:'Which trusted subjects may access which objects and fields, for how long?',
+    limit:state==='tested-scope'?'only the tested revision and cases; no new grant':
+      'synthetic single-user checks only; do not rely on prior access',
+    next:'confirm identity, scope and retention with the application owner; rerun the prior denial checks'
+  };
+}
+
 // Only scan declared source directories. Candidates never replace the approved impact snapshot.
 export function developmentPlan(query:string, definitions:AnalysisDefinition[]=readDefinitions()) {
   const id=selectWork(query,definitions);
@@ -121,7 +136,8 @@ export function developmentPlan(query:string, definitions:AnalysisDefinition[]=r
       state:tests.length?'review-linked-check':'no-linked-check',
       testLines:tests.map(t=>t.line),command:local.command};
   });
-  return {id,entries:view.entries,references,regressions,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
+  return {id,entries:view.entries,references,regressions,handoff,
+    identity:identitySummary(view,[...callers],[...gaps]),acceptance:'not-run',access:{state:'unverified',rules:view.rules,
     review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
     impact:impact.state,candidateCallers:[...callers],
     limits:coverage.limits,gaps:[...gaps],local,
@@ -155,7 +171,7 @@ async function checkProject(id: string) {
     for (const rule of rules) {
       const access=approval.expectations.filter(c=>c.rule===rule.id && c.kind==='authorization');
       if(access.length!==1 || !hasAccessPolicy(access[0].value)) {
-        return {...stop('access:policy'),next:'confirm subjects, objects, fields and denied effects before observing'};
+        return {...stop('access:policy'),identity:identitySummary(view,[],[]),next:'confirm subjects, objects, fields and denied effects before observing'};
       }
     }
     const plan=planCapabilityChecks(report,rules);
@@ -168,7 +184,9 @@ async function checkProject(id: string) {
     });
     const result=assessDelivery({...plan,requireAccess:true},revision,null,actual,()=>approval);
     const callers=[...new Set(report.impact.imports.map(site=>site.from))];
-    return {id,revision,callers,predecessors,entries:plan.entries,skills:plan.skills,rules:plan.rules,
+    return {id,revision,callers,predecessors,
+      identity:identitySummary(view,callers,plan.gaps,result.state==='passed'?approval.ruleVersion:undefined),
+      entries:plan.entries,skills:plan.skills,rules:plan.rules,
       checks:plan.checks.map(({kind,rule})=>({kind,rule})),...result,
       next:result.state==='passed'?'review remaining SDD conditions':'resolve gaps and repeat the same check'};
   } catch { return stop('project'); }

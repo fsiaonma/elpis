@@ -82,11 +82,18 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
         const blocked=run([cli,'delivery',def.id],false);
         assert.equal(blocked.state,'incomplete');
         assert.ok(blocked.gaps.includes('access:policy'));
+        assert.equal(blocked.identity.state,'unresolved');
+        assert.deepEqual(blocked.identity.affected,def.entries);
+        assert.equal(blocked.identity.regression,def.verify);
+        assert.match(blocked.identity.limit,/synthetic/);
+        assert.match(blocked.identity.next,/owner/);
         assert.ok(!fs.existsSync(path.join(cwd,'observed')));
       }
       save('review.json',JSON.stringify(review));
       const result=run([cli,'delivery',def.id]);
       assert.equal(result.state,'passed');
+      assert.equal(result.identity.state,'tested-scope');
+      assert.equal(result.identity.ruleVersion,'1');
       assert.ok(result.callers.includes('business/caller.js'));
       assert.doesNotMatch(JSON.stringify(result),/Ada/);
       if(ai && skills){
@@ -106,6 +113,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
           save('history.json',JSON.stringify(history));
           const report=run([cli,'delivery',def.id],false);
           assert.ok(report.gaps.includes('handoff:'+reason),JSON.stringify(report));
+          if(reason==='revoked')assert.equal(report.identity.state,'revoked');
           assert.doesNotMatch(JSON.stringify(report),/restricted|old-denial/);
           assert.ok(!fs.existsSync(path.join(cwd,'observed')));
         }
