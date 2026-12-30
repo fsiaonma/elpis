@@ -52,7 +52,7 @@ it('VD-05 service passes while real Job detects a 39 answer for 7', function() {
       const evidence = await readDeliveryRun({
         app:'stock', channel:'job', subject:context.caller.subject, requestId:result.runId,
         expectedRevision:revision, ai:{id:'stock.read',implementation:stock.definition.implementation,skill:'read-stock'},
-        traces:ctx.get(TraceService),authorize:(_,subject)=>subject===context.caller.subject,
+        authorizeTrace:id=>id===result.runId,traces:ctx.get(TraceService),authorize:(_,subject)=>subject===context.caller.subject,
         fetch:()=>({app:'stock',channel:'job',owner:context.caller.subject,requestId:result.runId,
           revision,entry:'check',ms:Date.now()-started,runId:result.runId,
           outcome:allowed?'ok':'forbidden',reads:reads()-previous,writes:0,notifications:0})

@@ -1,4 +1,5 @@
 import { observeCapabilityRun } from '../ai/trace/capability';
+import { allowed, scopeKey, type RunAccess } from '../ai/access';
 import type { TraceService } from '../ai/trace/trace.service';
 
 interface RequestKey {
@@ -22,6 +23,11 @@ export interface DeliverySource extends RequestKey {
   expectedRevision: string;
   ai?: { id: string; implementation: string; skill: string };
   traces?: Pick<TraceService, 'flush' | 'load'>;
+  /** Resolve afresh from ai.access for HTTP, never from request arguments. */
+  access?: RunAccess;
+  /** Server-owned run association for ownerless summaries and local Jobs. */
+  authorizeTrace?(runId: string, request: RequestKey, subject: string): boolean | Promise<boolean>;
+  history?: boolean;
   authorize(key: RequestKey, subject: string): boolean | Promise<boolean>;
   fetch(key: RequestKey): DeliveryRecord | null | Promise<DeliveryRecord | null>;
 }
@@ -46,17 +52,27 @@ export async function readDeliveryRun(source: DeliverySource) {
     const summary = {state:'observed' as const,...key,entry,ms,outcome,reads,writes,notifications,revision:expectedRevision};
     if (!ai) return runId === undefined ? summary : unknown;
     if (!traces || !runId?.trim()) return unknown;
+    const {access, authorizeTrace} = source;
+    if (channel === 'http' && !access) return denied;
+    if (access && !await allowed(access, {type:'trace',runId})) return denied;
+    const owner = access ? scopeKey(access.scope) : undefined;
+    if (authorizeTrace && await authorizeTrace(runId, {...key}, subject) !== true) return denied;
+    if (!owner && !authorizeTrace) return denied;
     const status = await traces.flush(runId);
-    if (status?.persistence !== 'saved' || !['completed','failed','cancelled'].includes(status.execution)) return unknown;
+    if (!status && source.history !== true) return unknown;
+    if (status && (status.persistence !== 'saved' || !['completed','failed','cancelled'].includes(status.execution))) return unknown;
     const trace = await traces.load(runId);
-    if (!trace || trace.runId !== runId || (trace.owner !== undefined && trace.owner !== subject)
-      || !Array.isArray(trace.steps)) return unknown;
+    if (!trace || trace.runId !== runId || !Array.isArray(trace.steps)) return unknown;
+    if (trace.owner === undefined ? !authorizeTrace : trace.owner !== owner) return denied;
+    if (trace.summary && status && trace.summary.execution !== status.execution) return unknown;
     const { attempts } = observeCapabilityRun(trace, ai.id);
-    if (!attempts.length) return trace.steps.length ? unknown : {state:'not-dispatched'} as const;
+    if (!attempts.length) return trace.steps.length || !status ? unknown : {state:'not-dispatched'} as const;
     if (attempts.length !== 1 || attempts[0].runId !== runId) return unknown;
     const [step] = attempts;
     if (step.revision !== expectedRevision || step.implementation !== ai.implementation) return version;
     if (step.skill !== ai.skill) return {state:'wrong-skill'} as const;
+    // A previous process may have left only an intermediate snapshot.
+    if (!status) return {state:'historical' as const,source:'trace' as const,runId,dispatch:step.status};
     return {...summary,runId,dispatch:step.status,execution:status.execution};
   } catch {
     return unknown;

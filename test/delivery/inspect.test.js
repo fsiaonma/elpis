@@ -6,7 +6,8 @@ describe('VD-18 read-only incident tool', () => {
     ms:3,outcome:'ok',reads:1,writes:0,notifications:0};
   const base={...row,expectedRevision:'v1',subject:'member',authorize:()=>true,fetch:()=>row};
   const ai={id:'stock.read',implementation:'stock.js#read',skill:'lookup'};
-  const aiSource={...base,ai,fetch:()=>({...row,runId:'one'}),traces:{
+  const aiSource={...base,ai,access:{scope:'shop:member',authorize:()=>true},
+    authorizeTrace:id=>id==='one',fetch:()=>({...row,runId:'one'}),traces:{
     flush:()=>({persistence:'saved',execution:'completed'}),
     load:()=>({runId:'one',agentName:'shop',steps:[{type:'skill',name:'lookup',result:7,capability:{...ai,revision:'v1'}}]})
   }};

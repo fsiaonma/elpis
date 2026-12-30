@@ -12,6 +12,7 @@ describe('VD-04 runtime evidence', () => {
     const row = {owner:'a',app:'store',channel,requestId:'r1',revision:'v1',entry:'lookup',ms:12,
       outcome:'ok',reads:1,writes:0,notifications:0,runId};
     const options = {app:'store',channel,requestId:'r1',expectedRevision:'v1',subject:'a',ai:{...stamp,skill:'lookup'},
+      access:{scope:'store:a',authorize:()=>true}, authorizeTrace:id=>id===runId,
       authorize:() => true, fetch:async () => { reads++; return row; },traces};
     const inspect = patch => readDeliveryRun({...options,...patch});
     assert.deepEqual(await inspect({authorize:()=>false}),{state:'denied'});
@@ -34,4 +35,88 @@ describe('VD-04 runtime evidence', () => {
     assert.equal((await inspect({ai:undefined,traces:undefined})).outcome,'forbidden');
     await traces.onModuleDestroy();
   });
+});
+
+it('VD-04 scopes real Elpis HTTP evidence and never promotes a historical read', async function() {
+  this.timeout(20000);
+  const fs=require('node:fs'), path=require('node:path');
+  const {NestFactory}=require('@nestjs/core');
+  const {AppModule}=require(path.join(path.dirname(require.resolve('@fsiaonma/elpis')),'dist/app.module'));
+  const home=process.cwd(), tmp=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'vd-http-'));
+  const access={scope:'tenant:a',authorize:()=>true,present:()=> 'public'};
+  const ai={id:'stock.read',implementation:'stock.js#read',skill:'lookup'};
+  const fixture=(file,value)=>{
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,'module.exports={};');
+    Object.assign(require(path.resolve(file)),value);
+  };
+  let app, reads=0;
+  try {
+    process.chdir(tmp);
+    class Local {
+      async chat(messages) {
+        return messages.at(-1).role==='tool'?{role:'assistant',content:'secret'}:
+          {role:'assistant',content:'',tool_calls:[{id:'a',type:'function',function:{name:'lookup',arguments:'{}'}}]};
+      }
+    }
+    fixture('config/config.local.js',{});
+    fixture('config/config.default.js',{ai:{access:()=>access,llm:{default:'local',models:{local:{use:Local}}}}});
+    fixture('dist/agents/buyer.agent.js',{name:'buyer',skills:['lookup'],tools:[],prompt:'check'});
+    fixture('dist/skills/lookup.skill.js',{name:'lookup',description:'stock',inputSchema:{type:'object'},
+      capability:{definition:{...ai,skills:['lookup']},revision:'v1'},execute:async()=>{reads++;return 7;}});
+    app=await NestFactory.create(AppModule.register(),{logger:false,abortOnError:false});
+    await app.init();
+    const http=require('supertest')(app.getHttpServer());
+    const web=await http.get('/api/project/list').expect(200);
+    const record={app:'shop',requestId:'one',channel:'http',owner:'a',revision:'v1',entry:'GET /api/project/list',
+      outcome:web.body.code===0?'ok':'failed',ms:1,reads:0,writes:0,notifications:0};
+    const base={...record,subject:'a',expectedRevision:'v1',authorize:()=>true,fetch:()=>record};
+    assert.equal((await readDeliveryRun(base)).state,'observed');
+    const response=await http.post('/api/ai/agent/run').send({agent:'buyer',input:'lookup'}).expect(201);
+    const {runId}=response.body.data;
+    assert.equal(reads,1);
+    const traces=app.get(TraceService);
+    const source={...base,ai,access,traces,fetch:()=>({...record,entry:'POST /api/ai/agent/run',runId,reads})};
+    const read=patch=>readDeliveryRun({...source,...patch});
+    assert.equal((await read()).state,'observed');
+    assert.equal((await read({access:{...access,scope:'tenant:b'}})).state,'denied');
+    assert.equal((await read({access:{...access,authorize:()=>false}})).state,'denied');
+    assert.equal((await read({app:'other'})).state,'denied');
+    const restarted={flush:async()=>undefined,load:id=>traces.load(id)};
+    assert.equal((await read({traces:restarted})).state,'unknown');
+    const historical=await read({traces:restarted,history:true});
+    assert.equal(historical.state,'historical');
+    assert.doesNotMatch(JSON.stringify(historical),/saved|completed|secret|tenant/);
+  } finally {
+    if (app) await app.close();
+    process.chdir(home);
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+});
+
+it('VD-04 requires an independent link for ownerless summaries even after receipt eviction',async function(){
+  this.timeout(15000);
+  const store=new Map();
+  const traces=new TraceService({save:async r=>store.set(r.runId,r),load:async id=>store.get(id)},
+    {get:()=>({mode:'summary'})});
+  try {
+    const ai={id:'stock.read',implementation:'stock.js#read',skill:'lookup'};
+    const runId=traces.createRun({agentName:'buyer',input:'private'});
+    traces.addStep(runId,{type:'skill',name:'lookup',capability:{...ai,revision:'v1'}});
+    traces.finalize(runId,'private');
+    const key={app:'shop',requestId:'request',channel:'job'};
+    const source={...key,ai,traces,subject:'a',expectedRevision:'v1',authorize:()=>true,
+      fetch:()=>({...key,owner:'a',runId,revision:'v1',entry:'check',ms:1,outcome:'ok',reads:1,writes:0,notifications:0})};
+    assert.equal((await readDeliveryRun(source)).state,'denied');
+    source.authorizeTrace=(id,k,subject)=>id===runId && k.requestId==='request' && subject==='a';
+    assert.equal((await readDeliveryRun(source)).state,'observed');
+    for(let i=0;i<1024;i++){
+      const other=traces.createRun({agentName:'other',input:''});
+      traces.finalize(other,'');
+      await traces.flush(other);
+    }
+    assert.equal(await traces.flush(runId),undefined);
+    assert.equal((await readDeliveryRun({...source,history:true})).state,'historical');
+    assert.equal((await readDeliveryRun({...source,history:true,authorizeTrace:()=>false})).state,'denied');
+  } finally { await traces.onModuleDestroy(); }
 });
