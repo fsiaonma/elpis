@@ -1,12 +1,14 @@
 const assert=require('node:assert/strict');
 const {candidate}=require('./attempts.cjs');
 module.exports=function handoff(rows){
+  const archive=rows[0]?.candidate;
+  if(rows.length) assert.ok([candidate,require('./recheck.json').candidate].includes(archive));
   const keys=new Set(),sessions=new Set(),tools=new Set(),conditions=new Map();
   let automatic=0,guided=0,passed=0;
   const gaps=[];
   for(const row of rows){
     const {task,tool,source,judge,permissions,budget,session,mode,model,evidence}=row;
-    assert.equal(row.candidate,candidate);
+    assert.equal(row.candidate,archive);
     assert.ok([tool,source,judge,permissions,budget,session,model,evidence].every(s=>typeof s==='string' && s.trim()));
     assert.ok(['recommend','debug'].includes(task) && ['auto','guided'].includes(mode));
     assert.equal(tool,tool.trim().toLowerCase());

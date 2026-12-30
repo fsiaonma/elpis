@@ -5,20 +5,18 @@ const gates = {
   G2:[8,9,10],
   G3:['03A',11,12,13,14,15,21,22]
 };
-// These three trials use the same sealed candidate. Provenance and authorization
-// still require independent review. Other evidence is audited in review.md.
+// Recompute only for the requested archive. The previous calibration remains reproducible.
+const current=require('./recheck.json').candidate;
 const graders = new Map([
   [7, attempts.grade],
   [12, require('./sequence.cjs').grade],
   [13, require('./handoff.cjs')]
 ]);
-function recompute(id, records) {
+function recompute(id, records, archive) {
   const matches = records.filter(r=>r?.id===id);
   if (matches.length!==1) return false;
   const [record] = matches;
-  const current=require('./recheck.json').candidate;
-  const versionOK=record.candidate===attempts.candidate || [7,12].includes(id) && record.candidate===current;
-  if (!versionOK || record.kind!=='independent' ||
+  if (record.candidate!==archive || record.kind!=='independent' ||
       typeof record.source!=='string' || !record.source.trim() || !Array.isArray(record.rows)) return false;
   try {
     if (record.rows.some(r=>r.candidate!==record.candidate)) return false;
@@ -31,7 +29,8 @@ function recompute(id, records) {
   }
 }
 
-module.exports = function decision(board, records=[]) {
+module.exports = function decision(board, records=[], {archive=current}={}) {
+  assert.ok([current,attempts.candidate].includes(archive));
   const rows = new Map();
   for (const match of board.matchAll(/^\| VD-(\d\d[A-Z]?) \| .*? \| (未开始|进行中|待验|通过|未通过) \|$/gm)) {
     const id = /^\d+$/.test(match[1]) ? Number(match[1]) : match[1];
@@ -46,7 +45,7 @@ module.exports = function decision(board, records=[]) {
   for (const [name,ids] of Object.entries(gates)) {
     const declared = ids.filter(id=>rows.get(id)==='通过');
     const failed = ids.filter(id=>rows.get(id)==='未通过');
-    const recomputed = declared.filter(id=>graders.has(id) && recompute(id,records));
+    const recomputed = declared.filter(id=>graders.has(id) && recompute(id,records,archive));
     const manualReview = declared.filter(id=>!graders.has(id));
     const pending = ids.filter(id=>!failed.includes(id) && !recomputed.includes(id) && !manualReview.includes(id));
     goals[name] = {declared,recomputed,manualReview,failed,pending};

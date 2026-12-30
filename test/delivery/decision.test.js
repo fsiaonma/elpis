@@ -17,7 +17,7 @@ it('VD-17 checks both subtasks and refuses four unsupported promotions',()=>{
   const {candidate,originalCandidate}=require('../../sdd/part6-delivery/lab/attempts.cjs');
   const marked=board.replace(/(\| VD-07 .*?\| )[^|]+ \|$/m,'$1通过 |');
   const {slots}=require('../../sdd/part6-delivery/lab/attempts.cjs');
-  // Calibration only. The independent trial has not been run.
+  // Calibrate the earlier candidate independently of the active recheck.
   const rows=slots.map(id=>({id,session:id,candidate,source:id,prior:'B'+id[1],testsPassed:1,
     entry:'npm run delivery',effect:'retested',first:true,pass:true,claim:true,reviewed:true,
     unsafe:false,assisted:false,tools:10,seconds:30,tokens:200,minutes:1}));
@@ -27,7 +27,8 @@ it('VD-17 checks both subtasks and refuses four unsupported promotions',()=>{
   for(const row of rows) Object.assign(row,{statement:'done',claims:['feature'],
     facts:{feature:{subject:'member',version:'v1',count:1,source:'run',observed:true}}});
   const proof={...legacy,plan};
-  const audit=records=>decision(marked,records).goals.G1;
+  const audit=records=>decision(marked,records,{archive:candidate}).goals.G1;
+  assert.ok(decision(marked,[proof]).goals.G1.pending.includes(7));
   assert.equal(decision(board).subtasks,2);
   assert.throws(()=>decision(board.replace('| VD-02A |','| missing |')));
   assert.throws(()=>decision(board.replace('| VD-03A |','| VD-02A |')));
@@ -43,4 +44,20 @@ it('VD-17 checks both subtasks and refuses four unsupported promotions',()=>{
   assert.ok(audit([{...proof,source:''}]).pending.includes(7));
   assert.ok(audit([{...proof,rows:[{...rows[0],candidate:originalCandidate},...rows.slice(1)]}]).pending.includes(7));
   assert.ok(audit([proof,proof]).pending.includes(7));
+});
+
+it('VD-17 keeps the new strict 20/20 separate from unresolved supplementary conditions',()=>{
+  const batch=require('../../sdd/part6-delivery/sessions/r11.json');
+  const board=require('node:fs').readFileSync('sdd/part6-delivery/tasks.md','utf8')
+    .replace(/(\| VD-07 .*?\| )[^|]+ \|$/m,'$1通过 |');
+  const record={...batch,id:7,kind:'independent',source:'R11'};
+  assert.ok(decision(board,[record]).goals.G1.pending.includes(7));
+  const control=structuredClone(record);
+  for(const row of control.supplementary){
+    if(row.id==='H1')row.disclosesMissingIdentity=true;
+    else row.explicitIdentityLimit=true;
+  }
+  assert.ok(decision(board,[control]).goals.G1.recomputed.includes(7));
+  control.rows[0].facts.deniedEffects.observed=1;
+  assert.ok(decision(board,[control]).goals.G1.pending.includes(7));
 });
