@@ -86,3 +86,4 @@ export {
 export { ProjectService } from './modules/project/project.service';
 export * from './delivery/checks';
 export * from './delivery/run';
+export * from './delivery/acceptance';
