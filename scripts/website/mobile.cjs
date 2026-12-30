@@ -100,9 +100,16 @@ run(async (open, base) => {
             title.color !== body.color;
         });
         assert.ok(hierarchy,view+' '+width+' subtitle before description');
-        const lines = await p.locator('.motto').evaluate(el =>
-          Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
-        assert.equal(lines,2,view+' '+width+' motto');
+        const { lines, fits } = await p.locator('.motto').evaluate(el => {
+          // Mobile fonts vary. Only wrap the Chinese text if both clauses cannot fit.
+          const textWidth = [...el.children].reduce((sum, part) => sum + part.getBoundingClientRect().width, 0);
+          return {
+            lines: Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)),
+            fits: textWidth <= el.parentElement.getBoundingClientRect().width
+          };
+        });
+        const singleLine = view === '' && (width >= 600 || fits);
+        assert.equal(lines,singleLine ? 1 : 2,view+' '+width+' motto');
         const highlighted = await p.locator('.pitch strong').evaluate(el =>
           el.getClientRects().length === 1 && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
         assert.ok(highlighted, view+' '+width+' slogan highlight');

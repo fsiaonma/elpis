@@ -9,10 +9,8 @@ run(async (open, base) => {
       for (const javaScriptEnabled of [true, false]) {
         const page = await open({viewport:{width,height:900},javaScriptEnabled});
         await page.goto(base + lang);
-        const hero = page.locator('.intro [data-task="staff"]');
-        const box = await hero.boundingBox();
-        assert.ok(box.y >= 0 && box.y + box.height < 900);
-        const prompts = page.locator('[data-task]');
+        assert.equal(await page.locator('.intro .request, .intro .explain, .intro .staff-check').count(),0);
+        const prompts = page.locator('.coding-prompt [data-task]');
         assert.equal(await prompts.count(),4);
         const texts = [];
         if (javaScriptEnabled) {
@@ -38,12 +36,12 @@ run(async (open, base) => {
           await page.locator('.intro .command:not(.request) [data-clip]').click();
           assert.equal(await page.evaluate(()=>window.copied),'npm i @fsiaonma/elpis');
           await page.evaluate(()=>{navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'));});
-          await hero.locator('button').click();
+          await prompts.first().locator('button').click();
           await page.waitForFunction(()=>window.getSelection().toString().length>0);
           assert.equal(await page.evaluate(()=>window.getSelection().toString()),texts[0]);
         }
         const walkthrough = page.locator('.coding-prompt .section-head a');
-        assert.equal(await page.locator('.staff-check a').getAttribute('href'),await walkthrough.getAttribute('href'));
+        assert.ok((await walkthrough.getAttribute('href')).endsWith('#guide/collaboration.md'));
         assert.ok((await page.locator('.setup a').getAttribute('href')).endsWith('#guide/quick-start.md'));
         await walkthrough.click();
         const guide = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/collaboration.md"]' : '#md');

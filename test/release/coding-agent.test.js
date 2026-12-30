@@ -82,15 +82,16 @@ describe('Part 9 · 编程助手', () => {
 	});
 });
 
-it('CA-12 两种语言的首屏、README 与指南提供可复制的真实开发任务', () => {
+it('CA-12 双语首页的开发任务集中在首屏下方，与 README 和指南一致', () => {
 	for (const en of [false, true]) {
 		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
 		const readme = read(en ? 'README.md' : 'README.zh-CN.md');
 		const guide = read(en ? 'docs/en/guide.html.in' : 'docs/guide/collaboration.md');
 		const hero = home.match(/<section class="cosmos">([\s\S]*?)<\/section>/)[1];
-		const prompts = [...home.matchAll(/data-task="([^"]+)"[^>]*>\s*<code>([^<]+)<\/code>/g)];
+		assert.doesNotMatch(hero, /data-task=|class="explain"|class="staff-check"/);
+		const scenarios = home.match(/<section class="wrap coding-prompt">([\s\S]*?)<\/section>/)[1];
+		const prompts = [...scenarios.matchAll(/data-task="([^"]+)"[^>]*>\s*<code>([^<]+)<\/code>/g)];
 		assert.deepEqual(prompts.map(m => m[1]), ['staff', 'resume', 'recommend', 'interview']);
-		assert.ok(hero.includes(prompts[0][2]) && hero.includes('Codex'));
 		assert.ok(readme.indexOf(prompts[0][2]) < readme.indexOf('wayplay.webp'));
 		for (const [, task, prompt] of prompts) {
 			assert.ok(readme.includes(prompt) && guide.includes(prompt), task);

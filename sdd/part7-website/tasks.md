@@ -238,3 +238,21 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 中英文首页将框架定位放在 Elpis 下方，白色加粗并以蓝色突出 AI 全栈。星际口号下移为两行灰蓝色描述。窄屏中文按语义换行，沿用原文、动画和交互。
 - 新顺序断言在旧页面失败。修改模板和样式后，npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、58 项专项和 npm test 480 项均通过。
 - Chrome 运行 scripts/website 下的 mobile.cjs、home.cjs、prompt.cjs，通过 104 组布局及动效、跳转和复制检查。检查了 1440、390 和 320 像素的本地预览。未部署官网。
+
+### WEB-02 与 WEB-05 · 首页构图与应用截图
+
+- [x] 桌面场景横向基准从 79.3% 移至 75%，同步导出静态首帧。窄屏仍为 64.3%。新增 Chrome 检查在原版 1440 px 视口测到 79.31%，调整后通过。
+- 简历分析、AI 智探和 Elpis Lens 使用用户提供的能力画像、模型排行和体验过程截图。其余五张取自各公开展示页 screenshots 目录的 apartment.jpg、plan.jpg、sandbox.jpg、tides.jpg 和 chat.png。八张正面预览统一为 800 × 500 WebP，最大 135116 字节。
+- npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check 及官网与文档专项 50 项通过。首次 npm test 受沙箱回环端口限制，38 项失败。允许本地监听后复跑 490 项全部通过。
+- Chrome 运行 scripts/website 下 home.cjs、gallery.cjs 和 mobile.cjs 通过，覆盖 104 组布局和 32 次全屏打开。另核对五段场景位置、桌面动静画面与双语首页及应用页的截图解码。未测实体手机，未部署官网。
+
+### WEB-03 与 WEB-08 · 精简首页首屏
+
+- [x] 移除中英文首屏的 Codex 提示与验收说明，将员工管理示例并入下方四项开发任务。中文口号在桌面单行显示，窄屏空间不足时按逗号换行。
+- 新增检查先复现首屏含任务和中文强制换行。npm run build、npm run docs:build、npm run lint、npm run verify:content、git diff --check、官网与文档及 Coding Agent 专项 59 项、npm test 490 项通过。
+- Chrome 运行 scripts/website 下 home.cjs、mobile.cjs、prompt.cjs 通过。复核 1024 px 静态画面时发现行尾贴近星球亮边，调整横屏背景位置后复跑 59 项专项和 104 组布局通过。手机使用模拟视口，未部署官网。
+
+### WEB-02、03、05、08 · 官网发布复核
+
+两轮改动一起通过 [Deploy docs](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml) 发布。以合并提交对应的运行结果为准。用 `node sdd/part7-website/verify-live.cjs` 比对线上资源，再检查双语首屏、桌面标语、窄屏布局与八张正面预览。
+- [PR #23](https://github.com/fsiaonma/elpis/pull/23) 首轮远端 Chrome 在 360 px 下可以单行显示中文，原断言固定要求两行。改为按两个分句的实测总宽度与容器宽度判断，保留桌面单行、英文两行和无溢出检查。

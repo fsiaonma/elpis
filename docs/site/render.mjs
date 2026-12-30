@@ -48,6 +48,9 @@ function request(task, label, text, tr) {
 
 function scenarios({guide, tr}) {
   const tasks = [
+    ['staff', tr('新建员工管理系统','Build an employee directory'), tr('空目录','Empty folder'),
+      tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."),
+      tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')],
     ['resume', tr('新建简历分析应用','Build a résumé analyzer'), tr('空目录','Empty folder'),
       tr("请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。", "Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services."),
       tr('上传前端和后端各一份简历。切换职位，核对分数和回答。','Upload frontend and backend résumés. Switch jobs and check the scores and answers.')],
@@ -59,7 +62,7 @@ function scenarios({guide, tr}) {
       tr('用同一 runId 查看 Trace。缺少记录时标明未知，修复前后跑同一条测试。','Look up the runId in Elpis Trace. Flag missing evidence and run the same test before and after the fix.')],
   ];
   return `<section class="wrap coding-prompt">
-  <p class="kicker">${tr('招聘系统实战','RECRUITING WORKFLOWS')}</p>
+  <p class="kicker">${tr('人力资源应用实战','HR WORKFLOWS')}</p>
   <div class="section-head">
     <h2>${tr('把开发任务交给 Codex','What to ask Codex')}</h2>
     <a href="${guide}#guide/collaboration.md">${tr('查看项目演练','Open walkthrough')} ${icon('arrow')}</a>
@@ -87,10 +90,7 @@ function hero(version, {guide,tr}) {
     </div>
     <h1>Elpis</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
-    <p class="motto">${tr('当 AI 赋予我们穿越星际的速度，<br>Elpis 让我们始终知道方向。', 'Beyond Code. <br>Guided by Elpis.')}</p>
-    <p class="explain">${tr('在 Codex 里打开空目录，试试这条需求。','Open an empty folder in Codex and try this prompt.')}</p>
-    ${request('staff', tr('员工管理','Employee directory'), tr("请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。", "Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control."), tr)}
-    <p class="staff-check">${tr('新增员工并刷新，调岗后确认只读账号无法删除。','Add an employee, refresh and transfer them. Check that a read-only user can’t delete them.')} <a href="${guide}#guide/collaboration.md">${tr('创建、监控、安全与质量','Build, monitor, secure and test')} →</a></p>
+    <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
       <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>

@@ -39,7 +39,7 @@
   margin-top:calc(-1 * var(--site-nav-height));
   position:relative; isolation:isolate; display:grid; align-items:center;
   min-height:100svh; padding:110px 0 84px;
-  background:#040811 url(./rings.webp) 79% center / cover no-repeat;
+  background:#040811 url(./rings.webp) 75% center / cover no-repeat;
 }
 .cosmos canvas,.cosmos::after {
   position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none;
@@ -65,11 +65,12 @@
   width:fit-content; max-width:46vw; color:var(--paper);
   font-size:clamp(22px,2.08vw,42px); font-weight:650; line-height:1.35; letter-spacing:-.025em; text-wrap:balance;
 }
-.site .pitch span {display:inline-block}
+.site .pitch span,.site .motto span {display:inline-block}
 .site .motto {width:fit-content; margin-top:14px; color:#b7c8e1; font-size:clamp(16px,1.26vw,22px); line-height:1.6}
 .site .pitch strong {color:#82c6ff; font-weight:700; white-space:nowrap; text-shadow:0 0 .7em #418bff59}
 @media(max-width:980px) {
   .site .pitch {max-width:42vw}
+  .site .motto {font-size:clamp(14px,1.6vw,16px)}
 }
 .site .go {display:flex; flex-wrap:wrap; gap:14px; margin:34px 0 21px}
 .site .go a {gap:11px; min-height:52px; padding:10px 25px; border:1px solid #adc9ff50; border-radius:12px; background:#1720389e; backdrop-filter:blur(12px)}
@@ -97,6 +98,10 @@
   .site-tools a span,.site-tools a svg:last-child {display:none}
   .site-tools {gap:12px}
   .site-tools a:last-child {padding:0; border:none; background:none}
+}
+/* Keep the bright edge of the cropped poster clear of the tagline. */
+@media(max-aspect-ratio:3/2) {
+  .site .cosmos {background-position:58% center}
 }
 @media(max-aspect-ratio:11/10), (max-width:850px) {
   .site .cosmos {
@@ -316,16 +321,10 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .site .request button {flex:none;border-radius:9px;background:#a7c6ff18;color:#b4d3ff;width:40px;height:40px}
 .site .request button:hover,.site .request button.copied {background:#a7c6ff36;color:white}
 .site .request [role=status]:not(:empty) {position:absolute;top:43px;right:0;background:#162742;color:#d5e5ff;padding:2px 6px;border-radius:6px}
-.site .explain {font-size:clamp(16px,1.23vw,20px); color:#b4c1da; margin-top:16px; max-width:min(39vw,485px); line-height:1.82; text-wrap:balance}
-.site .intro .request,.site .staff-check {width:min(46vw,580px)}
-.site .intro .request {margin-top:12px;border:1px solid #9ebfff59;border-radius:16px;padding:16px 16px 16px 20px;background:linear-gradient(110deg,#172747e8,#0c1633ce);box-shadow:inset 0 1px #ffffff0d,0 10px 32px #05081733}
-.site .intro .request code {font-size:clamp(16px,1.3vw,20px)}
-.site .staff-check {margin-top:10px;color:#bfcee7;font-size:14px;line-height:1.6}
-.site .intro .go {margin:22px 0 12px}
 .site .coding-prompt {padding:clamp(34px,4vw,66px) 0;border-bottom:1px solid var(--rule)}
 .coding-prompt .section-head {flex-wrap:wrap;gap:14px;margin:9px 0 25px}
 .site .coding-prompt .section-head h2 {font-size:clamp(26px,2.7vw,44px)}
-.site .task-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.site .task-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .site .task-grid article {display:flex;flex-direction:column;padding:clamp(18px,1.8vw,30px);border:1px solid var(--rule);border-radius:18px;background:linear-gradient(145deg,#111f37,#0b121f 70%)}
 .site .task-grid h3 {font-size:clamp(20px,1.5vw,25px);line-height:1.32;margin:5px 0 18px;letter-spacing:-.025em}
 .site .task-grid .context {color:#a5caff;font-size:14px}
@@ -334,16 +333,10 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .site .task-check svg {color:#8adebe;margin-top:4px}
 .site .coding-prompt .setup {font-size:14px;color:var(--hint);line-height:1.7;margin-top:20px;overflow-wrap:anywhere}
 .site .setup b {color:#d5e5ff;font-weight:500}
-.site .staff-check a,.site .setup a {color:#adcbff;text-decoration:underline;text-underline-offset:4px}
+.site .setup a {color:#adcbff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1050px) {
   .site .task-grid {grid-template-columns:minmax(0,1fr);gap:14px}
   .site .task-grid .request {margin-bottom:16px}
-}
-@media(max-width:760px) {
-  .site .explain {max-width:460px; font-size:15px; line-height:1.7; margin-top:12px}
-  .site .intro .request,.site .staff-check {width:min(100%,540px)}
-  .site .intro .request {padding:14px;gap:10px}
-  .site .intro .go {margin-top:18px}
 }
 
 .versions, .site .preview-link, .site .version-preview a {display:flex;align-items:center;gap:8px}

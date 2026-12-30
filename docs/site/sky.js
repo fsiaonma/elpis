@@ -988,7 +988,7 @@ void main(){
     const dy=.015*Math.sin(ang*3)+.012*y+subY*.015;
     const r=extent*(1+.064*zoom);
     const sceneLift=smooth(41.1,47,sec)*(1-smooth(58,66,sec));
-    const px=(isTall?.643:.793)+dx-(isTall?.10:.038)*sceneLift;
+    const px=(isTall?.643:.75)+dx-(isTall?.10:.038)*sceneLift;
     const py=baseY+dy*r/.34;
     const side=r*(1.52+.045*Math.sin((sec-51)*.73));
     const signX=px,signY=py+.055*r;
