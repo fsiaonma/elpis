@@ -286,3 +286,11 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 中英文首页及应用页将 AI 资讯雷达移至第 3 位，预演移至第 11 位。交换共享清单中的两项，保留各自链接及其余十项顺序。
 
 按上一版 1d95813 的四个页面交换整张卡片生成预期内容，改前顺序检查失败，改后逐字节一致。`npm run build`、`npm run docs:build`、官网和文档专项 54 项、`git diff --check` 通过。全量测试与浏览器回归由 PR 工作流执行。
+
+### WEB-03 与 WEB-08 · 首页标题显示版本
+
+- [x] 将中英文首页大标题改为 Elpis 3.0，复核手机和桌面布局。
+
+共用模板从包版本生成主、次版本号。改前 WEB-03 两项标题断言失败。加上版本号后在 320 px 复现换行，手机字号增加视口宽度上限。Chrome 运行 `node scripts/website/mobile.cjs` 和 `node scripts/website/home.cjs`，104 组布局与首页交互通过。手机使用模拟视口，未测真机。
+
+独立工作树的 .git 是文件，ghooks 安装失败后用 `npm ci --offline --ignore-scripts` 安装依赖。`npm run build`、`npm run docs:build` 重复构建比对、官网与文档专项 50 项、`npm run lint`、`npm run verify:content` 和 `git diff --check` 通过。`npm test` 日志记录 493 项通过，无失败。

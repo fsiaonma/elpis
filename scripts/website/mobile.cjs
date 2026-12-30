@@ -7,6 +7,11 @@ async function checkHomepage(p, view) {
     const errors = [];
     const center = rect => rect.top + rect.height / 2;
     const range = document.createRange();
+    const heading = document.querySelector('.intro h1');
+    range.selectNodeContents(heading);
+    if (range.getClientRects().length !== 1 || range.getBoundingClientRect().right > heading.parentElement.getBoundingClientRect().right + 1) {
+      errors.push('homepage title wraps or overflows');
+    }
     for (const el of document.querySelectorAll('.go a, .layer-list a > span')) {
       const box = el.getBoundingClientRect();
       const label = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());

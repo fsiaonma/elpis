@@ -88,7 +88,7 @@ function hero(version, {guide,tr}) {
     <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
       <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('3.1.0 预览','3.1.0 preview')} ${icon('arrow')}</a>
     </div>
-    <h1>Elpis</h1>
+    <h1>Elpis ${version.split('.', 2).join('.')}</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
