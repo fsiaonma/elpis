@@ -12,7 +12,13 @@
 
 > 在 elpis 的 dev-delivery 分支接手。先读 AGENTS.md、sdd/README.md、sdd/part7-production/ 下的 spec.md、plan.md、tasks.md 和 op-01.md。从 OP-08 核对部署终端新回执及授权，OP-09、10 分别核对独立参与者与真实反馈。OP-02 临时节点已退役，勿复用旧绑定。保留其他终端改动，不推送、不接管发布、不调用真实模型。
 
-当前本地候选为 Radar `079104c`、预演 `57a7485`、呈光 website `51b6f01`。三者均未推送。OP-01 表内保留接手时的原版本。现场运行版本仍须用部署回执独立核对。
+当前应用版本见下表与最新 OP-08 记录。OP-01 保留接手时的原版本，历史验收和授权不可直接沿用。
+
+| 应用 | 当前交付 |
+| --- | --- |
+| Radar | 已推送 `01a310e`，复用既有 Pages 工作流 |
+| 预演 | 本地 `57a7485`，真实服务待部署终端提供目标 |
+| 呈光 | 原站第 19 版 `mobile-site@ad3b82b`，来源为本地 `website@51b6f01` 的手机构建。未推送 website 或改 Pages |
 
 先看[部署工具与已有演练](op-01.md#部署工具与已有演练)。I06 历史绑定已过期，D06 的 A → E → A → B 演练可复用观测方法。不要套用旧授权、重发终态不明的操作或重复搭建其他终端正在使用的环境。
 
@@ -197,3 +203,11 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 - [呈光固定断言](op-10.md)分别在 `fe52b5d`、`82b181f`、`51b6f01` 实测 0/3 → 3/3 → 3/3，未修改候选仓。另列盲测新增的迟到与悬挂场景，避免把旧断言全绿当作已覆盖所有撤销场景。预演现版 `57a7485` 仍包含单写回归，全套 47/47 通过。
 - 主仓 `dev-delivery@c7f58b1` 临时归档 `npm ci --offline --ignore-scripts`、`npm run build`、`npm test` 628/628 通过。`node_modules/.bin/mocha test/delivery/feedback.test.js test/delivery/replay.test.js test/delivery/growth.test.js` 11/11 通过。此后主仓仅变更 Part 7 的文档和离线检查。另复跑 OP-02 新旧两份回执、OP-08 边界及示例和 Part 7 链接检查，结果符合预期。
 - 未取得获准真实反馈、两批独立分母、模型排序与实验预算。应用模型无真实配对，开发模型不启动 R36，不推荐切换，不推导 G3。无供应商账单和人工复核时长。
+
+### 2026-12-31 · OP-08 呈光原站第 19 版已发布
+
+用户授权沿用原站并升级。Sites 核实第 18 版对应 `03920db`，原站公开且有可回退的构建包。仅用本机替身复现，提前撤销后旧 Worker 仍调用上游一次，断连时未中止。用 `website@51b6f01` 干净副本 `npm ci --offline --ignore-scripts`、`npm run build`、`npm run build:phone`，`npm test` 58/58、`verify:worker`、`verify:business`、`node --test tests/copy-consent.cjs` 8/8、`verify:production` 3/3 通过。新版构建与原站服务端差异限取消处理，静态资源随构建更新。
+
+在原站源码独立副本补 `scripts/check-consent.mjs` 先失败，再同步手机构建。`npm run build`、`npm run validate`、`node scripts/check-consent.mjs` 通过。拒绝和发送前取消均没有替身调用，传输中与解码中取消各一次且上游信号中止，不重试。原站仅提交 Worker 和回归，未改访问范围、存储绑定、表结构或旧数据。Sites 发布成功，版本 19 对应 `ad3b82b8e74d7dbab60c3091c22de033ab525512`。匿名读取[原站](https://seaflow-h5.active-moth-0679.chatgpt.site/)首页及 `/assets/index-BTPHIRM3.js`、`/sample.jpg`，入口版本与两份文件字节匹配。
+
+未使用生产用户备份或外部模型。若版本异常，停止试用，先核对操作终态，必要时经授权恢复第 18 版并停用云端。线上中止传递、账单、人工时间与真人重复完成待核。本次未开始共同观察期。
