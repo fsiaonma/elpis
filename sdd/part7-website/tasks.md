@@ -262,3 +262,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 精简八条双语简介并检查首页和应用页各断点，随 CA-19 交付。
 - 首轮 Chrome 在 320 px 复现八条中文简介换行。第一次缩短后仍有一条在 1191 px 四列布局换行，再次精简后通过。保留字号、预览和链接，无裁切或省略号。
 - 运行 `node scripts/website/gallery.cjs` 核对中英文首页与应用页各 11 种视口宽度，352 次单行检查和 32 次演示打开通过。`node scripts/website/mobile.cjs` 的 104 组布局通过，使用模拟视口。构建、文档生成、lint、归档内容校验、差异检查、官网专项 13 项、应用专项 6 项与 `npm test` 493 项通过。
+
+### WEB-04 与 WEB-06 补充 · 四个新应用
+
+- [x] 接入呈光 AI、小芽、预演和心屿，核对双语入口、静态链接、预览图与全屏示例。
+
+新应用排在前四位，保留原八项和对应锚点。四张官网截图以 800 × 500 WebP 保存。按四个仓库本地的 `origin/main` 核对能力声明、源码和中英文 README 章节。呈光使用公开仓库名 `elpis-chenguang`。
+
+- 更新断言后先复现 7 项失败。基于 main 单独构建，运行 `npm run build`、`npm run docs:build`、`npm run verify:content`、`git diff --check` 通过。Mocha 的 website、part8、docs 专项 54 项和 `node --test sdd/part8-apps/*.test.cjs` 6 项通过。
+- 开发时用 Chrome 核对 104 组布局、48 次模拟演示交互、无脚本访问和首页导航。另从本地双语应用页打开四个真实 Pages 演示，确认首屏控件可见。预演通过 EN 按钮切换语言，其余三项支持英文直达。仅使用模拟手机视口，未验证业务后端。
