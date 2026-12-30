@@ -2,7 +2,7 @@
 
 [规格](spec.md) · [实施方案](plan.md) · [第三轮复核](third-review.md) · [上轮阶段复核](recheck.md) · [工程复核](review.md) · [首轮复核](decision.md) · [SDD 索引](../README.md)
 
-**第四轮基线 3e907c0，已处理 8/12，下一项 VD-03A 同版封存。** [第三轮](#第三轮整改清单)共 7 项通过、3 项未通过、2 项待验。R20、R22、R23 未通过，R24 依预试结果暂停。旧批原分保留。本轮 R25～R36 共 12 项，P0 八项、P1 三项、P2 一项。
+**第四轮基线 3e907c0，已处理 8/12，下一项 VD-17 工程复核。** [第三轮](#第三轮整改清单)共 7 项通过、3 项未通过、2 项待验。R20、R22、R23 未通过，R24 依预试结果暂停。旧批原分保留。本轮 R25～R36 共 12 项，P0 八项、P1 三项、P2 一项。
 
 **Part 6 的工程终点**是八项本地验收通过、VD-03A 同版封存与回退通过、VD-17 给出一次可复核的决定。[工程目标排期](plan.md#执行顺序与阶段验收)为开始实施后的两个开发日，以实测为准。满足后可以转入下一阶段。无需等待新模型对照、外部招募或增长观察。未完成的产品验证继续保留在本表，不能据工程结项对外宣称目标已达成。[完整收尾规则](spec.md#part-6-何时结束)
 
@@ -75,6 +75,8 @@
 **R31 · 通过。** `npm run build`，`mocha test/delivery/skill-drift.test.js test/release/project-skills.test.js` 先 1 败，最终 6 过。存量知识库的包内版、旧版、核对双摘要后更新 3/3，另将 H1 原文件和第三轮版分别回退并逐字节复查，原拒绝用例与规则不变。[同号差异证据](sessions/r31.json)。`--check` 与计划预览只读，未知差异需手工合并。拒绝符号链接、已有备份与自定义覆盖。此处只复验交接资料，不计 H1 独立表现。
 
 **R33 · 通过。** `npm run build`、`_ENV=local mocha test/delivery/{socket,run,inspect}.test.js` 先复现禁连仍查询，再发现残缺记录误记拒绝，修复后 9 过。[本机受控实验](../../test/delivery/socket.test.js)正常历史可查，服务离线、拒绝、版本不符和证据残缺分别阻塞，禁连 0 次尝试，拒绝和离线不区分请求是否存在，记录内容不变。独立助手按 VD-18 另列。
+
+**VD-03A 工程封存 · 通过。** 从 `git archive 4317ace` 隔离执行 `npm ci --offline --ignore-scripts`、`npm run build`、`npm pack`、`npm test`，621 过。以[同一归档](lab/fourth.json)运行 `node sdd/part6-delivery/lab/consumer.cjs <tgz>`，三入口独立加载、类型、历史回执、空应用 44 过。R26 安装器重跑 4/4，故障差异及修复结果逐项与旧版一致。`node sdd/part5-ai-engineering/coding-agent/rollback.cjs <正式包> <候选包>` 正式 → 候选 → 原锁恢复通过。沿用[九模块十函数](consumer.md)，未加应用适配器或默认服务。VD-03A 人工耗时仍待验。
 
 ## 原任务与结项条件
 

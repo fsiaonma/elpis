@@ -1,0 +1,18 @@
+{
+  "candidate": "sha512-bXXdfgHSSX9D+VrPH2sBm/3nxV/ja+md1bvW63QoPZxbpsQ+a57YzkfQLATcul79/KoEx1hzViPCntt/qqGUvQ==",
+  "source": "4317ace1e0c8413212b408bcc0288f29b9bcbc01",
+  "version": "3.0.0",
+  "policy": "ba63fb3",
+  "limits": {
+    "paidRequests": 0,
+    "sessions": {
+      "R33": 4,
+      "R35": 26,
+      "R32": 12,
+      "R36": [
+        48,
+        48
+      ]
+    }
+  }
+}
