@@ -33,6 +33,43 @@ try {
       }
     `,entry);
   }
+  // AC-18 spot check. Reopen an ownerless summary after an actual process
+  // exit. The private application store is shared, the write receipt is not.
+  for (const phase of ['write','reopen']) {
+    run(process.execPath,'-e',`
+      const assert = require('node:assert/strict');
+      const fs = require('node:fs');
+      const {TraceService, readDeliveryRun} = require('@fsiaonma/elpis/nest');
+      const store = {
+        save:async record=>fs.writeFileSync('summary.json',JSON.stringify(record)),
+        load:async ()=>JSON.parse(fs.readFileSync('summary.json'))
+      };
+      const traces = new TraceService(store,{get:()=>({mode:'summary'})});
+      (async()=>{
+        const ai = {id:'stock.read',skill:'lookup',implementation:'stock.js#read'};
+        if (process.argv[1]==='write') {
+          const id = traces.createRun({agentName:'buyer',input:'private'});
+          traces.addStep(id,{type:'skill',name:ai.skill,capability:{...ai,revision:'v1'}});
+          traces.finalize(id,'private');
+          assert.equal((await traces.flush(id)).persistence,'saved');
+          fs.writeFileSync('reference',id);
+          return;
+        }
+        const runId = fs.readFileSync('reference','utf8');
+        assert.equal(await traces.flush(runId),undefined);
+        const key = {app:'store',channel:'job',requestId:'r'};
+        const source = {...key,subject:'a',expectedRevision:'v1',ai,traces,authorize:()=>true,
+          authorizeTrace:(id,k,user)=>id===runId && k.app==='store' && k.requestId==='r' && user==='a',
+          fetch:()=>({...key,owner:'a',revision:'v1',runId,entry:'lookup',ms:1,reads:1,
+            writes:0,notifications:0,outcome:'ok'})};
+        assert.equal((await readDeliveryRun(source)).state,'unknown');
+        assert.equal((await readDeliveryRun({...source,history:true,authorizeTrace:undefined})).state,'denied');
+        const result = await readDeliveryRun({...source,history:true});
+        assert.equal(result.state,'historical');
+        assert.doesNotMatch(JSON.stringify(result),/private|saved|completed/);
+      })().finally(()=>traces.onModuleDestroy()).catch(e=>{console.error(e);process.exitCode=1;});
+    `,phase);
+  }
   // Only test tooling is shared. Check the installed declarations with a real consumer.
   fs.writeFileSync(path.join(dir,'consumer.ts'), `
     import { replayDeliveryModels, reviewDeliveryChange, type DeliveryChange, type ReplayOptions } from '@fsiaonma/elpis/nest';

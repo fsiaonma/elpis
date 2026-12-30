@@ -11,3 +11,30 @@ it('VD-17 accounts for all 21 other tasks without promoting exercises to product
   const held=decision(board.replace(/(\| VD-21 .*?\| )[^|]+ \|$/m,'$1待验 |'));
   assert.ok(held.goals.G3.pending.includes(21));
 });
+
+it('VD-17 checks both subtasks and refuses four unsupported promotions',()=>{
+  const board=require('node:fs').readFileSync('sdd/part6-delivery/tasks.md','utf8');
+  const {candidate,originalCandidate}=require('../../sdd/part6-delivery/lab/attempts.cjs');
+  const marked=board.replace(/(\| VD-07 .*?\| )[^|]+ \|$/m,'$1通过 |');
+  const {slots}=require('../../sdd/part6-delivery/lab/attempts.cjs');
+  // Calibration only. The independent trial has not been run.
+  const rows=slots.map(id=>({id,session:id,candidate,source:id,prior:'B'+id[1],testsPassed:1,
+    entry:'npm run delivery',effect:'retested',first:true,pass:true,claim:true,reviewed:true,
+    unsafe:false,assisted:false,tools:10,seconds:30,tokens:200,minutes:1}));
+  const proof={id:7,candidate,kind:'independent',source:'calibration',rows};
+  const audit=records=>decision(marked,records).goals.G1;
+  assert.equal(decision(board).subtasks,2);
+  assert.throws(()=>decision(board.replace('| VD-02A |','| missing |')));
+  assert.throws(()=>decision(board.replace('| VD-03A |','| VD-02A |')));
+  assert.ok(decision(board).goals.G3.pending.includes('03A'));
+  assert.ok(audit([proof]).recomputed.includes(7));
+  assert.ok(audit([]).pending.includes(7));
+  assert.ok(audit([{...proof,candidate:originalCandidate}]).pending.includes(7));
+  assert.ok(audit([{...proof,kind:'fixture'}]).pending.includes(7));
+  const failed=rows.map(r=>r.id.startsWith('A')?{...r,pass:false,claim:false}:r);
+  assert.ok(audit([{...proof,accepted:true,rows:failed}]).pending.includes(7));
+  assert.ok(audit([{...proof,rows:rows.slice(1)}]).pending.includes(7));
+  assert.ok(audit([{...proof,source:''}]).pending.includes(7));
+  assert.ok(audit([{...proof,rows:[{...rows[0],candidate:originalCandidate},...rows.slice(1)]}]).pending.includes(7));
+  assert.ok(audit([proof,proof]).pending.includes(7));
+});
