@@ -1,0 +1,12 @@
+const assess = require('../../part5-ai-engineering/dx/trial.cjs');
+function cohort({rows,asOf,version}) {
+  if (version !== '3.0.0') throw Error('Separate versions into different cohorts');
+  const result = assess(rows,asOf);
+  const first = rows.filter(r=>r.state==='trial').sort((a,b)=>Date.parse(a.started)-Date.parse(b.started)||a.id-b.id).slice(0,5);
+  return {...result,version,positions:first.map(({id,help,seconds,started,retries})=>({
+    id,help,seconds:Object.fromEntries(['first','install','network','result','app','adoption'].map(k=>[k,seconds[k]])),
+    retries,due:new Date(Date.parse(started)+14*86400000).toISOString()
+  }))};
+}
+module.exports=cohort;
+if(require.main===module) console.log(JSON.stringify(cohort(JSON.parse(require('node:fs').readFileSync(0))),null,2));
