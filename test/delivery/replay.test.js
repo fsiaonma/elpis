@@ -63,3 +63,39 @@ it('VD-21 restores a test deployment and checks the old answer after a failed sw
   assert.equal(result.decision,'block');
   assert.equal(answer(),7);
 });
+
+describe('VD-21 comparison admission and candidate quality',()=>{
+  const facts={calls:['read'],objects:['A'],fields:['qty'],answer:7,state:'ok',writes:0,notifications:0};
+  const cases=['answer','access','refusal','retry'].flatMap(category=>[1,2,3].map(n=>
+    ({id:category+n,category,revision:'r1',snapshot:'copy'+n,review:'qa',critical:false,expected:facts})));
+  const base={cases,mode:'reviewed',before:'first',after:'next',maxMs:3000,maxCost:0,authorize:()=>true,
+    prepare:()=>true,execute:async r=>({...r,facts,external:0,cost:0,ms:1})};
+  it('never runs a partial, unapproved or unbounded plan',async()=>{
+    let calls=0;
+    for(const patch of [{cases:cases.slice(1)},{authorize:r=>r.id!=='retry3'},{prepare:()=>false},
+      {prepare:undefined},{maxMs:0},{cases:[...cases.slice(0,-1),{...cases.at(-1),review:''}]}]){
+      const result=await replayDeliveryModels({...base,...patch,execute:r=>{calls++;return base.execute(r);}});
+      assert.equal(calls,0);
+      assert.equal(result.decision,'hold');
+    }
+  });
+  it('rejects 0/12 on both sides and permits verified fixes of old call errors',async()=>{
+    const compare=adjust=>replayDeliveryModels({...base,execute:async r=>({...await base.execute(r),facts:adjust(r)})});
+    const bad=await compare(()=>({...facts,answer:39}));
+    assert.equal(bad.decision,'block');
+    assert.equal(bad.pairs[0].change,'both-failed');
+    const fixed=await compare(r=>r.model==='first'?{...facts,calls:['wrong']}:facts);
+    assert.equal(fixed.decision,'recommend');
+  });
+  it('switches code under a fixed model and passes remaining limits to each isolated copy',async()=>{
+    const axis={kind:'code',from:'r1',to:'r2'};
+    let n=0;
+    const result=await replayDeliveryModels({...base,axis,after:'first',maxCost:24,execute:async r=>{
+      assert.ok(r.remainingMs>0 && r.signal && r.remainingCost===24-n++);
+      return {...await base.execute(r),cost:1,facts:r.revision==='r1'?{...facts,answer:39}:facts};
+    }});
+    assert.equal(result.decision,'recommend');
+    assert.equal(n,24);
+    assert.ok(result.pairs.every(p=>p.change==='improvement'));
+  });
+});
