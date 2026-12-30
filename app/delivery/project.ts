@@ -136,7 +136,12 @@ export function developmentPlan(query:string, definitions:AnalysisDefinition[]=r
       state:tests.length?'review-linked-check':'no-linked-check',
       testLines:tests.map(t=>t.line),command:local.command};
   });
-  return {id,entries:view.entries,references,regressions,handoff,
+  let guidance;
+  try {
+    const {state,next}=require('../../starter/skills.cjs').inspectDev();
+    guidance={state,next};
+  } catch { guidance={state:'unavailable',next:'review local Skill files safely'}; }
+  return {id,entries:view.entries,references,regressions,handoff,guidance,
     identity:identitySummary(view,[...callers],[...gaps]),acceptance:'not-run',access:{state:'unverified',rules:view.rules,
     review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
     impact:impact.state,candidateCallers:[...callers],

@@ -1,0 +1,67 @@
+[
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "current",
+    "local": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "keep project instructions"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "previous",
+    "local": "eb3ba7c137fc320531d905d3a2dfb83e7680054f9a4cac8b8252219bb777f739",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "compare files; after approval use --update-dev <local> <packaged>"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "current",
+    "local": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "keep project instructions",
+    "backup": ".agents/skills/elpis-dev/SKILL.md.previous"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "previous",
+    "local": "eb3ba7c137fc320531d905d3a2dfb83e7680054f9a4cac8b8252219bb777f739",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "compare files; after approval use --update-dev <local> <packaged>"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "previous",
+    "local": "4728cc0481c31426509ea43c77e8591f88e255bf400a725e578aaa44d7d1d874",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "compare files; after approval use --update-dev <local> <packaged>"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "current",
+    "local": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "keep project instructions",
+    "backup": ".agents/skills/elpis-dev/SKILL.md.previous"
+  },
+  {
+    "file": ".agents/skills/elpis-dev/SKILL.md",
+    "source": "skills/elpis-dev/SKILL.md",
+    "version": "3.0.0",
+    "state": "previous",
+    "local": "4728cc0481c31426509ea43c77e8591f88e255bf400a725e578aaa44d7d1d874",
+    "packaged": "f3da9ddeb48ab44e182678b5b733b02af7e73757b1749b1d8570013809af2364",
+    "next": "compare files; after approval use --update-dev <local> <packaged>"
+  }
+]

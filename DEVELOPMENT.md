@@ -105,3 +105,7 @@ function tags(message) {
 ```
 
 返回 null 时明确说明缺少完整依据。确需全部标签时，由服务端先授权并投影字段，再对该项设置 `compact: false` 及有限的 `maxPayloadLength`。不得从摘要补写原文。回归测试用本次运行的 `await traces.flush(runId)` 核实保存结果，再取回记录。未启用的存储目录可能尚未创建，仅对不存在的可选目录按空处理，其他读错继续报错。
+
+### 接手旧项目的开发指引
+
+在项目根目录运行 `node node_modules/@fsiaonma/elpis/starter/skills.cjs --check`。它只比较项目 elpis-dev 和安装包中的同名 Skill，版本号相同也要看内容。用 `git diff --no-index -- .agents/skills/elpis-dev/SKILL.md node_modules/@fsiaonma/elpis/skills/elpis-dev/SKILL.md` 查看差异。缺失时先预览安装，未知修改手工合并并保留团队约定。已识别的旧副本经确认后可将检查返回的 local 和 packaged 两项摘要依次传给 `--update-dev`。它会保留同目录的 `SKILL.md.previous`，已有备份时停止。回退前核对本地文件没有后续编辑，确认后用备份还原。更新或回退后重跑原拒绝回归，重新核对权限待决事项。
