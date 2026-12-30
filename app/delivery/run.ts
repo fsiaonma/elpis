@@ -47,7 +47,7 @@ export async function readDeliveryRun(source: DeliverySource) {
     if (!ai) return runId === undefined ? summary : unknown;
     if (!traces || !runId?.trim()) return unknown;
     const status = await traces.flush(runId);
-    if (status?.persistence !== 'saved' || status.execution === 'running') return unknown;
+    if (status?.persistence !== 'saved' || !['completed','failed','cancelled'].includes(status.execution)) return unknown;
     const trace = await traces.load(runId);
     if (!trace || trace.runId !== runId || (trace.owner !== undefined && trace.owner !== subject)
       || !Array.isArray(trace.steps)) return unknown;

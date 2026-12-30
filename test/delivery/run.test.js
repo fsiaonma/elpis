@@ -19,6 +19,8 @@ describe('VD-04 runtime evidence', () => {
     assert.deepEqual(await inspect({subject:'b'}),{state:'denied'});
     assert.equal((await inspect({expectedRevision:'v2'})).state,'version');
     assert.equal((await inspect({fetch:()=>({...row,ms:null})})).state,'unknown');
+    const broken={flush:async()=>({persistence:'saved'}),load:async()=>saved};
+    assert.equal((await inspect({traces:broken})).state,'unknown');
     const normal = await inspect();
     assert.equal(normal.state,'observed');
     assert.equal(normal.runId,runId);

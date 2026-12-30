@@ -48,7 +48,7 @@ export async function replayDeliveryModels(options: ReplayOptions) {
   const {before,after,mode,maxCost,maxMs} = options;
   const cases = structuredClone(options.cases);
   const pairs = [];
-  let cost = 0, ms = 0, stop = false, block = false, delta = 0;
+  let cost = 0, ms = 0, measured = true, stop = false, block = false, delta = 0;
   if (!money(maxCost) || !money(maxMs) || !before.trim() || !after.trim() || before===after ||
     !['fixture','reviewed'].includes(mode) || new Set(cases.map(c=>c.id)).size !== cases.length) {
     throw new TypeError('Invalid replay plan');
@@ -61,8 +61,8 @@ export async function replayDeliveryModels(options: ReplayOptions) {
     try {
       if (await options.authorize({id,model,snapshot}) !== true) return null;
       const row = await options.execute({id,model,snapshot});
-      if (row.external !== 0) { block = stop = true; return null; }
-      if (!money(row.cost) || !money(row.ms)) { stop=true; return null; }
+      if (row.external !== 0) { measured = false; block = stop = true; return null; }
+      if (!money(row.cost) || !money(row.ms)) { measured=false; stop=true; return null; }
       cost += row.cost;
       ms += row.ms;
       if (cost > maxCost || ms > maxMs) stop = true;
@@ -72,7 +72,7 @@ export async function replayDeliveryModels(options: ReplayOptions) {
         .filter(k=>!isDeepStrictEqual(row.facts[k],expected[k]));
       if (mismatch.some(k=>k!=='answer' && k!=='state') || (model===after && c.critical && mismatch.length)) block=true;
       return {passed:!mismatch.length,mismatch,cost:row.cost,ms:row.ms};
-    } catch { stop=true; return null; }
+    } catch { measured=false; stop=true; return null; }
   }
   for (const c of cases) {
     const old = await measure(c,before);
@@ -86,5 +86,5 @@ export async function replayDeliveryModels(options: ReplayOptions) {
   }
   const decision = block ? 'block' : hold || stop ? 'hold' : delta<0 ? 'block'
     : mode==='fixture' ? 'exercise' : 'recommend';
-  return {before,after,mode,pairs,cost,ms,decision};
+  return {before,after,mode,pairs,cost:measured ? cost : null,ms:measured ? ms : null,decision};
 }

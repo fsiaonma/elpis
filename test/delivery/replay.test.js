@@ -32,6 +32,7 @@ describe('VD-21 isolated model replay', () => {
     for(const patch of [{cost:null},{revision:'v0'},{ms:100}]) {
       const result=await run({},{execute:async r=>({...r,cost:0,ms:1,revision:'v1',facts,external:0,...patch})});
       assert.equal(result.decision,'hold');
+      if(patch.cost===null) assert.equal(result.cost,null);
     }
     assert.equal((await run({},{cases:cases.slice(1)})).decision,'hold');
   });

@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const {protocol,score,history}=require('./baseline.cjs');
-const candidate='sha512-Q6ye6WsJizAOEKSYgfTfpyUze2KDRjNPaNzRXQIMlj3XKf3iwqQPNMxRF4NtfwN8fmIfeh3Y5yUOqbCNmt7yJg==';
+const candidate='sha512-J8hw/ys3AkCjPV/rLroIyhbPcRVy+0rLB0U+R8tKeU05ymafKc9WDVwVGyyKtuXqCbGuNW1my6q26yJ+GzWZOA==';
 const slots=Array.from({length:protocol.repeats},(_,i)=>protocol.fixed.map(k=>k+(i+1))).flat();
 function grade(rows) {
   history();
