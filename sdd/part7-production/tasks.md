@@ -211,3 +211,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 在原站源码独立副本补 `scripts/check-consent.mjs` 先失败，再同步手机构建。`npm run build`、`npm run validate`、`node scripts/check-consent.mjs` 通过。拒绝和发送前取消均没有替身调用，传输中与解码中取消各一次且上游信号中止，不重试。原站仅提交 Worker 和回归，未改访问范围、存储绑定、表结构或旧数据。Sites 发布成功，版本 19 对应 `ad3b82b8e74d7dbab60c3091c22de033ab525512`。匿名读取[原站](https://seaflow-h5.active-moth-0679.chatgpt.site/)首页及 `/assets/index-BTPHIRM3.js`、`/sample.jpg`，入口版本与两份文件字节匹配。
 
 未使用生产用户备份或外部模型。若版本异常，停止试用，先核对操作终态，必要时经授权恢复第 18 版并停用云端。线上中止传递、账单、人工时间与真人重复完成待核。本次未开始共同观察期。
+
+### 2026-12-31 · OP-08 Radar 恢复采集并发布
+
+- 用户授权修复并发布。核对原定时工作流为 active，最近两次计划任务成功。北京时间 05:12 公开快照仍为 02:12，之后到人工处置前未见新任务。缺平台触发原因，不能断言后台执行失败。保留整点和半点、同一并发组和两条归档分支，不启第二套调度。
+- `079104c` 的新回归先失败。`01a310e` 给原手动入口加 `without_models`，走原有半小时防重和归档校验，不向该步骤提供模型密钥。隔离安装、`npm run build`、`node --test test/pages.test.mjs` 11/11、`npm test` 137/137、`verify:business`、`verify:impact`、能力快照与站点检查通过。正常快进推送 `22c937e → 01a310e`。[静态发布](https://github.com/fsiaonma/elpis-radar/actions/runs/52842403629)跳过采集及归档写入，公开版本已更新，成功采集时间未变。
+- 确认无新任务后在原工作流仅[补采一次](https://github.com/fsiaonma/elpis-radar/actions/runs/52842664870)，模型步骤跳过，采集与发布均成功。05:23:20 采集，05:24:03 发布。`radar-data` 从 `2ada3e4` 前进到 `46c06e2`，`radar-cognition` 仍为 `f882055`。[公开快照](https://fsiaonma.github.io/elpis-radar/latest.json)版本匹配，60 个响应来源、587 条有效输入、1184 个展示条目。原调度后续稳定性、费用和人工耗时待核。若再次过期，先核最新任务终态和归档，参照 Radar `DEPLOY.md`。共同观察期尚未开始。
