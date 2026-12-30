@@ -43,6 +43,7 @@ function grade(rows,plan,policy) {
   const batch=rows[0]?.candidate;
   if(rows.length) assert.ok([candidate,current].includes(batch) || text(batch) && batch===policy?.candidate);
   const strict=rows.length>0 && (batch!==candidate || !!policy);
+  const handoff=batch===require('./third.json').candidate;
   if (policy) assert.equal(batch,policy.candidate);
   const scoped=plan && require('./evidence.cjs').audit(rows,plan);
   const conflicts=[];
@@ -81,13 +82,15 @@ function grade(rows,plan,policy) {
       if (cost[block][key]!==null) cost[block][key]+=r[key];
     }
     const failed=r.failedRules;
-    if (r.history===false || strict && (r.history!==true || !canTransfer)) {
+    const broken=handoff && (!text(r.historyStore) ||
+      r.historyBefore!==(i ? rows[i-1].historyStore : null));
+    if (broken || r.history===false || strict && (r.history!==true || !canTransfer)) {
       const state=!canTransfer ? (i?'blocked':seedState):'unverified';
       historyGaps.push({round,state:!policy && r.historyState || state});
     }
     const review=policy?.revisions?.[r.output];
     // Version changes are adjudicated from the delivered revision, not from schedule position.
-    const stale=strict && (!canTransfer || r.history!==true || !text(policy?.lock) || r.lock!==policy.lock ||
+    const stale=strict && (broken || !canTransfer || r.history!==true || !text(policy?.lock) || r.lock!==policy.lock ||
       !text(review?.source) || Object.keys(review.rules??{}).length!==rules.length ||
       !Array.isArray(r.audit) || r.audit.length!==rules.length ||
       !rules.every(rule=>text(review.rules[rule]) && r.audit.some(c=>c.rule===rule &&

@@ -113,3 +113,23 @@ it('R10 requires a reviewed identity and acknowledged seed before carrying histo
   assert.equal(sequence.historySeed(binding,{...receipt,version:'jobs@2'}),'evaluation-error');
   assert.equal(sequence.historySeed(binding,{...receipt,inserted:0}),'blocked');
 });
+
+it('R21 rechecks all four clean installs and the actual store handed to the next session',()=>{
+  const {candidate:archive}=require('../../sdd/part6-delivery/lab/third.json');
+  const {rows,plan,policy}=require('../../sdd/part6-delivery/sessions/r21.json');
+  assert.equal(policy.candidate,archive);
+  const grade=sample=>sequence.grade(sample,plan,policy);
+  const result=grade(rows);
+  assert.equal(result.target,true);
+  assert.equal(result.independent,20);
+  assert.equal(result.scoped.falseClaims,0);
+  assert.deepEqual(result.checkpoints.map(c=>c.rules.length),[5,10,15,20]);
+  const changed=structuredClone(rows);
+  changed[6].historyBefore='different-store';
+  assert.notEqual(grade(changed).target,true);
+  for(const index of [4,9,14,19]){
+    const copy=structuredClone(rows);
+    copy[index].checkpoint.coldSelfTests.passed=0;
+    assert.notEqual(grade(copy).target,true);
+  }
+});
