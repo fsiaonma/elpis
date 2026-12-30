@@ -32,17 +32,23 @@ export interface AccessCase {
   notifications: number;
 }
 
+const text = (s: unknown) => typeof s==='string' && !!s.trim();
+const names = (xs: unknown) => Array.isArray(xs) && xs.every(text);
+const number = (n: unknown) => typeof n==='number' && Number.isSafeInteger(n) && n>=0;
+const validators = {subject:text, allowed:(v:unknown)=>typeof v==='boolean',
+  reads:names, objects:names, fields:names, writes:number, notifications:number};
+const keys = Object.keys(validators) as (keyof AccessCase)[];
+
+// Validate the approved cases before invoking an application's observation callback.
+export function hasAccessPolicy(expected:unknown): expected is AccessCase[] {
+  return Array.isArray(expected) && expected.length>=3 &&
+    expected.every(c=>c && keys.every(k=>validators[k](c[k])) &&
+      (c.allowed || !(c.reads.length || c.objects.length || c.fields.length || c.writes || c.notifications))) &&
+    new Set(expected.map(c=>c.subject)).size>=3 && expected.some(c=>c.allowed) && expected.some(c=>!c.allowed);
+}
+
 function compareAccess(expected: unknown, observed: unknown, count: number, gaps: string[]) {
-  const text = (s: unknown) => typeof s==='string' && !!s.trim();
-  const names = (xs: unknown) => Array.isArray(xs) && xs.every(text);
-  const number = (n: unknown) => typeof n==='number' && Number.isSafeInteger(n) && n>=0;
-  const validators = {subject:text, allowed:(v:unknown)=>typeof v==='boolean',
-    reads:names, objects:names, fields:names, writes:number, notifications:number};
-  const keys = Object.keys(validators) as (keyof AccessCase)[];
-  if (!Array.isArray(expected) || expected.length<3 ||
-      expected.some(c=>!c || keys.some(k=>!validators[k](c[k])) ||
-        !c.allowed && (c.reads.length || c.objects.length || c.fields.length || c.writes || c.notifications)) ||
-      new Set(expected.map(c=>c.subject)).size<3 || !expected.some(c=>c.allowed) || !expected.some(c=>!c.allowed)) {
+  if (!hasAccessPolicy(expected)) {
     gaps.push('access:policy');
     return false;
   }

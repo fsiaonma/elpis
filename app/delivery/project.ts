@@ -5,7 +5,7 @@ import { describeCapability } from '../capability/definition';
 import { inspectImpact } from '../capability/impact';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
-import { assessDelivery, type DeliveryReview, type DeliveryResult } from './acceptance';
+import { assessDelivery, hasAccessPolicy, type DeliveryReview, type DeliveryResult } from './acceptance';
 import { discoverDeliveryChanges } from './discover';
 import { readDeliveryKnowledge, type DeliveryFact, type KnowledgeQuery } from './knowledge';
 import { planCapabilityChecks } from './checks';
@@ -74,7 +74,9 @@ export function developmentPlan(id:string, definitions:AnalysisDefinition[]=read
     for(const gap of scan.gaps) gaps.add(gap);
     for(const ref of scan.candidate) if(ref.kind==='caller') callers.add(ref.file);
   } else gaps.add('sources');
-  return {id,acceptance:'not-run',impact:impact.state,candidateCallers:[...callers],
+  return {id,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
+    review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
+    impact:impact.state,candidateCallers:[...callers],
     limits:coverage.limits,gaps:[...gaps],local:localCheck(view),
     next:'review candidate callers and local tests, obtain authorization, rerun the regression before formal review'};
 }
@@ -103,6 +105,12 @@ async function checkProject(id: string) {
       !approval.reviewer?.trim() || !approval.ruleVersion?.trim() || !approval.expectations?.length) return stop('review');
     const rules=[...new Set(approval.expectations.map(c=>c.rule))].map(rule=>({id:rule,rollback,
       behavior:approval.expectations.filter(c=>c.rule===rule).map(c=>c.kind)}));
+    for (const rule of rules) {
+      const access=approval.expectations.filter(c=>c.rule===rule.id && c.kind==='authorization');
+      if(access.length!==1 || !hasAccessPolicy(access[0].value)) {
+        return {...stop('access:policy'),next:'confirm subjects, objects, fields and denied effects before observing'};
+      }
+    }
     const plan=planCapabilityChecks(report,rules);
     const linked=checkHandoff(definitions,approval,project.handoff,plan.gaps);
     const actual=plan.gaps.length ? [] : await project.observe();

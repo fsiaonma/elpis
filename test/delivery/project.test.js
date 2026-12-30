@@ -75,6 +75,15 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
       if(ai) Object.assign(expected,{dispatch:'extract',answer:'Ada'});
       const review={id:def.id,revision:'v1',reviewId:'audit',reviewer:'policy',ruleVersion:'1',
         expectations:Object.entries(expected).map(([kind,value])=>({rule:'AC-1',kind,value}))};
+      for(const identity of [undefined,[{origin:'localhost',signed:true}]]){
+        const expectations=review.expectations.filter(item=>item.kind!=='authorization');
+        if(identity) expectations.push({rule:'AC-1',kind:'authorization',value:identity});
+        save('review.json',JSON.stringify({...review,expectations}));
+        const blocked=run([cli,'delivery',def.id],false);
+        assert.equal(blocked.state,'incomplete');
+        assert.ok(blocked.gaps.includes('access:policy'));
+        assert.ok(!fs.existsSync(path.join(cwd,'observed')));
+      }
       save('review.json',JSON.stringify(review));
       const result=run([cli,'delivery',def.id]);
       assert.equal(result.state,'passed');
@@ -113,6 +122,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
       fs.unlinkSync(path.join(cwd,'review.json'));
       assert.equal(run([cli,'delivery',def.id],false).state,'incomplete');
       fs.unlinkSync(path.join(cwd,'loaded'));
+      if(fs.existsSync(path.join(cwd,'observed'))) fs.unlinkSync(path.join(cwd,'observed'));
     }
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
