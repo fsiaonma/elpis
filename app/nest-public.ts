@@ -90,3 +90,4 @@ export * from './delivery/acceptance';
 export * from './delivery/inspect';
 export * from './delivery/repair';
 export * from './delivery/discover';
+export * from './delivery/knowledge';
