@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**Part 7 · 部署基建与已有应用产品化，当前仅规划。** 新终端从[任务板与接手说明](part7-production/tasks.md#新终端从这里开始)进入，首项 OP-01。先读 [AGENTS.md](../AGENTS.md)、[规格](part7-production/spec.md)与[方案](part7-production/plan.md)。Part 6 已结项，保留[三个目标的判断](part6-delivery/closeout.md)与[原验收结果](part6-delivery/tasks.md)。
+**Part 7 · 部署基建与已有应用产品化。** 新终端从[任务板与接手说明](part7-production/tasks.md#新终端从这里开始)确定当前任务。先读 [AGENTS.md](../AGENTS.md)、[规格](part7-production/spec.md)、[方案](part7-production/plan.md)与 [OP-01 基线](part7-production/op-01.md)。Part 6 已结项，保留[三个目标的判断](part6-delivery/closeout.md)与[原验收结果](part6-delivery/tasks.md)。
 
 | 阶段 | 需求 | 方案 | 任务与验收 | 相关记录 |
 | --- | --- | --- | --- | --- |
