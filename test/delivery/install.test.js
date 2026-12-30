@@ -8,6 +8,7 @@ describe('VD-02 recovery before running a starter', () => {
     assert.match(check({lock:null}),/cache/);
     assert.match(check({existing:true}),/new directory/);
     assert.match(check({lock:{...base.lock,integrity:'other'}}),/restore/);
+    assert.match(check({delivery:false}),/delivery/);
     assert.match(check({template:false}),/guide/);
     assert.match(check({guide:false}),/restore/);
   });

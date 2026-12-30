@@ -145,6 +145,10 @@ AC-10。按原反例在两批均复现虚假 +50 个百分点。固定种子 204
 
 AC-17。[接入审查](consumer.md)覆盖 9 个模块和 10 个函数。模板原先复制整份运行器，先补失败断言再精简。npm run build、npm run verify:content、npm test 549 例、lab/consumer.cjs 独立安装 32 例、三个进程加载、严格 TypeScript 调用、npm run verify:release 与正式 3.0.0 回退通过。按归档完整性另封新批次。未获得真实人工计时，接入节省待验，后续仅沿用工程证据。
 
+### VD-02 · 复验 · 待验
+
+AC-01。缺运行器原误判 ready。mocha test/delivery/install.test.js 1 例通过。离线空目录安装 VD-03A 归档再生成 agent，父项目与子应用均用 lab/install.cjs 查锁得到 ready。审查合成快照后 npm run delivery 成功，测试目录在声明范围外已提示。3.0.0 回退见 03A。Codex 仅复核了本地项目元数据，A/B 真实无预装会话未启动。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。
