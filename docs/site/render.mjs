@@ -113,10 +113,17 @@ function cards({en,root,tr,full}) {
       ? source + tr('README.zh-CN.md#','README.md#') + tr(...example.readme)
       : app.href + (app.id === 'radar' ? '' : 'site/') + 'business.html';
     const preview = root+'site/previews/'+app.id+'.webp';
-    const card = `<a class="app-card" href="${app.href}${lang}" data-demo="${app.href}${example.demo}${lang}" target="_blank" rel="noopener noreferrer">
-    <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
-    <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>
-    <p class="purpose">${tr(app.purpose,app.summary)}</p>
+    const image = `<img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">`;
+    const logo = renderProjectLogo(app.logo);
+    const heading = full
+      ? `${image}
+    <div class="app-title">${logo}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>`
+      : `<div class="app-brand">${logo}<span>${tr(app.en,app.category)}</span></div>
+    <h3>${tr(app.name,app.en)}</h3>`;
+    const card = `<a class="app-card" href="${app.href}${lang}" data-demo="${app.href}${example.demo}${lang}" target="_blank" rel="noopener noreferrer"${full ? '' : ' style="--accent:'+app.accent+'"'}>
+    ${heading}
+    <p class="purpose">${tr(app.purpose.join(full ? '' : '\n'),app.summary)}</p>${full ? '' : `
+    <div class="app-window" aria-hidden="true">${image}</div>`}
   </a>`;
     return full ? `<article id="elpis-${app.id}">
     ${card}

@@ -29,18 +29,24 @@ run(async (open, base) => {
     await viewer.setViewportSize({ width, height: 800 });
     await viewer.goto(base + path);
     await viewer.evaluate(() => document.fonts.ready);
-    for (const viewport of [320, 390, 600, 601, 760, 761, 1024, 1190, 1191, 1440, 1524]) {
+    for (const viewport of [320, 390, 600, 601, 760, 761, 1024, 1190, 1191, 1200, 1280, 1440, 1524, 1920]) {
       await viewer.setViewportSize({ width: viewport, height: 800 });
-      const wrapped = await viewer.locator('.app-card .purpose').evaluateAll(items => items
+      const collection = path.includes('applications/');
+      const columns = await viewer.locator('.app-grid').evaluate(grid =>
+        [...grid.children].filter(card => card.offsetTop === grid.firstElementChild.offsetTop).length);
+      if (viewport >= 1200) assert.equal(columns, collection ? 3 : 6, path + ' at ' + viewport);
+      if (viewport <= 390) assert.equal(columns, 1);
+      const lines = collection ? 1 : 2;
+      const wrapped = await viewer.locator('.app-card .purpose').evaluateAll((items, lines) => items
         .filter(item => {
           const range = document.createRange();
           range.selectNodeContents(item);
           const text = range.getBoundingClientRect();
           const style = getComputedStyle(item);
           const available = item.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-          return text.height > parseFloat(style.lineHeight) + 1 || text.width > available + 1;
+          return text.height > lines * parseFloat(style.lineHeight) + 1 || text.width > available + 1;
         })
-        .map(item => item.innerText));
+        .map(item => item.innerText), lines);
       assert.deepEqual(wrapped, [], `${path || '/'} at ${viewport}px: ${wrapped.join(' / ')}`);
     }
     await viewer.setViewportSize({ width, height: 800 });

@@ -271,3 +271,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 更新断言后先复现 7 项失败。基于 main 单独构建，运行 `npm run build`、`npm run docs:build`、`npm run verify:content`、`git diff --check` 通过。Mocha 的 website、part8、docs 专项 54 项和 `node --test sdd/part8-apps/*.test.cjs` 6 项通过。
 - 开发时用 Chrome 核对 104 组布局、48 次模拟演示交互、无脚本访问和首页导航。另从本地双语应用页打开四个真实 Pages 演示，确认首屏控件可见。预演通过 EN 按钮切换语言，其余三项支持英文直达。仅使用模拟手机视口，未验证业务后端。
+
+### WEB-05 与 WEB-06 · 首页六列和应用页三列
+
+- [x] 十二个项目统一官网首页预览，分别调整品牌首页和独立应用页的布局，验证中英文页面。
+
+保留四张新项目官网首页截图，重新采集原八站根路径的首屏，统一为 800 × 500 WebP。1200 px 起首页六列，独立应用页三列。首页窗口用 CSS 透视，手机单列时文字与图片左右并排。独立页沿用平面卡片和查看大图入口。
+
+- 先在 1200 px 复现原版首页四列，手机复查发现网格拉伸标题，调整后通过。Chrome 运行 `scripts/website/{gallery,mobile,home}.cjs`，104 组布局、48 次演示交互、图片解码、导航与键盘检查通过。手机为模拟视口。
+- `npm run build`、重复 `npm run docs:build` 的四页比对、`npm run verify:content`、`npm run lint`、`git diff --check`、官网和文档专项 54 项及 `npm test` 553 项通过。部署结果由 main 分支的 Pages 工作流记录。
