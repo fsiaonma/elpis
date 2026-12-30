@@ -88,3 +88,18 @@ console.log(plan.checks, plan.gaps, plan.limits);
 4. `assessDelivery(plan, revision, null, actual, loadReview)` 由服务端按能力和部署版本独立取得已审记录，含 id、revision、ruleVersion、reviewId、reviewer、完整 expectations。按 rule 和 kind 核对。第三项允许沿用旧预期投影，缺独立读取时只返回 incomplete。actual 另含能力 id、revision、实测 value、测试数 count 和通过标记 passed。对象、字段及计数由受信测试读取。结果为 incomplete 时先补证。排查库存答错时保留原失败，勿修改预期迁就错误输出。
 5. `confirmDeliveryRepair` 结合受审反馈、前后执行记录、相邻对象及拒绝路径判定修复。`replayDeliveryModels` 不向执行器传预期。实测由 prepare 确认隔离和可执行的预算，每次执行须遵守 remainingCost、remainingMs 和取消信号，固定模型对照通过 axis 标记两个修订。每次用等价隔离副本，在调用前限制费用和时长、禁止外部写入。按独立规则提取标准化事实。fixture 只做演练，未经真实授权与复核不得使用 reviewed。
 6. `triageDeliveryFeedback` 按授权范围和候选 ID 去重，保留同一运行的不同问题，复核者再给出同因问题编号。`reviewDeliveryChange` 只接受同一服务端进程产生的原始修复回放报告，核实 change、axis 与审批关联，仅返回建议。应用须另外审核回放报告与版本关联、风险、回退和观察窗口。不要把用户反馈、模型建议或单个状态字符串直接当作审核记录。
+
+### 模型观察值与原始结果
+
+Skill 或 Tool 可以用 `result: { includeStatus: true }` 让成功的模型消息标注 `observation`。只有 `complete` 表示可见 JSON 与本次返回值一致，仍须校验业务字段和授权。默认压缩下，九项普通数组可变为 `{ count, head }`，部分对象列表会被投影或缩短，即使看起来仍是数组也可能只有摘要。遇到 `summary`、`truncated`、错误或缺少状态时，不据此声称列表完整。以下是应用本地模型读取授权标签的示例。
+
+```js
+function tags(message) {
+  const items = message.result?.tags
+  if (!message.ok || message.observation !== 'complete' ||
+      !Array.isArray(items) || !items.every(x => typeof x === 'string')) return null
+  return items
+}
+```
+
+返回 null 时明确说明缺少完整依据。确需全部标签时，由服务端先授权并投影字段，再对该项设置 `compact: false` 及有限的 `maxPayloadLength`。不得从摘要补写原文。回归测试用本次运行的 `await traces.flush(runId)` 核实保存结果，再取回记录。未启用的存储目录可能尚未创建，仅对不存在的可选目录按空处理，其他读错继续报错。
