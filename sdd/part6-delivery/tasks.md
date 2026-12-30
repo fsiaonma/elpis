@@ -121,6 +121,10 @@ AC-11。先复现错能力不能定位，支持服务端一次绑定只读查询
 
 AC-12。先复现空 @Get() 和前缀漏报，再复用受限目录扫描和静态语法解析。按引用关联声明与测试，行号仅定位。npm run build、mocha test/delivery/discover.test.js test/capability/{freshness,standalone}.test.js 17 例与 workflow 2 例通过。模板实跑 GET /api/hello，主仓 project.query 找到 GET /api/project-summary，扫描范围外测试和运行绑定仍列缺口。动态与间接调用须复核，不改基线。人工录入与分钟对照缺测。
 
+### VD-06 · 复验 · 待验
+
+AC-04、15。原库存示例未经过修复复核，新增断言先失败。沿用实际 Job 的前后 Trace、读取证据与拒绝次数，另跑 A2 相邻对象。mocha test/delivery/{repair,acceptance}.test.js 5 例通过。授权和审核仍为合成示例，未获得真实反馈、独立审核人与新会话。回退不写业务数据。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。

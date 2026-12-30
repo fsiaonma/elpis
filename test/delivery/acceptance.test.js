@@ -91,6 +91,7 @@ it('VD-05 service passes while real Job detects a 39 answer for 7', function() {
     const output=run('agent.js');
     assert.match(output,/observed job succeeded/);
     assert.match(output,/observed job failed/);
+    assert.match(output,/stock.read repair verified/);
     assert.match(output,/answer-mismatch -> passed \(fixed\)/);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });

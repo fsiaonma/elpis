@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {
 	jobStart, queryCapability, TraceService, LangGraphOrchestratorService, observeCapabilityRun, stepsSucceeded,
-	createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns
+	createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns, confirmDeliveryRepair
 } = require('@fsiaonma/elpis');
 const { stock, reads } = require('./src/stock');
 const skill = require('./src/stock.skill');
@@ -119,11 +119,23 @@ async function main() {
 		candidateId: candidate.id, reviewId: capabilityReviewId(candidate, rule),
 		status: 'confirmed', reviewerId: 'simulated-reviewer'
 	};
-	const { trace: after } = await checkCandidate(executions);
-	const report = compareCapabilityRuns({ candidate, reviews: [review], rule, before, after, executions });
+	const { trace: after, deniedReads } = await checkCandidate(executions);
+	const pair = { candidate, reviews: [review], rule, before, after, executions };
+	const report = compareCapabilityRuns(pair);
 	assert.equal(report.outcome, 'fixed');
 	assert.equal(report.before.verdict, 'answer-mismatch');
 	assert.equal(report.after.verdict, 'passed');
+	// 只读合成能力无写入和通知渠道。单独运行相邻对象，拒绝记录取自本次 Job。
+	const adjacent = await stock.invoke({ sku: 'A2' }, { warehouse: 'north', canRead: true })
+		.then(() => 'unexpected', error => error.code);
+	const revision = 'inventory-v2';
+	const repair = confirmDeliveryRepair({
+		...pair, baseline: 'inventory-v1', revision, authorized: true, remaining: 1, author: 'fixture',
+		adjacent: { target: 'A2', revision, expected: 'CAPABILITY_NO_RESULT', actual: adjacent },
+		denied: { revision, outcome: 'forbidden', reads: deniedReads, writes: 0, notifications: 0 }
+	});
+	assert.equal(repair.state, 'verified');
+	console.log('stock.read repair verified (simulated review)');
 	console.log(`stock.read ${report.before.verdict} -> ${report.after.verdict} (${report.outcome})`);
 }
 
