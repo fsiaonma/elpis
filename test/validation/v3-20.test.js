@@ -5,7 +5,7 @@ const path = require('node:path');
 
 describe('V3-20 隔离备份和回退判据', () => {
 	let root, src, dest, io;
-	before(() => { io = require('../../sdd/part5-elpis-3/v3-20/backup.cjs'); });
+	before(() => { io = require('../../sdd/part5-ai-engineering/release/v3-20/backup.cjs'); });
 	beforeEach(() => {
 		root = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-copy-'));
 		src = path.join(root, 'frozen');

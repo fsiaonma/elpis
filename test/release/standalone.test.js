@@ -46,7 +46,7 @@ describe('V3-23 单项目交付', () => {
 	});
 
 	it('同名同版本的其他字节与缺失的登记均在安装前拒绝', () => {
-		const { checkArchive } = require('../../sdd/part5-elpis-3/v3-23/verify.cjs');
+		const { checkArchive } = require('../../sdd/part5-ai-engineering/release/v3-23/verify.cjs');
 		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-id-'));
 		try {
 			const file = path.join(dir, 'local.tgz');
@@ -95,14 +95,14 @@ describe('V3-23 单项目交付', () => {
 });
 
 it('DX-18 GitHub 文案只引用已归档 3.0.0 的正式标签与安装方法', () => {
-	const plan = require('../../sdd/part6-dx/github.json');
-	const { sourceTag, publish } = require('../../sdd/part5-elpis-3/v3-23-npm-results.json');
+	const plan = require('../../sdd/part5-ai-engineering/dx/github.json');
+	const { sourceTag, publish } = require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json');
 	assert.equal(plan.homepage, pkg.homepage);
 	assert.equal(plan.tag, sourceTag.split('/').pop());
 	assert.ok(plan.description.includes('AI') && plan.description.includes('full-stack'));
 	assert.equal(new Set(plan.topics).size, plan.topics.length);
 	assert.ok(plan.topics.length && plan.topics.every(name => /^[a-z0-9-]+$/.test(name)));
-	const notes = fs.readFileSync(path.join(root, 'sdd/part6-dx/release-3.0.0.md'), 'utf8');
+	const notes = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.0.0.md'), 'utf8');
 	assert.ok(notes.includes('npm install --save-exact ' + publish.name + '@' + publish.version));
 	assert.ok(notes.includes('/blob/' + plan.tag + '/docs/guide/upgrade-3.0.md'));
 	assert.doesNotMatch(notes, /\/main\/|--preview|@latest/);

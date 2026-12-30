@@ -80,7 +80,7 @@
     "verify:v3-07": "node scripts/field/index.js",
     "verify:v3-15": "node scripts/study",
     "verify:release": "node scripts/verify-release.js",
-    "verify:coding-agent": "node sdd/part9-coding-agent/lab/verify.cjs",
+    "verify:coding-agent": "node sdd/part5-ai-engineering/coding-agent/lab/verify.cjs",
     "verify:quick-start": "node scripts/quick-start",
     "docs:build": "node docs/build.mjs"
   },

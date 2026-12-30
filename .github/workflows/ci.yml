@@ -23,7 +23,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm test
-      - run: node --test sdd/part8-apps/*.test.cjs
+      - run: node --test sdd/part5-ai-engineering/apps/*.test.cjs
       - run: npm run lint
       - name: Check generated documentation
         run: |

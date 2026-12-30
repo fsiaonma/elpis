@@ -12,7 +12,7 @@ async function main(args) {
 	if (live) assert.ok(process.env.DEEPSEEK_API_KEY && !fs.existsSync(file), 'Requires authorization, key and new output path');
 	const { workspace, preflight } = require('./verify');
 	const { deepseek, collect, replay } = require('./collect');
-	const { baselines } = require('../../sdd/part5-elpis-3/v3-15-controls.json');
+	const { baselines } = require('../../sdd/part5-ai-engineering/release/v3-15-controls.json');
 	return workspace(async verify => {
 		const { contexts, checks, image } = await preflight(verify);
 		assert.deepEqual(checks.filter(c => c.name === 'start').map(c => c.promptHash), baselines.map(p => p.promptHash));

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { publish } = require('../../sdd/part5-elpis-3/v3-23-npm-results.json');
+const { publish } = require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json');
 
 const root = path.resolve(__dirname, '../..');
 const guide = fs.readFileSync(path.join(root, 'docs/guide/quick-start.md'), 'utf8');

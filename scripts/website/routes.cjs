@@ -2,8 +2,8 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
-const base = require('../../sdd/part7-website/anchors.json');
-const history = fs.readFileSync(require.resolve('../../sdd/part6-dx/dx-02-checks.md'),'utf8');
+const base = require('../../sdd/part5-ai-engineering/website/anchors.json');
+const history = fs.readFileSync(require.resolve('../../sdd/part5-ai-engineering/dx/dx-02-checks.md'),'utf8');
 const legacy = [...history.matchAll(/\| [23]\.\d \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/g)].map(m => m.slice(1));
 assert.equal(legacy.length,14);
 

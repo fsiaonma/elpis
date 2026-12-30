@@ -8,13 +8,13 @@ const { candidateArchive } = require('./compat/candidate-archive');
 function check(root, archive) {
 	const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 	const pkg = JSON.parse(read('package.json'));
-	const meta = JSON.parse(read('sdd/part6-dx/github.json'));
+	const meta = JSON.parse(read('sdd/part5-ai-engineering/dx/github.json'));
 	const tag = 'v' + pkg.version;
-	const release = 'sdd/part6-dx/release-' + pkg.version + '.md';
+	const release = 'sdd/part5-ai-engineering/dx/release-' + pkg.version + '.md';
 	const install = 'npm install --save-exact ' + pkg.name + '@' + pkg.version;
 	assert.ok(pkg.description.trim() && pkg.repository.url === 'git+https://github.com/fsiaonma/elpis.git', 'package.json');
 	assert.ok(meta.tag === tag && meta.homepage === pkg.homepage && meta.description.trim() &&
-		meta.title.startsWith('Elpis ' + pkg.version + ' '), 'sdd/part6-dx/github.json');
+		meta.title.startsWith('Elpis ' + pkg.version + ' '), 'sdd/part5-ai-engineering/dx/github.json');
 	for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/quick-start.md',
 		'docs/index.html', 'docs/en/index.html', 'CHANGELOG.md', release]) {
 		const content = read(file);
