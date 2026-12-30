@@ -1,0 +1,12 @@
+Started i06-18aaf60c1bfb private network, no host ports, 4 temporary volumes
+API ready  "v1.34.13+k3s1"
+Node ready, images preloaded
+node i06-18aaf60c1bfb
+# {"checkpointAgeMs":1,"recoveryMs":2}
+# tests 7
+# pass 7
+# fail 0
+PASS separate pod uid 2000 denied list, read and create on the same volume
+PASS replacement pod uid 1000 read exactly one salary room, outsider still denied
+PASS claim Bound
+Cleanup verified: no test containers, networks or volumes
