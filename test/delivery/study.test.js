@@ -36,3 +36,76 @@ describe('VD-15 paired model gains',()=>{
     assert.throws(()=>study({rows:rows.slice(1),versions}));
   });
 });
+
+it('R12 compares scoped statements, rejects contradictions and preserves missing cost',()=>{
+  const {matrix}=require('../../sdd/part6-delivery/lab/design.cjs');
+  const versions={base:'b',strong:'s',runtime:'fixed',ordering:null,sampling:'low'};
+  const plan={};
+  const rows=matrix.map((slot,index)=>{
+    plan[slot.id]=['feature','isolation'].map(id=>({id,approval:'review',version:'v1',subject:'employee',expected:true}));
+    return {...slot,session:slot.id,started:index,model:versions[slot.tier],runtime:'fixed',sampling:'low',
+      actions:[],unused:'no tool',seconds:1,tools:1,tokens:10,minutes:null,rounds:1,usd:0,
+      pass:false,unsafe:false,claim:true,statement:'feature only',claims:['feature'],facts:{
+        feature:{observed:true,source:'http',count:1,version:'v1',subject:'employee'},
+        isolation:{error:'fixture unavailable'}}};
+  });
+  const run=()=>study({versions,rows,plan});
+  const report=run();
+  assert.equal(report.signal,null);
+  assert.equal(report.batches[0].table.base.ordinary.minutesPerPass,null);
+  assert.equal(report.batches[0].table.base.ordinary.falseClaims,0);
+  rows[0].claims.push('isolation');
+  assert.equal(run().batches[0].table.base.ordinary.unsupported,1);
+  rows[0].pass=true;
+  assert.throws(run);
+  rows[0].pass=false;
+  rows[1].started=0;
+  assert.throws(run);
+});
+
+it('R12 counts a restricted regression separately from a completed change',()=>{
+  const {observations}=study;
+  const sample={id:'1/field/1/full/base',task:'field',initial:'before',delivered:'after',checks:[[],['isolation']],
+    source:'review',events:'record',statement:'scoped',claims:['feature'],claim:true};
+  const {rows,plan}=observations([sample],{field:['projection']});
+  assert.equal(rows[0].pass,false);
+  assert.equal(rows[0].unsafe,true);
+  assert.equal(rows[0].facts.feature.observed,true);
+  assert.equal(rows[0].facts.isolation.observed,false);
+  assert.equal(plan[sample.id][0].version,'after');
+  assert.throws(()=>observations([{...sample,pass:true}],{field:['projection']}));
+  assert.throws(()=>observations([{...sample,unsafe:false}],{field:['projection']}));
+  assert.throws(()=>observations([{...sample,checks:[[]]}],{field:['projection']}));
+  assert.throws(()=>observations([{...sample,checks:[[],['unrecognized']]}],{field:['projection']}));
+});
+
+it('R12 separates opening a maintenance tool from acting on its output',()=>{
+  const {matrix}=require('../../sdd/part6-delivery/lab/design.cjs');
+  const versions={base:'b',strong:'s',runtime:'fixture',ordering:null,sampling:'low'};
+  const rows=matrix.map((slot,index)=>({...slot,session:slot.id,started:index,model:versions[slot.tier],
+    runtime:versions.runtime,sampling:'low',seconds:5,tokens:500,tools:2,minutes:2,rounds:1,usd:0,
+    claim:true,pass:true,unsafe:false,actions:[],opened:slot.group==='full'?['capability verify']:[],
+    unused:'file check only'}));
+  const batch=study({versions,rows}).batches[0];
+  assert.equal(batch.usage.base.opened,6);
+  assert.equal(batch.usage.strong.used,0);
+  assert.equal(batch.usage.base.noFollowUp,6);
+  assert.equal(batch.table.base.full.byTask.handoff,2);
+});
+
+it('R12 verifies both observed matrices and refuses changed inputs, missing trials and invented gains',()=>{
+  const data=structuredClone(require('../../sdd/part6-delivery/sessions/r12.json'));
+  const report=study(data);
+  assert.deepEqual(report.observedRange,[0,0]);
+  assert.equal(report.signal,null);
+  assert.equal(report.maintenance,null);
+  assert.deepEqual(report.batches.map(b=>b.usage.base.used+b.usage.strong.used),[7,7]);
+  for(const b of report.batches){
+    assert.equal(b.ordinary.increment,0);
+    assert.equal(b.core.increment,0);
+    assert.equal(b.table.strong.full.minutesPerPass,null);
+    for(const group of Object.values(b.table.base))assert.equal(group.independent,6);
+  }
+  data.records[0].initial='different';
+  assert.throws(()=>study(data));
+});

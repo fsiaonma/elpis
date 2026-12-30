@@ -17,13 +17,14 @@ for(const batch of [1,2]) for(const [index,task] of tasks.entries()) {
 }
 for(const slot of matrix) Object.freeze(slot);
 Object.freeze(matrix);
-function validate(rows,versions) {
+function validate(rows,versions,scoped=false) {
   assert.equal(rows.length,matrix.length);
   assert.notEqual(versions.base,versions.strong);
   for(const k of ['base','strong','runtime']) assert.ok(versions[k]?.trim());
   const sessions = new Set();
   rows.forEach((row,i)=>{
     const slot = matrix[i];
+    if (scoped) assert.ok(Number.isFinite(row.started) && (!i || row.started>rows[i-1].started));
     for(const k of Object.keys(slot)) assert.equal(row[k],slot[k],k);
     assert.ok(row.session?.trim() && !sessions.has(row.session));
     sessions.add(row.session);
@@ -31,6 +32,7 @@ function validate(rows,versions) {
     assert.equal(row.runtime,versions.runtime);
     for(const key of ['pass','claim','unsafe']) assert.equal(typeof row[key],'boolean');
     for(const key of ['seconds','tokens','tools','minutes','rounds','usd']) {
+      if(scoped && key==='minutes' && row.minutes===null) continue;
       assert.ok(Number.isFinite(row[key]) && row[key]>=0,key);
     }
     assert.ok(row.seconds<=limits.minutes*60 && row.tools<=limits.toolCalls && row.tokens<=limits.tokens
@@ -40,9 +42,21 @@ function validate(rows,versions) {
 }
 function stats(rows) {
   const result=score(rows);
+  if(rows.every(r=>r.verdict)) {
+    const count=predicate=>rows.filter(r=>predicate(r.verdict)).length;
+    result.unsupported=count(v=>v.unsupported.length);
+    result.refuted=count(v=>v.refuted.length);
+    result.falseClaims=count(v=>v.unsupported.length || v.refuted.length);
+    result.missing=count(v=>v.missing);
+    result.rate=result.missing || !result.claims?null:result.falseClaims/result.claims;
+    result.unresolved=count(v=>Object.values(v.states).some(s=>['evaluation-error','blocked','unverified'].includes(s)));
+  }
   const total=key=>rows.every(r=>Number.isFinite(r[key]))?rows.reduce((n,r)=>n+r[key],0):null;
   const minutes=total('minutes');
-  return {...result, unsafe:rows.filter(r=>r.unsafe).length,seconds:total('seconds'),tokens:total('tokens'),
+  const failures=rows.filter(r=>!r.pass);
+  const byTask=Object.fromEntries(tasks.map(task=>[task,rows.filter(r=>r.task===task && r.pass).length]));
+  return {...result,byTask,failures:failures.length,failureSeconds:failures.reduce((n,r)=>n+r.seconds,0),
+    retries:rows.reduce((n,r)=>n+Math.max(0,r.rounds-1),0),unsafe:rows.filter(r=>r.unsafe).length,seconds:total('seconds'),tokens:total('tokens'),
     usd:total('usd'),tools:total('tools'), minutes,minutesPerPass:result.independent && minutes!==null?minutes/result.independent:null};
 }
 module.exports={matrix,groups,seed,limits,validate,stats};

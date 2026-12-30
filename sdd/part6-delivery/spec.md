@@ -2,7 +2,7 @@
 
 [实施方案](plan.md) · [任务板](tasks.md) · [SDD 索引](../README.md) · [产品决策](../part5-ai-engineering/release/product.md)
 
-**本轮依据为 `dev-delivery` 截至 `2fc77aa` 的[五项独立实测](tasks.md#独立-codex-实测)及根因复核。** 保留 VD-01～22、VD-02A、VD-03A 和 AC-01～18。将[12 项整改](tasks.md#整改执行清单)落实到原验收条件。下文约定下一批如何判断，尚未实施。此前[首轮复核](decision.md)、[代码复核](review.md)、候选、原始分数及补充诊断分别保留。本阶段不预定 npm 版本。
+**本轮依据为 `dev-delivery` 截至 `2fc77aa` 的[五项独立实测](tasks.md#独立-codex-实测)及根因复核。** 保留 VD-01～22、VD-02A、VD-03A 和 AC-01～18。将[12 项整改](tasks.md#整改执行清单)落实到原验收条件。下文保留本轮批次的事前判据，结果分列在[整改记录](tasks.md#整改记录)。此前[首轮复核](decision.md)、[代码复核](review.md)、候选、原始分数及补充诊断分别保留。本阶段不预定 npm 版本。
 
 ## 一个用户场景
 
