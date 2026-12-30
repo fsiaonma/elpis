@@ -85,6 +85,8 @@ ${usage}
 已获准的本地历史请求用 npm run delivery:inspect -- <请求号或运行号> 只读查询，禁止重跑代替原请求。
 仅合成样例可用 npm run delivery -- --record 显式保存本次最小事实到 .elpis，生产数据须另行授权。
 incomplete 时先补证。failed 时保留原例，修复后复跑并把脱敏结果与回退步骤交给下一会话。
+新业务先按 ID 查 capability verify 的 delivery 字段。经审核和授权后用本地 elpis delivery <id>，无需先跑示例。
+缺 elpis.delivery.cjs 或独立预期时报告缺口。参考随包 docs/guide/ai-maintenance.md。
 示例仅验证服务端路径，Web 仍需独立核对页面。禁止把示例预期当作新业务的审核。
 记录未验证行为。用版本控制恢复源码和锁文件，按锁重装并重新构建。不要提交密钥或运行数据。
 `;

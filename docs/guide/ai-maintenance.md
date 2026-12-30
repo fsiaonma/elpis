@@ -228,3 +228,26 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 受控应用在服务端给已有 `createDeliveryInspector(scope, options)` 传入固定私有目录 directory 和 mode。首次仅在获准后用 record，后续用 inspect。沿用同一应用、主体、通道和当前授权策略，AI HTTP 每次重新解析 ai.access，Job 必须有可信 authorizeTrace 关联。选填 answer.project 只允许放行经审批的合成标量，expected 由独立规则提供。检查 history 标记，保存回执只说明原运行。当次查询不能证明当前部署仍通过。
 
 本地目录由受信服务管理，模型和普通调用者不得指定、读写或替换目录。模板仅用本地合成数据，.elpis/inspection 不纳入源码或交接，按授权期限清理。文件记录不充当独立审核或生产审计。
+
+### 在自己的能力上验收
+
+在应用根目录用已安装的 elpis 运行 `capability verify employee.transfer`。文件检查始终是 `acceptance: not-run`。项目已有 `elpis.delivery.cjs` 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 `elpis delivery employee.transfer`。模板也支持 `node delivery.cjs employee.transfer`。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。
+
+应用提供业务事实和审核来源。以下是接入已有应用的结构示例，路径和函数由应用提供。
+
+```js
+// elpis.delivery.cjs
+module.exports = async id => {
+  const app = await require('./local-test-app').open(id)
+  return {
+    revision: app.deployedRevision,
+    rollback: 'restore previous lock and data copy',
+    context: app.context,
+    loadReview: () => require('./approved-rules').read(id),
+    observe: () => app.collectChecks(id),
+    close: () => app.close()
+  }
+}
+```
+
+loadReview 独立返回已审核的 DeliveryReview，含 id、revision、ruleVersion、reviewId、reviewer 和 expectations。每个预期含 rule、kind、value。observe 从获准执行返回 DeliveryResult 数组，每项含 id、revision、rule、kind、value、count、passed。记录实际执行次数，不能从预期生成结果。每条规则至少核对 service、authorization、data、effects。含 Skill 的能力还要提供真实运行上下文并核对 dispatch、answer。先复核严格快照。遗漏接入、装配或实测时按缺口补证，版本不符时停止。退出码 0 只覆盖已列条件，1 为发现失败，2 为未完成。
