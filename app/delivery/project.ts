@@ -1,8 +1,9 @@
 import { resolve } from 'node:path';
 import { readDefinitions } from '../capability/manifest';
-import { checkFile, localCheck } from '../capability/files';
+import { checkFile, localCheck, verifyReferences } from '../capability/files';
 import { describeCapability } from '../capability/definition';
-import { inspectImpact } from '../capability/impact';
+import { inspectImpact, resolveId } from '../capability/impact';
+import { sourceFile } from '../capability/repomap';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
 import { assessDelivery, hasAccessPolicy, type DeliveryReview, type DeliveryResult } from './acceptance';
@@ -66,8 +67,28 @@ function checkHandoff(definitions:AnalysisDefinition[], approval:DeliveryReview,
   return refs;
 }
 
+// Never open an arbitrary path supplied by the caller. Match against the
+// declared workspace and direct imports, including as-yet undeclared callers.
+function selectWork(query:string, definitions:AnalysisDefinition[]) {
+  if(definitions.some(d=>d.id===query)) return query;
+  const file=query.replace(/^\.\//,'');
+  const byFile=sourceFile.test(file);
+  const candidates=definitions.filter(d=>{
+    if(d.entries?.includes(file) || d.implementation.split('#')[0]===file) return true;
+    const roots=d.analysis?.sources;
+    if(!byFile || !roots?.some(dir=>dir==='.' || file.startsWith(dir.replace(/\/$/,'')+'/'))) return false;
+    const scan=discoverDeliveryChanges(roots,[d],[]);
+    return scan.candidate.some(c=>c.file===file && (c.kind==='caller' || c.kind==='test'));
+  });
+  if(candidates.length>1) throw Object.assign(new Error(),{code:'AMBIGUOUS_CAPABILITY'});
+  if(candidates.length) return candidates[0].id;
+  if(byFile || /^[A-Z]+\s+\//.test(file)) throw Object.assign(new Error(),{code:'CAPABILITY_NOT_FOUND'});
+  return resolveId(query,definitions);
+}
+
 // Only scan declared source directories. Candidates never replace the approved impact snapshot.
-export function developmentPlan(id:string, definitions:AnalysisDefinition[]=readDefinitions()) {
+export function developmentPlan(query:string, definitions:AnalysisDefinition[]=readDefinitions()) {
+  const id=selectWork(query,definitions);
   const view=describeCapability(id,definitions);
   const {impact,coverage}=inspectImpact(id,definitions,undefined,true);
   const def=definitions.find(d=>d.id===id)!;
@@ -79,11 +100,17 @@ export function developmentPlan(id:string, definitions:AnalysisDefinition[]=read
     for(const gap of scan.gaps) gaps.add(gap);
     for(const ref of scan.candidate) if(ref.kind==='caller') callers.add(ref.file);
   } else gaps.add('sources');
+  const references=verifyReferences(view).checks;
+  for(const [ref,state] of Object.entries(references)) if(state!=='present') gaps.add(ref+':'+state);
+  if(!view.entries.length || coverage.scan?.uncoveredEntries) gaps.add('entry:missing');
+  if(!callers.size) gaps.add('caller:missing');
+  const file=query.replace(/^\.\//,'');
+  if(callers.has(file) && !view.entries.includes(file)) gaps.add('entry:undeclared');
   const candidates=coverage.rescan==='completed' ? predecessorCandidates(def,definitions) : [];
   gaps.add(candidates.length?'handoff:unreviewed':'handoff:unverified');
   const handoff={state:'unverified',candidates,
     next:'confirm current policy, identity limits and prior denial tests with the application owner'};
-  return {id,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
+  return {id,entries:view.entries,references,handoff,acceptance:'not-run',access:{state:'unverified',rules:view.rules,
     review:['trusted subject','object scope','allowed fields','retention','denied reads, writes and notifications']},
     impact:impact.state,candidateCallers:[...callers],
     limits:coverage.limits,gaps:[...gaps],local:localCheck(view),

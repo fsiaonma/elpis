@@ -37,7 +37,7 @@ function relevance(task: string, exclude = '') {
   };
 }
 
-function resolveId(task: string, definitions: readonly CapabilityDefinition[]) {
+export function resolveId(task: string, definitions: readonly CapabilityDefinition[]) {
   const candidates = listCapabilities(definitions);
   if (candidates.some(item => item.id === task)) return task;
   if (/^[\w-]+(?:\.[\w-]+)+$/.test(task)) return task; // 未知的点分 ID 交给精确查询处理
