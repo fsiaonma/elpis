@@ -1,6 +1,6 @@
 # Elpis 开发记录
 
-**当前阶段为 Part 6 · Coding Agent 持续交付与产品验证。** 先读 [AGENTS.md](../AGENTS.md)，再看[规格](part6-delivery/spec.md)、[实施方案](part6-delivery/plan.md)和[任务板](part6-delivery/tasks.md)。目前仅规划，建议从 VD-01 冻结独立验收判据开始。
+**当前阶段为 Part 6 · Coding Agent 持续交付与产品验证。** 先读 [AGENTS.md](../AGENTS.md)，再看[规格](part6-delivery/spec.md)、[实施方案](part6-delivery/plan.md)和[任务板](part6-delivery/tasks.md)。逐项进度和复验结果见任务板。
 
 | 阶段 | 需求 | 方案 | 任务与验收 | 相关记录 |
 | --- | --- | --- | --- | --- |

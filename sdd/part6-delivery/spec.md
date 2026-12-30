@@ -2,7 +2,7 @@
 
 [实施方案](plan.md) · [任务板](tasks.md) · [SDD 索引](../README.md) · [产品决策](../part5-ai-engineering/release/product.md)
 
-**状态为规划。** 所有数字均为本阶段拟定的验收目标，历史数据另列。本阶段不预定 npm 版本。VD 是本阶段的任务前缀，代表可验证交付（Verified Delivery）。
+**本规格为冻结的目标，实施状态见任务板。** 所有数字均为本阶段拟定的验收目标，历史数据另列。本阶段不预定 npm 版本。VD 是本阶段的任务前缀，代表可验证交付（Verified Delivery）。
 
 ## 一个用户场景
 
