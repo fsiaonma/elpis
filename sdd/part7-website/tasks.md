@@ -255,3 +255,4 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 ### WEB-02、03、05、08 · 官网发布复核
 
 两轮改动一起通过 [Deploy docs](https://github.com/fsiaonma/elpis/actions/workflows/pages.yml) 发布。以合并提交对应的运行结果为准。用 `node sdd/part7-website/verify-live.cjs` 比对线上资源，再检查双语首屏、桌面标语、窄屏布局与八张正面预览。
+- [PR #23](https://github.com/fsiaonma/elpis/pull/23) 首轮远端 Chrome 在 360 px 下可以单行显示中文，原断言固定要求两行。改为按两个分句的实测总宽度与容器宽度判断，保留桌面单行、英文两行和无溢出检查。
