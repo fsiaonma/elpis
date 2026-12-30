@@ -113,6 +113,10 @@ AC-04。同步漏项先复现误通过。以受信服务端审核来源确定完
 
 AC-16。两模板原先均缺交付命令。新增 npm run delivery、应用指令、T-03 和四个 Skill 的接续说明。mocha test/delivery/workflow.test.js 在主仓与离线独立安装（sha512-tKo8R8IGdT01WLOhKjHzTPOs/38/U+xt4fi+C+sCyOedLyhvM/6WVsR41CMFtTPYskRY6BAz7cWZDhooiuET6w==）均通过。4/4 路径复现普通检查通过、错误被拒、修复后通过、无快照停止。测试编译器和 Mocha 借用主仓工具。仅覆盖合成服务端路径，页面及真实助手另验。恢复旧模板不改已有项目。
 
+### VD-18 · 复验 · 待验
+
+AC-11。先复现错能力不能定位，支持服务端一次绑定只读查询。模板直接检查本机签名请求与真实 Job，错能力、错 Skill、未分派和残缺证据分开。npm run build 与 mocha test/delivery/{inspect,run,workflow,acceptance}.test.js 14 例通过。历史查询仍按 VD-04 单独处理。模板只保留当前进程信息，关闭时移除调用即可。四类故障和阻塞有夹具覆盖，尚无独立助手 4/4 实测。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。

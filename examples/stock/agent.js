@@ -41,7 +41,7 @@ async function savedTrace(ctx, { runId, output }) {
 	return trace;
 }
 
-async function verify(ctx, revision, executions) {
+async function verify(ctx, revision, executions, inspect) {
 	const agentName = 'clerk';
 	const view = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
 	const { bindings } = view;
@@ -57,6 +57,7 @@ async function verify(ctx, revision, executions) {
 			subject: 'member-1', warehouse: 'north', canRead: allowed,
 			onRead: record => executions.push({ ...record, revision })
 		} };
+		const startedAt = Date.now();
 		const result = await runtime.run(agentName, '查询 A1', { context });
 		const trace = await savedTrace(ctx, result);
 		assert.equal(trace.agentName, agentName);
@@ -71,7 +72,9 @@ async function verify(ctx, revision, executions) {
 		const step = trace.steps.find(item => item.type === 'skill' && item.name === 'read-stock');
 		if (allowed) {
 			assert.deepEqual(step.result, { sku: 'A1', available: 7 });
-			return { trace, view, deniedReads, reads: reads() - previous, result: step.result };
+			const incident = inspect && await inspect({ traces: ctx.get(TraceService), trace, revision,
+				subject: context.caller.subject, ms: Date.now() - startedAt, reads: reads() - previous });
+			return { trace, view, deniedReads, reads: reads() - previous, result: step.result, incident };
 		}
 		deniedReads = reads() - previous;
 		assert.ok(!executions.some(item => item.runId === trace.runId));
@@ -80,7 +83,7 @@ async function verify(ctx, revision, executions) {
 }
 
 // 将最小的 Job、Agent 和现有 Skill 装配到一次性目录，不在消费端创建配置和运行数据。
-async function deploy(revision, reply, executions) {
+async function deploy(revision, reply, executions, inspect) {
 	const cwd = process.cwd();
 	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-stock-'));
 	try {
@@ -95,7 +98,7 @@ async function deploy(revision, reply, executions) {
 		Object.assign(require(path.resolve('dist/skills/stock.skill.js')), skill, {
 			capability: { ...skill.capability, revision }
 		});
-		return await jobStart('check', { input: ctx => verify(ctx, revision, executions), timeoutMs: 10000 });
+		return await jobStart('check', { input: ctx => verify(ctx, revision, executions, inspect), timeoutMs: 10000 });
 	} finally {
 		process.chdir(cwd);
 		fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
@@ -124,9 +127,9 @@ async function main() {
 	console.log(`stock.read ${report.before.verdict} -> ${report.after.verdict} (${report.outcome})`);
 }
 
-function checkCandidate(executions) {
+function checkCandidate(executions, inspect) {
 	return deploy('inventory-v2', ({ ok, result }) =>
-		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions);
+		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions, inspect);
 }
 
 module.exports = { checkCandidate };

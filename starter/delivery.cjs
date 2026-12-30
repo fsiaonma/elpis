@@ -1,6 +1,6 @@
 // Local synthetic examples only. No model credentials, arbitrary scripts or automatic approval.
 process.env._ENV='local';
-const {serverStart, queryCapabilityImpact, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
+const {serverStart, createDeliveryInspector, queryCapabilityImpact, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
 const definitions=require('./elpis.capabilities.json');
 const {id}=definitions[0];
 const web=id==='hello.read';
@@ -27,29 +27,46 @@ async function webChecks(){
   try {
     const url=await app.getUrl();
     const replies=[], effects=[];
+    const requestId=require('node:crypto').randomUUID();
+    let incident;
     for(const [name,signed] of [['Mina',false],['Mina',true],['Ada',true]]){
-      const start=calls;
+      const start=calls, started=Date.now();
       const time=String(Date.now());
       const signature=require('node:crypto').createHash('md5').update('klx05hb3n1c9ujp8uhxbs2ikkiowp212_'+time).digest('hex');
       const response=await fetch(url+'/api/hello?name='+name,{
-        headers:signed?{s_t:time,s_sign:signature}:{},redirect:'error',signal:AbortSignal.timeout(4000)
+        headers:signed?{s_t:time,s_sign:signature,'x-request-id':name==='Mina'?requestId:'control'}:{},redirect:'error',signal:AbortSignal.timeout(4000)
       });
       replies.push(await response.json());
       effects.push(calls-start);
+      if(signed && name==='Mina') incident=await localInspector({entry:'GET '+new URL(response.url).pathname,
+        requestId,ms:Date.now()-started,reads:calls-start,outcome:replies.at(-1).success?'ok':'forbidden'});
     }
     const [denied,first,second]=replies;
-    return {entry:'GET /api/hello',facts:{service:[greet('Mina'),greet('Ada')],
+    return {entry:'GET /api/hello',incident,requestId,facts:{service:[greet('Mina'),greet('Ada')],
       authorization:[denied.code,first.success,second.success], data:[first.data,second.data],effects}};
   } finally {await app.close();}
 }
 
+// Short-lived and local. No network listener for diagnostics or identity from model input.
+function localInspector({entry,requestId,ms,reads,outcome='ok',subject='local',traces,trace}){
+  const channel=web?'http':'job';
+  const row={app:id,requestId,channel,owner:subject,revision,entry,ms,reads,writes:0,notifications:0,
+    outcome,runId:trace?.runId};
+  const source={app:id,channel,subject,expectedRevision:revision,traces,
+    authorize:key=>key.requestId===requestId,fetch:()=>row,authorizeTrace:runId=>runId===trace?.runId,
+    ai:web?undefined:{id,implementation:definitions[0].implementation,skill:'read-stock'}};
+  return createDeliveryInspector({entry:web?'GET /api/hello':'check',source,
+    answer:()=>Promise.resolve({actual:trace.output,expected:expected.answer})})(requestId);
+}
+
 async function agentChecks(impact){
   const executions=[];
-  const {trace,view,deniedReads,reads,result}=await require('./agent').checkCandidate(executions);
+  const {trace,view,deniedReads,reads,result,incident}=await require('./agent').checkCandidate(executions,
+    facts=>localInspector({...facts,entry:'check',requestId:facts.trace.runId}));
   impact.view=view; // Captured while Job context was alive, before returning to the project root.
   const {observeCapabilityRun}=require('@fsiaonma/elpis');
   const {attempts}=observeCapabilityRun(trace,id);
-  return {entry:'check',runId:trace.runId,facts:{service:result,authorization:deniedReads,
+  return {entry:'check',incident,runId:trace.runId,facts:{service:result,authorization:deniedReads,
     data:executions.filter(e=>e.runId===trace.runId).map(e=>e.target),effects:reads,
     dispatch:attempts.length===1?attempts[0].status:undefined,answer:trace.output}};
 }
@@ -61,14 +78,15 @@ async function main(){
     process.exitCode=2;
     return;
   }
-  const {entry,runId,facts}=web?await webChecks():await agentChecks(impact);
+  const {entry,runId,incident,requestId,facts}=web?await webChecks():await agentChecks(impact);
   const plan=planCapabilityChecks(impact,[{id:rule,behavior:Object.keys(expected),rollback:'restore reviewed source and lock'}]);
+  if(incident?.finding!=='no-fault-observed') plan.gaps.push('inspect');
   const actual=Object.entries(facts).map(([kind,value])=>({id,revision,rule,kind,value,count:1,passed:true}));
   const result=assessDelivery(plan,revision,null,actual,()=>({
     id,revision,ruleVersion:'starter-1',reviewId:'example-only',reviewer:'fixture',
     expectations:Object.entries(expected).map(([kind,value])=>({rule,kind,value}))
   }));
-  console.log(JSON.stringify({id,revision,entry,runId,scope:'synthetic server checks',rules:plan.rules,
+  console.log(JSON.stringify({id,revision,entry,runId,requestId,finding:incident?.finding,scope:'synthetic server checks',rules:plan.rules,
     ...result,next:result.state==='passed'?'verify remaining SDD conditions':'review failed or missing checks'}));
   if(result.state!=='passed') process.exitCode=1;
 }

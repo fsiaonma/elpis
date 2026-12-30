@@ -1,3 +1,4 @@
+import { readCapabilityStamp } from '../ai/skill/capability';
 import { observeCapabilityRun } from '../ai/trace/capability';
 import { allowed, scopeKey, type RunAccess } from '../ai/access';
 import type { TraceService } from '../ai/trace/trace.service';
@@ -66,7 +67,16 @@ export async function readDeliveryRun(source: DeliverySource) {
     if (trace.owner === undefined ? !authorizeTrace : trace.owner !== owner) return denied;
     if (trace.summary && status && trace.summary.execution !== status.execution) return unknown;
     const { attempts } = observeCapabilityRun(trace, ai.id);
-    if (!attempts.length) return trace.steps.length || !status ? unknown : {state:'not-dispatched'} as const;
+    if (!attempts.length) {
+      if (!status) return unknown;
+      const relevant = trace.steps.filter(step => !['plan','final','guardrail'].includes((step as {type:string})?.type));
+      if (!relevant.length) return {state:'not-dispatched'} as const;
+      const other = relevant[0] as {type?: string; capability?: unknown};
+      const stamp = readCapabilityStamp(other?.capability);
+      if (relevant.length === 1 && other?.type === 'skill' && stamp && stamp.id !== ai.id &&
+          observeCapabilityRun(trace, stamp.id).attempts.length === 1) return {state:'wrong-capability'} as const;
+      return unknown;
+    }
     if (attempts.length !== 1 || attempts[0].runId !== runId) return unknown;
     const [step] = attempts;
     if (step.revision !== expectedRevision || step.implementation !== ai.implementation) return version;

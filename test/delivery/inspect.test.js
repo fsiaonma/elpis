@@ -47,3 +47,19 @@ it('VD-18 inspect a live HTTP request with the application AI runtime disabled',
   assert.equal(result.finding,'route');
   assert.equal(result.run.entry,'GET /stock');
 });
+
+it('VD-18 binds a server-side source once and distinguishes dispatch from missing evidence',async()=>{
+  const ai={id:'one',implementation:'one.js',skill:'check'};
+  const base={app:'one',channel:'http',subject:'a',expectedRevision:'r1',ai,access:{scope:'a',authorize:()=>true},
+    authorize:()=>true,authorizeTrace:id=>id==='trace',
+    fetch:key=>({...key,owner:'a',runId:'trace',revision:'r1',entry:'POST /check',outcome:'ok',ms:1,reads:0,writes:0,notifications:0})};
+  const step={type:'skill',name:'check',capability:{id:'two',implementation:'two.js',revision:'r1'},result:7};
+  const inspect=steps=>createDeliveryInspector({entry:'POST /check',source:{...base,traces:{
+    flush:()=>({execution:'completed',persistence:'saved'}),load:()=>({runId:'trace',agentName:'clerk',steps})
+  }}})('r');
+  assert.equal((await inspect([step])).reason,'wrong-capability');
+  assert.equal((await inspect([{type:'final'}])).reason,'not-dispatched');
+  assert.equal((await inspect([{type:'skill',name:'unknown'}])).finding,'blocked');
+  assert.equal((await inspect([{type:'omitted'}])).finding,'blocked');
+  assert.equal((await inspect([step,step])).finding,'blocked');
+});
