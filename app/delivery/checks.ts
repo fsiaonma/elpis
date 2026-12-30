@@ -17,6 +17,15 @@ export function planCapabilityChecks(
   if (impact.state !== 'matched') gaps.add(impact.state);
   else if (!impact.knowledge.some(note => note.category === 'business_rule')) gaps.add('uncited-rule');
   if (!view.entries.length && !view.bindings.length) gaps.add('entry');
+  // queryCapability returns one binding for every declared Skill, including failures.
+  for (const {skill, agents, registration, verification: binding} of view.bindings) {
+    if (!agents?.length || agents.some(name => !name.trim())) gaps.add(`agents:${skill}`);
+    if (registration !== 'registered') gaps.add(`registration:${skill}:${registration}`);
+    if (binding?.state !== 'matched') {
+      const reason = binding?.state === 'mismatch' ? binding.fields.join(',') : binding?.state ?? 'unchecked';
+      gaps.add(`binding:${skill}:${reason}`);
+    }
+  }
   for (const key of ['rules', 'implementation', 'verify'] as const) {
     if (verification.checks[key] !== 'present') gaps.add(key);
   }

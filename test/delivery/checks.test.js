@@ -22,11 +22,25 @@ describe('VD-03 strict change checklist', () => {
       save('elpis.impact.json', snapshot);
       const rule = {id:'AC-1',behavior:ai ? ['answer','dispatch'] : ['page','effects'], rollback:'restore v1'};
       const start = Date.now();
+      const agent = {name:'buyer',skills:['lookup'],tools:[]};
+      const skill = {name:'lookup',execute(){},capability:{definition:def,revision:'r2'}};
+      const ctx = {get:()=>({isReady:true,list:()=>[agent],conflictsFor:()=>[],conflict:()=>null,
+        get:name=>name===agent.name ? agent : skill})};
       function plan(strict=true, changed=[]) {
-        return planCapabilityChecks(queryCapabilityImpact(def.id,defs,undefined,{strict}),[rule],changed);
+        return planCapabilityChecks(queryCapabilityImpact(def.id,defs,ai?ctx:undefined,{strict,expectedRevision:'r2'}),[rule],changed);
       }
       const ready = plan();
       assert.equal(ready.gaps.length,0);
+      if (ai) {
+        const result=queryCapabilityImpact(def.id,defs,ctx,{strict:true,expectedRevision:'r2'});
+        const [binding]=result.view.bindings;
+        for (const patch of [{agents:null},{agents:[]},{registration:'missing'},{registration:'unknown'},
+          {verification:undefined}, ...['missing','invalid','unknown','unmarked','conflict','mismatch']
+            .map(state=>({verification:{state,fields:['implementation','revision']}}))]) {
+          const copy={...result,view:{...result.view,bindings:[{...binding,...patch}]}};
+          assert.ok(planCapabilityChecks(copy,[rule]).gaps.some(g=>g.includes('lookup')),JSON.stringify(patch));
+        }
+      }
       assert.ok(ready.checks.some(c => c.kind === rule.behavior[0]));
       assert.equal(ready.verify,'verify.js');
       assert.ok(plan(false).gaps.length);
