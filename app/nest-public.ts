@@ -85,3 +85,4 @@ export {
 } from './capability/execution';
 export { ProjectService } from './modules/project/project.service';
 export * from './delivery/checks';
+export * from './delivery/run';
