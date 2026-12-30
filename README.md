@@ -160,6 +160,8 @@ serverStart({
 
 </details>
 
+[Watch the 45-second inventory walkthrough](https://fsiaonma.github.io/elpis/stock-demo.html)
+
 <details>
 <summary>AI agent · Run without an API key</summary>
 

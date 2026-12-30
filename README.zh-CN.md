@@ -160,6 +160,8 @@ serverStart({
 
 </details>
 
+[观看 45 秒库存验收演示](https://fsiaonma.github.io/elpis/stock-demo.html)
+
 <details>
 <summary>AI 示例 · 离线查库存，无需模型密钥</summary>
 
