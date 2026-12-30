@@ -27,3 +27,20 @@ describe('VD-20 approved business knowledge', () => {
     assert.doesNotMatch(JSON.stringify(read(2,'hr')),/hidden/);
   });
 });
+
+it('VD-20 does not resurrect old rules after global replacement narrows the audience',()=>{
+  const first={capability:'hr',key:'scope',version:1,from:1,roles:['hr','viewer'],status:'approved',
+    owner:'team',review:'approval',value:'old',checks:['AC-01'],source:'spec.md'};
+  const next={...first,version:2,from:2,replaces:1,roles:['hr'],value:'restricted'};
+  const lookup=(role,revision=2,patch={})=>readDeliveryKnowledge({capability:'hr',keys:['scope'],role,revision},
+    [first,{...next,...patch}],()=>true);
+  assert.deepEqual(lookup('viewer').gaps,['scope']);
+  assert.doesNotMatch(JSON.stringify(lookup('viewer')),/restricted|old/);
+  assert.equal(lookup('hr').facts[0].value,'restricted');
+  assert.equal(lookup('viewer',1).facts[0].value,'old');
+  assert.equal(lookup('viewer',2,{status:'withdrawn'}).facts.length,0);
+  assert.equal(lookup('viewer',2,{status:'pending'}).facts[0].value,'old');
+  assert.equal(lookup('viewer',2,{replacesRoles:['hr']}).facts[0].value,'old');
+  assert.equal(lookup('viewer',2,{replacesRoles:[]}).facts.length,0);
+  assert.equal(lookup('viewer',2,{replaces:undefined}).facts.length,0);
+});

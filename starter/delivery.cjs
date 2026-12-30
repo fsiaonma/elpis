@@ -1,6 +1,6 @@
 // Local synthetic examples only. No model credentials, arbitrary scripts or automatic approval.
 process.env._ENV='local';
-const {serverStart, createDeliveryInspector, queryCapabilityImpact, discoverDeliveryChanges, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
+const {serverStart, createDeliveryInspector, queryCapabilityImpact, discoverDeliveryChanges, readDeliveryKnowledge, planCapabilityChecks, assessDelivery}=require('@fsiaonma/elpis');
 const definitions=require('./elpis.capabilities.json');
 const {id}=definitions[0];
 const web=id==='hello.read';
@@ -84,12 +84,17 @@ async function main(){
   const plan=planCapabilityChecks(impact,[{id:rule,behavior:Object.keys(expected),rollback:'restore reviewed source and lock'}]);
   if(web && !routes.includes(entry)) plan.gaps.push('route');
   if(incident?.finding!=='no-fault-observed') plan.gaps.push('inspect');
+  const handoff=readDeliveryKnowledge({capability:id,keys:['starter'],role:'local',revision:1},
+    [{capability:id,key:'starter',version:1,from:1,roles:['local'],status:'approved',owner:'starter',
+      review:'example-only',source:plan.rules,value:'synthetic example',checks:rule.split('/').map((n,i)=>i?'AC-'+n:n),
+      regression:'npm run delivery'}],fact=>fact.source===definitions[0].rules);
+  if(handoff.gaps.length) plan.gaps.push('handoff');
   const actual=Object.entries(facts).map(([kind,value])=>({id,revision,rule,kind,value,count:1,passed:true}));
   const result=assessDelivery(plan,revision,null,actual,()=>({
     id,revision,ruleVersion:'starter-1',reviewId:'example-only',reviewer:'fixture',
     expectations:Object.entries(expected).map(([kind,value])=>({rule,kind,value}))
   }));
-  console.log(JSON.stringify({id,revision,entry,runId,requestId,routes,scanLimits:discovery.gaps,finding:incident?.finding,scope:'synthetic server checks',rules:plan.rules,
+  console.log(JSON.stringify({id,revision,entry,runId,requestId,routes,scanLimits:discovery.gaps,finding:incident?.finding,scope:'synthetic server checks',rules:plan.rules,checks:handoff.checks,rerun:handoff.facts[0]?.regression,
     ...result,next:result.state==='passed'?'verify remaining SDD conditions':'review failed or missing checks'}));
   if(result.state!=='passed') process.exitCode=1;
 }
