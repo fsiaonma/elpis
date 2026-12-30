@@ -18,3 +18,11 @@ it('R08 identifies the official npm package in both first prompts and keeps prev
   const quick=fs.readFileSync('docs/guide/quick-start.md','utf8');
   for(const term of ['npm view @fsiaonma/elpis','github.com/fsiaonma/elpis','package-lock.json']) assert.ok(quick.includes(term));
 });
+
+it('R19 binds the documented public start to the published integrity, not the preview version',()=>{
+  const published=require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json').publish;
+  const guide=fs.readFileSync('docs/guide/quick-start.md','utf8');
+  assert.ok(guide.includes('npm view @fsiaonma/elpis@3.0.0 dist.integrity'));
+  assert.ok(guide.includes(published.integrity));
+  assert.ok(guide.includes('examples/stock'));
+});
