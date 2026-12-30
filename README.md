@@ -59,7 +59,7 @@ For in-app agents, use [Observe](https://fsiaonma.github.io/elpis/en/#guide/obse
 <a href="https://fsiaonma.github.io/elpis/en/applications/#elpis-fitroom"><img src="https://fsiaonma.github.io/elpis/site/previews/fitroom.webp" width="32%" alt="FitRoom"></a>
 <a href="https://fsiaonma.github.io/elpis/en/applications/#elpis-playlab"><img src="https://fsiaonma.github.io/elpis/site/previews/playlab.webp" width="32%" alt="Playlab"></a>
 
-[Explore 8 apps and their source →](https://fsiaonma.github.io/elpis/en/applications/)
+[Explore 12 apps and their source →](https://fsiaonma.github.io/elpis/en/applications/)
 
 </div>
 

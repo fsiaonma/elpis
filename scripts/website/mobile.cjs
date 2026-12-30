@@ -38,7 +38,7 @@ run(async (open, base) => {
   const phone = {viewport:{width:390,height:844}};
   const plain = await open({...phone,javaScriptEnabled:false});
   await plain.goto(base);
-  assert.equal(await plain.locator('.app-card:visible').count(),8);
+  assert.equal(await plain.locator('.app-card:visible').count(), 12);
   await plain.locator('.go a').first().click();
   await plain.waitForURL(base+'read/index.html#guide/quick-start.md');
   assert.equal(await plain.locator('article').count(),18);
@@ -64,7 +64,7 @@ run(async (open, base) => {
   const views = ['', 'applications/', 'en/home/', 'en/applications/'];
   for (const view of views) {
     await p.goto(base+view);
-    assert.equal(await p.locator('.app-card:visible').count(),8);
+    assert.equal(await p.locator('.app-card:visible').count(), 12);
     assert.equal(await p.locator('canvas:visible').count(),0);
     for (const width of widths) {
       await p.setViewportSize({width,height:844});

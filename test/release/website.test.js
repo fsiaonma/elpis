@@ -68,14 +68,14 @@ it('WEB-03/08 框架定位紧随 Elpis，品牌口号作为下方描述', () => 
 	}
 });
 
-it('WEB-04 八个公开应用各出现一次，不进入文档运行时', () => {
+it('WEB-04 十二个公开应用各出现一次，不进入文档运行时', () => {
 	const page = read('index.html');
-	for (const id of ['demo','fitroom','wayplay','careermap','playlab','rag','radar','lens']) {
+	for (const id of ['demo','fitroom','wayplay','careermap','playlab','rag','radar','lens','chenguang','sprout','rehearsal','mindscape']) {
 		const url = 'https://fsiaonma.github.io/elpis-' + id + '/';
 		assert.equal(page.split('href="'+url+'"').length, 2, id);
 		assert.ok(!read('app.js').includes(url));
 	}
-	assert.equal((page.match(/class="app-card"/g) || []).length, 8);
+	assert.equal((page.match(/class="app-card"/g) || []).length, 12);
 });
 
 it('WEB-05 应用预览是各自的本地 WebP，有用途说明和预留尺寸', () => {
@@ -91,29 +91,36 @@ it('WEB-05 应用预览是各自的本地 WebP，有用途说明和预留尺寸'
 		assert.equal(bytes.toString('ascii',8,12), 'WEBP');
 		assert.ok(bytes.length < 180*1024);
 	}
-	assert.equal(images.size, 8);
+	assert.equal(images.size, 12);
 });
 
-it('WEB-06 独立应用页可以直接打开，和首页共用八个目标', () => {
+it('WEB-06 独立应用页可以直接打开，和首页共用十二个目标', () => {
 	const html = read('applications/index.html');
 	const targets = page => [...page.matchAll(/class="app-card" href="([^"]+)"/g)].map(m => m[1]);
 	assert.deepEqual(targets(html), targets(read('index.html')));
-	assert.equal((html.match(/<article id="elpis-/g) || []).length, 8);
+	assert.equal((html.match(/<article id="elpis-/g) || []).length, 12);
 	assert.ok(html.includes('href="../index.html"') && html.includes('href="../index.html#index.md"'));
 	assert.ok(read('index.html').includes('href="./applications/index.html"'));
 	assert.equal(html.match(/<script\b/g)?.length, 1);
 });
 
-it('WEB-04/06 双语首页和应用页按需打开八个对应的公开示例', () => {
-	const apps = require('../../sdd/part8-apps/apps.json');
+it('WEB-04/06 双语首页和应用页按需打开十二个对应的公开示例', () => {
+	const apps = [
+		...require('../../sdd/part8-apps/apps.json'),
+		{ id: 'chenguang', example: 'demo/', localized: true },
+		{ id: 'sprout', example: 'demo/', localized: true },
+		{ id: 'rehearsal', example: 'demo/' },
+		{ id: 'mindscape', example: 'demo/', localized: true },
+	];
 	for (const dir of ['', 'en/home/', 'applications/', 'en/applications/']) {
 		const html = read(dir + 'index.html');
 		const cards = html.match(/<a class="app-card"[^>]+>/g);
-		assert.equal(cards.length, 8);
-		for (const {id, example} of apps) {
+		assert.equal(cards.length, 12);
+		for (const {id, example, localized} of apps) {
+			const lang = localized && dir.startsWith('en/') ? '?lang=en' : '';
 			const url = 'https://fsiaonma.github.io/elpis-' + id + '/';
-			const card = cards.find(tag => tag.includes('href="' + url + '"'));
-			assert.ok(card?.includes('data-demo="' + url + example + '"'), dir + id);
+			const card = cards.find(tag => tag.includes('href="' + url + lang + '"'));
+			assert.ok(card?.includes('data-demo="' + url + example + lang + '"'), dir + id);
 		}
 		assert.equal((html.match(/<dialog class="app-viewer"/g) || []).length, 1);
 		assert.match(html, /<script src="[^"]*site\/viewer\.js\?v=/);
@@ -137,7 +144,7 @@ it('WEB-08 英文首页与英文指南分离，两种语言可以往返', () => 
 	assert.match(en, /<html lang="en"/);
 	assert.ok(en.includes('href="../../index.html"') && read('index.html').includes('href="./en/home/index.html"'));
 	assert.ok(chapters.includes('href="./home/index.html"'));
-	assert.equal((en.match(/class="app-card"/g) || []).length,8);
+	assert.equal((en.match(/class="app-card"/g) || []).length, 12);
 	assert.doesNotMatch(en,/[\u4e00-\u9fff]/);
 	for (const [,file] of en.matchAll(/href="\.\.\/index\.html#([^"]+)"/g)) assert.ok(chapters.includes('id="'+file+'"'),file);
 	assert.ok(en.includes('href="../index.html#guide/quick-start.md"'));

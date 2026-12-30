@@ -5,9 +5,9 @@ run(async (open, base) => {
   const page = await open({ javaScriptEnabled: false });
   for (const lang of ['', 'en/']) {
     await page.goto(base + lang + 'applications/');
-    assert.equal(await page.locator('.app-card[href^="https://fsiaonma.github.io/elpis-"][target="_blank"]').count(), 8);
+    assert.equal(await page.locator('.app-card[href^="https://fsiaonma.github.io/elpis-"][target="_blank"]').count(), 12);
     const panels = page.locator('.architecture');
-    assert.equal(await panels.count(), 8);
+    assert.equal(await panels.count(), 12);
     for (const panel of await panels.all()) {
       await panel.locator('summary').press('Enter');
       assert.equal(await panel.locator('a:visible').count(), 3);
@@ -18,7 +18,7 @@ run(async (open, base) => {
     }
   }
   await page.close();
-  console.log('16 architecture summaries, 48 links, keyboard and no scripts');
+  console.log('24 architecture summaries, 72 links, keyboard and no scripts');
 
   const viewer = await open();
   // Exercise iframe navigation without depending on external sites in CI.
@@ -48,7 +48,7 @@ run(async (open, base) => {
     const frame = viewer.locator('.app-viewer iframe');
     assert.equal(await frame.count(), 0);
     const cards = await viewer.locator('.app-card').all();
-    assert.equal(cards.length, 8);
+    assert.equal(cards.length, 12);
     for (const [i, card] of cards.entries()) {
       const name = await card.locator('h3').innerText();
       const demo = await card.getAttribute('data-demo');
@@ -91,5 +91,5 @@ run(async (open, base) => {
     }
   }
   await viewer.close();
-  console.log('32 full-screen demos, external links, Escape, close, scroll and focus restoration');
+  console.log('48 full-screen demos, external links, Escape, close, scroll and focus restoration');
 });
