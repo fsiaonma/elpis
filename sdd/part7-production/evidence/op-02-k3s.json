@@ -1,0 +1,463 @@
+{
+  "kind": "local-k3s-http/v1",
+  "architecture": "arm64",
+  "scope": "isolated",
+  "twoSlotsDenied": true,
+  "threeSlotsAccepted": true,
+  "foreignDenied": true,
+  "cleanup": true,
+  "stages": [
+    {
+      "version": "a",
+      "neighbor": {
+        "pod": "77a84db8-1898-408a-90bf-1d0f9f2c47cf",
+        "service": "0093a46b-63be-4d35-8b70-8bbb44c1a119",
+        "restarts": 0,
+        "response": "200 separate-v1"
+      },
+      "again": {
+        "unchanged": 2,
+        "inventoryDigest": "72aba0983d7d78bc75f24fc45e5c132efed1a4ae00e3a06566d00eb1b650b090",
+        "counts": {
+          "deployments": 1,
+          "replicasets": 1,
+          "pods": 2,
+          "services": 1,
+          "endpointslices": 1,
+          "ingresses": 1
+        }
+      },
+      "audit": {
+        "operation": "i06-41992def63d9-1",
+        "bindingDigest": "sha256:d45da199a0a803d5424da4d57deba37d31315258f86aa90028bdd2ee087dd7c0",
+        "observedAt": "2026-12-30T20:45:42.694Z",
+        "expiresAt": "2026-12-30T20:48:43.694Z",
+        "denied": [
+          "expired",
+          "other-project"
+        ],
+        "catalogOnly": true,
+        "completedAt": "2026-12-30T20:45:54.178868+00:00"
+      },
+      "manifest": "5eac134335f23b61133570346535ee6ff14d0852060e6ab5f4e1f3c371883ef5",
+      "elapsedSeconds": 9.84,
+      "workload": {
+        "kind": "stateless-http/v1",
+        "project": "orbital-demo",
+        "environment": "local",
+        "namespace": "orbital-demo-local",
+        "name": "app",
+        "writer": "kubernetes",
+        "image": "registry.example.invalid/sample/app@sha256:e8d347e460d6a54b33ef9d08da5fa0bc3b017f06bac8fdb8e50bd59b37098016",
+        "sourceRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "port": 8095,
+        "readinessPath": "/ready",
+        "replicas": 2,
+        "request": {
+          "cpuMillis": 100,
+          "memoryMiB": 128
+        },
+        "limit": {
+          "cpuMillis": 500,
+          "memoryMiB": 256
+        }
+      },
+      "observation": {
+        "kind": "stateless-observation/v1",
+        "intentDigest": "sha256:2e0d2be2858f761d84657d7c62d97498c395f6500a818ac68490877f3e78d5cf",
+        "project": "orbital-demo",
+        "name": "app",
+        "namespace": "orbital-demo-local",
+        "writer": "kubernetes",
+        "environment": "local",
+        "deployment": {
+          "uid": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+          "generation": 1,
+          "observedGeneration": 1,
+          "replicas": 2,
+          "available": 2,
+          "updated": 2,
+          "ready": 2,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "image": "registry.example.invalid/sample/app@sha256:e8d347e460d6a54b33ef9d08da5fa0bc3b017f06bac8fdb8e50bd59b37098016"
+        },
+        "service": {
+          "uid": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "readyUIDs": [
+            "7540fb2b-b931-4633-81df-70180c8e875f",
+            "afeeba63-3fc4-44ed-8390-65df76e664a2"
+          ]
+        },
+        "pods": [
+          {
+            "uid": "7540fb2b-b931-4633-81df-70180c8e875f",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:e8d347e460d6a54b33ef9d08da5fa0bc3b017f06bac8fdb8e50bd59b37098016",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "uid": "afeeba63-3fc4-44ed-8390-65df76e664a2",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:e8d347e460d6a54b33ef9d08da5fa0bc3b017f06bac8fdb8e50bd59b37098016",
+            "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "https": {
+          "serviceUID": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "status": 200,
+          "tlsVerified": true,
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "checks": {
+        "rollout": true,
+        "pods": true,
+        "endpoints": true,
+        "tls": true,
+        "response": true
+      },
+      "decision": "succeeded"
+    },
+    {
+      "version": "b",
+      "neighbor": {
+        "pod": "77a84db8-1898-408a-90bf-1d0f9f2c47cf",
+        "service": "0093a46b-63be-4d35-8b70-8bbb44c1a119",
+        "restarts": 0,
+        "response": "200 separate-v1"
+      },
+      "again": {
+        "unchanged": 2,
+        "inventoryDigest": "ef154cffcd9f1feef681849ea2ee35c887ff2deda0f45ce502041ca24ae8a1e0",
+        "counts": {
+          "deployments": 1,
+          "replicasets": 2,
+          "pods": 2,
+          "services": 1,
+          "endpointslices": 1,
+          "ingresses": 1
+        }
+      },
+      "audit": {
+        "operation": "i06-41992def63d9-2",
+        "bindingDigest": "sha256:e3aaf1bfebe38a2d31625e8a2edc978c7816fcea7770bf16277239ed2c9d6495",
+        "observedAt": "2026-12-30T20:45:53.305Z",
+        "expiresAt": "2026-12-30T20:48:54.305Z",
+        "denied": [
+          "expired",
+          "other-project"
+        ],
+        "catalogOnly": true,
+        "completedAt": "2026-12-30T20:46:09.024613+00:00"
+      },
+      "manifest": "5c857929e4c428ae676d526039af2e8fbfc562e81df3a277e999780b30868573",
+      "elapsedSeconds": 13.995,
+      "workload": {
+        "kind": "stateless-http/v1",
+        "project": "orbital-demo",
+        "environment": "local",
+        "namespace": "orbital-demo-local",
+        "name": "app",
+        "writer": "kubernetes",
+        "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+        "sourceRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "port": 8095,
+        "readinessPath": "/ready",
+        "replicas": 2,
+        "request": {
+          "cpuMillis": 100,
+          "memoryMiB": 128
+        },
+        "limit": {
+          "cpuMillis": 500,
+          "memoryMiB": 256
+        }
+      },
+      "observation": {
+        "kind": "stateless-observation/v1",
+        "intentDigest": "sha256:bd036c4c13d9c7b804fcea53ca2a145f01175ddcbe573de249f6d827390ce940",
+        "project": "orbital-demo",
+        "name": "app",
+        "namespace": "orbital-demo-local",
+        "writer": "kubernetes",
+        "environment": "local",
+        "deployment": {
+          "uid": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+          "generation": 2,
+          "observedGeneration": 2,
+          "replicas": 2,
+          "available": 2,
+          "updated": 2,
+          "ready": 2,
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da"
+        },
+        "service": {
+          "uid": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "readyUIDs": [
+            "8eed1297-5c16-4b93-85d8-e8900ff73099",
+            "99ed536f-9c23-456d-a189-e024a83914f8"
+          ]
+        },
+        "pods": [
+          {
+            "uid": "8eed1297-5c16-4b93-85d8-e8900ff73099",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+            "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "uid": "99ed536f-9c23-456d-a189-e024a83914f8",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+            "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "https": {
+          "serviceUID": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "status": 200,
+          "tlsVerified": true,
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "checks": {
+        "rollout": true,
+        "pods": true,
+        "endpoints": true,
+        "tls": true,
+        "response": true
+      },
+      "decision": "succeeded"
+    },
+    {
+      "version": "e",
+      "neighbor": {
+        "pod": "77a84db8-1898-408a-90bf-1d0f9f2c47cf",
+        "service": "0093a46b-63be-4d35-8b70-8bbb44c1a119",
+        "restarts": 0,
+        "response": "200 separate-v1"
+      },
+      "again": {
+        "unchanged": 2,
+        "inventoryDigest": "5861c3cb1dbdef57c9f9dd6c15aee62600b0a38aa76402459dcdf07221f26cf3",
+        "counts": {
+          "deployments": 1,
+          "replicasets": 3,
+          "pods": 2,
+          "services": 1,
+          "endpointslices": 1,
+          "ingresses": 1
+        }
+      },
+      "audit": {
+        "operation": "i06-41992def63d9-3",
+        "bindingDigest": "sha256:7c3ac937a79308fd0d099dda0df4efe58bf69d030604e39e4d6b79dfc3c9368b",
+        "observedAt": "2026-12-30T20:46:08.153Z",
+        "expiresAt": "2026-12-30T20:49:09.153Z",
+        "denied": [
+          "expired",
+          "other-project"
+        ],
+        "catalogOnly": true,
+        "completedAt": "2026-12-30T20:46:24.167578+00:00"
+      },
+      "manifest": "580e38902ce0881f087b16f20fc4e6f61b38e8051f3239c56cc7355b1cadab54",
+      "elapsedSeconds": 14.247,
+      "workload": {
+        "kind": "stateless-http/v1",
+        "project": "orbital-demo",
+        "environment": "local",
+        "namespace": "orbital-demo-local",
+        "name": "app",
+        "writer": "kubernetes",
+        "image": "registry.example.invalid/sample/app@sha256:ec6dbffda5323da08a813fa3b108e2a52521559fa2cc85e19d41aa943698657a",
+        "sourceRevision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "port": 8095,
+        "readinessPath": "/ready",
+        "replicas": 2,
+        "request": {
+          "cpuMillis": 100,
+          "memoryMiB": 128
+        },
+        "limit": {
+          "cpuMillis": 500,
+          "memoryMiB": 256
+        }
+      },
+      "observation": {
+        "kind": "stateless-observation/v1",
+        "intentDigest": "sha256:0d3b7cb62ac330afd254254962ee8425a94c1b8f500aa5fcc1054fc7154564a6",
+        "project": "orbital-demo",
+        "name": "app",
+        "namespace": "orbital-demo-local",
+        "writer": "kubernetes",
+        "environment": "local",
+        "deployment": {
+          "uid": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+          "generation": 3,
+          "observedGeneration": 3,
+          "replicas": 2,
+          "available": 2,
+          "updated": 2,
+          "ready": 2,
+          "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "image": "registry.example.invalid/sample/app@sha256:ec6dbffda5323da08a813fa3b108e2a52521559fa2cc85e19d41aa943698657a"
+        },
+        "service": {
+          "uid": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "readyUIDs": [
+            "346bc033-406d-4599-8041-88c85aed893c",
+            "5c6b2f98-1cf1-4b14-8ee1-b4a38d23ecea"
+          ]
+        },
+        "pods": [
+          {
+            "uid": "346bc033-406d-4599-8041-88c85aed893c",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:ec6dbffda5323da08a813fa3b108e2a52521559fa2cc85e19d41aa943698657a",
+            "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          },
+          {
+            "uid": "5c6b2f98-1cf1-4b14-8ee1-b4a38d23ecea",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:ec6dbffda5323da08a813fa3b108e2a52521559fa2cc85e19d41aa943698657a",
+            "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ],
+        "https": {
+          "serviceUID": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "status": 503,
+          "tlsVerified": true,
+          "revision": ""
+        }
+      },
+      "checks": {
+        "rollout": true,
+        "pods": true,
+        "endpoints": true,
+        "tls": true,
+        "response": false
+      },
+      "decision": "failed"
+    },
+    {
+      "version": "b",
+      "neighbor": {
+        "pod": "77a84db8-1898-408a-90bf-1d0f9f2c47cf",
+        "service": "0093a46b-63be-4d35-8b70-8bbb44c1a119",
+        "restarts": 0,
+        "response": "200 separate-v1"
+      },
+      "again": {
+        "unchanged": 2,
+        "inventoryDigest": "323bc48f7321173771456aea22313e98d49bf631a1c739033a7d0498988da46f",
+        "counts": {
+          "deployments": 1,
+          "replicasets": 3,
+          "pods": 2,
+          "services": 1,
+          "endpointslices": 1,
+          "ingresses": 1
+        }
+      },
+      "audit": {
+        "operation": "i06-41992def63d9-4",
+        "bindingDigest": "sha256:4a7ea9fed39b74e3bbe1c1d82b33c26f4ff5546dd885a6c2f1c78937b9d869bd",
+        "observedAt": "2026-12-30T20:46:23.293Z",
+        "expiresAt": "2026-12-30T20:49:24.293Z",
+        "denied": [
+          "expired",
+          "other-project"
+        ],
+        "catalogOnly": true,
+        "completedAt": "2026-12-30T20:46:39.259371+00:00"
+      },
+      "manifest": "5c857929e4c428ae676d526039af2e8fbfc562e81df3a277e999780b30868573",
+      "elapsedSeconds": 14.247,
+      "workload": {
+        "kind": "stateless-http/v1",
+        "project": "orbital-demo",
+        "environment": "local",
+        "namespace": "orbital-demo-local",
+        "name": "app",
+        "writer": "kubernetes",
+        "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+        "sourceRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "port": 8095,
+        "readinessPath": "/ready",
+        "replicas": 2,
+        "request": {
+          "cpuMillis": 100,
+          "memoryMiB": 128
+        },
+        "limit": {
+          "cpuMillis": 500,
+          "memoryMiB": 256
+        }
+      },
+      "observation": {
+        "kind": "stateless-observation/v1",
+        "intentDigest": "sha256:bd036c4c13d9c7b804fcea53ca2a145f01175ddcbe573de249f6d827390ce940",
+        "project": "orbital-demo",
+        "name": "app",
+        "namespace": "orbital-demo-local",
+        "writer": "kubernetes",
+        "environment": "local",
+        "deployment": {
+          "uid": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+          "generation": 4,
+          "observedGeneration": 4,
+          "replicas": 2,
+          "available": 2,
+          "updated": 2,
+          "ready": 2,
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da"
+        },
+        "service": {
+          "uid": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "readyUIDs": [
+            "47bbd9a8-ed21-40f1-a59b-542375cd5ad4",
+            "5716a23f-0ce3-4300-a8d4-55f986e8923f"
+          ]
+        },
+        "pods": [
+          {
+            "uid": "47bbd9a8-ed21-40f1-a59b-542375cd5ad4",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+            "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "uid": "5716a23f-0ce3-4300-a8d4-55f986e8923f",
+            "deploymentUID": "2c41cb58-0d2c-4fcd-a69a-1530737ffb14",
+            "ready": true,
+            "image": "registry.example.invalid/sample/app@sha256:5aa3ff70a891ac829ab6219c264aca518c93ea94a8323c42a4b55ed2526fe0da",
+            "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "https": {
+          "serviceUID": "72216a85-b7ba-46bd-844d-5a354a806115",
+          "status": 200,
+          "tlsVerified": true,
+          "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "checks": {
+        "rollout": true,
+        "pods": true,
+        "endpoints": true,
+        "tls": true,
+        "response": true
+      },
+      "decision": "succeeded"
+    }
+  ]
+}

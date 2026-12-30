@@ -21,12 +21,50 @@ def digest(value):
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
+def check_window(trial):
+    """Check OP-02's additional invariants. E is the pilot's built-in failing image."""
+    assert trial["scope"] == "isolated" and all(trial[k] is True for k in (
+        "twoSlotsDenied", "threeSlotsAccepted", "foreignDenied", "cleanup"))
+    stages = trial["stages"]
+    assert [item["version"] for item in stages] == list("abeb")
+    a, b, bad, restored = stages
+    assert b["workload"] == restored["workload"] and b["manifest"] == restored["manifest"]
+    assert len({item["workload"]["image"] for item in (a, b, bad)}) == 3
+    assert len({item["audit"]["operation"] for item in stages}) == 4
+    assert len({item["again"]["inventoryDigest"] for item in stages}) == 4
+    assert a["neighbor"]["response"] == "200 separate-v1" and a["neighbor"]["restarts"] == 0
+    seen = set()
+    for generation, stage in enumerate(stages, 1):
+        audit, obs = stage["audit"], stage["observation"]
+        assert audit["catalogOnly"] is True and audit["denied"] == ["expired", "other-project"]
+        start, end, expiry = [datetime.fromisoformat(audit[k]) for k in ("observedAt", "completedAt", "expiresAt")]
+        assert start < end < expiry
+        assert stage["neighbor"] == a["neighbor"]
+        assert stage["again"]["unchanged"] == 2
+        assert stage["again"]["counts"] == dict(deployments=1, replicasets=min(3, generation),
+                                                pods=2, services=1, endpointslices=1, ingresses=1)
+        assert obs["deployment"]["generation"] == generation
+        for key in ("deployment", "service"):
+            assert obs[key]["uid"] == a["observation"][key]["uid"]
+        endpoints = set(obs["service"]["readyUIDs"])
+        assert len(endpoints) == 2 and endpoints.isdisjoint(seen)
+        seen.update(endpoints)
+        assert obs["https"]["status"] == (503 if stage is bad else 200)
+        assert obs["https"]["tlsVerified"] is True
+        assert stage["workload"]["sourceRevision"] == stage["version"] * 40
+
+
 def cross_check_pilot(path, run, budget):
-    """Reuse the coordinator's exact historical sample, never as a current binding."""
+    """Reports are retired evidence, never active bindings."""
     raw = Path(path).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "cb0d4fcb993416eab88aed8dd9f4c62b3a646fc909c8ce87cf1c259f2f368263":
+    pin = hashlib.sha256(raw).hexdigest()
+    part7 = pin == "48fa75f20e063ff4b35daabf239cab35a50aa88891b0d2498b059607048a8083"
+    if not part7 and pin != "cb0d4fcb993416eab88aed8dd9f4c62b3a646fc909c8ce87cf1c259f2f368263":
         raise ValueError("Expected the reviewed, retired K3s pilot report")
-    stages = json.loads(raw)["stages"]
+    trial = json.loads(raw)
+    if part7:
+        check_window(trial)
+    stages = trial["stages"]
     # replay.py covers ownership, generations, endpoint turnover and CLI/MCP parity.
     # Here link each recorded workload to BOTH pinned packages, including the rollback.
     manifests = []
@@ -43,14 +81,17 @@ def cross_check_pilot(path, run, budget):
         _, report = run("stateless-review", 20 if failed else 0, intent=service, evidence=observed)
         assert report["checks"] == stage["checks"] and report["published"] is False
         assert report["checks"]["response"] is not failed
-    assert len(set(manifests)) == 3 and manifests[0] == manifests[2]
-    # A valid observation for the restored A must never confirm B, or vice versa.
-    for target, other in ((2, 3), (3, 2)):
+    rollback = 1 if part7 else 0
+    assert len(set(manifests)) == 3 and manifests[rollback] == manifests[rollback + 2]
+    # A valid observation for A must never confirm B, or vice versa.
+    for target, other in ((0, 3), (3, 0)):
         result, _ = run("stateless-review", 12, intent=stages[target]["workload"],
                         evidence=stages[other]["observation"])
         assert result["reasonCode"] == "observation-mismatch"
-    print("Historical A/E/A/B: 4 budget/render/review matches, original A restored, 2 swapped reports denied.")
-    print("OP-02 pending: B rollback, neighbor checks, repeat operation and current authorization unproven.")
+    if part7:
+        print("OP-02 isolated A/B/E/B: original B restored, neighbor stable, 4 no-op repeats, 2 swaps denied.")
+    else:
+        print("Historical A/E/A/B: original A restored, 2 swapped reports denied. Insufficient for OP-02.")
 
 
 def verify(root, archives, pilot=None):
