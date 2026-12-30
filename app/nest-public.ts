@@ -89,3 +89,4 @@ export * from './delivery/run';
 export * from './delivery/acceptance';
 export * from './delivery/inspect';
 export * from './delivery/repair';
+export * from './delivery/discover';

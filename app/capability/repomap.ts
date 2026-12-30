@@ -32,7 +32,7 @@ function literal(node?: SyntaxNode) {
 }
 
 /** 只在生成或重扫时加载已随 Vue 安装的 SFC 与脚本解析器。 */
-export function parseReferences(file: string, text: string) {
+export function parseReferences(file: string, text: string, onEntry?: (method: string, path: string | undefined, line: number) => void) {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { babelParse, parse, walk } = require('vue/compiler-sfc') as typeof import('vue/compiler-sfc');
   const references: Reference[] = [];
@@ -63,6 +63,14 @@ export function parseReferences(file: string, text: string) {
           if (!specifier) references.push({ line });
         } else if (node.type === 'CallExpression' || node.type === 'OptionalCallExpression') {
           const loader = node.callee;
+          if (onEntry) {
+            const method = loader?.type === 'Identifier' && /^[A-Z]/.test(loader.name ?? '')
+              ? loader.name : loader?.type === 'MemberExpression' && ['router','app'].includes(loader.object?.name ?? '')
+                ? loader.property?.name : undefined;
+            if (method && /^(get|post|put|delete|patch|options|head)$/i.test(method)) {
+              onEntry(method.toUpperCase(), literal(node.arguments?.[0]), line);
+            }
+          }
           if (loader?.type === 'Import' || (loader?.type === 'Identifier' && loader.name === 'require')) {
             specifier = literal(node.arguments?.[0]);
             if (!specifier) references.push({ line });
