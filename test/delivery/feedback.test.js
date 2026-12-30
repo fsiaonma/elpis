@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict');
-const {triageDeliveryFeedback,reviewDeliveryChange} = require('@fsiaonma/elpis/nest');
+const {replayDeliveryModels,triageDeliveryFeedback,reviewDeliveryChange} = require('@fsiaonma/elpis/nest');
 
 describe('VD-22 feedback triage and guarded follow-up',()=>{
-  const input={app:'shop',scope:'north',capability:'stock',revision:'v1',runId:'1'};
+  const input={app:'shop',scope:'north',capability:'stock',revision:'v1',runId:'1',candidateId:'a'};
   const batch=[input,input,{...input,runId:'2'},{...input,runId:'3'},{...input,runId:'4'}];
   const review={reviewer:'qa',author:'dev',issue:'sku-count',decision:'confirmed',evidence:'receipt1'};
   const records=[];
@@ -18,11 +18,30 @@ describe('VD-22 feedback triage and guarded follow-up',()=>{
     assert.equal(triageDeliveryFeedback([input],()=>true,()=>({...review,reviewer:'dev'})).issues.length,0);
     assert.equal(triageDeliveryFeedback([input,{...input,scope:'other'}],()=>true,()=>review).issues.length,2);
   });
-  it('requires reviewed repair and replay, distinguishes recurrence and recovery',()=>{
+  it('retains two distinct candidates from one run and merges reviewed repeats only',()=>{
+    const r=triageDeliveryFeedback([input,{...input,candidateId:'b'},input],()=>true,
+      ref=>({...review,issue:ref.candidateId}));
+    assert.equal(r.issues.length,2);
+    assert.equal(r.counts.duplicate,1);
+    assert.deepEqual(r.issues.map(i=>i.candidates[0]),['a','b']);
+  });
+  it('requires reviewed repair and replay, distinguishes recurrence and recovery',async()=>{
     const [issue]=report().issues;
     const change={issue,repair:{state:'verified',baseline:'v1',revision:'v2',capability:'stock',runId:'1',reviewId:'receipt1',from:'answer-mismatch',to:'passed'},
       candidate:'v2',replay:'exercise',owner:'team',window:'14 days',risk:'wrong stock',rollback:'restore v1'};
+    assert.equal(reviewDeliveryChange(change).action,'hold');
+    const facts={calls:[],objects:[],fields:[],answer:7,state:'ok',writes:0,notifications:0};
+    const cases=['answer','access','refusal','retry'].flatMap(category=>[1,2,3].map(n=>({
+      id:category+n,category,snapshot:category+n,review:'qa',critical:true,revision:'v1',expected:facts})));
+    const replay=async(mode,patch={})=>replayDeliveryModels({cases,mode,before:'same',after:'same',
+      axis:{kind:'code',from:'v1',to:'v2'},maxMs:3000,maxCost:0,authorize:()=>true,prepare:()=>true,
+      change:{...input,issue:issue.issue,reviewId:'receipt1',...patch},
+      execute:async r=>({...r,facts,cost:0,ms:1,external:0})});
+    change.replay=await replay('fixture');
     assert.equal(reviewDeliveryChange(change).action,'propose-exercise');
+    assert.equal(reviewDeliveryChange({...change,replay:{...change.replay,decision:'recommend'}}).action,'hold');
+    assert.equal(reviewDeliveryChange({...change,replay:await replay('reviewed',{app:'other'})}).action,'hold');
+    assert.equal(reviewDeliveryChange({...change,replay:await replay('reviewed')}).action,'propose');
     assert.equal(reviewDeliveryChange({...change,replay:'hold'}).action,'hold');
     assert.equal(reviewDeliveryChange({...change,candidate:'v3'}).action,'hold');
     const [follow]=triageDeliveryFeedback([{...input,revision:'v2',runId:'9'}],()=>true,()=>({...review,evidence:'receipt9'})).issues;

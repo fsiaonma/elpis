@@ -38,7 +38,13 @@ interface ExecutionRequest extends ReplayRequest {
   remainingMs: number;
   signal: AbortSignal;
 }
+const issued = new WeakSet<object>();
+/** Only an original, server-side report can support a change proposal. */
+export function issuedReplay(report: object) { return issued.has(report); }
+
 export interface ReplayOptions {
+  change?: {app:string; scope:string; capability:string; revision:string; issue:string;
+    candidateId:string; reviewId:string; runId:string};
   /** Omit to compare models. Otherwise keep the model fixed and change exactly one revision. */
   axis?: ReplayAxis;
   /** Trusted executor confirms isolated copies, reviewed case IDs and enforceable limits before spending. */
@@ -67,6 +73,7 @@ export async function replayDeliveryModels(options: ReplayOptions) {
   const {before,after,mode,maxCost,maxMs} = options;
   const cases = structuredClone(options.cases);
   const axis = options.axis && Object.freeze({...options.axis});
+  const change = options.change && Object.freeze({...options.change});
   const ids = cases.map(c=>c.id);
   if (!money(maxCost) || !money(maxMs) || !named(before) || !named(after) ||
     (axis ? before !== after || !['code','prompt','skill','framework'].includes(axis.kind) ||
@@ -137,6 +144,8 @@ export async function replayDeliveryModels(options: ReplayOptions) {
   }
   const decision: ReplayDecision = blocked ? 'block' : stopped ? 'hold'
     : mode==='fixture' ? 'exercise' : 'recommend';
-  return Object.freeze({before,after,axis,mode,pairs,cost:measured ? cost : null,ms:measured ? ms : null,
+  const report = Object.freeze({before,after,axis,change,mode,pairs,cost:measured ? cost : null,ms:measured ? ms : null,
     recordedCost:cost,recordedMs:ms,decision});
+  issued.add(report);
+  return report;
 }

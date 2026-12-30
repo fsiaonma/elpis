@@ -91,5 +91,6 @@ export * from './delivery/inspect';
 export * from './delivery/repair';
 export * from './delivery/discover';
 export * from './delivery/knowledge';
-export * from './delivery/replay';
+export { replayDeliveryModels, type ReplayFacts, type ReplayObservation, type ReplayScenario,
+  type ReplayOptions, type ReplayDecision } from './delivery/replay';
 export * from './delivery/feedback';
