@@ -37,4 +37,4 @@ description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全�
 
 生成项目若提供 `npm run delivery`，先看应用指令、SDD 和本地脚本，仅获准时运行。先核对能力与 AC，按任务保留修复前后的结果和下一次复跑入口。缺证或仅局部通过不得关闭任务。
 
-自有业务先看 capability verify 的 delivery.command。验收前审查本地 elpis.delivery.cjs 和独立审核来源，获准后按能力运行 elpis delivery <id>。缺少入口、装配或预期时记录缺项，不能用示例成绩替代。
+自有业务先看 capability verify 的 delivery.local。审查测试、npm 脚本及前后钩子，获准后独立运行，先复现再同入口复测相邻对象和拒绝路径。suite 是项目套件，须核对实际覆盖项。无需为已有测试再写适配。交付另看 delivery.command。验收前审查本地 elpis.delivery.cjs 和独立审核来源，获准后按能力运行 elpis delivery <id>。缺少入口、装配或预期时记录缺项，不能用示例成绩替代。

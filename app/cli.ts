@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { checkFile, verifyReferences } from './capability/files';
+import { checkFile, localCheck, verifyReferences } from './capability/files';
 import { checkCapabilitySnapshot, generateCapabilitySnapshot } from './capability/analysis';
 import { inspectImpact } from './capability/impact';
 import { describeCapability, listCapabilities } from './capability/definition';
@@ -86,7 +86,7 @@ function main(args: string[]) {
 
   const entry = checkFile('elpis.delivery.cjs');
   const command = entry==='present' && /^[a-z0-9][a-z0-9._-]*$/i.test(id) ? ['elpis','delivery',id] : null;
-  const delivery = {command, entry, next:command ? 'review local code and authorization first' : 'check project approval and elpis.delivery.cjs'};
+  const delivery = {command, entry, local:localCheck(view), next:command ? 'review local code and authorization first' : 'review local checks and independent expectations'};
   const report = {...verifyReferences(view),delivery};
   const gaps = Object.entries(report.checks).filter(([, state]) => state !== 'present');
   if (!gaps.length) return output(report, 0, '仅核对文件，业务验收仍为 not-run。审查测试及授权后单独运行。');

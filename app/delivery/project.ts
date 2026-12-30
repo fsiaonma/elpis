@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { readDefinitions } from '../capability/manifest';
-import { checkFile } from '../capability/files';
-import { selectCapability } from '../capability/definition';
+import { checkFile, localCheck } from '../capability/files';
+import { describeCapability } from '../capability/definition';
 import type { AnalysisDefinition } from '../capability/analysis';
 import { queryCapabilityImpact } from '../ai/capability-bindings';
 import { assessDelivery, type DeliveryReview, type DeliveryResult } from './acceptance';
@@ -66,8 +66,11 @@ async function checkProject(id: string) {
   let project: ProjectCheck | undefined;
   try {
     const definitions: AnalysisDefinition[]=readDefinitions();
-    selectCapability(id,definitions);
-    if (checkFile('elpis.delivery.cjs')!=='present') return stop('elpis.delivery.cjs');
+    const view=describeCapability(id,definitions);
+    if (checkFile('elpis.delivery.cjs')!=='present') return {
+      ...stop('elpis.delivery.cjs'),local:localCheck(view),
+      next:'review existing tests and independent business evidence, formal delivery unavailable'
+    };
     const open: (name:string) => Promise<ProjectCheck> = require(resolve('elpis.delivery.cjs'));
     project=await open(id);
     if (!project?.revision?.trim()) return stop('revision');
