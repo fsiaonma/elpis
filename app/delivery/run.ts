@@ -1,5 +1,4 @@
-import { readCapabilityStamp } from '../ai/skill/capability';
-import { observeCapabilityRun } from '../ai/trace/capability';
+import { scanCapabilityRun } from '../ai/trace/capability';
 import { allowed, scopeKey, type RunAccess } from '../ai/access';
 import type { TraceService } from '../ai/trace/trace.service';
 
@@ -19,10 +18,12 @@ export interface DeliveryRecord extends RequestKey {
   notifications: number;
   runId?: string;
 }
+interface DispatchBinding { id: string; implementation: string; skill: string; delegate?: string }
 export interface DeliverySource extends RequestKey {
   subject: string;
   expectedRevision: string;
-  ai?: { id: string; implementation: string; skill: string };
+  /** Extra calls and failed retries require an explicit application policy. */
+  ai?: DispatchBinding & { retries?: number; additional?: readonly DispatchBinding[] };
   traces?: Pick<TraceService, 'flush' | 'load'>;
   /** Resolve afresh from ai.access for HTTP, never from request arguments. */
   access?: RunAccess;
@@ -66,21 +67,30 @@ export async function readDeliveryRun(source: DeliverySource) {
     if (!trace || trace.runId !== runId || !Array.isArray(trace.steps)) return unknown;
     if (trace.owner === undefined ? !authorizeTrace : trace.owner !== owner) return denied;
     if (trace.summary && status && trace.summary.execution !== status.execution) return unknown;
-    const { attempts } = observeCapabilityRun(trace, ai.id);
-    if (!attempts.length) {
-      if (!status) return unknown;
-      const relevant = trace.steps.filter(step => !['plan','final','guardrail'].includes((step as {type:string})?.type));
-      if (!relevant.length) return {state:'not-dispatched'} as const;
-      const other = relevant[0] as {type?: string; capability?: unknown};
-      const stamp = readCapabilityStamp(other?.capability);
-      if (relevant.length === 1 && other?.type === 'skill' && stamp && stamp.id !== ai.id &&
-          observeCapabilityRun(trace, stamp.id).attempts.length === 1) return {state:'wrong-capability'} as const;
-      return unknown;
+    const { attempts, complete } = scanCapabilityRun(trace);
+    if (!complete) return unknown;
+    const target = attempts.filter(a => a.id === ai.id);
+    if (!target.length) {
+      if (!status || attempts.length > 1) return unknown;
+      return attempts.length ? {state:'wrong-capability'} as const : {state:'not-dispatched'} as const;
     }
-    if (attempts.length !== 1 || attempts[0].runId !== runId) return unknown;
-    const [step] = attempts;
-    if (step.revision !== expectedRevision || step.implementation !== ai.implementation) return version;
-    if (step.skill !== ai.skill) return {state:'wrong-skill'} as const;
+    const belongs = (call: typeof attempts[number], binding: DispatchBinding) => binding.delegate
+      ? call.path.length === 2 && call.agentName === binding.delegate : call.runId === runId;
+    const extras = [...ai.additional ?? []];
+    for (const call of attempts) {
+      if (call.id === ai.id) continue;
+      const index = extras.findIndex(b => b.id === call.id && b.skill === call.skill &&
+        b.implementation === call.implementation && call.revision === expectedRevision && belongs(call,b));
+      if (index < 0) return {state:'wrong-capability'} as const;
+      extras.splice(index,1);
+    }
+    const step = target[target.length - 1];
+    if (target.some(a => a.revision !== expectedRevision || a.implementation !== ai.implementation)) return version;
+    if (target.some(a => a.skill !== ai.skill)) return {state:'wrong-skill'} as const;
+    const retries = ai.retries ?? 0;
+    if (!Number.isSafeInteger(retries) || target.length > retries + 1 ||
+      target.some(a => !belongs(a,ai) || a.runId !== step.runId) ||
+      target.slice(0,-1).some(a => a.status !== 'failed')) return unknown;
     // A previous process may have left only an intermediate snapshot.
     if (!status) return {state:'historical' as const,source:'trace' as const,runId,dispatch:step.status};
     return {...summary,runId,dispatch:step.status,execution:status.execution};

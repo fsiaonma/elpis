@@ -27,6 +27,8 @@ describe('VD-04 runtime evidence', () => {
     assert.equal(normal.runId,runId);
     assert.doesNotMatch(JSON.stringify(normal),/secret|owner/);
     saved.steps=[];
+    assert.equal((await inspect()).state,'unknown');
+    saved.steps=[{type:'final'}];
     assert.equal((await inspect()).state,'not-dispatched');
     saved=null;
     assert.equal((await inspect()).state,'unknown');
@@ -79,6 +81,7 @@ it('VD-04 scopes real Elpis HTTP evidence and never promotes a historical read',
     const source={...base,ai,access,traces,fetch:()=>({...record,entry:'POST /api/ai/agent/run',runId,reads})};
     const read=patch=>readDeliveryRun({...source,...patch});
     assert.equal((await read()).state,'observed');
+    assert.equal((await read({ai:{...ai,id:'order.read'}})).state,'wrong-capability');
     assert.equal((await read({access:{...access,scope:'tenant:b'}})).state,'denied');
     assert.equal((await read({access:{...access,authorize:()=>false}})).state,'denied');
     assert.equal((await read({app:'other'})).state,'denied');

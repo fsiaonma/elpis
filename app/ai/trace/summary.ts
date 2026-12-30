@@ -12,6 +12,10 @@ function label(value: unknown): value is string {
 function project(value: unknown): unknown {
   if (!value || typeof value !== 'object') return { type: 'omitted' };
   const step = value as Record<string, unknown>;
+  // Keep only the phase label. Legacy omitted steps remain ambiguous.
+  if (step.type === 'plan' || step.type === 'observe' || step.type === 'guardrail' || step.type === 'final') {
+    return { type: step.type };
+  }
   if (step.type === 'delegation' && label(step.agent)
     && typeof step.childRunId === 'string' && runKey.test(step.childRunId) && Array.isArray(step.steps)) {
     return { type: 'delegation', agent: step.agent, childRunId: step.childRunId, steps: step.steps.map(project) };

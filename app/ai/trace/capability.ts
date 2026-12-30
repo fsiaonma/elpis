@@ -24,20 +24,39 @@ export function isSkillStep(step: unknown): step is Record<string, unknown> & { 
 
 /** 仅读取已授权的运行记录，不根据当前声明补全旧 Trace。 */
 export function observeCapabilityRun(trace: TraceRun, capabilityId: string) {
+  const { attempts } = scanCapabilityRun(trace, capabilityId);
+  return { runId: trace.runId, attempts };
+}
+
+/** Internal dispatch audit. A projected-away operation can hide another call. */
+export function scanCapabilityRun(trace: TraceRun, capabilityId?: string) {
   const attempts: CapabilityAttempt[] = [];
+  let complete = true;
   const seen = new Set<string>();
 
   function visit(runId: unknown, agentName: unknown, steps: unknown, path: number[]): void {
-    if (!hasText(runId) || !hasText(agentName) || !Array.isArray(steps) || seen.has(runId)) return;
+    if (!hasText(runId) || !hasText(agentName) || !Array.isArray(steps) || seen.has(runId)) {
+      complete = false;
+      return;
+    }
+    if (!steps.length) complete = false;
     seen.add(runId);
     steps.forEach((step, index) => {
       if (step?.type === 'delegation') {
         visit(step.childRunId, step.agent, step.steps, [...path, index]);
         return;
       }
-      if (!isSkillStep(step)) return;
+      if (['plan','observe','final','guardrail'].includes(step?.type)) return;
+      if (!isSkillStep(step)) {
+        complete = false;
+        return;
+      }
       const binding = readCapabilityStamp(step.capability);
-      if (!binding || binding.id !== capabilityId || !stepsCalled([step], [step.name])) return;
+      if (!binding || !stepsCalled([step], [step.name])) {
+        complete = false;
+        return;
+      }
+      if (capabilityId !== undefined && binding.id !== capabilityId) return;
       attempts.push({
         ...binding, runId, agentName, skill: step.name, path: [...path, index],
         ...(stepsSucceeded([step], [step.name])
@@ -48,5 +67,5 @@ export function observeCapabilityRun(trace: TraceRun, capabilityId: string) {
   }
 
   visit(trace.runId, trace.agentName, trace.steps, []);
-  return { runId: trace.runId, attempts };
+  return { attempts, complete };
 }
