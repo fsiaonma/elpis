@@ -16,9 +16,12 @@ function recompute(id, records) {
   const matches = records.filter(r=>r?.id===id);
   if (matches.length!==1) return false;
   const [record] = matches;
-  if (record.candidate!==attempts.candidate || record.kind!=='independent' ||
+  const current=require('./recheck.json').candidate;
+  const versionOK=record.candidate===attempts.candidate || id===12 && record.candidate===current;
+  if (!versionOK || record.kind!=='independent' ||
       typeof record.source!=='string' || !record.source.trim() || !Array.isArray(record.rows)) return false;
   try {
+    if (record.rows.some(r=>r.candidate!==record.candidate)) return false;
     if (id!==13 && !record.plan) return false;
     return graders.get(id)(record.rows,record.plan).target===true;
   } catch {

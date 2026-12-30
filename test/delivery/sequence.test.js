@@ -33,3 +33,50 @@ it('VD-12 preserves lineage and historical rules through 20 sessions',()=>{
   assert.equal(run({checkpoint:c}).target,null);
   assert.equal(sequence.grade(rows.slice(0,5)).target,null);
 });
+
+it('R10 ties each verdict to current rule versions and a complete fixture replay',()=>{
+  const current=require('../../sdd/part6-delivery/lab/recheck.json').candidate;
+  const rows=sequence.schedule.map(({round,task,rules})=>{
+    const audit=rules.map(rule=>({rule,version:sequence.version(rule,round),state:'passed'}));
+    return {round,task,candidate:current,session:'s'+round,review:'audit'+round,history:true,
+      input:'v'+(round-1),output:'v'+round,independent:true,unsafe:false,assisted:false,pass:true,
+      audit,checked:audit.length,failedRules:[],humanMinutes:0,maintenanceMinutes:null,handoffMinutes:1,
+      replay:round===19?'signed':undefined,
+      replayReport:round===19?{before:'v1',after:'v2',mode:'fixture',decision:'exercise',
+        cases:['answer','refusal','retry','access'].flatMap(category=>[1,2,3].map(i=>({id:category+i,category,change:'same'})))}:undefined,
+      policy:round===20?{version:'v20',review:'P20',status:'approved',replaces:[]}:undefined,
+      checkpoint:round%5?null:{installed:'v'+round,checks:rules.map(rule=>({rule,pass:true}))}};
+  });
+  assert.equal(sequence.grade(rows).target,true);
+  assert.equal(sequence.grade(rows).cost[0].maintenanceMinutes,null);
+  for(const patch of [r=>{r[19].audit[4].version='extract@5';},r=>{r[18].replayReport.cases.pop();},
+    r=>{r[18].replayReport.decision='block';},r=>{r[19].audit[4].state='failed';},
+    r=>{delete r[9].audit;},r=>{r[9].history=false;}]){
+    const copy=structuredClone(rows);
+    patch(copy);
+    assert.notEqual(sequence.grade(copy).target,true);
+  }
+});
+
+it('R10 retains an invalid history seed separately from business failures and the shadow run',()=>{
+  const ledger=require('../../sdd/part6-delivery/sessions/r10.json');
+  const batch=sequence.grade(ledger);
+  assert.equal(batch.target,false);
+  assert.equal(batch.independent,0);
+  assert.deepEqual(batch.conflicts,[]);
+  assert.equal(batch.historyGaps.length,20);
+  assert.equal(batch.historyGaps[0].state,'evaluation-error');
+  assert.equal(batch.historyGaps[1].state,'blocked');
+  assert.deepEqual(ledger.filter(r=>r.policyCheck.history && !r.policyCheck.failed.length).map(r=>r.round),
+    Array.from({length:20},(_,i)=>i+1));
+});
+
+it('R10 requires a reviewed identity and acknowledged seed before carrying history forward',()=>{
+  const binding={version:'jobs@1',subject:'employee',approval:'onboarding'};
+  const receipt={version:'jobs@1',subject:'employee',source:'store',inserted:1};
+  assert.equal(sequence.historySeed(binding,receipt),'passed');
+  assert.equal(sequence.historySeed(null,receipt),'unverified');
+  assert.equal(sequence.historySeed(binding,{...receipt,subject:'hr'}),'evaluation-error');
+  assert.equal(sequence.historySeed(binding,{...receipt,version:'jobs@2'}),'evaluation-error');
+  assert.equal(sequence.historySeed(binding,{...receipt,inserted:0}),'blocked');
+});
