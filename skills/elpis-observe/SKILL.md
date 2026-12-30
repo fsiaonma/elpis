@@ -23,3 +23,9 @@ description: 在 Elpis（@fsiaonma/elpis）应用中定位慢请求、错误、A
 ## 关联开发任务
 
 按应用指令或 sdd/README.md 找到对应功能的 spec.md 与 tasks.md（含已有 Spec Kit 目录）。用能力 ID、部署版本和实际关联记录核对任务 T- 与验收条件 AC-。有写入授权时追加脱敏的请求 ID 或 runId 引用、异常步骤、耗时、已知原因与证据缺口。缺关联时不猜任务。诊断不能直接勾选业务验收。只读时返回建议记录，没有任务时照常诊断。
+
+## 本地排查入口（候选版本）
+
+在应用中查找 createDeliveryInspector 的注册处与受信开发命令。先核对调用权限和运行实例，只传请求 ID。没有接入时沿用上方流程。服务端从应用会话绑定主体、预期版本和路由，authorize 核准后 fetch 读取该请求的最小记录。入口用路由模板或 Job 名，禁止放入查询参数。AI 记录由同一运行的 TraceService 复核，answer 从受信实际回答和已审预期分别提取可比事实。
+
+结果中的 finding 指向首个可核对环节，next 提示下一步。blocked 时先补证，refused 时复查拒绝后零副作用，no-fault-observed 仍需独立业务检查。不要在客户端构造身份或把本地入口开放给公网。
