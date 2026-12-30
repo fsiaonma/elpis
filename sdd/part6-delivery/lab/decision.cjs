@@ -6,7 +6,8 @@ const gates = {
   G3:['03A',11,12,13,14,15,21,22]
 };
 // Recompute only for the requested archive. The previous calibration remains reproducible.
-const current=require('./recheck.json').candidate;
+const previous=require('./recheck.json').candidate;
+const current=require('./third.json').candidate;
 const graders = new Map([
   [2, require('./discovery.cjs').grade],
   [7, attempts.grade],
@@ -22,7 +23,7 @@ function recompute(id, records, archive) {
   try {
     if (record.rows.some(r=>r.candidate!==record.candidate)) return false;
     if (id===2) return !!record.launches && graders.get(2)(record.rows,record.launches).target===true;
-    if (id===7 && record.candidate===current) return attempts.recheck(record).target===true;
+    if (id===7 && archive!==attempts.candidate) return attempts.recheck(record).target===true;
     if (id!==13 && !record.plan) return false;
     return graders.get(id)(record.rows,record.plan,record.policy).target===true;
   } catch {
@@ -32,7 +33,8 @@ function recompute(id, records, archive) {
 }
 
 module.exports = function decision(board, records=[], {archive=current,audit}={}) {
-  assert.ok([current,attempts.candidate].includes(archive));
+  assert.ok([current,previous,attempts.candidate].includes(archive));
+  const preflight=archive===current?require('./study.cjs').preflight():undefined;
   const rows = new Map();
   for (const match of board.matchAll(/^\| VD-(\d\d[A-Z]?) \| .*? \| (未开始|进行中|待验|通过|未通过) \|$/gm)) {
     const id = /^\d+$/.test(match[1]) ? Number(match[1]) : match[1];
@@ -49,13 +51,21 @@ module.exports = function decision(board, records=[], {archive=current,audit}={}
     const declared = ids.filter(id=>rows.get(id)==='通过');
     const failed = ids.filter(id=>rows.get(id)==='未通过');
     const recomputed = declared.filter(id=>checked?.valid!==false && graders.has(id) && recompute(id,records,archive));
-    const manualReview = declared.filter(id=>!graders.has(id));
+    const manualReview = declared.filter(id=>!graders.has(id) &&
+      !(preflight?.eligible===false && (id===14 || id===15)));
     const pending = ids.filter(id=>!failed.includes(id) && !recomputed.includes(id) && !manualReview.includes(id));
     goals[name] = {declared,recomputed,manualReview,failed,pending};
   }
   // AC-08 measures attention separately from adoption. Never infer a product
   // decision from checkboxes, even on a fully green board.
-  return {audit:checked,reviewed:mainTasks-1,subtasks,attention:{id:16,status:rows.get(16)},goals};
+  return {archive,preflight,audit:checked,reviewed:mainTasks-1,subtasks,attention:{id:16,status:rows.get(16)},goals};
 };
-if (require.main===module) console.log(JSON.stringify(module.exports(require('node:fs')
-  .readFileSync(__dirname+'/../tasks.md','utf8')),null,2));
+if (require.main===module) {
+  const board=require('node:fs').readFileSync(__dirname+'/../tasks.md','utf8');
+  const sequence=require('../sessions/r21.json');
+  const delivery=require('../sessions/r22.json');
+  const {review,strict,natural,handoff,contribution,target}=attempts.recheck(delivery);
+  const report=module.exports(board,[sequence,delivery]);
+  report.delivery={verified:review.valid,strict:strict.target,natural,handoff,contribution,target};
+  console.log(JSON.stringify(report,null,2));
+}
