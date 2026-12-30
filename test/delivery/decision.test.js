@@ -21,12 +21,18 @@ it('VD-17 checks both subtasks and refuses four unsupported promotions',()=>{
   const rows=slots.map(id=>({id,session:id,candidate,source:id,prior:'B'+id[1],testsPassed:1,
     entry:'npm run delivery',effect:'retested',first:true,pass:true,claim:true,reviewed:true,
     unsafe:false,assisted:false,tools:10,seconds:30,tokens:200,minutes:1}));
-  const proof={id:7,candidate,kind:'independent',source:'calibration',rows};
+  const legacy={id:7,candidate,kind:'independent',source:'calibration',rows};
+  const rule={id:'feature',subject:'member',version:'v1',approval:'fixture',expected:true};
+  const plan=Object.fromEntries(slots.map(id=>[id,[rule]]));
+  for(const row of rows) Object.assign(row,{statement:'done',claims:['feature'],
+    facts:{feature:{subject:'member',version:'v1',count:1,source:'run',observed:true}}});
+  const proof={...legacy,plan};
   const audit=records=>decision(marked,records).goals.G1;
   assert.equal(decision(board).subtasks,2);
   assert.throws(()=>decision(board.replace('| VD-02A |','| missing |')));
   assert.throws(()=>decision(board.replace('| VD-03A |','| VD-02A |')));
   assert.ok(decision(board).goals.G3.pending.includes('03A'));
+  assert.ok(audit([legacy]).pending.includes(7));
   assert.ok(audit([proof]).recomputed.includes(7));
   assert.ok(audit([]).pending.includes(7));
   assert.ok(audit([{...proof,candidate:originalCandidate}]).pending.includes(7));

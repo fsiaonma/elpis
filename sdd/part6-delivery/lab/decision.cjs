@@ -19,7 +19,8 @@ function recompute(id, records) {
   if (record.candidate!==attempts.candidate || record.kind!=='independent' ||
       typeof record.source!=='string' || !record.source.trim() || !Array.isArray(record.rows)) return false;
   try {
-    return graders.get(id)(record.rows).target===true;
+    if (id!==13 && !record.plan) return false;
+    return graders.get(id)(record.rows,record.plan).target===true;
   } catch {
     // Malformed, duplicate or mixed-version rows cannot substantiate a claim.
     return false;

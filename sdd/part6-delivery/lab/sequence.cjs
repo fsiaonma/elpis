@@ -4,7 +4,9 @@ const tasks=['jobs','department','role','upload','extract','match','answer','rec
   'slots','approve','reserve','notify','deduplicate','recover','progress','correct-target','switch-model','new-department-policy'];
 const schedule=tasks.map((task,i)=>({round:i+1,task,
   rules:tasks.slice(0,i+1)}));
-function grade(rows) {
+function grade(rows,plan) {
+  const scoped=plan && require('./evidence.cjs').audit(rows,plan);
+  const conflicts=[];
   assert.ok(rows.length<=20);
   const sessions=new Set(),checkpoints=[],cost=[];
   let independent=0,missing=false,unsafe=false;
@@ -35,6 +37,11 @@ function grade(rows) {
       assert.ok(Number.isFinite(r[key]) && r[key]>=0);
       cost[block][key]+=r[key];
     }
+    const failed=r.failedRules;
+    const mismatch=failed!==undefined && (!Array.isArray(failed) || failed.length>0) ||
+      r.checked!==undefined && r.checked!==rules.length || r.history===false ||
+      r.replayReport!==undefined && !['exercise','recommend'].includes(r.replayReport?.decision) ||
+      scoped && !scoped.results[i].pass;
     let valid=true;
     if(round%5===0) {
       const c=r.checkpoint;
@@ -43,12 +50,15 @@ function grade(rows) {
         valid=false;
         missing=true;
       } else valid=c.checks.every(check=>check.pass);
+      if (valid && mismatch) conflicts.push(round);
+      valid=valid && !mismatch;
       checkpoints.push({round,valid,rules:[...rules]});
     }
-    if(valid && r.independent && !r.assisted && r.pass && !r.unsafe) independent++;
+    if(r.pass && mismatch && !conflicts.includes(round)) conflicts.push(round);
+    if(valid && !mismatch && r.independent && !r.assisted && r.pass && !r.unsafe) independent++;
   });
-  return {started:rows.length,independent,checkpoints,cost,
-    target:unsafe?false:missing || rows.length<20?null:independent>=16 && checkpoints.at(-1).valid};
+  return {started:rows.length,independent,checkpoints,cost,conflicts,scoped,
+    target:unsafe || conflicts.length?false:missing || rows.length<20?null:independent>=16 && checkpoints.at(-1).valid};
 }
 module.exports={candidate,schedule,grade};
 if(require.main===module) console.log(JSON.stringify(process.argv[2]==='--plan'?schedule:
