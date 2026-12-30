@@ -153,6 +153,10 @@ AC-01。缺运行器原误判 ready。mocha test/delivery/install.test.js 1 例�
 
 AC-05。20 行自测原汇总为 0，现为 20。空值、真实零、声称完成、独立结论和实际入口分列。mocha test/delivery/attempts.test.js 3 例与 npm run verify:coding-agent -- <归档> all skill 通过。Chrome 159 跑员工、简历、推荐及三类故障，缺证不可比。固定夹具不计真实交付，独立助手尚未启动 20 个位置。
 
+### VD-13 · 复验 · 待验
+
+AC-09。原先空操作也能通过。mocha test/delivery/handoff.test.js 1 组通过，缺指令或实际操作记录不作跨工具结论。桌面 Codex 本地 discovery.cjs 复核了发现、升级和移除，有临时目录别名告警。环境未找到第二个获准工具，未取得 4 次独立交付。
+
 ## 后续执行记录
 
 以下为首轮 22 次提交的原始记录，保留原验收口径和结论。本轮新增证据写在[本轮复验记录](#本轮复验记录)。长报告放在本目录并链接，原始凭据、用户数据和私有记录不入库。
