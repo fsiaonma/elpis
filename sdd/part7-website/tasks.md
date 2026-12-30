@@ -280,3 +280,9 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
 - 先在 1200 px 复现原版首页四列，手机复查发现网格拉伸标题，调整后通过。Chrome 运行 `scripts/website/{gallery,mobile,home}.cjs`，104 组布局、48 次演示交互、图片解码、导航与键盘检查通过。手机为模拟视口。
 - `npm run build`、重复 `npm run docs:build` 的四页比对、`npm run verify:content`、`npm run lint`、`git diff --check`、官网和文档专项 54 项及 `npm test` 553 项通过。部署结果由 main 分支的 Pages 工作流记录。
+
+### WEB-04 与 WEB-06 · 雷达与预演换位
+
+- [x] 中英文首页及应用页将 AI 资讯雷达移至第 3 位，预演移至第 11 位。交换共享清单中的两项，保留各自链接及其余十项顺序。
+
+按上一版 1d95813 的四个页面交换整张卡片生成预期内容，改前顺序检查失败，改后逐字节一致。`npm run build`、`npm run docs:build`、官网和文档专项 54 项、`git diff --check` 通过。全量测试与浏览器回归由 PR 工作流执行。
