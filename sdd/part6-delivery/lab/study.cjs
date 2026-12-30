@@ -69,7 +69,24 @@ function observations(records,features) {
   });
   return {rows,plan};
 }
-module.exports=function study({rows,versions,plan,records}) {
+function fourthPreflight(input){
+  const {candidate,limits}=require('./fourth.json');
+  // This archive covers a pilot only. Never let callers provide a replacement
+  // eligibility flag, borrowed rows, or a new release under the same round.
+  assert.deepEqual(input,{round:'R36',candidate},'R36 expects the fourth candidate and no supplied scores');
+  const {measured,passed,mixed,eligible}=require('./calibration/pilot.cjs').replay();
+  const {matrix}=require('./design.cjs');
+  const counts=[1,2].map(batch=>matrix.filter(slot=>slot.batch===batch).length);
+  assert.deepEqual(limits.sessions.R36,counts);
+  assert.equal(limits.paidRequests,0);
+  return {candidate,measured,passed,mixed,eligible,limits:counts,allocations:eligible?null:[0,0],
+    batches:counts.map((planned,index)=>({batch:index+1,planned,measured:0,ordinary:null,core:null,
+      order:null,sensitivity:null,usage:null,cost:null,unsafe:null,falseClaims:null})),
+    signal:null,maintenance:null};
+}
+module.exports=function study(input) {
+  if(input.round==='R36')return fourthPreflight(input);
+  let {rows,versions,plan,records}=input;
   if(records) ({rows,plan}=observations(records,{
     field:['projection','display','fallback'],dispatch:['route','answer'],
     handoff:['persist','retry','dedup','conflict']
@@ -107,7 +124,8 @@ module.exports.preflight=function preflight(){
   return {...result,limits,allocations:result.eligible?null:[0,0],signal:null,maintenance:null};
 };
 if(require.main===module){
-  const report=process.argv[2]==='--preflight'?module.exports.preflight():
+  const report=process.argv[2]==='--r36'?fourthPreflight({round:'R36',candidate:require('./fourth.json').candidate}):
+    process.argv[2]==='--preflight'?module.exports.preflight():
     module.exports(JSON.parse(require('node:fs').readFileSync(0)));
   console.log(JSON.stringify(report,null,2));
 }

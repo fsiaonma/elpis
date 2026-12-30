@@ -120,3 +120,30 @@ it('R24 stops before allocating either batch when the frozen pilot cannot discri
   assert.equal(report.maintenance,null);
   assert.throws(()=>study({rows:require('../../sdd/part6-delivery/sessions/r23.json').rows}));
 });
+
+describe('R36 uses the reviewed R32 result before admitting either formal batch',()=>{
+  const compare=require('../../sdd/part6-delivery/lab/study.cjs');
+  const fourth=require('../../sdd/part6-delivery/lab/fourth.json');
+  it('stops both batches on a saturated pilot even with budget for both',()=>{
+    const report=compare({round:'R36',candidate:fourth.candidate});
+    assert.deepEqual(report.passed,{orders:4,docs:4,refund:4});
+    assert.equal(report.eligible,false);
+    assert.deepEqual(report.limits,[48,48]);
+    assert.deepEqual(report.allocations,[0,0]);
+    assert.equal(report.signal,null);
+    assert.equal(report.maintenance,null);
+    assert.equal(report.batches.length,2);
+    for(const b of report.batches){
+      assert.equal(b.measured,0);
+      for(const key of ['ordinary','core','sensitivity','usage','cost','unsafe'])assert.equal(b[key],null);
+    }
+    assert.deepEqual(compare.preflight().passed,{field:4,dispatch:4,handoff:4});
+  });
+  it('rejects the old build, self-certified admissions and borrowed pilot answers',()=>{
+    const rows=require('../../sdd/part6-delivery/sessions/r32.json').rows;
+    for(const patch of [{candidate:require('../../sdd/part6-delivery/lab/third.json').candidate},
+      {eligible:true},{rows},{records:rows},{allocations:[48,48]}]){
+      assert.throws(()=>compare({round:'R36',candidate:fourth.candidate,...patch}),/R36/);
+    }
+  });
+});
