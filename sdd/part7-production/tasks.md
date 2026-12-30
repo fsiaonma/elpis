@@ -17,7 +17,7 @@
 | 应用 | 当前交付 |
 | --- | --- |
 | Radar | 已推送 `01a310e`，复用既有 Pages 工作流 |
-| 预演 | 本地 `57a7485`，真实服务待部署终端提供目标 |
+| 预演 | 本地 `cf5a538`，仅镜像隔离验证通过，真实服务待部署终端提供目标 |
 | 呈光 | 原站第 19 版 `mobile-site@ad3b82b`，来源为本地 `website@51b6f01` 的手机构建。未推送 website 或改 Pages |
 
 先看[部署工具与已有演练](op-01.md#部署工具与已有演练)。I06 历史绑定已过期，D06 的 A → E → A → B 演练可复用观测方法。不要套用旧授权、重发终态不明的操作或重复搭建其他终端正在使用的环境。
@@ -217,3 +217,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 - 用户授权修复并发布。核对原定时工作流为 active，最近两次计划任务成功。北京时间 05:12 公开快照仍为 02:12，之后到人工处置前未见新任务。缺平台触发原因，不能断言后台执行失败。保留整点和半点、同一并发组和两条归档分支，不启第二套调度。
 - `079104c` 的新回归先失败。`01a310e` 给原手动入口加 `without_models`，走原有半小时防重和归档校验，不向该步骤提供模型密钥。隔离安装、`npm run build`、`node --test test/pages.test.mjs` 11/11、`npm test` 137/137、`verify:business`、`verify:impact`、能力快照与站点检查通过。正常快进推送 `22c937e → 01a310e`。[静态发布](https://github.com/fsiaonma/elpis-radar/actions/runs/52842403629)跳过采集及归档写入，公开版本已更新，成功采集时间未变。
 - 确认无新任务后在原工作流仅[补采一次](https://github.com/fsiaonma/elpis-radar/actions/runs/52842664870)，模型步骤跳过，采集与发布均成功。05:23:20 采集，05:24:03 发布。`radar-data` 从 `2ada3e4` 前进到 `46c06e2`，`radar-cognition` 仍为 `f882055`。[公开快照](https://fsiaonma.github.io/elpis-radar/latest.json)版本匹配，60 个响应来源、587 条有效输入、1184 个展示条目。原调度后续稳定性、费用和人工耗时待核。若再次过期，先核最新任务终态和归档，参照 Radar `DEPLOY.md`。共同观察期尚未开始。
+
+### 2026-12-31 · OP-08 预演应用镜像与单写交接
+
+- 预演本地 `cf5a53891c6f226657ff913f467f5a861f92357b`。旧实现仅接受本机 HTTP，两个新增用例先失败。保留本机默认行为，托管模式要求显式 HTTPS 源与构建提交，拒绝不匹配的 Host、Origin 和测试存储。启用 Secure、HttpOnly、SameSite=Strict Cookie，返回应用版本头。应用侧 Dockerfile、检查与交接在预演仓 `docs/pilot.md`。未新建服务器、域名、调度或集群资源。
+- 本机缓存缺 `vue-tsc`，在隔离副本按锁补装，未执行安装脚本。`npm run build`、入口与存档专项 5/5、`npm test` 49/49、`verify:restart`、`node scripts/retry-http.cjs`、`verify:business` 通过。复用 Docker Desktop 已有 Node 22.23.5 基础镜像，从提交归档构建，ARM64 镜像 ID `sha256:55a29b5d5694f8c4a872aec49943034c3e91879c553923cdf473fa3d15b594d1`。`node scripts/verify-container.cjs <image> <revision>` 在无网络、非 root、只读根目录的独立测试卷通过。检查页面、拒绝、版本、单写、换容器、备份、删除和恢复，测试结束清理容器和卷。未调用真实模型。
+- 由部署终端确定目标架构、镜像仓库摘要、权限、域名及入口、卷和备份位置。当前模拟的是 TLS 终止后的转交，未验真实 TLS、云盘与线上第二次使用。收到原终端授权就绪与制品锁定回执再核对 4 小时和共同 14 日。费用与人工分钟未知。
