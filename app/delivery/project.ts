@@ -37,7 +37,7 @@ async function checkProject(id: string) {
       behavior:approval.expectations.filter(c=>c.rule===rule).map(c=>c.kind)}));
     const plan=planCapabilityChecks(report,rules);
     const actual=plan.gaps.length ? [] : await project.observe();
-    const result=assessDelivery(plan,revision,null,actual,()=>approval);
+    const result=assessDelivery({...plan,requireAccess:true},revision,null,actual,()=>approval);
     const callers=[...new Set(report.impact.imports.map(site=>site.from))];
     return {id,revision,callers,entries:plan.entries,skills:plan.skills,rules:plan.rules,
       checks:plan.checks.map(({kind,rule})=>({kind,rule})),...result,

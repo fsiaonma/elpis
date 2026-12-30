@@ -2,7 +2,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { CheckKind } from './checks';
 
 interface CheckId { rule: string; kind: CheckKind }
-export interface DeliveryPlan { id: string; checks: readonly CheckId[]; gaps: readonly string[] }
+export interface DeliveryPlan { requireAccess?: boolean; id: string; checks: readonly CheckId[]; gaps: readonly string[] }
 export interface DeliveryExpectation extends CheckId { value: unknown }
 export interface DeliveryResult extends DeliveryExpectation {
   id: string;
@@ -17,6 +17,45 @@ export interface DeliveryReview {
   reviewId: string;
   reviewer: string;
   expectations: readonly DeliveryExpectation[];
+}
+
+/** Ordered cases supplied by the application. Subject is a trusted, opaque test identity. */
+export interface AccessCase {
+  subject: string;
+  allowed: boolean;
+  reads: string[];
+  objects: string[];
+  fields: string[];
+  writes: number;
+  notifications: number;
+}
+
+function compareAccess(expected: unknown, observed: unknown, count: number, gaps: string[]) {
+  const text = (s: unknown) => typeof s==='string' && !!s.trim();
+  const names = (xs: unknown) => Array.isArray(xs) && xs.every(text);
+  const number = (n: unknown) => typeof n==='number' && Number.isSafeInteger(n) && n>=0;
+  const validators = {subject:text, allowed:(v:unknown)=>typeof v==='boolean',
+    reads:names, objects:names, fields:names, writes:number, notifications:number};
+  const keys = Object.keys(validators) as (keyof AccessCase)[];
+  if (!Array.isArray(expected) || expected.length<3 ||
+      expected.some(c=>!c || keys.some(k=>!validators[k](c[k])) ||
+        !c.allowed && (c.reads.length || c.objects.length || c.fields.length || c.writes || c.notifications)) ||
+      new Set(expected.map(c=>c.subject)).size<3 || !expected.some(c=>c.allowed) || !expected.some(c=>!c.allowed)) {
+    gaps.push('access:policy');
+    return false;
+  }
+  if (!Array.isArray(observed) || expected.length!==observed.length || count!==expected.length) gaps.push('access:cases');
+  if (!Array.isArray(observed)) return false;
+  let violation=false;
+  expected.forEach((rule,i)=>{
+    const fact=observed[i];
+    for (const k of keys) {
+      if (!validators[k](fact?.[k])) gaps.push('access:'+i+':'+k);
+      else if (!isDeepStrictEqual(rule[k],fact[k])) violation=true;
+    }
+    if (fact===rule) gaps.push('access:source');
+  });
+  return violation;
 }
 
 const key = (c: CheckId) => JSON.stringify([c.rule,c.kind]);
@@ -56,8 +95,13 @@ export function assessDelivery(plan: DeliveryPlan, revision: string,
         (row.value === expected || row.value === projected[0].value))) {
       missing.push({rule,kind});
     }
-    if (comparable && (!row.passed || !isDeepStrictEqual(row.value,expected))) failed.push({rule,kind});
+    if (comparable) {
+      const differs = plan.requireAccess && kind==='authorization'
+        ? compareAccess(expected,row.value,row.count,gaps) : !isDeepStrictEqual(row.value,expected);
+      if (!row.passed || differs) failed.push({rule,kind});
+    }
   }
+  if (plan.requireAccess && !required.some(c=>c.kind==='authorization')) gaps.push('access:policy');
   const incomplete = !scope.size || missing.length || gaps.length ||
     projection.length !== scope.size || actual.length !== scope.size;
   return { state: failed.length ? 'failed' as const : incomplete ? 'incomplete' as const : 'passed' as const,

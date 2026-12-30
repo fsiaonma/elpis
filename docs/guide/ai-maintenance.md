@@ -251,3 +251,7 @@ module.exports = async id => {
 ```
 
 loadReview 独立返回已审核的 DeliveryReview，含 id、revision、ruleVersion、reviewId、reviewer 和 expectations。每个预期含 rule、kind、value。observe 从获准执行返回 DeliveryResult 数组，每项含 id、revision、rule、kind、value、count、passed。记录实际执行次数，不能从预期生成结果。每条规则至少核对 service、authorization、data、effects。含 Skill 的能力还要提供真实运行上下文并核对 dispatch、answer。先复核严格快照。遗漏接入、装配或实测时按缺口补证，版本不符时停止。退出码 0 只覆盖已列条件，1 为发现失败，2 为未完成。
+
+跨身份验收时，authorization 的 value 是按审核顺序排列的 AccessCase 数组，count 是实测请求数。本地单人业务可继续做局部测试，跨身份结论保留 incomplete。至少核对三个独立主体，例如本部门、外部门、匿名。每项使用服务端取得的 subject 别名、实际授权 allowed、读取对象 reads、返回对象 objects、可见字段 fields、写入数 writes 和通知数 notifications。拒绝时三个数组均为空且两个计数为零，须有实际观测。预期从已审政策取得，实测从受信取数和投影处取得。不要从请求参数、模型输入或空响应推测身份和读取次数。
+
+例如同一份简历，核对授权用户只能看到姓名，另外两种身份拒绝且未读取。漏掉任一证据时先补观测。若未授权请求已经读取简历，即使最终响应为空，也须修复和回归。

@@ -26,7 +26,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
     if(ai) def.skills=['extract'];
     fs.mkdirSync(path.join(cwd,'business'));
     save('policy.md','scope');
-    save('business/service.js','module.exports=(record,actor)=>record.dept===actor.dept?record.name:null;');
+    save('business/service.js','module.exports=(record,actor,reads=[])=>{if(record.dept!==actor.dept)return null;reads.push(record.id);return record.name;};');
     save('business/caller.js',"module.exports=require('./service');");
     save('business/service.test.js',"require('./service');");
     save('elpis.delivery.cjs',`
@@ -42,11 +42,16 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
         return {revision:'v1',context,rollback:'restore v0',loadReview:()=>require('./review.json'),
           observe:()=>{
             const call=def.skills?skill.execute:service;
-            const record={name:'Ada',dept:'west'};
+            const record={id:'1',name:'Ada',dept:'west'};
             const name=call(record,{dept:'west'});
-            const values={service:name,authorization:call(record,{dept:'east'})===null,data:[name],effects:0};
+            const authorization=['west','east','guest'].map(subject=>{
+              const reads=[];
+              const result=call(record,{dept:subject},reads);
+              return {subject,reads,allowed:!!result,objects:result?['1']:[],fields:result?['name']:[],writes:0,notifications:0};
+            });
+            const values={service:name,authorization,data:[name],effects:0};
             if(def.skills) Object.assign(values,{dispatch:skill.name,answer:name});
-            return Object.entries(values).map(([kind,value])=>({id,revision:'v1',rule:'AC-1',kind,value,count:1,passed:true}));
+            return Object.entries(values).map(([kind,value])=>({id,revision:'v1',rule:'AC-1',kind,value,count:kind==='authorization'?3:1,passed:true}));
           }};
       };`);
     const defs=require(path.join(cwd,'elpis.capabilities.json'));
@@ -61,7 +66,10 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
       assert.equal(info.acceptance,'not-run');
       assert.deepEqual(info.delivery.command,['elpis','delivery',def.id]);
       assert.ok(!fs.existsSync(path.join(cwd,'loaded')));
-      const expected={service:'Ada',authorization:true,data:['Ada'],effects:0};
+      const denied={allowed:false,reads:[],objects:[],fields:[],writes:0,notifications:0};
+      const authorization=[{...denied,subject:'west',allowed:true,reads:['1'],objects:['1'],fields:['name']},
+        {...denied,subject:'east'},{...denied,subject:'guest'}];
+      const expected={service:'Ada',authorization,data:['Ada'],effects:0};
       if(ai) Object.assign(expected,{dispatch:'extract',answer:'Ada'});
       const review={id:def.id,revision:'v1',reviewId:'audit',reviewer:'policy',ruleVersion:'1',
         expectations:Object.entries(expected).map(([kind,value])=>({rule:'AC-1',kind,value}))};
