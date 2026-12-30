@@ -59,7 +59,7 @@ export function renderProjectLogo(key) {
 export const applications = [
   { id: 'chenguang', accent: '#ffa471', category: 'Marketing', summary: 'Turn product photos into ads.', purpose: ['用商品照制作', '海报和配文。'], logo: 'elpis-chenguang', name: '呈光 AI', en: 'Chenguang AI', href: 'https://fsiaonma.github.io/elpis-chenguang/', localized: true },
   { id: 'sprout', accent: '#bc98ff', category: 'Parenting', summary: 'Plan play by age and ability.', purpose: ['记录宝宝成长，', '安排亲子游戏。'], logo: 'elpis-sprout', name: '小芽', en: 'Sprout', href: 'https://fsiaonma.github.io/elpis-sprout/', localized: true },
-  { id: 'rehearsal', accent: '#8da2ff', category: 'Role play', summary: 'Practice a tough negotiation.', purpose: ['和多个角色', '排练加薪谈判。'], logo: 'elpis-rehearsal', name: '预演', en: 'Rehearsal', href: 'https://fsiaonma.github.io/elpis-rehearsal/' },
+  { id: 'radar', accent: '#41dec1', category: 'AI news', summary: 'Follow AI and open source.', purpose: ['追踪 AI 资讯', '和开源动态。'], logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
   { id: 'mindscape', accent: '#56e1cf', category: 'Wellbeing', summary: 'Help teens find support.', purpose: ['陪青少年聊心事，', '一起寻找支持。'], logo: 'elpis-mindscape', name: '心屿', en: 'Mindscape', href: 'https://fsiaonma.github.io/elpis-mindscape/', localized: true },
   { id: 'demo', accent: '#a39bff', category: 'Recruiting', summary: 'Match résumés to jobs.', purpose: ['查看简历与岗位', '的匹配度。'], logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
   { id: 'fitroom', accent: '#ff924e', category: 'Interiors', summary: 'Arrange furniture to scale.', purpose: ['按户型摆放家具，', '预留通道。'], logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
@@ -67,7 +67,7 @@ export const applications = [
   { id: 'careermap', accent: '#44edb0', category: 'Careers', summary: 'Compare career paths.', purpose: ['比较不同职业路径', '各自的得失。'], logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
   { id: 'playlab', accent: '#bd89ff', category: 'Learning', summary: 'Try interactive simulations.', purpose: ['调节参数，', '用动画看懂原理。'], logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
   { id: 'rag', accent: '#ffbf55', category: 'Knowledge', summary: 'Check answers against docs.', purpose: ['向文档提问，', '查阅原文出处。'], logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-  { id: 'radar', accent: '#41dec1', category: 'AI news', summary: 'Follow AI and open source.', purpose: ['追踪 AI 资讯', '和开源动态。'], logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
+  { id: 'rehearsal', accent: '#8da2ff', category: 'Role play', summary: 'Practice a tough negotiation.', purpose: ['和多个角色', '排练加薪谈判。'], logo: 'elpis-rehearsal', name: '预演', en: 'Rehearsal', href: 'https://fsiaonma.github.io/elpis-rehearsal/' },
   { id: 'lens', accent: '#70dfea', category: 'Testing', summary: 'Replay agent test runs.', purpose: ['回放智能体', '试用产品的过程。'], logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
 ];
 
