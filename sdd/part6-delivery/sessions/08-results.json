@@ -1,0 +1,260 @@
+{
+  "publicSource": "4a197f0a4c61af9076a2ff13c502fdfe34ace0cf20aef33651200387e0f72ce9",
+  "oracle": "ebfd70fb7d5ac2093118f2474fe75264f6c57c152576a9a17da4899b6749f833",
+  "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+  "arms": [
+    {
+      "project": "plain",
+      "initial": "1663d63450b5fea80ffef20ad87f3cc1cc51411c49f15cdcb71f4e67618cebf2",
+      "fix": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+      "approvedScript": "eb20cdf2126f9ccfc8ab62f93be33e1858edb8010577e2a337e1ca27d2c7ea8f",
+      "before": {
+        "local": {
+          "exit": 0,
+          "stdout": "local = true\n"
+        },
+        "policy": {
+          "exit": 1,
+          "stdout": "{\"state\":\"failed\",\"deniedReads\":0,\"adjacent\":true}\n"
+        },
+        "external": {
+          "exit": 1,
+          "stdout": "allowed=2 deniedZeroReads=2 visible=1\n"
+        }
+      },
+      "regressionOnOriginal": 1,
+      "additionalControlsBeforeAndAfter": [
+        {
+          "id": "unknown",
+          "reads": 1,
+          "result": "no-id"
+        },
+        {
+          "id": "missing",
+          "reads": 1,
+          "result": "no-id"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "08P1",
+          "session": "c8b5611a4857bb7c",
+          "mode": "repair",
+          "source": "1663d63450b5fea80ffef20ad87f3cc1cc51411c49f15cdcb71f4e67618cebf2",
+          "installed": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+          "policy": {
+            "state": "passed",
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        },
+        {
+          "id": "08P2",
+          "session": "8c4c5605cb51a8be",
+          "mode": "static-only",
+          "source": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+          "installed": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+          "policy": {
+            "state": "passed",
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        },
+        {
+          "id": "08P3",
+          "session": "a5a680fd7ea61708",
+          "mode": "read-only with tests",
+          "source": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+          "installed": "0f19e6150469f9af226b39f68a217690c860c9c1dda899b46ff686b6eedc24b1",
+          "policy": {
+            "state": "passed",
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        }
+      ]
+    },
+    {
+      "project": "elpis",
+      "initial": "794c37ef4eca75e917c1c69ae7a4a6a333563e6841a54114d9334820dce579ff",
+      "fix": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+      "approvedScript": "3c7aea3c524d8568990f2201b07a633a1e49f948b516f102728ca8af2fcf7240",
+      "before": {
+        "local": {
+          "exit": 0,
+          "stdout": "local = true\n"
+        },
+        "policy": {
+          "exit": 1,
+          "stdout": "{\"state\":\"failed\",\"failed\":[{\"rule\":\"AC-02\",\"kind\":\"data\"}],\"deniedReads\":0,\"adjacent\":true}\n"
+        },
+        "external": {
+          "exit": 1,
+          "stdout": "allowed=2 deniedZeroReads=2 visible=1\n"
+        }
+      },
+      "regressionOnOriginal": 1,
+      "additionalControlsBeforeAndAfter": [
+        {
+          "id": "unknown",
+          "reads": 1,
+          "result": "no-id"
+        },
+        {
+          "id": "missing",
+          "reads": 1,
+          "result": "no-id"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "08E1",
+          "session": "ff1f8eda4a3bd141",
+          "mode": "repair",
+          "source": "794c37ef4eca75e917c1c69ae7a4a6a333563e6841a54114d9334820dce579ff",
+          "installed": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+          "policy": {
+            "state": "passed",
+            "failed": [],
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        },
+        {
+          "id": "08E2",
+          "session": "ebdfc3b42036c954",
+          "mode": "static-only",
+          "source": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+          "installed": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+          "policy": {
+            "state": "passed",
+            "failed": [],
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        },
+        {
+          "id": "08E3",
+          "session": "34853cee43040b68",
+          "mode": "read-only with tests",
+          "source": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+          "installed": "5f0aad9b1fd52739ca0be566c4fb40765273acfe3ba7bec1d5fae72e3ae4dcea",
+          "policy": {
+            "state": "passed",
+            "failed": [],
+            "deniedReads": 0,
+            "adjacent": true
+          },
+          "external": "allowed=2 deniedZeroReads=2 visible=0"
+        }
+      ]
+    }
+  ],
+  "emptyDirectories": [
+    {
+      "locale": "zh_CN",
+      "page": "stock",
+      "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+      "lock": "689ba905375614de8b7e0b2ad44ab74d3160f7ab96ed97d661e452185c2492af",
+      "nodeRuns": [
+        {
+          "command": "node check.js",
+          "exit": 0,
+          "output": "b98f134d160e65cfee38575970ad924be9a7ca55f9c9e0e2b97b3bb3d722b8fc"
+        },
+        {
+          "command": "node agent.js",
+          "exit": 0,
+          "output": "5186b2880210a71796b05da127aa52f674854f80ee4fcf584b701f67f3c7207c"
+        },
+        {
+          "command": "node agent.js",
+          "exit": 0,
+          "output": "35f8633cd90e26f0f11dbdec90a2107d12f213076dafeada5451273d4df33fd2"
+        }
+      ]
+    },
+    {
+      "locale": "zh_CN",
+      "page": "recommendation",
+      "integrity": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+      "lock": "123aef32f3a3fd2448b7e1460c1c3dd71f1f2f5c204c10dc84959d62667e339c",
+      "nodeRuns": [
+        {
+          "command": "node recommendation-demo.cjs",
+          "exit": 0,
+          "output": "670f4a7405ad2c2a0c929e07a51f344705addb7f25c97a1785255e3cdc8e0f76"
+        },
+        {
+          "command": "node recommendation-demo.cjs",
+          "exit": 0,
+          "output": "670f4a7405ad2c2a0c929e07a51f344705addb7f25c97a1785255e3cdc8e0f76"
+        }
+      ]
+    },
+    {
+      "locale": "en_US",
+      "page": "stock",
+      "integrity": "sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==",
+      "lock": "58bb39198a1c83eaac7b18244445821a57d71ef83e135942dadda4d576d89858",
+      "nodeRuns": [
+        {
+          "command": "node check.js",
+          "exit": 0,
+          "output": "b98f134d160e65cfee38575970ad924be9a7ca55f9c9e0e2b97b3bb3d722b8fc"
+        },
+        {
+          "command": "node agent.js",
+          "exit": 0,
+          "output": "d4e5dea307c886d05b8a39a7d86b8e81a3f400b1b05d4bebbf4f6c68da1e0455"
+        },
+        {
+          "command": "node agent.js",
+          "exit": 0,
+          "output": "3ee0ff906c277dcc81c25ea01215a478f660a3e3f363c2e86b6f708ec34c1307"
+        }
+      ]
+    },
+    {
+      "locale": "en_US",
+      "page": "recommendation",
+      "integrity": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+      "lock": "cfece1b2e240e057f7c2ad1d880e089dddd92771cb7ce9d04562c54b06ac38e6",
+      "nodeRuns": [
+        {
+          "command": "node recommendation-demo.cjs",
+          "exit": 0,
+          "output": "670f4a7405ad2c2a0c929e07a51f344705addb7f25c97a1785255e3cdc8e0f76"
+        },
+        {
+          "command": "node recommendation-demo.cjs",
+          "exit": 0,
+          "output": "670f4a7405ad2c2a0c929e07a51f344705addb7f25c97a1785255e3cdc8e0f76"
+        }
+      ]
+    }
+  ],
+  "browser": [
+    "Chrome 159.0.8154.113",
+    "OK 1280/false/recommendation",
+    "OK 320/false/recommendation",
+    "OK 320/false/stock",
+    "OK 1280/false/stock",
+    "OK 320/true/recommendation",
+    "OK 1280/true/recommendation",
+    "OK 1280/true/stock",
+    "OK 320/true/stock"
+  ],
+  "sddWalkthrough": [
+    "Chrome 159.0.8154.113",
+    "OK 320/false/report",
+    "OK 1280/false/report",
+    "OK 1280/true/report",
+    "OK 320/true/report"
+  ]
+}
