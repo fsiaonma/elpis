@@ -63,6 +63,7 @@ it('WEB-03/08 框架定位紧随 Elpis，品牌口号作为下方描述', () => 
 	]) {
 		const hero = read(file).match(/<h1>Elpis<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
 		assert.ok(hero, file);
+		if (file === 'index.html') assert.doesNotMatch(hero[1], /<br\b/);
 		assert.equal(hero[1].replace(/<[^>]*>/g, ''), line);
 	}
 });

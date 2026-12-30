@@ -88,6 +88,13 @@ run(async (open,base) => {
     await p.waitForSelector('[data-sky]:visible', firstFrame);
     await p.click('[data-pause]', firstFrame);
     assert.equal(await p.locator('[data-pause]').getAttribute('aria-label'), '播放星空');
+    const focusX = await p.locator('[data-sky]').evaluate(canvas => {
+      const gl = canvas.getContext('webgl2');
+      const program = gl.getParameter(gl.CURRENT_PROGRAM);
+      return gl.getUniform(program, gl.getUniformLocation(program, 'focus'))[0];
+    });
+    // Allow the opening camera drift around the desktop and portrait anchors.
+    assert.ok(Math.abs(focusX - (width === 390 ? .643 : .75)) < .02, width+' sky focus '+focusX);
     assert.ok(![...resources].some(url => /docs\.bundle|marked-|highlight\.min|fonts\.google/.test(url)));
     assert.ok(await p.evaluate(() => !window.DOCS_BUNDLE && document.querySelector('#guide-shell').hidden));
     const timing = await p.evaluate(() => ({
@@ -104,7 +111,7 @@ run(async (open,base) => {
         const img = card.querySelector('img');
         img.loading='eager';
         await img.decode();
-        if (img.naturalWidth !== 800) throw Error(img.src);
+        if (img.naturalWidth !== 800 || img.naturalHeight !== 500 || getComputedStyle(img).transform !== 'none') throw Error(img.src);
       }
       return cards.map(a => a.href);
     });

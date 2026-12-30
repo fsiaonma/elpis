@@ -102,7 +102,9 @@ run(async (open, base) => {
         assert.ok(hierarchy,view+' '+width+' subtitle before description');
         const lines = await p.locator('.motto').evaluate(el =>
           Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
-        assert.equal(lines,2,view+' '+width+' motto');
+        if (view === '' && width >= 600) assert.equal(lines,1,width+' desktop motto');
+        else if (view || width <= 390) assert.equal(lines,2,view+' '+width+' motto');
+        else assert.ok(lines === 1 || lines === 2,width+' motto');
         const highlighted = await p.locator('.pitch strong').evaluate(el =>
           el.getClientRects().length === 1 && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color);
         assert.ok(highlighted, view+' '+width+' slogan highlight');
