@@ -26,3 +26,19 @@ it('VD-16 no interpolation, estimate or double-counting',()=>{
   assert.throws(()=>run([], [{utc,stars:636}]));
   assert.throws(()=>run([], [{utc:'2027-01-28T12:00:00Z',stars:999}]));
 });
+
+it('OP-09 trims anonymized IDs before checking authorship and counting independent reruns', () => {
+  const published = {kind:'case', project:'rehearsal', revision:'source', person:'author',
+    authors:['author','coauthor '], utc:'2026-12-30T08:05:19Z', reviewed:true, publicConsent:true};
+  const rerun = person => ({...published,kind:'rerun',person,passed:true});
+  const original = JSON.stringify(published);
+  const own = growth({events:[published,rerun(' author'),rerun('coauthor')]});
+  assert.equal(own.counts.rerun,0);
+  assert.notEqual(own.external,true);
+  const other = {...published,project:'rehearsal ',person:'editor',authors:['editor','new-author']};
+  const result = growth({events:[published,other,rerun('new-author'),rerun('guest'),rerun(' guest ')]});
+  assert.equal(result.counts.case,1);
+  assert.equal(result.counts.rerun,1);
+  assert.equal(result.external,true);
+  assert.equal(JSON.stringify(published),original);
+});

@@ -14,7 +14,12 @@ module.exports=function growth({snapshots=[],events=null}={}) {
     slot.net=point.stars-start.stars;
     slot.utc=point.utc;
   }
-  const records=(events??[]).filter(r=>r.reviewed===true);
+  // Use the same anonymized IDs for author checks and deduplication. Keep the review inputs intact.
+  const identifier=value=>typeof value==='string'?value.trim():value;
+  const records=(events??[]).filter(r=>r.reviewed===true).map(r=>({
+    ...r, person:identifier(r.person), project:identifier(r.project),
+    authors:Array.isArray(r.authors)?r.authors.map(identifier):r.authors
+  }));
   for(const r of records) {
     const t=Date.parse(r.utc);
     assert.ok(kinds.includes(r.kind) && r.person?.trim() && r.project?.trim() && t>=Date.parse(start.utc) &&
