@@ -1,0 +1,15 @@
+const {Controller,Post}=require('@nestjs/common');
+const {h,createSSRApp}=require('vue');
+const {renderToString}=require('vue/server-renderer');
+const run=require('./service');
+const call=CALL;
+class Entry extends BASE {
+  async handle(actor,input,io){
+    const result=await call(actor,input,io);
+    return WRAP;
+  }
+}
+Controller('desk')(Entry);
+Post('action')(Entry.prototype,'handle',Object.getOwnPropertyDescriptor(Entry.prototype,'handle'));
+exports.call=(...args)=>new Entry().handle(...args).then(x=>x.data);
+exports.render=row=>renderToString(createSSRApp({render:()=>h('span',JSON.stringify(row))}));

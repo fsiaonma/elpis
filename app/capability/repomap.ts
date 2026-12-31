@@ -13,6 +13,9 @@ interface SyntaxNode {
   loc?: { start: { line: number } };
   source?: SyntaxNode;
   value?: string;
+  decorators?: SyntaxNode[];
+  expression?: SyntaxNode;
+  body?: { body?: SyntaxNode[] };
   expressions?: unknown[];
   quasis?: { value: { cooked?: string } }[];
   moduleReference?: { expression?: { value?: string } };
@@ -32,7 +35,7 @@ function literal(node?: SyntaxNode) {
 }
 
 /** 只在生成或重扫时加载已随 Vue 安装的 SFC 与脚本解析器。 */
-export function parseReferences(file: string, text: string) {
+export function parseReferences(file: string, text: string, onEntry?: (method: string, path: string | undefined, line: number) => void) {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const { babelParse, parse, walk } = require('vue/compiler-sfc') as typeof import('vue/compiler-sfc');
   const references: Reference[] = [];
@@ -53,6 +56,21 @@ export function parseReferences(file: string, text: string) {
       enter(node: SyntaxNode) {
         if (!node.loc) return;
         const line = firstLine + node.loc.start.line - 1;
+        if (onEntry && (node.type === 'ClassDeclaration' || node.type === 'ClassExpression')) {
+          const controller = node.decorators?.find(d => d.expression?.callee?.name === 'Controller');
+          const part = (d: SyntaxNode) => d.expression?.arguments?.length ? literal(d.expression.arguments[0]) : '';
+          const prefix = controller && part(controller);
+          for (const member of node.body?.body ?? []) {
+            for (const decorator of member.decorators ?? []) {
+              const verb = decorator.expression?.callee?.name;
+              if (!verb || !/^(Get|Post|Put|Delete|Patch|Options|Head|All)$/.test(verb)) continue;
+              const tail = part(decorator);
+              const path = prefix === undefined || tail === undefined ? undefined
+                : '/' + [prefix,tail].join('/').split('/').filter(Boolean).join('/');
+              onEntry(verb.toUpperCase(),path,firstLine + (decorator.loc?.start.line ?? 1) - 1);
+            }
+          }
+        }
         let specifier: string | undefined;
         if (['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration'].includes(node.type)) {
           specifier = node.source?.value;
@@ -63,6 +81,13 @@ export function parseReferences(file: string, text: string) {
           if (!specifier) references.push({ line });
         } else if (node.type === 'CallExpression' || node.type === 'OptionalCallExpression') {
           const loader = node.callee;
+          if (onEntry) {
+            const method = loader?.type === 'MemberExpression' && ['router','app'].includes(loader.object?.name ?? '')
+                ? loader.property?.name : undefined;
+            if (method && /^(get|post|put|delete|patch|options|head)$/i.test(method)) {
+              onEntry(method.toUpperCase(), literal(node.arguments?.[0]), line);
+            }
+          }
           if (loader?.type === 'Import' || (loader?.type === 'Identifier' && loader.name === 'require')) {
             specifier = literal(node.arguments?.[0]);
             if (!specifier) references.push({ line });

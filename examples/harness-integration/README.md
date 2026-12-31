@@ -1,8 +1,8 @@
 # Harness integration example
 
-> **2.2 historical example.** The 3.0 development branch supports [local analysis in Elpis](../../sdd/part5-elpis-3/v3-05a.md) without these sibling projects.
+> **2.2 historical example.** The 3.0 development branch supports [local analysis in Elpis](../../sdd/part5-ai-engineering/release/v3-05a.md) without these sibling projects.
 >
-> **2.2 历史联动示例。** 独立项目已停止维护。Elpis 3.0 请使用[单项目取证流程](../../sdd/part5-elpis-3/v3-05a.md)，无需下文的同级项目。
+> **2.2 历史联动示例。** 独立项目已停止维护。Elpis 3.0 请使用[单项目取证流程](../../sdd/part5-ai-engineering/release/v3-05a.md)，无需下文的同级项目。
 
 English | [简体中文](#简体中文)
 

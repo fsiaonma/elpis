@@ -86,7 +86,7 @@ describe('DX-26 首批试用的独立复核（仅合成记录）', () => {
 	});
 	const batch = () => [1, 2, 3, 4, 5].map(sample);
 	let assess;
-	before(() => { assess = require('../../sdd/part6-dx/trial.cjs'); });
+	before(() => { assess = require('../../sdd/part5-ai-engineering/dx/trial.cjs'); });
 
 	it('空集和拒绝不产生采用，协助、中断和不足两周单列', () => {
 		assert.equal(assess([], asOf).targets, null);

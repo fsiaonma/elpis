@@ -27,8 +27,8 @@ describe('V3-16 本地候选版', () => {
 		}
 	});
 	it('公开模型对照与原始交付及成本一致，保留格式偏差与选型缺口', () => {
-		const report = require('../../sdd/part5-elpis-3/v3-15-results.json');
-		const raw = read('sdd/part5-elpis-3/v3-15-deliveries.jsonl');
+		const report = require('../../sdd/part5-ai-engineering/release/v3-15-results.json');
+		const raw = read('sdd/part5-ai-engineering/release/v3-15-deliveries.jsonl');
 		assert.equal(createHash('sha256').update(raw).digest('hex'), report.sha256);
 		const rows = raw.trim().split('\n').map((line, index) => {
 			const rec = JSON.parse(line);
@@ -41,7 +41,7 @@ describe('V3-16 本地候选版', () => {
 		assert.ok(summary.complete);
 		assert.deepEqual(summary.byModel, report.byModel);
 		assert.deepEqual(summary.gain, report.gain);
-		const page = read('sdd/part6-dx/dx-03-benchmark.md');
+		const page = read('sdd/part5-ai-engineering/dx/dx-03-benchmark.md');
 		for (const [model, results] of Object.entries(summary.byModel)) {
 			const columns = ['nest-vue', '2.2', 'core', 'harness'].map(g => results[g].passed + '/' + results[g].attempts);
 			assert.ok(page.includes('| ' + model + ' | ' + columns.join(' | ') + ' |'));

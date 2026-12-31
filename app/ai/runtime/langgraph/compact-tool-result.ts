@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { ToolResultOptions } from '../../contracts';
 
 const MODEL_TEXT_LIMIT = 60;
@@ -256,13 +257,26 @@ export function compactToolErrorForModel(error: unknown): unknown {
   return compactForModel(error, 0);
 }
 
-function serializeRaw(payload: unknown, payloadLimit: number | undefined, success: boolean): string {
+// Compare with the JSON actually visible to the consumer. Projection (even to
+// another array) is lossy. Never serialize the original again to discover this.
+function observation(result: unknown, text: string, limit?: number): string | undefined {
+  const payload = JSON.parse(text);
+  payload.observation = isDeepStrictEqual(payload.result, result) ? 'complete' : 'summary';
+  const annotated = JSON.stringify(payload);
+  return limit === undefined || annotated.length <= limit ? annotated : undefined;
+}
+
+function serializeRaw(result: unknown, payloadLimit: number | undefined, includeStatus?: boolean): string {
+  const payload = { ok: true, result };
   const text = JSON.stringify(payload);
   if (payloadLimit === undefined || text.length <= payloadLimit) {
-    return text;
+    if (!includeStatus) return text;
+    const annotated = observation(result, text, payloadLimit);
+    if (annotated) return annotated;
   }
   return JSON.stringify({
-    ok: success,
+    ok: true,
+    ...(includeStatus ? { observation: 'truncated' } : {}),
     truncated: true,
     note: `结果过长，只保留前 ${payloadLimit} 个字符`,
     result: text.slice(0, payloadLimit),
@@ -281,9 +295,9 @@ export function observeToolResult(
 ): string {
   if (success && options?.compact === false) {
     return serializeRaw(
-      { ok: true, result },
+      result,
       positiveLimit(options.maxPayloadLength),
-      true,
+      options.includeStatus,
     );
   }
 
@@ -293,11 +307,15 @@ export function observeToolResult(
   const text = JSON.stringify(payload);
   const payloadLimit = (success ? positiveLimit(options?.maxPayloadLength) : undefined)
     ?? MODEL_PAYLOAD_LIMIT;
+  const includeStatus = success && options?.includeStatus;
   if (text.length <= payloadLimit) {
-    return text;
+    if (!includeStatus) return text;
+    const annotated = observation(result, text, payloadLimit);
+    if (annotated) return annotated;
   }
   return JSON.stringify({
     ok: success,
+    ...(includeStatus ? { observation: 'truncated' } : {}),
     note: '结果过长，只保留下一个 tool 要用的 id',
     result: idsOnly(payload),
   });

@@ -52,7 +52,7 @@ describe('本地 npm 归档', function() {
 			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
 		for (const file of ['scripts/release-content.js', 'scripts/compat/candidate-archive.js',
-			'sdd/part6-dx/github.json', 'sdd/part6-dx/release-3.0.0.md', 'docs/index.html',
+			'sdd/part5-ai-engineering/dx/github.json', 'sdd/part5-ai-engineering/dx/release-3.0.0.md', 'docs/index.html',
 			'docs/guide/quick-start.md', 'docs/en/index.html']) {
 			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file));
 		}
@@ -139,7 +139,7 @@ describe('本地 npm 归档', function() {
 		execFileSync(process.execPath, [path.join(installed, 'starter/start.cjs'), 'web', 'sample', '--write'], { cwd: stage });
 		assert.ok(fs.existsSync(path.join(stage, 'sample/AGENTS.md')));
 		for (const file of ['interview-test.cjs', 'interview.cjs']) {
-			fs.copyFileSync(path.join(root, 'sdd/part9-coding-agent/lab', file), path.join(stage, file));
+			fs.copyFileSync(path.join(root, 'sdd/part5-ai-engineering/coding-agent/lab', file), path.join(stage, file));
 		}
 		const output = execFileSync(process.execPath, ['interview-test.cjs'], { cwd: stage, encoding: 'utf8', timeout: 30000 });
 		for (const key of ['target', 'result', 'answer']) {

@@ -120,7 +120,17 @@ function workspace() {
     return { item, scan };
   }
 
-  return collect;
+  return Object.assign(collect, {
+    sources(dirs: readonly string[]) {
+      if (!dirs.length || dirs.length > 32) fail('INVALID_ANALYSIS');
+      const names = new Set(dirs.flatMap(dir => scanDirectory(relative(dir.replace(/\/$/, '')))));
+      return Object.fromEntries([...names].map(file => [file, decoder.decode(read(file))]));
+    },
+  });
+}
+
+export function scanDeliverySources(dirs: readonly string[]): Record<string,string> {
+  try { return workspace().sources(dirs); } catch (error) { return fail(analysisErrorCode(error)); }
 }
 
 // 文件系统和解析器的异常可能包含源码或本地绝对路径。

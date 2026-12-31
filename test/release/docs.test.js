@@ -145,8 +145,8 @@ describe('文档发布产物', () => {
 	});
 
 	it('V3-08 工程基准逐项引用原报告，选型与模型增益没有被补成通过', () => {
-		const report = require('../../sdd/part5-elpis-3/v3-07-results.json');
-		const page = read('../sdd/part6-dx/dx-03-benchmark.md');
+		const report = require('../../sdd/part5-ai-engineering/release/v3-07-results.json');
+		const page = read('../sdd/part5-ai-engineering/dx/dx-03-benchmark.md');
 		assert.equal(report.engineering, 'passed');
 		assert.strictEqual(report.developerChoice, null);
 		assert.strictEqual(report.modelGain, null);
@@ -264,7 +264,7 @@ describe('DX-03 官网阅读路径', () => {
 	it('总览先区分两类 Agent，再解释维护和执行，保留全部历史图解', () => {
 		const diagrams = vm.runInNewContext(read('app.js').match(/const DIAGRAMS = (\[[\s\S]*?\n  \]);/)[1]);
 		const ids = Array.from(diagrams, d => 'fig-' + d.id);
-		const old = require('../../sdd/part7-website/anchors.json')['index.md'].filter(id => id.startsWith('fig-'));
+		const old = require('../../sdd/part5-ai-engineering/website/anchors.json')['index.md'].filter(id => id.startsWith('fig-'));
 		assert.deepEqual(ids.slice(0, 4), ['fig-architecture', 'fig-maintenance', 'fig-core', 'fig-loop']);
 		assert.deepEqual(ids.slice().sort(), [...old, 'fig-maintenance', 'fig-core'].sort());
 		const concepts = [
@@ -349,7 +349,7 @@ describe('DX-03 官网阅读路径', () => {
 	it('承接 DX-02 确认的历史标题，候选版旧入口提供当时的发布记录', () => {
 		const site = read('app.js');
 		const { ANCHORS: aliases, HOME_TARGETS: home } = siteNavigation();
-		const rows = [...read('../sdd/part6-dx/dx-02-checks.md').matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/gm)];
+		const rows = [...read('../sdd/part5-ai-engineering/dx/dx-02-checks.md').matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/gm)];
 		assert.equal(rows.length, 14);
 		for (const [, file, id, target] of rows) {
 			assert.equal(aliases[file][id], target, file + '#' + id);

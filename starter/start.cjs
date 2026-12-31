@@ -81,6 +81,19 @@ function handoff(mode, id) {
 
 verify 只检查引用。审查脚本后运行 npm run verify:${id} 和 npm test。
 ${usage}
+快照经审核后，核对 delivery.cjs 再运行 npm run delivery。查看能力、版本、运行、失败项和缺口。
+已获准的本地历史请求用 npm run delivery:inspect -- <请求号或运行号> 只读查询，禁止重跑代替原请求。
+仅合成样例可用 npm run delivery -- --record 显式保存本次最小事实到 .elpis，生产数据须另行授权。
+incomplete 时先补证。failed 时保留原例，修复后复跑并把脱敏结果与回退步骤交给下一会话。
+涉及个人资料或新增读取入口时，先查服务端身份、可读对象、字段和留存许可。若未约定，先请求业务裁决。非交互时将问题写入当前 SDD，仅用合成数据做单人验证，在交付时说明未验证账户、多人和跨部门隔离。签名、同源和会话隔离不能证明身份。禁止推断授权或访问真实资料。
+
+接手新增入口时，先从已有规格、验收记录和 README 核对旧能力是否只有单人演示、是否缺账户隔离。把影响范围、原有拒绝用例、当前有效依据和未决身份限制写入本次任务与交付说明。handoff.candidates 只供追查，空列表不能排除间接调用。缺证、过期或撤权时停止依赖旧授权的操作。
+
+修改后用本地 elpis delivery <id> --plan 只读核对候选调用方、覆盖缺口和本地测试。快照过期时经授权可单独运行局部回归，正式验收仍须重审，不能自行覆盖原快照。
+
+新业务先按 ID 查 capability verify 的 delivery 字段。经审核和授权后用本地 elpis delivery <id>，无需先跑示例。
+已有测试按 delivery.local 找到，审查脚本和钩子并获准后独立运行。缺 elpis.delivery.cjs 或独立预期时报告缺口。参考随包 docs/guide/ai-maintenance.md。
+示例仅验证服务端路径，Web 仍需独立核对页面。禁止把示例预期当作新业务的审核。
 记录未验证行为。用版本控制恢复源码和锁文件，按锁重装并重新构建。不要提交密钥或运行数据。
 `;
 }
@@ -95,7 +108,26 @@ function start([mode, name, flag, ...rest]) {
   const definitions = JSON.parse(files.get('elpis.capabilities.json'));
   addHandoff(files, mode, definitions[0]);
   files.set('elpis.capabilities.json', json(definitions));
+  meta.scripts['delivery:inspect'] = 'node delivery.cjs --inspect';
+  meta.scripts.delivery = (mode === 'web' ? 'npm run build:modules && ' : '') + 'node check.js && node delivery.cjs';
   files.set('package.json', json(meta));
+  // The application owns the reviewed fixture. Keep the runner in the installed package.
+  const review = mode === 'web' ? {
+    id:'hello.read',revision:'hello-v1',expected:{
+      service:[{text:'Hello, Mina'},{text:'Hello, Ada'}], authorization:[445,true,true],
+      data:[{text:'Hello, Mina'},{text:'Hello, Ada'}], effects:[0,1,1]
+    }
+  } : {
+    id:'stock.read',revision:'inventory-v2',expected:{
+      service:{sku:'A1',available:7}, authorization:0, data:['A1'], effects:1,
+      dispatch:'succeeded', answer:'A1 库存 7'
+    }
+  };
+  files.set('delivery.cjs', `// 合成示例的独立预期。请勿根据实测结果修改。
+const path = require('node:path');
+const run = require(path.join(path.dirname(require.resolve('@fsiaonma/elpis')), 'starter/delivery.cjs'));
+run(${JSON.stringify(review,null,2)});
+`);
   files.set('AGENTS.md', handoff(mode,definitions[0].id));
   files.set('.gitignore', 'node_modules/\ndist/\n.elpis/\n.env*\n*.log\n');
   if (fs.lstatSync(name, {throwIfNoEntry:false})) throw new Error('Target already exists: ' + name);

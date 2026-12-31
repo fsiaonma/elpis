@@ -11,6 +11,7 @@ export function workflow(arrow, {guide,tr}) {
     <p class="kicker">AI WORKFLOW</p>
     <h2>${tr('“已完成”就算查到了吗？','What did “done” actually mean?')}</h2>
     <p class="lead">${tr('让编程助手检查一次库存查询。先找出谁有权读取，再对照服务端记录和最终回答，看看改动修复了什么。','Ask your coding assistant to check a stock lookup. Who had permission? Did the reply match the data the service actually read?')}</p>
+    <a class="read-on" href="${tr("./stock-demo.html","../../stock-demo.html")}">${tr("45 秒演示","45 s walkthrough")} ${arrow}</a>
     <a class="read-on" href="${tr("#guide/ai-maintenance.md","../index.html#index.md")}">${tr('复现库存示例','Run the example')} ${arrow}</a>
     <a class="read-on" href="${tr("#guide/collaboration.md","../index.html#guide/assistant.md")}">${tr('查看协作对话','Work with an assistant')} ${arrow}</a>
   </div>

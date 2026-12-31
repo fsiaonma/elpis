@@ -23,7 +23,7 @@ async function workspace(fn) {
 			{ env, cwd: temp, timeout: 180000 });
 		const pin = read(path.join(temp, 'package-lock.json')).packages['node_modules/@fsiaonma/elpis'];
 		assert.equal(pin.version, '2.2.0');
-		assert.equal(pin.integrity, require('../../sdd/part5-elpis-3/v3-07-results.json').builds[0].integrity);
+		assert.equal(pin.integrity, require('../../sdd/part5-ai-engineering/release/v3-07-results.json').builds[0].integrity);
 
 		async function verify(task, group, candidate) {
 			const { code, ...patch } = candidate;

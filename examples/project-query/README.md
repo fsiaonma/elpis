@@ -11,7 +11,7 @@ npm run build
 _ENV=local ./node_modules/.bin/mocha 'test/capability/*.test.js' -g V3-02
 ```
 
-[集成测试](../../test/capability/project-query.test.js) 使用真实 Nest 模块、扫描器、编排器、步骤与文件 Trace。[复验记录](../../sdd/part5-elpis-3/v3-02.md) 说明了授权失败、字段变化、模型误报和应用副本的验收边界。
+[集成测试](../../test/capability/project-query.test.js) 使用真实 Nest 模块、扫描器、编排器、步骤与文件 Trace。[复验记录](../../sdd/part5-ai-engineering/release/v3-02.md) 说明了授权失败、字段变化、模型误报和应用副本的验收边界。
 
 ## 接入 Elpis 应用
 
@@ -53,4 +53,4 @@ const result = await app.get(LangGraphOrchestratorService).run(
 
 ## 核对应用声明
 
-在框架仓库运行 `node dist/cli.js capability show project.query` 查看规则和历史证据，再运行 `node dist/cli.js capability verify project.query` 核对本地文件。确认当前仓库可信后，单独执行 `npm run verify:project.query`，它会编译临时应用并复验两条查询路径。迁入其他项目时需在该应用的 `package.json` 中将同名脚本绑定到自己的测试。参见 [CLI 使用和结果判读](../../sdd/part5-elpis-3/v3-03.md)。
+在框架仓库运行 `node dist/cli.js capability show project.query` 查看规则和历史证据，再运行 `node dist/cli.js capability verify project.query` 核对本地文件。确认当前仓库可信后，单独执行 `npm run verify:project.query`，它会编译临时应用并复验两条查询路径。迁入其他项目时需在该应用的 `package.json` 中将同名脚本绑定到自己的测试。参见 [CLI 使用和结果判读](../../sdd/part5-ai-engineering/release/v3-03.md)。

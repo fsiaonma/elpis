@@ -8,7 +8,7 @@ Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统
 
 ## 从哪里开始
 
-想让 Codex 直接动手？在空目录试试“请使用 Elpis 帮我开发一个员工管理系统”。[从创建到监控、权限检查和质量回归](#guide/collaboration.md)。
+想让 Codex 直接动手？在空目录试试“请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统”。[从创建到监控、权限检查和质量回归](#guide/collaboration.md)。
 
 | 你的目标 | 第一步 |
 | --- | --- |

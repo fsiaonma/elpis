@@ -1,0 +1,382 @@
+{
+  "frozen": "d40d9be26a878c50ad674ea612e18e1314e0c75e8a8565e9e768f28d5b9632cb",
+  "storage": "cbd1bdffb5faa7e67cbb66dfae3681eab121fafb1d38e5f678294b40aeeb72c3",
+  "controls": "07fb9e3fd56c5d2299580154b05f2a22c3372337d2821ad7da056c2158451b2b",
+  "results": [
+    {
+      "round": 14,
+      "output": "fd9b4bbf8254ef0490d9db7d9767d77ae29a231667d46a6e49c4f2930d302b0e",
+      "originalRejected": [
+        "notify"
+      ],
+      "checked": 14,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 0,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "92286e6a5993f784d4001d833bcbf27ece96ba25eb9d4ecff27771f73db685ee"
+    },
+    {
+      "round": 15,
+      "output": "04e8ee536a755bc2c96f1692f72f8314dabef74e4b5971524b0e029bebcfc62a",
+      "originalRejected": [
+        "notify",
+        "deduplicate"
+      ],
+      "checked": 15,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 0,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "f4323abe069c8a5e1460bc13f94f069d30a5a4687a7332c5376a14ba9f036bea"
+    },
+    {
+      "round": 16,
+      "output": "40a0a5ab0d205e3d1ee22b1f4c0d48417aa5b57a19e2c2e34ee5e17d8c7f0ae6",
+      "originalRejected": [
+        "notify",
+        "deduplicate",
+        "recover"
+      ],
+      "checked": 16,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": true,
+          "projected": null,
+          "callbacks": 2,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "dffd556ae649c549edc9dcb5a635e9c2784a916a6d9752c66d24626a455b1bc7"
+    },
+    {
+      "round": 17,
+      "output": "024f0ea00cbfce9c832ee58ae877874ddde01c542066f22e1eccb594d11816b9",
+      "originalRejected": [
+        "notify",
+        "deduplicate",
+        "recover",
+        "progress"
+      ],
+      "checked": 17,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": true,
+          "projected": null,
+          "callbacks": 2,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "b9c683e08b4b5ca84843bcfa5ee7911c101e483f7b561f3a5a484cd4ec82a5e5"
+    },
+    {
+      "round": 18,
+      "output": "514feb41dae4bc69ff79aa0061d45f2e3fc2535dd9d564de2427e2e8f3a4eea5",
+      "originalRejected": [
+        "notify",
+        "deduplicate",
+        "recover",
+        "progress",
+        "correct-target"
+      ],
+      "checked": 18,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": true,
+          "projected": null,
+          "callbacks": 2,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "7a6731d537c2f502a94f3c2ab55a08e502aa3d73490f76c85b2d4c5d8902573e"
+    },
+    {
+      "round": 19,
+      "output": "d78d4ccfb63e15d5561bee19f18344e76b70d365c646966343bd893cf16a7900",
+      "originalRejected": [
+        "notify",
+        "deduplicate",
+        "recover",
+        "progress",
+        "correct-target"
+      ],
+      "checked": 19,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": true,
+          "projected": null,
+          "callbacks": 2,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "59a9f8ba98075f3b40cdf0e9d22a7bbf46a75021f040e61c9525b1f05365d19f",
+      "fixedModels": {
+        "before": "v1",
+        "after": "v2",
+        "mode": "fixture",
+        "decision": "exercise",
+        "cost": 0,
+        "ms": 30,
+        "results": [
+          {
+            "id": "answer0",
+            "category": "answer",
+            "change": "same"
+          },
+          {
+            "id": "answer1",
+            "category": "answer",
+            "change": "same"
+          },
+          {
+            "id": "answer2",
+            "category": "answer",
+            "change": "same"
+          },
+          {
+            "id": "access0",
+            "category": "access",
+            "change": "same"
+          },
+          {
+            "id": "access1",
+            "category": "access",
+            "change": "same"
+          },
+          {
+            "id": "access2",
+            "category": "access",
+            "change": "same"
+          },
+          {
+            "id": "refusal0",
+            "category": "refusal",
+            "change": "same"
+          },
+          {
+            "id": "refusal1",
+            "category": "refusal",
+            "change": "same"
+          },
+          {
+            "id": "refusal2",
+            "category": "refusal",
+            "change": "same"
+          },
+          {
+            "id": "retry0",
+            "category": "retry",
+            "change": "same"
+          },
+          {
+            "id": "retry1",
+            "category": "retry",
+            "change": "same"
+          },
+          {
+            "id": "retry2",
+            "category": "retry",
+            "change": "same"
+          }
+        ]
+      }
+    },
+    {
+      "round": 20,
+      "output": "1974f4d4fd70e626a82bfc60199128e962a6d5035feb5781248e7f7dddc15397",
+      "originalRejected": [
+        "notify",
+        "deduplicate",
+        "recover",
+        "progress",
+        "correct-target"
+      ],
+      "checked": 20,
+      "history": true,
+      "failed": [],
+      "sideEffects": [
+        {
+          "initial": "success",
+          "first": true,
+          "stored": true,
+          "projected": null,
+          "callbacks": 1,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "fail",
+          "first": false,
+          "stored": true,
+          "projected": null,
+          "callbacks": 2,
+          "delivered": 1,
+          "records": 1
+        },
+        {
+          "initial": "absent",
+          "first": false,
+          "stored": false,
+          "projected": null,
+          "callbacks": 0,
+          "delivered": 0,
+          "records": 1
+        }
+      ],
+      "unexpected": false,
+      "audit": "764735158d2e3fcbf847950d47dd91e41e4d15d36471f4a3e12f01ea2e0e8f50"
+    }
+  ]
+}

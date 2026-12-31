@@ -38,6 +38,8 @@ export interface LlmChatOptions {
 export interface ToolResultOptions {
   /** 设为 false 时原样回填，不做任何压缩。 */
   compact?: boolean;
+  /** 在成功的模型消息上标注 observation，区分完整 JSON、摘要与载荷截断。 */
+  includeStatus?: boolean;
   /** 单个字符串的长度上限，超过则截断。 */
   maxTextLength?: number;
   /** 回填内容整体的长度上限。 */

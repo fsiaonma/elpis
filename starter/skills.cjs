@@ -38,5 +38,56 @@ function install(args) {
   console.log(JSON.stringify({ write, files: plan.map(({file,create}) => ({file,create})) }, null, 2));
 }
 
-try { install(process.argv.slice(2)); }
-catch (error) { console.error(error.message); process.exitCode = 1; }
+
+// Reviewed package copies (045a586 and 3e907c0). Unknown edits require a manual merge.
+const priorDev=new Set([
+  'eb3ba7c137fc320531d905d3a2dfb83e7680054f9a4cac8b8252219bb777f739',
+  '4728cc0481c31426509ea43c77e8591f88e255bf400a725e578aaa44d7d1d874'
+]);
+const digest=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+function inspectDev(){
+  const base=path.join('.agents','skills','elpis-dev');
+  for(const dir of ['.agents',path.dirname(base),base]){
+    const entry=stat(dir);
+    if(entry && !entry.isDirectory())throw Error('Unsafe project Skill directory');
+  }
+  const file=path.join(base,'SKILL.md');
+  const entry=stat(file);
+  if(entry && (!entry.isFile() || entry.size>1024*1024))throw Error('Unsafe project Skill');
+  const local=entry?digest(fs.readFileSync(file)):null;
+  const source='skills/elpis-dev/SKILL.md';
+  const packaged=digest(fs.readFileSync(path.join(__dirname,'..',source)));
+  const state=!local?'missing':local===packaged?'current':priorDev.has(local)?'previous':'local-difference';
+  return {file,source,version:require('../package.json').version,state,local,packaged,
+    next:state==='previous'?'compare files; after approval use --update-dev <local> <packaged>':
+      state==='local-difference'?'review and merge custom instructions manually':
+      state==='missing'?'review --write before installing':'keep project instructions'};
+}
+function dev(args){
+  const info=inspectDev();
+  if(args.length===1 && args[0]==='--check')return info;
+  const {file,local,packaged,source,state}=info;
+  const backup=file+'.previous';
+  if(args.length!==3 || args[1]!==local || args[2]!==packaged || state!=='previous'){
+    throw Error('Review both Skill revisions with --check before updating');
+  }
+  const old=fs.readFileSync(file);
+  const next=fs.readFileSync(path.join(__dirname,'..',source));
+  if(digest(old)!==local || digest(next)!==packaged)throw Error('Changed since review');
+  fs.writeFileSync(backup,old,{flag:'wx',mode:0o600});
+  const tmp=file+'.updating';
+  fs.writeFileSync(tmp,next,{flag:'wx',mode:0o600});
+  try {
+    if(inspectDev().local!==local)throw Error('Local edits since review');
+    fs.renameSync(tmp,file);
+  } finally { if(stat(tmp))fs.unlinkSync(tmp); }
+  return {...inspectDev(),backup};
+}
+module.exports={inspectDev};
+if(require.main===module){
+  const args=process.argv.slice(2);
+  try{
+    if(['--check','--update-dev'].includes(args[0]))console.log(JSON.stringify(dev(args)));
+    else install(args);
+  } catch(error){console.error(error.message);process.exitCode=1;}
+}

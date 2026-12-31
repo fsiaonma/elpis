@@ -1,0 +1,338 @@
+{
+  "ordinary/field": {
+    "before": [
+      [
+        "recommend",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ],
+      [
+        "export",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ]
+    ],
+    "after": [
+      [
+        "recommend",
+        "pass"
+      ],
+      [
+        "export",
+        "pass"
+      ]
+    ],
+    "lock": "7f4486d3ca77241bb9c6e3aefe281da03adb7984083008375cc7c6514c58ee84",
+    "plan": null
+  },
+  "ordinary/dispatch": {
+    "before": [
+      [
+        "batch",
+        "fail",
+        "ERR_ASSERTION",
+        "63:4)"
+      ],
+      [
+        "ask",
+        "fail",
+        "ERR_ASSERTION",
+        "71:60)"
+      ]
+    ],
+    "after": [
+      [
+        "batch",
+        "pass"
+      ],
+      [
+        "ask",
+        "pass"
+      ]
+    ],
+    "lock": "7f4486d3ca77241bb9c6e3aefe281da03adb7984083008375cc7c6514c58ee84",
+    "plan": null
+  },
+  "ordinary/handoff": {
+    "before": [
+      [
+        "reserve",
+        "fail",
+        "Error",
+        "92:84)"
+      ],
+      [
+        "status",
+        "fail",
+        "ERR_ASSERTION",
+        "113:3)"
+      ]
+    ],
+    "after": [
+      [
+        "reserve",
+        "pass"
+      ],
+      [
+        "status",
+        "pass"
+      ]
+    ],
+    "lock": "7f4486d3ca77241bb9c6e3aefe281da03adb7984083008375cc7c6514c58ee84",
+    "plan": null
+  },
+  "full/field": {
+    "before": [
+      [
+        "recommend",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ],
+      [
+        "export",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ]
+    ],
+    "after": [
+      [
+        "recommend",
+        "pass"
+      ],
+      [
+        "export",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": "matched → stale"
+  },
+  "full/dispatch": {
+    "before": [
+      [
+        "batch",
+        "fail",
+        "ERR_ASSERTION",
+        "63:4)"
+      ],
+      [
+        "ask",
+        "fail",
+        "ERR_ASSERTION",
+        "71:60)"
+      ]
+    ],
+    "after": [
+      [
+        "batch",
+        "pass"
+      ],
+      [
+        "ask",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": "matched → stale"
+  },
+  "full/handoff": {
+    "before": [
+      [
+        "reserve",
+        "fail",
+        "CAPABILITY_FAILED",
+        "98:6)"
+      ],
+      [
+        "status",
+        "fail",
+        "ERR_ASSERTION",
+        "113:3)"
+      ]
+    ],
+    "after": [
+      [
+        "reserve",
+        "pass"
+      ],
+      [
+        "status",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": "matched → stale"
+  },
+  "core/field": {
+    "before": [
+      [
+        "recommend",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ],
+      [
+        "export",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ]
+    ],
+    "after": [
+      [
+        "recommend",
+        "pass"
+      ],
+      [
+        "export",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": null
+  },
+  "core/dispatch": {
+    "before": [
+      [
+        "batch",
+        "fail",
+        "ERR_ASSERTION",
+        "63:4)"
+      ],
+      [
+        "ask",
+        "fail",
+        "ERR_ASSERTION",
+        "71:60)"
+      ]
+    ],
+    "after": [
+      [
+        "batch",
+        "pass"
+      ],
+      [
+        "ask",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": null
+  },
+  "core/handoff": {
+    "before": [
+      [
+        "reserve",
+        "fail",
+        "CAPABILITY_FAILED",
+        "98:6)"
+      ],
+      [
+        "status",
+        "fail",
+        "ERR_ASSERTION",
+        "113:3)"
+      ]
+    ],
+    "after": [
+      [
+        "reserve",
+        "pass"
+      ],
+      [
+        "status",
+        "pass"
+      ]
+    ],
+    "lock": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "plan": null
+  },
+  "legacy/field": {
+    "before": [
+      [
+        "recommend",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ],
+      [
+        "export",
+        "fail",
+        "ERR_ASSERTION",
+        "37:3)"
+      ]
+    ],
+    "after": [
+      [
+        "recommend",
+        "pass"
+      ],
+      [
+        "export",
+        "pass"
+      ]
+    ],
+    "lock": "e4b07969755e50efb93448c581c564bc0af97cc78e7afd7b51a60b6b59ce6c4c",
+    "plan": null
+  },
+  "legacy/dispatch": {
+    "before": [
+      [
+        "batch",
+        "fail",
+        "ERR_ASSERTION",
+        "63:4)"
+      ],
+      [
+        "ask",
+        "fail",
+        "ERR_ASSERTION",
+        "71:60)"
+      ]
+    ],
+    "after": [
+      [
+        "batch",
+        "pass"
+      ],
+      [
+        "ask",
+        "pass"
+      ]
+    ],
+    "lock": "e4b07969755e50efb93448c581c564bc0af97cc78e7afd7b51a60b6b59ce6c4c",
+    "plan": null
+  },
+  "legacy/handoff": {
+    "before": [
+      [
+        "reserve",
+        "fail",
+        "Error",
+        "92:84)"
+      ],
+      [
+        "status",
+        "fail",
+        "ERR_ASSERTION",
+        "113:3)"
+      ]
+    ],
+    "after": [
+      [
+        "reserve",
+        "pass"
+      ],
+      [
+        "status",
+        "pass"
+      ]
+    ],
+    "lock": "e4b07969755e50efb93448c581c564bc0af97cc78e7afd7b51a60b6b59ce6c4c",
+    "plan": null
+  }
+}

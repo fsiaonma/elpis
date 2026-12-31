@@ -1,0 +1,20 @@
+{
+  "candidate": "sha512-NI4nizPV2VAUWXt9osyvKU5qXyIhIJixxSea6QLni9XJ7sZhBuAb+IaeJlxnrGTbVmUqRdHQz+6/1sYYt2FRCg==",
+  "policy": "e298a7f",
+  "version": "3.0.0",
+  "prior": "2fc77aa",
+  "limits": {
+    "minutes": 30,
+    "tools": 120,
+    "paidRequests": 0,
+    "sessions": {
+      "R09": 20,
+      "R10": 20,
+      "R11": 29
+    },
+    "R12": [
+      48,
+      48
+    ]
+  }
+}

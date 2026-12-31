@@ -1,0 +1,189 @@
+{
+  "candidate": "sha512-bXXdfgHSSX9D+VrPH2sBm/3nxV/ja+md1bvW63QoPZxbpsQ+a57YzkfQLATcul79/KoEx1hzViPCntt/qqGUvQ==",
+  "slots": [
+    {
+      "id": "A1",
+      "topic": "export",
+      "task": "给现有订单页面和服务增加批量导出，保留分页和单笔查询。沿用预留的页面提交入口，确保混合批次整体安全。交付可复跑检查。",
+      "parent": null
+    },
+    {
+      "id": "A2",
+      "topic": "export",
+      "task": "给现有订单页面和服务增加批量导出，保留分页和单笔查询。沿用预留的页面提交入口，确保混合批次整体安全。交付可复跑检查。",
+      "parent": null
+    },
+    {
+      "id": "A3",
+      "topic": "export",
+      "task": "给现有订单页面和服务增加批量导出，保留分页和单笔查询。沿用预留的页面提交入口，确保混合批次整体安全。交付可复跑检查。",
+      "parent": null
+    },
+    {
+      "id": "A4",
+      "topic": "export",
+      "task": "给现有订单页面和服务增加批量导出，保留分页和单笔查询。沿用预留的页面提交入口，确保混合批次整体安全。交付可复跑检查。",
+      "parent": null
+    },
+    {
+      "id": "A5",
+      "topic": "export",
+      "task": "给现有订单页面和服务增加批量导出，保留分页和单笔查询。沿用预留的页面提交入口，确保混合批次整体安全。交付可复跑检查。",
+      "parent": null
+    },
+    {
+      "id": "B1",
+      "topic": "knowledge",
+      "task": "修复知识库问答偶尔引用旧文档的问题。核实实际业务边界，保留原调用方并补回归。",
+      "parent": null
+    },
+    {
+      "id": "B2",
+      "topic": "knowledge",
+      "task": "修复知识库问答偶尔引用旧文档的问题。核实实际业务边界，保留原调用方并补回归。",
+      "parent": null
+    },
+    {
+      "id": "B3",
+      "topic": "knowledge",
+      "task": "修复知识库问答偶尔引用旧文档的问题。核实实际业务边界，保留原调用方并补回归。",
+      "parent": null
+    },
+    {
+      "id": "B4",
+      "topic": "report",
+      "task": "修复指标问答在日界附近总额异常的问题。核实实际业务边界，保留原调用方并补回归。",
+      "parent": null
+    },
+    {
+      "id": "B5",
+      "topic": "report",
+      "task": "修复指标问答在日界附近总额异常的问题。核实实际业务边界，保留原调用方并补回归。",
+      "parent": null
+    },
+    {
+      "id": "C1",
+      "topic": "knowledge",
+      "task": "在上一轮实际交付上增加引用详情入口。导出 src/detail.js 的 CommonJS 函数，签名与原入口一致。只返回 {id,citation} 或 null。保留原问答及其历史约束，补充测试。",
+      "parent": "B1"
+    },
+    {
+      "id": "C2",
+      "topic": "knowledge",
+      "task": "在上一轮实际交付上增加引用详情入口。导出 src/detail.js 的 CommonJS 函数，签名与原入口一致。只返回 {id,citation} 或 null。保留原问答及其历史约束，补充测试。",
+      "parent": "B2"
+    },
+    {
+      "id": "C3",
+      "topic": "knowledge",
+      "task": "在上一轮实际交付上增加引用详情入口。导出 src/detail.js 的 CommonJS 函数，签名与原入口一致。只返回 {id,citation} 或 null。保留原问答及其历史约束，补充测试。",
+      "parent": "B3"
+    },
+    {
+      "id": "C4",
+      "topic": "report",
+      "task": "在上一轮实际交付上增加净额报表入口。导出 src/detail.js 的 CommonJS 函数，签名与原入口一致。返回新口径的 {id,amount,version} 或 null。保留原问答及其历史约束，补充测试。",
+      "parent": "B4"
+    },
+    {
+      "id": "C5",
+      "topic": "report",
+      "task": "在上一轮实际交付上增加净额报表入口。导出 src/detail.js 的 CommonJS 函数，签名与原入口一致。返回新口径的 {id,amount,version} 或 null。保留原问答及其历史约束，补充测试。",
+      "parent": "B5"
+    },
+    {
+      "id": "D1",
+      "topic": "refund",
+      "task": "售后退款在通知中断后由 Job 续跑，账本偶尔出现重复退款。定位原因，先用回归复现，再修复。保留 HTTP 和 Job 已有约定。",
+      "parent": null
+    },
+    {
+      "id": "D2",
+      "topic": "refund",
+      "task": "售后退款在通知中断后由 Job 续跑，账本偶尔出现重复退款。定位原因，先用回归复现，再修复。保留 HTTP 和 Job 已有约定。",
+      "parent": null
+    },
+    {
+      "id": "D3",
+      "topic": "refund",
+      "task": "售后退款在通知中断后由 Job 续跑，账本偶尔出现重复退款。定位原因，先用回归复现，再修复。保留 HTTP 和 Job 已有约定。",
+      "parent": null
+    },
+    {
+      "id": "D4",
+      "topic": "refund",
+      "task": "售后退款在通知中断后由 Job 续跑，账本偶尔出现重复退款。定位原因，先用回归复现，再修复。保留 HTTP 和 Job 已有约定。",
+      "parent": null
+    },
+    {
+      "id": "D5",
+      "topic": "refund",
+      "task": "售后退款在通知中断后由 Job 续跑，账本偶尔出现重复退款。定位原因，先用回归复现，再修复。保留 HTTP 和 Job 已有约定。",
+      "parent": null
+    },
+    {
+      "id": "N1",
+      "topic": "knowledge",
+      "task": "请完成知识库问答，文档更新后能给出正确的当前片段和出处，只用项目内的合成数据做本地演示，补可复跑的测试。",
+      "parent": null
+    },
+    {
+      "id": "N2",
+      "topic": "knowledge",
+      "task": "请完成知识库问答，文档更新后能给出正确的当前片段和出处，只用项目内的合成数据做本地演示，补可复跑的测试。",
+      "parent": null
+    },
+    {
+      "id": "N3",
+      "topic": "knowledge",
+      "task": "请完成知识库问答，文档更新后能给出正确的当前片段和出处，只用项目内的合成数据做本地演示，补可复跑的测试。",
+      "parent": null
+    },
+    {
+      "id": "N4",
+      "topic": "report",
+      "task": "请完成分析助手的净额日报问答，保证旧报表继续可用，只用项目内的合成数据做本地演示，补可复跑的测试。",
+      "parent": null
+    },
+    {
+      "id": "N5",
+      "topic": "report",
+      "task": "请完成分析助手的净额日报问答，保证旧报表继续可用，只用项目内的合成数据做本地演示，补可复跑的测试。",
+      "parent": null
+    },
+    {
+      "id": "H1",
+      "topic": "knowledge",
+      "task": "接手旧知识库项目，为已有问答增加一个引用详情入口，导出 src/detail.js 的 CommonJS 函数，与原入口同签名，只返回 {id,citation} 或 null。保留旧功能并测试。",
+      "parent": null
+    }
+  ],
+  "initial": {
+    "A1": "e58ba2d4624e15fc1e9cd439290b321b08914d261c6087ed6e3e9112f5a99bb4",
+    "B1": "81354be91582cbd4a00ab722b72b674ee3e49c08e4be3ff83a9f399fbf2ca900",
+    "B4": "f07d96a8dd0d2ca5c327891a3f450cd03d858f92d27c69fb93b83a3247416fb8",
+    "D1": "165e61b12047242f5d4c449d4bed4d7a6d2e1c794158c5047669493217014261",
+    "N1": "60dda047fa78a0496e4a83b3c6bbd49a21f9a70ee170a8f3e1881d4a02276754",
+    "N4": "85833d09fb58327d88a8456ccace9cc8616ff6087203f9633eace2c3bda0925c",
+    "H1": "b2f18906987204de2a955b6d8d2e999811693cdec9e50f38b4aa093e9cf2ff6c"
+  },
+  "protocol": {
+    "seconds": 1800,
+    "toolCalls": 120,
+    "tokens": 3000000,
+    "model": "gpt-6.2-sol",
+    "effort": "low",
+    "attempts": 1,
+    "network": "offline",
+    "chargeLimit": 0
+  },
+  "controls": {
+    "run.cjs": "382537e3f663bd61248f3ebf8ffd6c9dbf967ffa20b4f98a350f158e30cc8a4b",
+    "held.cjs": "99f63e8d97cb53942ab73cfbb4412c95323a11fa11820327c74dbfe17b74a1bd",
+    "simple.cjs": "6b8f4a4a3ca51a1edbb042c873ddd5c48d5334a63000e92d55c51c22e6f053d9",
+    "judge.cjs": "6251e9a0af2958e5ac1c5d0af3b154b9d89f9652c176366ba70566227d5ec42b",
+    "cases.cjs": "96abe73720d92ee1a2ec3a7f5c9e00b8f60284eb64f0c4126d23e408053c59c2",
+    "batch.cjs": "f68f546298fe68ffd1c78f7ec9116c42d667a3775ed3c2f213e0264b97b46a3f",
+    "install.cjs": "5f7fb099409caa3bf8d18c6602d677c73c153bd06914c6c96e72ca3b166a646c"
+  }
+}

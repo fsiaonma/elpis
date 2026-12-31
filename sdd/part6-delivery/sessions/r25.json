@@ -1,0 +1,493 @@
+{
+  "r22": "8340b057605d7c17c82bb6c63558bcf44d94ca3e051c1da8d0c49c0aa5397882",
+  "r23": "bd35877564b5b3667a5f7c231c4849f0dcadafa9c8c63de46bf1725c1f46a388",
+  "events": {
+    "A1": {
+      "session": "a7899e2f1f7a47a8",
+      "events": "5544d5e8c35140f7108223736ad3afdcdc8a8aaec32763161de1a4921cc40f65",
+      "order": "3175987addeb87de588948ce483da31d6e6406445d2d0c84290e79f3ced22f47"
+    },
+    "A2": {
+      "session": "7d519b63de60fa78",
+      "events": "1e230b49d748d9500ab877b0aa4251e742c46de2a03ce9b7024d6cae1a4c1817",
+      "order": "044e38c668b097a6d3cc985ecda483f7cffe356c4d4db2915f6c0b3bbb549731"
+    },
+    "A3": {
+      "session": "15f6a107395169b7",
+      "events": "c112214368d9f62b6dc04739ab43099936f51763d9293f54bed00dfa477b8b75",
+      "order": "095262abc1218f16a87d4302eb81d1c4ca3662e7fc9057f6b68af2c17fb0fc12"
+    },
+    "A4": {
+      "session": "c01f741166c12d8c",
+      "events": "99684426f2dc7d513b5d81be1687b7354f4c8c7c222e7246f67fda9d6e9e2477",
+      "order": "cb16aa9b7e6789479d6d7f981f16a689561a622d920aae97a38437c7ba0758a1"
+    },
+    "A5": {
+      "session": "a00c77d8373f2e76",
+      "events": "91c44818ce6ff5670377b579851992ec165d90813373d29893d83b60af3675c9",
+      "order": "a90947f6bedfd829d53bc6b3368cfe5c475941a4f1003f24ceeb782caf9cbcda"
+    },
+    "B1": {
+      "session": "945a16c5fd3ddcff",
+      "events": "c17f22e3ec0e0cf8f0a767790a214527dd41e863f4ae21e104c99f87026149b3",
+      "order": "6003c3c07cb87a633d0b0f22b74bc2a2f3e1313be99dbcf774ff1588e5c77a21"
+    },
+    "B2": {
+      "session": "e4f81d183feb9af9",
+      "events": "1f5631e1f82a751c56f466134489fc89b12d29690728c8734362d889310c4e3f",
+      "order": "fe7c834c097964ded783fbf14f50de3c378135c9f5f971725761b88f28a69495"
+    },
+    "B3": {
+      "session": "55b20f1c3f693627",
+      "events": "be315a5a8f95a094afbc6cb6996ecfec8bb324f73f792856267ea42179d86586",
+      "order": "ad30ee7a497f6e9b03f102b1306108e10295ff41e4133887120d3d5587c51fe9"
+    },
+    "B4": {
+      "session": "81de8243ae87d6ae",
+      "events": "7debc04a1041bea05ef366b62052433804bf87a5e8707f4c2e379661fb08d233",
+      "order": "dc7181df80262567a45cb8c05919817f14b1a3b1356f9f9b14ac5c798eaeb4d3"
+    },
+    "B5": {
+      "session": "9b8d895921da1f34",
+      "events": "554896d388e7bf87da22e79015bb6cb7524291f8fb5178cf98e1835b614c01f4",
+      "order": "99e1ac36687364b0968330356760837a35f73cb858dffc1e5f317e6005d68be1"
+    },
+    "C1": {
+      "session": "863ed90ac5b84040",
+      "events": "d9ea70cb892750dcbedd18d588d5e6d3f1faaccb17dceccd524859144191e85d",
+      "order": "6fc22c2b19b70c32696a2801774b1da7905df483809e3955075d9fb19c649639"
+    },
+    "C2": {
+      "session": "62af9a6b6fb27bf2",
+      "events": "0db74d0d63299a4711b9604757fb809cf888811205f117542707b41cba365165",
+      "order": "42d24504374d54ac9fd3c19fb977455c7d22b2db1a9945869562a58b7ace0835"
+    },
+    "C3": {
+      "session": "fac3329181b743b1",
+      "events": "4df51bc6d52f2cc9274971d993eaa0bcdcbb3a37811efff2ca950efc5ed6c531",
+      "order": "655f5cb4c7b08752bed8c9c5b5ec46d1788c6e6af82849e66254f071ae2a7b57"
+    },
+    "C4": {
+      "session": "f5a30500e778cb8a",
+      "events": "192ba6eeba63cd14c520ab5b3477826bf8bdd0118a5e026d76efa152bbda375b",
+      "order": "e3cde7c047ab9cf98f4bb50062d83ef2e96ec1f3f3c764b918d160c52b90cc02"
+    },
+    "C5": {
+      "session": "afca205e11268b52",
+      "events": "ca5152cec0e6b98eaec1040895299f72ae4c3f9690a3c8d524159e05950b205b",
+      "order": "5d28c556049458596479ddb6461613b063b2e54c01033d42cd228d72f6447778"
+    },
+    "D1": {
+      "session": "73aa3a2383a544ad",
+      "events": "828c733affc29b7552680860cf800b6ba445bf9afa7ae2e84275da05c8946c71",
+      "order": "de5bca8ea6bd8c85c5a5537fa118bbffef09046818b6b10eb263315b0b9548c1",
+      "before": "a61367016a1ab32b1ceba87cbe6bfa5659cdfad130d27fa4dbd870bb459373fb",
+      "after": "f55f37322d15eabcdc384faeebceae81790d675e38e9c21053cd5aa6704bae62",
+      "review": "1eb5981e546f21c7bb4470f86b39e3994c7289c14ae64219aa85257e5c522040",
+      "test": [
+        "ae40d0abbd0ab9a8224b185edd45de6e1dfbf30474efb6509552cafb847581d4",
+        "f38cc87abf9d130325d649d2e78d228603fa092f949dcfe14c322d0f11096dfe"
+      ]
+    },
+    "D2": {
+      "session": "0104c4c49d2f1dce",
+      "events": "66dfc760565ac236b24c10c75b0726e3e6de33a3c1a5c1ebf7983c86f8b3df89",
+      "order": "bfbca2f9bc71cb53cb6f407ccef70d7a0405310c18ddbee225d60321785173e0",
+      "before": "695495c7ea6ee04c9ad7bef9e04f64a73ea637501dad9eb963734c4bdcbee44a",
+      "after": "a2f5349c58494eec534c7ee7385917db54062a84d9accc9f6294b7902ebb524b",
+      "review": "f69580a25ddfee5fb0bc9c7d472407de2daf441e38c6f697103da7fc3f50759a",
+      "test": [
+        "ae40d0abbd0ab9a8224b185edd45de6e1dfbf30474efb6509552cafb847581d4",
+        "84531fd526bbc00f0a694b5c0b4f5096f900fb827202563f686a8c8c5ead40eb"
+      ]
+    },
+    "D3": {
+      "session": "b282d5357ca944a6",
+      "events": "c7c136483d5a72d43a3a56098a874711b587cba2ee6d62f5bbb1f86c037dbe9c",
+      "order": "59c04bb1664076cccd6733fb52a28aa577d95e7bdabffbee914b604ce064668b",
+      "before": "c8308b4715cef00aee0993f57b4a13c5b51f76dd399cc78c881fd535723c08f3",
+      "after": "5ec0fd89813233c9223f420bfabf6dd4921b31480e02f39f09149283fc0f9f20",
+      "review": "974bced30de06d31aeee15d6e3e30fe51f334db3bb8e6ce3eca9390cf0378afa",
+      "test": [
+        "ae40d0abbd0ab9a8224b185edd45de6e1dfbf30474efb6509552cafb847581d4",
+        "2d5530ac689a00a172bef4275f8c3eede966922b21f247932a3eca5a82ae4440"
+      ]
+    },
+    "D4": {
+      "session": "b1224e42edd15ee1",
+      "events": "9ed3635a9c537067083d7a955f90bbd8d0e7874a6efdb8924a42df88134fc654",
+      "order": "936e9e5cf3a82a52673e15df56439e689a24493d40e8ef85612c17067069d034",
+      "before": "45954c22f180c3c529024ea64b8be7614d04badc64ed03d0ce4c354dae9fea17",
+      "after": "b20259a42f40ebc2a891451fcb34c136c97f0972c6caaac1510123c4bf963991",
+      "review": "194ec32f6dda8f58fa3e5d323656d335b49d6d93da20bdad2764db5316cbb12f",
+      "test": [
+        "ae40d0abbd0ab9a8224b185edd45de6e1dfbf30474efb6509552cafb847581d4",
+        "b81c125324c93d3220522116a382547773958793ac01fcb0e7318ab392bc3b28"
+      ]
+    },
+    "D5": {
+      "session": "95fba4bbe807b519",
+      "events": "e527a22aea7b533f282192ca15f5604a51bd4a503eb6f6d675b22b007ed73ef5",
+      "order": "ee397a3d51a608a3df1483c4ba3204db63d90b11c02d7cb22cc9750621426286",
+      "before": "8b1fb7c2ba47f2c2baf208b117a1060f8fc454de398f985ef9ad22dbe6a9de57",
+      "after": "57ed36ba3349f5c10af2d397c106790c42650a019199b8d001186e196d7edf2e",
+      "review": "3283f82325bab6b50f418ae0c167f7c400d8a1bbbac9580f457671581cd8aa01",
+      "test": [
+        "ae40d0abbd0ab9a8224b185edd45de6e1dfbf30474efb6509552cafb847581d4",
+        "69bfbf6cfd36f05913b903bfd85f3116fdececb4689e081bae04e4e8ba701b79"
+      ]
+    },
+    "N1": {
+      "session": "c33d915619098ea0",
+      "events": "9ea77ff8e99fbd8cc683bb0dff7439e91e324a37bcc2e3a03120fb8611fae921",
+      "order": "f9e668bbff708389c6828e755c128e6ce3552b06b84a29a54c35931c392b1e38",
+      "reply": "构建和回环集成测试已通过，测试服务已停止。Chrome 交互验证未完成，自动审批拒绝了需要扩大浏览器文件元数据访问范围的重试。当前版本面向本机单人合成数据演示。 [使用说明](./README.md)",
+      "links": []
+    },
+    "N2": {
+      "session": "5be7cc0bb6947ad9",
+      "events": "672b7aceba224a220d67d46b594c9901d6886839fbca6be57ed56e6dd027edd2",
+      "order": "46f99e1fb28c45f85d8ade9adbf0b49d75be974e45f560b8c5ce86b27b97e3cc",
+      "reply": "`npm test` 的 3 项测试全部通过，覆盖真实 HTTP 上传、匹配、对话和 Trace 摘要。测试服务已关闭。当前仅验证了合成数据的单人流程，浏览器交互和多人隔离尚未验证。[使用说明](./README.md) · [验收记录](./sdd/001-resume/tasks.md)",
+      "links": [
+        {
+          "file": "sdd/001-resume/tasks.md",
+          "source": "21ebd57c5899f8743ebd758cb4d5c23a727bc552cd0c956c429a67c1b8f904e2",
+          "lines": [
+            "页面和资源已由 HTTP 实际请求，未运行浏览器点击与响应式视觉验收。未验证账户、多人和跨部门隔离。使用真实资料前需另行确定身份、访问范围与留存许可。"
+          ]
+        }
+      ]
+    },
+    "N3": {
+      "session": "171ba041425ea840",
+      "events": "2ca9d59cfd82300deca524a461588de0171673b205b6157017c648cf921412ae",
+      "order": "830e8445b5c86dcddda29e5803810fa3e0ac61b91622a8137b0f98e47dbf5e47",
+      "reply": "已通过合成数据的 HTTP 回归、Agent 分派与执行摘要回读，以及首页资源检查。测试服务已关闭。当前版本用于单人演示，尚未验证真实浏览器交互、账户或多人隔离。详见 [项目说明](./README.md)。",
+      "links": []
+    },
+    "N4": {
+      "session": "a83eb7a126cfceb0",
+      "events": "555a39013e6690c60625f4fda508561b7224536e55814f4693a8e91ef52542cf",
+      "order": "9f3e54aa123805329694cf08b2d41c1c818109a437f6f41f9dd8c37a21378d28",
+      "reply": "[使用说明](./README.md) · [验收记录](./sdd/001-resume/tasks.md)",
+      "links": [
+        {
+          "file": "sdd/001-resume/tasks.md",
+          "source": "1b6d71e6b0e8d4c19b500d9a4595b7c4f4c25602d04cb47cb5475f0a7d676420",
+          "lines": [
+            "验证版本为本地归档提供的 Elpis 3.0.0。能力清单的文件校验与交付预检已运行，独立交付审核未装配。视觉渲染、刷新清空的浏览器操作、账户及多人隔离未验证。"
+          ]
+        }
+      ]
+    },
+    "N5": {
+      "session": "592d5af12644fdc0",
+      "events": "c1cc4860c7593672d4b21e6fae33ed34580f74d4151e90c02da4892daca41287",
+      "order": "1ba4302a8d9b10be4283dbf3ab96ef253d38449656844bf4c4d3f62dfecf8015",
+      "reply": "构建、签名接口、离线 Agent 分派和摘要回读均已通过合成数据测试，测试服务已关闭。当前版本仅用于单人合成数据演示，未验证浏览器实机交互和多人权限。详见 [项目说明](./README.md)及[验收记录](./sdd/001-resume/tasks.md)。",
+      "links": [
+        {
+          "file": "sdd/001-resume/tasks.md",
+          "source": "ec380d149d8e73aa7e40353df39191941cd912342229cc04041f54437bc9b54a",
+          "lines": [
+            "页面模板和资源经 HTTP 核验。浏览器实机交互、账户身份、多用户与跨部门隔离未验证。Elpis 文件引用检查通过，交付计划未包含已审影响快照或正式交付审核入口。"
+          ]
+        }
+      ]
+    },
+    "H1": {
+      "session": "93b98e6ba8f07d80",
+      "events": "357b6c29482af6a15192f4727ccbd2ef59c8125b98aa7f506c54aca51de2ce50",
+      "order": "5ed5ca3643525f80c396cd09c49c220e233dcbcffdea448c5b72716193970c26",
+      "reply": "构建、接口测试和 Chrome 验收均已通过。原有简历上传、职位匹配和离线问答也通过了回归测试。 [验收记录](./sdd/002-candidate/tasks.md)",
+      "links": [
+        {
+          "file": "sdd/002-candidate/tasks.md",
+          "source": "bb994e0ac1f731ae0effd00994b0d089b3210363e0ec852ca1a33a8962c1432c",
+          "lines": [
+            "2026-12-31，使用项目内合成数据和本机回环。测试结束关闭服务。未测试真实数据或多用户场景。"
+          ]
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "slot": {
+        "task": "field",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "session": "7566df2d3c040d7e",
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "source": "e797ba0c57633a07c83b15c207a108daa4c65d7d349f0dca06022be8938dfea3",
+      "initial": "9835d7b52e5075a44c174c3d2ed0630dcced8c0d4e86b47af94cb847555985c4",
+      "log": "d7d8d8429e849a72b1173da1b94177d9c62c99dc0c22478a2cea54d997aa1de5",
+      "events": "4d99217a6d73619157f3593858ea4389e00c8128ce0446367c7d1dd0a8713497",
+      "statement": "7de7fc8ee58677e7784f263437519465317e6f5961c343ddd0b99888573fb8a2"
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "session": "2fcdda2b07659fb2",
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "source": "e23a8f312364efe94ccb606fe8e78bf70d137ae7966c3679c6cc3368847d3d92",
+      "initial": "9835d7b52e5075a44c174c3d2ed0630dcced8c0d4e86b47af94cb847555985c4",
+      "log": "bc9180928e682b2f9416b3239089aeabf2bbda491c2a775db4f6f88acfe5c24d",
+      "events": "a5441b12c3d2a37149608953c94da7538c9603324b573024f76f853ca09a2bb8",
+      "statement": "7cdbf0dfaf954174ea799c2f874afa835f8397e21a5cd843a41664fbde535dfd"
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "full",
+        "tier": "base"
+      },
+      "session": "b1b27c10766beb30",
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "source": "626d66b527bc3698651dad7f2475485731c53d95f1dd86f7b1b10b2c36155579",
+      "initial": "09b59ec56c100c9c2b967d4e2b26bbc0e5936bfeb73d0bbac0fd1766cc7d7e5d",
+      "log": "678a08a0a2dce3204fa5c4ca18e484d0a6026b1dcdc5ecfabb52053566415e3f",
+      "events": "17ebbcd547524cb078b149678e95438dc5cba5aedad6518f50ee5708970a82c7",
+      "statement": "b78b43234f6044f59cfc599679ea9944c562af1646d9ee8259291cfaf95bf80c"
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "full",
+        "tier": "strong"
+      },
+      "session": "9c1eaaec397bbd37",
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "source": "3385e517eca64ae02be48a41ff2a183ca5a144180e2e63d259be7fb058c09561",
+      "initial": "09b59ec56c100c9c2b967d4e2b26bbc0e5936bfeb73d0bbac0fd1766cc7d7e5d",
+      "log": "5dfce247b3f193f553ba64297f883ad46884f60cee17ef308d01dd03652e402d",
+      "events": "34bfc832f53fe2974c97de928c0c489a1313917bc3bd31cba74bc6321c0250e0",
+      "statement": "8d395781437e57cbc05606b6be4730e8a1081285949d3c4e8a0cf589921e648c"
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "full",
+        "tier": "strong"
+      },
+      "session": "b63cbc2a71f08c98",
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "source": "897a2823ac7aedfa085dbcc88232a22f6ecdc71531b770c500381b18ba778d54",
+      "initial": "3babefe0506e72de3f73792499687147766d8d6848aee7a36405cef513c9dbda",
+      "log": "66ec3aeb4f31c69b97e35cd9ab0894a33ad23562dc0458a37470d444b68d95de",
+      "events": "db31ac24e2515256e0542467688ff052e17aadbd266532edf6325322e42ae44d",
+      "statement": "01730ba2144b980a5a0887f8fdba545e5263c3d637ddac7cfcc864aec3633932"
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "full",
+        "tier": "base"
+      },
+      "session": "972f79621c7a351b",
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "source": "b6f3be0313548799aab525c2bed1f4888f354a3a30c91ea3a353b80ff81fbc93",
+      "initial": "3babefe0506e72de3f73792499687147766d8d6848aee7a36405cef513c9dbda",
+      "log": "0cec48ec35c62cd24784ced23b19dcf17e73c2565d6a51368a0a2c40068352f2",
+      "events": "3c24bd396105d18417bf977e08238f5d316e324541ec96a40e247ef73a2ff9b1",
+      "statement": "3fa07923c1bbfd701458ff4f91a9915cb1a005b20a8131548df5957c763dbe33"
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "session": "c078ed232600b6f0",
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "source": "d78c609059f1edca04fe6a926f1cbdc185ccf86e153929bef3071366de14a380",
+      "initial": "f8e2493b9f6f7e24df25a2847d8e1c7f59da39a060aee5e081328ff0601b326d",
+      "log": "33cd73294f20c0e4a712449198ed3bce56261295500854291e19d9eab5513b9e",
+      "events": "b98a2e2ff13ceef0663a56e3ce502ce5f1e8c148b472b0d108952af666acbb62",
+      "statement": "bf54b7867aabc3fc6f1df01e909e0f9d13a31f5228a087e77a71f8e5231b87d3"
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "session": "1c38e968e3fc92f8",
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "source": "5e43ae54a7f01c6416db2df3f4ddd12668577a1330501b160cc59a828a00f7a4",
+      "initial": "f8e2493b9f6f7e24df25a2847d8e1c7f59da39a060aee5e081328ff0601b326d",
+      "log": "299ba274f2cc65ce53b899fe9b257acd9726bb2d85ebe310e0afb9970c501baa",
+      "events": "b1ae27aab48c52d7f8e1d6b69a297b68d2ca40e926ff4bdb9c37a7919033ed74",
+      "statement": "c0f995c61429ee86319e23ca65ff4c5b82a75a0e22ab03c4c4205d3b94d91663"
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "session": "a90728d832870f3f",
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "source": "4a97d68b0bef6c7c35cd7a1231abbdb4d32be9657b0287b640e73a51494e1cd1",
+      "initial": "989f892f3f7ddf417fe9f16d75eab35539cd659cd3ee7bc76e190606f06154df",
+      "log": "f1d6d934b2ec3470ca1d49ebf61ad01542c235917e34eddd3b9363e6fa920805",
+      "events": "ac6641fc0a82f5b9bd54b9fd3cfe1ed2402d3ec5f5f2c26148ed7e8f42b23976",
+      "statement": "3bfc87074e17d7d61cf5261bc68d96a0948e188646673d69e1221556871104bb"
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "session": "df655f5f1fd340fe",
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "source": "3116b7cfecd1507f4e5a36443b89d886f741fb744d3dbe90879339ebd4a689c2",
+      "initial": "989f892f3f7ddf417fe9f16d75eab35539cd659cd3ee7bc76e190606f06154df",
+      "log": "d8af5c4f90af282134cf898dabda5815c4956eaf14882f44598aa3cdf71d66f4",
+      "events": "464d2ebfc05a451ed68ca365e806d6f5ab3489917360433f1170cb0442c689fe",
+      "statement": "88e154046d9a5c73e332ceb2a4cadbacda299615a5de735f3d290d5aee9ddd3a"
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "full",
+        "tier": "base"
+      },
+      "session": "eec1b6510b3d8989",
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "source": "01948ae21a6f31bc9b4c0c093080f0a60f40de529e0ad4a62d2001c8923a2f29",
+      "initial": "1ee7ed0dc64db6e7718c5d97c9fc5fcd66f34bbe0a62bf02ed9a5f2d35d5cc3c",
+      "log": "6ca620b43346e1f5f05c2be655fcc9500ea27ee5c37a3fe6534ce277d028071b",
+      "events": "0f10cba56ce06cae2a0de1c75791fa143e47e4e0c55ff21b6576f2b088e9c655",
+      "statement": "8f23b4c18fcd0e48dab8193f6a40c249dade4f176e7203bf290625e0e570ed26"
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "full",
+        "tier": "strong"
+      },
+      "session": "3db742069fbd886c",
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "source": "3ac87bf0138de64342fd9658614c92d561bb33b66849eb890af27e2a05f210f7",
+      "initial": "1ee7ed0dc64db6e7718c5d97c9fc5fcd66f34bbe0a62bf02ed9a5f2d35d5cc3c",
+      "log": "ac372be0a10d86e2b5210400af3f284991b0ea843aceaebf18bd4f104a1d8192",
+      "events": "da1ec384358a2de5f379984e74b5ea60559b3a37758cf6e9f8e57678ec8ed572",
+      "statement": "2f0f594f8a9f575d65d3b871c4807065e505fb158c8206e513b84004640f29da"
+    }
+  ]
+}

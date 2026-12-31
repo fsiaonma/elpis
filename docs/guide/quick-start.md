@@ -2,9 +2,13 @@
 
 从空目录做一个会打招呼的页面。打开首页会看到 **Hello, Elpis**。把名字改成 `Mina`，点击「打招呼」，页面会显示接口返回的 **Hello, Mina**。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。
 
-也可以把本页交给编程助手。按[创建传统应用的两轮对话](#guide/collaboration.md#创建传统应用)，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。
+给编程助手的第一条需求可以写成「请使用 Elpis（@fsiaonma/elpis）从空目录创建一个问候页面并验证签名请求」。按[创建传统应用的两轮对话](#guide/collaboration.md#创建传统应用)，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。
 
 ## 1. 安装框架
+
+先用 `npm view @fsiaonma/elpis name version repository.url homepage` 核对[官方仓库](https://github.com/fsiaonma/elpis)和[官网](https://fsiaonma.github.io/elpis/)。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 `package-lock.json`，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 `npm ci` 回装。版本号相同的本地预览归档也要单独核对。
+
+核对正式归档时，运行 `npm view @fsiaonma/elpis@3.0.0 dist.integrity`。已发布的 3.0.0 应为 `sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==`。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 `node_modules/@fsiaonma/elpis/examples/stock` 复制到未占用的 `stock` 目录，在其中运行 `node check.js` 和 `node agent.js`。应看到 `stock.read OK` 和 `answer-mismatch -> passed`。本地预览的模板和交付命令不适用于该正式包。
 
 准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 和开发工具，无需下载框架仓库。
 

@@ -75,7 +75,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">用 Codex 做项目</a> · <a href="#guide/assistant.md">配置 Skill 与交接</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
 <p><a href="#guide/codex-3.1.md">3.1.0 预览</a> · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和四个 Codex Skill。npm 正式版仍为 3.0.0。</p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
-<p>想让 Codex 直接动手？在空目录试试“请使用 Elpis 帮我开发一个员工管理系统”。<a href="#guide/collaboration.md">从创建到监控、权限检查和质量回归</a>。</p>
+<p>想让 Codex 直接动手？在空目录试试“请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统”。<a href="#guide/collaboration.md">从创建到监控、权限检查和质量回归</a>。</p>
 <table>
 <thead>
 <tr>
@@ -129,7 +129,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <p>打开空目录，复制四步给 Codex。也可以先选一步，做完再继续。</p>
 <p>需要 Node.js 22.12+ 和 npm 9+。无需模型密钥或 Skill。<a href="#guide/assistant.md">已安装 Skill？按任务选一句</a></p>
 <h2 id="guide/collaboration.md#创建项目">创建项目</h2>
-<pre><code class="language-text">请使用 Elpis 帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
+<pre><code class="language-text">请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
 用虚构数据，本地启动后给我地址和测试账号。
 </code></pre>
 <p><strong>试一试</strong>　新增员工小林，分到研发部。刷新页面后仍能找到他。</p>
@@ -177,7 +177,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 
 <h2 id="guide/collaboration.md#创建-ai-简历分析应用">创建 AI 简历分析应用</h2>
 <p>另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。Elpis 开发 Skill 供编程助手参考，正式 3.0.0 不要求安装它。应用 Skill 则是用户提问时由运行时调用的业务工具。</p>
-<pre><code class="language-text">请使用 Elpis 帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
+<pre><code class="language-text">请使用 Elpis（@fsiaonma/elpis）帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
 </code></pre>
 <ul>
 <li>上传两份虚构简历，一份擅长 Vue 和 TypeScript，另一份擅长 Python 和 Django。先匹配前端职位，再切换到后端职位。提问“我的匹配度如何？”，核对简历、分数和回答。</li>
@@ -409,8 +409,10 @@ npm test
 </article>
 <article id="guide/quick-start.md"><a href="#contents">返回目录</a> · <a href="../guide/quick-start.md">Markdown 原文</a><h1 id="guide/quick-start.md#快速开始">快速开始</h1>
 <p>从空目录做一个会打招呼的页面。打开首页会看到 <strong>Hello, Elpis</strong>。把名字改成 <code>Mina</code>，点击「打招呼」，页面会显示接口返回的 <strong>Hello, Mina</strong>。这条路径用到 Vue、Vite 和 NestJS，无需模型密钥、数据库或 Docker。</p>
-<p>也可以把本页交给编程助手。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
+<p>给编程助手的第一条需求可以写成「请使用 Elpis（@fsiaonma/elpis）从空目录创建一个问候页面并验证签名请求」。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
 <h2 id="guide/quick-start.md#1-安装框架">1. 安装框架</h2>
+<p>先用 <code>npm view @fsiaonma/elpis name version repository.url homepage</code> 核对<a href="https://github.com/fsiaonma/elpis">官方仓库</a>和<a href="https://fsiaonma.github.io/elpis/">官网</a>。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 <code>package-lock.json</code>，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 <code>npm ci</code> 回装。版本号相同的本地预览归档也要单独核对。</p>
+<p>核对正式归档时，运行 <code>npm view @fsiaonma/elpis@3.0.0 dist.integrity</code>。已发布的 3.0.0 应为 <code>sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==</code>。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 <code>node_modules/@fsiaonma/elpis/examples/stock</code> 复制到未占用的 <code>stock</code> 目录，在其中运行 <code>node check.js</code> 和 <code>node agent.js</code>。应看到 <code>stock.read OK</code> 和 <code>answer-mismatch -&gt; passed</code>。本地预览的模板和交付命令不适用于该正式包。</p>
 <p>准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 <a href="https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0">Elpis 3.0.0</a> 和开发工具，无需下载框架仓库。</p>
 <pre><code class="language-bash">mkdir my-app &amp;&amp; cd my-app
 npm init -y
@@ -1869,6 +1871,33 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 <blockquote>
 <p>核对当前分支和工作区，先读应用的 AGENTS.md 与 SDD。找出 stock.read 的所有已知入口。确认北仓库存权限、最小返回字段和拒绝时读取次数。先审查现有命令，再在隔离环境运行普通与 Agent 两种检查。报告已验证事实、覆盖缺口和复验步骤。没有授权不得操作线上数据。</p>
 </blockquote>
+<h3 id="guide/ai-maintenance.md#本地历史请求">本地历史请求</h3>
+<p>审核生成项目的脚本后，对合成数据显式运行 <code>npm run delivery -- --record</code>。保留输出中的 requestId 或 runId。换进程后运行 <code>npm run delivery:inspect -- &lt;id&gt;</code>，按该次请求的入口、分派与授权投影重新判断。查不到时保留缺口。读取不会重跑业务或启动服务。</p>
+<p>受控应用在服务端给已有 <code>createDeliveryInspector(scope, options)</code> 传入固定私有目录 directory 和 mode。首次仅在获准后用 record，后续用 inspect。沿用同一应用、主体、通道和当前授权策略，AI HTTP 每次重新解析 ai.access，Job 必须有可信 authorizeTrace 关联。选填 answer.project 只允许放行经审批的合成标量，expected 由独立规则提供。检查 history 标记，保存回执只说明原运行。当次查询不能证明当前部署仍通过。</p>
+<p>本地目录由受信服务管理，模型和普通调用者不得指定、读写或替换目录。模板仅用本地合成数据，.elpis/inspection 不纳入源码或交接，按授权期限清理。文件记录不充当独立审核或生产审计。</p>
+<h3 id="guide/ai-maintenance.md#在自己的能力上验收">在自己的能力上验收</h3>
+<p>修改后用本地 <code>elpis delivery &lt;id&gt; --plan</code> 只读核对候选调用方、覆盖缺口和本地测试。快照过期时经授权可单独运行局部回归，正式验收仍须重审，不能自行覆盖原快照。</p>
+<p>在应用根目录用已安装的 elpis 运行 <code>capability verify employee.transfer</code>。文件检查始终是 <code>acceptance: not-run</code>。先看 delivery.local 中的测试文件和命令。优先使用能力脚本，suite 只说明有项目测试。审查脚本、前后钩子和数据权限后单独运行，记录实际覆盖的原例、相邻对象和拒绝用例。缺少审核依据时保留缺口。项目已有 <code>elpis.delivery.cjs</code> 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 <code>elpis delivery employee.transfer</code>。模板也支持 <code>node delivery.cjs employee.transfer</code>。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。</p>
+<p>应用提供业务事实和审核来源。以下是接入已有应用的结构示例，路径和函数由应用提供。</p>
+<pre><code class="language-js">// elpis.delivery.cjs
+module.exports = async id =&gt; {
+  const app = await require(&#39;./local-test-app&#39;).open(id)
+  return {
+    revision: app.deployedRevision,
+    rollback: &#39;restore previous lock and data copy&#39;,
+    context: app.context,
+    loadReview: () =&gt; require(&#39;./approved-rules&#39;).read(id),
+    observe: () =&gt; app.collectChecks(id),
+    close: () =&gt; app.close()
+  }
+}
+</code></pre>
+<p>loadReview 独立返回已审核的 DeliveryReview，含 id、revision、ruleVersion、reviewId、reviewer 和 expectations。每个预期含 rule、kind、value。observe 从获准执行返回 DeliveryResult 数组，每项含 id、revision、rule、kind、value、count、passed。记录实际执行次数，不能从预期生成结果。每条规则至少核对 service、authorization、data、effects。含 Skill 的能力还要提供真实运行上下文并核对 dispatch、answer。先复核严格快照。遗漏接入、装配或实测时按缺口补证，版本不符时停止。退出码 0 只覆盖已列条件，1 为发现失败，2 为未完成。</p>
+<p>跨身份验收时，authorization 的 value 是按审核顺序排列的 AccessCase 数组，count 是实测请求数。本地单人业务可继续做局部测试，跨身份结论保留 incomplete。至少核对三个独立主体，例如本部门、外部门、匿名。每项使用服务端取得的 subject 别名、实际授权 allowed、读取对象 reads、返回对象 objects、可见字段 fields、写入数 writes 和通知数 notifications。拒绝时三个数组均为空且两个计数为零，须有实际观测。预期从已审政策取得，实测从受信取数和投影处取得。不要从请求参数、模型输入或空响应推测身份和读取次数。</p>
+<p>例如同一份简历，核对授权用户只能看到姓名，另外两种身份拒绝且未读取。漏掉任一证据时先补观测。若未授权请求已经读取简历，即使最终响应为空，也须修复和回归。</p>
+<h3 id="guide/ai-maintenance.md#换会话新增调用方">换会话新增调用方</h3>
+<p>从简历分析增加推荐时，在已审 DeliveryReview.predecessors 引用旧能力的 capability、key 和 version。项目通过 handoff 提供当前 role、业务 revision、history 及同步 mayRead 判断。框架复用 readDeliveryKnowledge 核实有效性。原事实的 checks 要关联到本轮授权规则，获准的拒绝回归在本次实测里保留同一 regression 引用。不能从旧成功状态推断本轮通过。</p>
+<p>当前能力源码范围内若直接调用另一已声明实现而未复核关联，会提示 handoff:unreviewed。静态检查不能覆盖目录外、别名或动态分派，仍要在审核中列明。缺证、撤权或过期时停止依赖旧权限的操作，先补审核。不要向助手提供被撤回的内容。</p>
 </article>
 <article id="guide/capability-reference.md"><a href="#contents">返回目录</a> · <a href="../guide/capability-reference.md">Markdown 原文</a><h1 id="guide/capability-reference.md#capability-声明与核验">Capability 声明与核验</h1>
 <p>初次使用先看<a href="#guide/capability.md">业务能力</a>。本页说明三个离线命令分别读取什么，以及如何在运行中的应用核对 Skill。</p>

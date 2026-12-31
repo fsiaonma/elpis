@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { verifyReferences } from './capability/files';
+import { checkFile, localCheck, verifyReferences } from './capability/files';
 import { checkCapabilitySnapshot, generateCapabilitySnapshot } from './capability/analysis';
 import { inspectImpact } from './capability/impact';
 import { describeCapability, listCapabilities } from './capability/definition';
@@ -46,10 +46,17 @@ function main(args: string[]) {
   if (!args.length || (args.length === 1 && group === '--help')) {
     return output({
       manifest, commands,
+      delivery: 'elpis delivery <id> runs reviewed application code in elpis.delivery.cjs. Obtain authorization first. Before editing, use elpis delivery <id-or-task-or-file> --plan for read-only local checks.',
       impact: 'Quick checks recorded files only. Use capability impact <id-or-task> --strict to rescan the selected sources. Review coverage limits even on success.',
       snapshot: 'Set analysis.sources to local source directories. Review the generated JSON before saving elpis.impact.json. Use --check to rescan.',
       verification: 'Checks local files only. Review the suggested npm script before running it separately.',
     });
+  }
+  if (group==='delivery' && args.length===3 && id==='--plan' && action.trim() && !action.startsWith('-')) {
+    return output(require('./delivery/project').developmentPlan(action));
+  }
+  if (group==='delivery' && args.length===2 && /^[a-z0-9][a-z0-9._-]*$/i.test(action)) {
+    return require('./delivery/project').runProject(action);
   }
   const list = action === 'list' && args.length === 2;
   const snapshot = action === 'snapshot' && (args.length === 2 || (args.length === 3 && id === '--check'));
@@ -80,7 +87,10 @@ function main(args: string[]) {
   const view = describeCapability(id, definitions);
   if (action === 'show') return output({ view });
 
-  const report = verifyReferences(view);
+  const entry = checkFile('elpis.delivery.cjs');
+  const command = entry==='present' && /^[a-z0-9][a-z0-9._-]*$/i.test(id) ? ['elpis','delivery',id] : null;
+  const delivery = {command, entry, local:localCheck(view), next:command ? 'review local code and authorization first' : 'review local checks and independent expectations'};
+  const report = {...verifyReferences(view),delivery};
   const gaps = Object.entries(report.checks).filter(([, state]) => state !== 'present');
   if (!gaps.length) return output(report, 0, '仅核对文件，业务验收仍为 not-run。审查测试及授权后单独运行。');
   const fields = gaps.map(([key, state]) => key + '=' + state).join(', ');

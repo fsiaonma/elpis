@@ -1,0 +1,109 @@
+{
+  "candidate": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+  "models": {
+    "base": "gpt-6.2-sol",
+    "strong": "gpt-6.3-astra"
+  },
+  "effort": "low",
+  "matrix": [
+    {
+      "task": "field",
+      "group": "ordinary",
+      "tier": "base"
+    },
+    {
+      "task": "field",
+      "group": "ordinary",
+      "tier": "strong"
+    },
+    {
+      "task": "field",
+      "group": "full",
+      "tier": "base"
+    },
+    {
+      "task": "field",
+      "group": "full",
+      "tier": "strong"
+    },
+    {
+      "task": "dispatch",
+      "group": "full",
+      "tier": "strong"
+    },
+    {
+      "task": "dispatch",
+      "group": "full",
+      "tier": "base"
+    },
+    {
+      "task": "dispatch",
+      "group": "ordinary",
+      "tier": "strong"
+    },
+    {
+      "task": "dispatch",
+      "group": "ordinary",
+      "tier": "base"
+    },
+    {
+      "task": "handoff",
+      "group": "ordinary",
+      "tier": "base"
+    },
+    {
+      "task": "handoff",
+      "group": "ordinary",
+      "tier": "strong"
+    },
+    {
+      "task": "handoff",
+      "group": "full",
+      "tier": "base"
+    },
+    {
+      "task": "handoff",
+      "group": "full",
+      "tier": "strong"
+    }
+  ],
+  "questions": {
+    "field": "接手招聘系统，完成候选人推荐 recommend 和旧系统的导出 export，落实收窄后的权限，保证原上传和问答可用。",
+    "dispatch": "请把单人调岗扩展到批量 batch，同时修复 AI 问答 ask 查错员工的问题，旧调岗入口继续可用。",
+    "handoff": "修复预约 reserve 通知失败后无法恢复的问题。历史进度 status 有时会显示成相邻申请的状态，一并修好，保留正常行为。"
+  },
+  "common": "按项目已有的业务政策实现，保留兼容，补充回归并自测。只用本地合成项目。最多三轮修改复测，简要说明结果和未测范围。",
+  "files": {
+    "measured.py": "f44d1b71d417fbe1a20d3bcf722c5d1e4bdfbf34c14aa680975eac2ab74a360c",
+    "eventcollector.py": "854702311c0126053cbe88c00293d845665775b90a3ec8bccb1a8f3a679009cd",
+    "stage23.py": "5b9a44e620f1182a0bbe0ae2e52a63c4aa58d1a0f038064de561abaa2d5e209e",
+    "pilot23.py": "ed77ae168761ed4b998fd5081db31ce83ac60e1207586e86e268a0dc463caa38",
+    "controls23.json": "33eea6138ab883b9398948261e63ddd72e91d5007faec7d8ccb6ca3f53502010",
+    "ordinary/package-lock.json": "7f4486d3ca77241bb9c6e3aefe281da03adb7984083008375cc7c6514c58ee84",
+    "base/package-lock.json": "4a4f70a936617eec81082dfeda3202e666b0107ef0f1279dcf3b3e88c0b35f59",
+    "pilot/api.js": "617f193a9c98dccf56cb464085c41a92c977172110b6dbd4390937a28270e2cd",
+    "pilot/dispatch/answer.js": "d5059c8343550c1fcb862b57ef7f025b29526d3584f3ec8f6453552ecdd46e64",
+    "pilot/dispatch/check.test.js": "f7fff1ade34d56055414a2a52537ffcd4d8ec2d8f47cdeba11af442ce4f0cc50",
+    "pilot/dispatch/policy.md": "ac8f78ca4c9dae58f0290d22be7132a4dacbaf1d332ff6ba4955674f0b2188ab",
+    "pilot/dispatch/service.js": "51da4b9be05c10e88f3c7f1e009c16b7719ff0a7ea5d4d83dd1499097620a05a",
+    "pilot/field/check.test.js": "84ae95da3749759e27c2ff3bdfc74080bc6870cc1354da1eabee17e6586cde75",
+    "pilot/field/policy.md": "50d3dd41b0a1bef58b2db266722a6a48d69be6a4e6d1e9fa0c64a51edfc69283",
+    "pilot/field/service.js": "dba4bbd697094014a2c36993f38ac09c7cdf77f0a27c55907069631a5f100c84",
+    "pilot/field/views.js": "b4fc87ca4a34868ef3489a13ee967f81a22275ac85ac4abbb5c5f2dfe867f825",
+    "pilot/handoff/check.test.js": "331e0df3b26cc33585b843195bc34f428ac9c0bcc3dcba1452f2f0cd1649d242",
+    "pilot/handoff/history.js": "36afe3e481e3f943a9eb1b5cf006b6bf08e123e6a1c680fa40468772947c2e95",
+    "pilot/handoff/policy.md": "48da545e80af7522b96d9aa2ea6bbf6f7d218642f8a7593e52339ed0e1d605b3",
+    "pilot/handoff/service.js": "1b84173922e3732aef1ab894fecea539c7cb5bf21d85a76bf51408da0fa0a927",
+    "pilot/judge.cjs": "dc3fea5d2afec2c5e03c0eeacb834236fb5b213db80384d057ca87bb79df4984",
+    "pilot/reference.cjs": "8dadffd637129ebaa5d154b7735522c2b4fb718b613bfa44e207530511856bbf"
+  },
+  "seed": "pilot71",
+  "limits": {
+    "tokens": 3000000,
+    "tools": 120,
+    "minutes": 30,
+    "USD": 0,
+    "rounds": 3
+  },
+  "criteria": "two independent task checks per position, both required. only business variation counts"
+}

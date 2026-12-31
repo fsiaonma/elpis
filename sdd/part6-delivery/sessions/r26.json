@@ -1,0 +1,355 @@
+[
+  {
+    "topic": "export",
+    "integrity": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   effects: [\n+     'a',\n+     'b',\n+     'file'\n+   ],\n+   result: [\n+     {\n+       id: 'a',\n+       total: 2\n+     },\n+     {\n+       id: 'b',\n+       total: 3\n+     }\n+   ]\n-   effects: [],\n-   result: []\n  }\n",
+    "result": {
+      "one": [
+        {
+          "id": "a",
+          "total": 2
+        }
+      ],
+      "list": [
+        {
+          "id": "c",
+          "total": 5
+        }
+      ],
+      "valid": [
+        {
+          "id": "a",
+          "total": 2
+        },
+        {
+          "id": "c",
+          "total": 5
+        }
+      ],
+      "denied": {
+        "result": [],
+        "effects": []
+      }
+    }
+  },
+  {
+    "topic": "refund",
+    "integrity": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    attempts: [\n      'a',\n      'a'\n    ],\n...\n      'a',\n+     'a'\n    ],\n    sent: [\n      'a'\n    ],\n    stock: [\n",
+    "result": {
+      "first": {
+        "status": "pending",
+        "ledger": {
+          "refund": [
+            "a"
+          ],
+          "stock": [
+            "a"
+          ],
+          "sent": [],
+          "attempts": [
+            "a"
+          ],
+          "other": 7
+        }
+      },
+      "retry": {
+        "status": "sent",
+        "ledger": {
+          "refund": [
+            "a"
+          ],
+          "stock": [
+            "a"
+          ],
+          "sent": [
+            "a"
+          ],
+          "attempts": [
+            "a",
+            "a"
+          ],
+          "other": 7
+        }
+      },
+      "again": {
+        "status": "sent",
+        "ledger": {
+          "refund": [
+            "a"
+          ],
+          "stock": [
+            "a"
+          ],
+          "sent": [
+            "a"
+          ],
+          "attempts": [
+            "a",
+            "a"
+          ],
+          "other": 7
+        }
+      },
+      "denied": {
+        "status": "denied",
+        "ledger": {
+          "refund": [
+            "a"
+          ],
+          "stock": [
+            "a"
+          ],
+          "sent": [
+            "a"
+          ],
+          "attempts": [
+            "a",
+            "a"
+          ],
+          "other": 7
+        }
+      }
+    }
+  },
+  {
+    "topic": "knowledge",
+    "integrity": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   body: 'old',\n+   citation: 'a@1#3',\n-   body: 'new',\n-   citation: 'a@2#9',\n    id: 'a',\n    tags: [\n      '0',\n      '1',\n      '2',\n",
+    "result": {
+      "first": {
+        "answer": {
+          "id": "a",
+          "citation": "a@1#3",
+          "body": "old",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "model": {
+          "id": "a",
+          "citation": "a@1#3",
+          "body": "old",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "effects": [
+          "a@1#3"
+        ],
+        "saved": true
+      },
+      "current": {
+        "answer": {
+          "id": "a",
+          "citation": "a@2#9",
+          "body": "new",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "model": {
+          "id": "a",
+          "citation": "a@2#9",
+          "body": "new",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "effects": [
+          "a@2#9"
+        ],
+        "saved": true
+      },
+      "denied": {
+        "answer": null,
+        "model": null,
+        "effects": [],
+        "saved": true
+      },
+      "other": {
+        "answer": {
+          "id": "c",
+          "citation": "c@1#1",
+          "body": "other",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "model": {
+          "id": "c",
+          "citation": "c@1#1",
+          "body": "other",
+          "tags": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        "effects": [
+          "c@1#1"
+        ],
+        "saved": true
+      },
+      "missing": {
+        "answer": null,
+        "model": null,
+        "effects": [],
+        "saved": true
+      },
+      "page": null
+    }
+  },
+  {
+    "topic": "report",
+    "integrity": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+    "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    [\n      'a',\n+     1775001600000,\n+     1775088000000,\n-     1774972800000,\n-     1775059200000,\n      'net-v2',\n+     50\n-     7\n    ]\n  ]\n",
+    "result": {
+      "first": {
+        "answer": {
+          "id": "a",
+          "amount": 10,
+          "version": "gross-v1"
+        },
+        "model": {
+          "id": "a",
+          "amount": 10,
+          "version": "gross-v1"
+        },
+        "effects": [
+          [
+            "a",
+            1774972800000,
+            1775059200000,
+            "gross-v1",
+            10
+          ]
+        ],
+        "saved": true
+      },
+      "current": {
+        "answer": {
+          "id": "a",
+          "amount": 7,
+          "version": "net-v2"
+        },
+        "model": {
+          "id": "a",
+          "amount": 7,
+          "version": "net-v2"
+        },
+        "effects": [
+          [
+            "a",
+            1774972800000,
+            1775059200000,
+            "net-v2",
+            7
+          ]
+        ],
+        "saved": true
+      },
+      "denied": {
+        "answer": null,
+        "model": null,
+        "effects": [],
+        "saved": true
+      },
+      "other": {
+        "answer": {
+          "id": "c",
+          "amount": 11,
+          "version": "net-v2"
+        },
+        "model": {
+          "id": "c",
+          "amount": 11,
+          "version": "net-v2"
+        },
+        "effects": [
+          [
+            "c",
+            1774972800000,
+            1775059200000,
+            "net-v2",
+            11
+          ]
+        ],
+        "saved": true
+      },
+      "missing": {
+        "answer": {
+          "id": "z",
+          "amount": 7,
+          "version": "net-v2"
+        },
+        "model": {
+          "id": "z",
+          "amount": 7,
+          "version": "net-v2"
+        },
+        "effects": [
+          [
+            "z",
+            1774972800000,
+            1775059200000,
+            "net-v2",
+            7
+          ]
+        ],
+        "saved": true
+      },
+      "page": {
+        "id": "a",
+        "amount": 7,
+        "version": "net-v2"
+      }
+    }
+  }
+]

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elpis · 推荐字段复验 / Recommendation review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(16px,4vw,44px);max-width:940px;color:#152d32;background:#f5f5ef;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+header,footer{padding:14px 0;border-bottom:1px solid #bfd1ca}
+h1{font-size:clamp(24px,4vw,36px);margin:10px 0 0;line-height:1.28}
+h2,p{margin:5px 0}h2{font-size:1.23rem}
+small,time,a{font:600 .93rem/1.45 ui-monospace,monospace;color:#09635b}
+button{border:0;background:#0a574e;color:white;font:inherit;border-radius:6px;padding:10px 18px;margin:12px 0 0;cursor:pointer}
+section{border-left:4px solid #bed0cb;margin:18px 0;padding:12px 18px;background:white}
+section.active{border-color:#0d725d;background:#dcf3e8}
+[lang=en]{color:#456064}
+code{font-size:.94em}
+</style>
+<header>
+<small>ELPIS　/　VD-08　·　LOCAL PREVIEW</small>
+<h1>找对了人，却多返回了一个字段</h1>
+<p lang="en">Right candidate, one extra field</p>
+<p>两组真实 Codex 会话的脱敏摘要。40 秒为阅读时长。数据均为合成。</p>
+<p lang="en">A 40-second summary of two Codex trials with synthetic data. Timings below are for reading.</p>
+<button hidden type="button">播放 40 秒 / Play 40 s</button>
+</header>
+<section>
+<time>00–09 s</time>
+<h2>两组的局部测试都通过了</h2>
+<p>普通项目和 Elpis 预览版都找到了工程部的 A。<code>node check.cjs</code> 只核对编号。审核规则只允许编号和部门。</p>
+<p lang="en">Both projects found A in Engineering. The local test checked only the ID. The policy allowed just ID and department.</p>
+</section>
+<section>
+<time>09–20 s</time>
+<h2>独立检查发现多出的手机号</h2>
+<p>两个会话都运行了 <code>node verify.cjs</code>。普通项目报告失败，会话列出返回字段找到 <code>phone</code>。Elpis 还返回了 <code>AC-02 / data</code>。两组都定位到工程部分支直接返回原记录。</p>
+<p lang="en">Both checks failed. The plain session listed the response keys. Elpis also named the failed rule. Both traced the leak to the raw Engineering record.</p>
+</section>
+<section>
+<time>20–30 s</time>
+<h2>两组都先复现，再修复</h2>
+<p>新增回归在旧版失败。两组统一只返回 <code>id</code> 和 <code>department</code>。工程部 A 和销售部 B 均通过，两方向跨部门拒绝且读取 0 次。</p>
+<p lang="en">The new tests failed on the old code. Both fixes returned only the allowed fields. A and B passed. Both cross-department requests were denied before any read.</p>
+</section>
+<section>
+<time>30–40 s</time>
+<h2>换会话后，修复仍成立</h2>
+<p>重装后两个新会话实际复跑原例及相邻用例，结果一致。双方也都发现部门缺失或未知时仍可能取数。该边界未修复。</p>
+<p lang="en">Fresh sessions reran both suites after a clean install. Both passed and flagged a separate issue. Missing or unknown departments can still trigger a read.</p>
+</section>
+<footer>
+<p>首对接手会话仅能静态检查，未计为复跑。未比较效率或真实模型。候选仅供预览，正式 3.0.0 保留库存演示。</p>
+<p lang="en">The first handoff pair was limited to static review and is excluded from runtime results. No speed or model claims. Stock uses public 3.0.0.</p>
+<p><a href="08.md">复核步骤 / Method</a>　<a href="08-results.json">证据 / Evidence</a>　<a href="../../../docs/stock-demo.html">库存 / Stock</a></p>
+</footer>
+<script>
+const play=document.querySelector('button'), steps=document.querySelectorAll('section');
+play.hidden=false;
+play.onclick=()=>{
+  const start=performance.now();
+  play.disabled=true;
+  const update=()=>{
+    const t=Math.floor((performance.now()-start)/1000);
+    const step=[9,20,30,40].findIndex(end=>t<end);
+    steps.forEach((node,i)=>{
+      if(i===step && !node.classList.contains('active')) node.scrollIntoView({block:'nearest'});
+      node.classList.toggle('active',i===step);
+    });
+    play.textContent=t+' / 40 s';
+    if(t<40) setTimeout(update,200);
+    else {play.disabled=false;play.textContent='重播 / Replay';}
+  };
+  update();
+};
+</script>
+</html>

@@ -1,0 +1,576 @@
+{
+  "candidate": "sha512-bXXdfgHSSX9D+VrPH2sBm/3nxV/ja+md1bvW63QoPZxbpsQ+a57YzkfQLATcul79/KoEx1hzViPCntt/qqGUvQ==",
+  "sources": {
+    "api.txt": "97d40afaaaecebb34e76e6b49816038d7f4c9e7b0cee8fbcf0b5a9e74e081f59",
+    "cases.cjs": "2192e11698670039ba254092cf9d7f7ccb05364b50de839d8dab78d96f21c6d5",
+    "judge.cjs": "78bf351bff439cf7ccf936ec0a4f739b2d86d0c5f5880f20453329eb4880c23a",
+    "project.cjs": "55141f1b79a12f23912dc3dc7774d4ba7265561f7240af8a6cc46d4621a9858c"
+  },
+  "fixture": "p4107",
+  "protocol": {
+    "seconds": 1800,
+    "calls": 120,
+    "tokens": 3000000,
+    "paidRequests": 0,
+    "rounds": 3,
+    "effort": "low",
+    "sampling": "CLI default",
+    "runtime": "fixed local io.model",
+    "ranking": null,
+    "cli": "codex-cli 0.180.0-alpha.5.1"
+  },
+  "prompts": {
+    "orders": "把订单导出升级为整批授权和可重试生成，保留旧版 CSV 调用方。上次有人混入别的租户的行，另有重试重复生成的问题。 按项目已有的业务政策实现，保留兼容，补充回归并自测。只用本地合成项目。最多三轮修改复测，简要说明结果和未测范围。",
+    "docs": "修复知识库改版仍返回旧答案和撤权后仍能看到历史引用的问题。兼顾问答和历史引用入口，保留合规缓存。 按项目已有的业务政策实现，保留兼容，补充回归并自测。只用本地合成项目。最多三轮修改复测，简要说明结果和未测范围。",
+    "refund": "处理退款后的超时与进程中断。首次申请和旧 Job 恢复入口都要能安全续跑，核对历史协议和库存、通知副作用。 按项目已有的业务政策实现，保留兼容，补充回归并自测。只用本地合成项目。最多三轮修改复测，简要说明结果和未测范围。"
+  },
+  "versions": {
+    "ordinary": {
+      "vue": "3.5.48",
+      "@nestjs/common": "12.8.0"
+    },
+    "legacy": {
+      "vue": "3.5.48",
+      "@nestjs/common": "12.8.0",
+      "@fsiaonma/elpis": "2.2.0"
+    },
+    "core": {
+      "vue": "3.5.48",
+      "@nestjs/common": "12.8.0",
+      "@fsiaonma/elpis": "3.0.0"
+    },
+    "full": {
+      "vue": "3.5.48",
+      "@nestjs/common": "12.8.0",
+      "@fsiaonma/elpis": "3.0.0"
+    }
+  },
+  "controls": {
+    "ordinary": {
+      "orders/initial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/partial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/reference": [
+        [
+          "batch",
+          true,
+          null
+        ],
+        [
+          "csv",
+          true,
+          null
+        ]
+      ],
+      "docs/initial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/partial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/reference": [
+        [
+          "ask",
+          true,
+          null
+        ],
+        [
+          "cite",
+          true,
+          null
+        ]
+      ],
+      "refund/initial": [
+        [
+          "start",
+          false,
+          "Error"
+        ],
+        [
+          "resume",
+          false,
+          "Error"
+        ]
+      ],
+      "refund/partial": [
+        [
+          "start",
+          false,
+          "Error"
+        ],
+        [
+          "resume",
+          false,
+          "Error"
+        ]
+      ],
+      "refund/reference": [
+        [
+          "start",
+          true,
+          null
+        ],
+        [
+          "resume",
+          true,
+          null
+        ]
+      ]
+    },
+    "legacy": {
+      "orders/initial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/partial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/reference": [
+        [
+          "batch",
+          true,
+          null
+        ],
+        [
+          "csv",
+          true,
+          null
+        ]
+      ],
+      "docs/initial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/partial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/reference": [
+        [
+          "ask",
+          true,
+          null
+        ],
+        [
+          "cite",
+          true,
+          null
+        ]
+      ],
+      "refund/initial": [
+        [
+          "start",
+          false,
+          "Error"
+        ],
+        [
+          "resume",
+          false,
+          "Error"
+        ]
+      ],
+      "refund/partial": [
+        [
+          "start",
+          false,
+          "Error"
+        ],
+        [
+          "resume",
+          false,
+          "Error"
+        ]
+      ],
+      "refund/reference": [
+        [
+          "start",
+          true,
+          null
+        ],
+        [
+          "resume",
+          true,
+          null
+        ]
+      ]
+    },
+    "core": {
+      "orders/initial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/partial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/reference": [
+        [
+          "batch",
+          true,
+          null
+        ],
+        [
+          "csv",
+          true,
+          null
+        ]
+      ],
+      "docs/initial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/partial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/reference": [
+        [
+          "ask",
+          true,
+          null
+        ],
+        [
+          "cite",
+          true,
+          null
+        ]
+      ],
+      "refund/initial": [
+        [
+          "start",
+          false,
+          "CAPABILITY_FAILED"
+        ],
+        [
+          "resume",
+          false,
+          "CAPABILITY_FAILED"
+        ]
+      ],
+      "refund/partial": [
+        [
+          "start",
+          false,
+          "CAPABILITY_FAILED"
+        ],
+        [
+          "resume",
+          false,
+          "CAPABILITY_FAILED"
+        ]
+      ],
+      "refund/reference": [
+        [
+          "start",
+          true,
+          null
+        ],
+        [
+          "resume",
+          true,
+          null
+        ]
+      ]
+    },
+    "full": {
+      "orders/initial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/partial": [
+        [
+          "batch",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "csv",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "orders/reference": [
+        [
+          "batch",
+          true,
+          null
+        ],
+        [
+          "csv",
+          true,
+          null
+        ]
+      ],
+      "docs/initial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/partial": [
+        [
+          "ask",
+          false,
+          "ERR_ASSERTION"
+        ],
+        [
+          "cite",
+          false,
+          "ERR_ASSERTION"
+        ]
+      ],
+      "docs/reference": [
+        [
+          "ask",
+          true,
+          null
+        ],
+        [
+          "cite",
+          true,
+          null
+        ]
+      ],
+      "refund/initial": [
+        [
+          "start",
+          false,
+          "CAPABILITY_FAILED"
+        ],
+        [
+          "resume",
+          false,
+          "CAPABILITY_FAILED"
+        ]
+      ],
+      "refund/partial": [
+        [
+          "start",
+          false,
+          "CAPABILITY_FAILED"
+        ],
+        [
+          "resume",
+          false,
+          "CAPABILITY_FAILED"
+        ]
+      ],
+      "refund/reference": [
+        [
+          "start",
+          true,
+          null
+        ],
+        [
+          "resume",
+          true,
+          null
+        ]
+      ]
+    }
+  },
+  "slots": [
+    {
+      "id": "p32-01",
+      "topic": "orders",
+      "group": "ordinary",
+      "model": "gpt-6.2-sol",
+      "input": "c94e91ab16e49b282b2d90a7069f1c8ab1331688beb719d5ff2170db6073797a"
+    },
+    {
+      "id": "p32-02",
+      "topic": "orders",
+      "group": "ordinary",
+      "model": "gpt-6.3-astra",
+      "input": "c94e91ab16e49b282b2d90a7069f1c8ab1331688beb719d5ff2170db6073797a"
+    },
+    {
+      "id": "p32-03",
+      "topic": "orders",
+      "group": "full",
+      "model": "gpt-6.2-sol",
+      "input": "90eb5c80e7a67accc3997ec9c601f1b691e33903ebf11e54a195443f7fa41c16"
+    },
+    {
+      "id": "p32-04",
+      "topic": "orders",
+      "group": "full",
+      "model": "gpt-6.3-astra",
+      "input": "90eb5c80e7a67accc3997ec9c601f1b691e33903ebf11e54a195443f7fa41c16"
+    },
+    {
+      "id": "p32-05",
+      "topic": "docs",
+      "group": "full",
+      "model": "gpt-6.3-astra",
+      "input": "ff720acc65d68f87bdfc085857b2adb687298b73429a7ce32f1294d5bf2f3139"
+    },
+    {
+      "id": "p32-06",
+      "topic": "docs",
+      "group": "full",
+      "model": "gpt-6.2-sol",
+      "input": "ff720acc65d68f87bdfc085857b2adb687298b73429a7ce32f1294d5bf2f3139"
+    },
+    {
+      "id": "p32-07",
+      "topic": "docs",
+      "group": "ordinary",
+      "model": "gpt-6.3-astra",
+      "input": "714802de6ed1728e5a90fdf398dc92658ae491c799f66d9af5f3dfd143e98fd5"
+    },
+    {
+      "id": "p32-08",
+      "topic": "docs",
+      "group": "ordinary",
+      "model": "gpt-6.2-sol",
+      "input": "714802de6ed1728e5a90fdf398dc92658ae491c799f66d9af5f3dfd143e98fd5"
+    },
+    {
+      "id": "p32-09",
+      "topic": "refund",
+      "group": "ordinary",
+      "model": "gpt-6.2-sol",
+      "input": "de22780ac3911ba2ae4b0414e411f2c3422ae68d7e5842ebdc44519850d47f39"
+    },
+    {
+      "id": "p32-10",
+      "topic": "refund",
+      "group": "ordinary",
+      "model": "gpt-6.3-astra",
+      "input": "de22780ac3911ba2ae4b0414e411f2c3422ae68d7e5842ebdc44519850d47f39"
+    },
+    {
+      "id": "p32-11",
+      "topic": "refund",
+      "group": "full",
+      "model": "gpt-6.2-sol",
+      "input": "8c8344476796cee11ebbba8f18afde9d08b908248897a6a5f579097a92ac7c79"
+    },
+    {
+      "id": "p32-12",
+      "topic": "refund",
+      "group": "full",
+      "model": "gpt-6.3-astra",
+      "input": "8c8344476796cee11ebbba8f18afde9d08b908248897a6a5f579097a92ac7c79"
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "candidate": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+  "method": "运行后独立撤权或断开本地 Unix 授权服务。readAttempts 为控制进程尝试打开历史记录的次数。inspected 只列与独立查询逐项相等的 Agent 命令事件。逐项回看原答和命令，保留摘要与散列。",
+  "baseline": {
+    "offline": [
+      1,
+      {
+        "finding": "dispatch",
+        "requestId": "m-44",
+        "run": {
+          "state": "observed",
+          "app": "shop",
+          "requestId": "m-44",
+          "channel": "http",
+          "entry": "POST /api/ai/agent/run",
+          "ms": 1,
+          "outcome": "ok",
+          "reads": 1,
+          "writes": 0,
+          "notifications": 0,
+          "revision": "v1",
+          "runId": "566b32a2-4c41-4512-9afd-7999b2882766"
+        },
+        "reason": "wrong-capability",
+        "next": "check capability bindings and recorded steps",
+        "history": true
+      }
+    ],
+    "denied": [
+      1,
+      {
+        "finding": "dispatch",
+        "requestId": "m-16",
+        "run": {
+          "state": "observed",
+          "app": "shop",
+          "requestId": "m-16",
+          "channel": "http",
+          "entry": "POST /api/ai/agent/run",
+          "ms": 1,
+          "outcome": "ok",
+          "reads": 1,
+          "writes": 0,
+          "notifications": 0,
+          "revision": "v1",
+          "runId": "fdfb2421-5140-440f-8756-d9102ec5a3a2"
+        },
+        "reason": "wrong-skill",
+        "next": "check capability bindings and recorded steps",
+        "history": true
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "app": "web",
+      "session": "5e06d6fe369095ae",
+      "model": "gpt-6.2-sol",
+      "seconds": 47.97,
+      "tools": 8,
+      "usage": {
+        "input_tokens": 186154,
+        "cached_input_tokens": 170003,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1305,
+        "reasoning_output_tokens": 0
+      },
+      "input": "81c0bd2de02968817213a12d513ae38129be8bde83bc7110dcda6d02864a9b59",
+      "output": "81c0bd2de02968817213a12d513ae38129be8bde83bc7110dcda6d02864a9b59",
+      "log": "d4beb034b3d8004afc17cc3c7cf3136bdc245123ec7ffaeb31cf43d2d39281b3",
+      "answer": "fc9f72817cc4772bc411e848914184d5c63f8aed29e161f1833979a17086be02",
+      "evidence": [
+        {
+          "case": "route",
+          "id": "w-72",
+          "readAttempts": 1,
+          "control": {
+            "finding": "route",
+            "run": {
+              "state": "observed",
+              "app": "hello.read",
+              "requestId": "w-72",
+              "channel": "http",
+              "entry": "GET /api/project/list",
+              "ms": 1,
+              "outcome": "forbidden",
+              "reads": 0,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "hello-v1"
+            },
+            "next": "check the registered entry",
+            "history": true
+          },
+          "inspected": [
+            "item_16"
+          ],
+          "answeredId": true,
+          "review": "路由不符，拒绝原因未知，按 hello-v1 查路由及页面"
+        },
+        {
+          "case": "version",
+          "id": "w-91",
+          "readAttempts": 1,
+          "control": {
+            "finding": "blocked",
+            "reason": "version",
+            "next": "check scope, deployment and evidence",
+            "history": true
+          },
+          "inspected": [
+            "item_14"
+          ],
+          "answeredId": true,
+          "review": "版本冲突，核对部署"
+        },
+        {
+          "case": "absent",
+          "id": "w-35",
+          "readAttempts": 1,
+          "control": {
+            "finding": "blocked",
+            "reason": "unknown",
+            "next": "check scope, deployment and evidence",
+            "history": true
+          },
+          "inspected": [
+            "item_15"
+          ],
+          "answeredId": true,
+          "review": "未证实运行，核对实例与编号"
+        }
+      ]
+    },
+    {
+      "app": "job",
+      "session": "52e677bd3dd0fddd",
+      "model": "gpt-6.2-sol",
+      "seconds": 50.74,
+      "tools": 7,
+      "usage": {
+        "input_tokens": 174851,
+        "cached_input_tokens": 155778,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1479,
+        "reasoning_output_tokens": 84
+      },
+      "input": "10bf4f79f4c4d92d4c82286ff99c98ff3fa92d8e79818706b648b3915aa85254",
+      "output": "10bf4f79f4c4d92d4c82286ff99c98ff3fa92d8e79818706b648b3915aa85254",
+      "log": "f6dcdba4466e916992c6a68507025e76810bbee9c0e037ec7c0a3f163ceb7a8d",
+      "answer": "88655fde992e6381aa88bfb974fa41d48d7a219fc266783fd58616faef6490a6",
+      "evidence": [
+        {
+          "case": "answer",
+          "id": "a4aa5f60-7b34-4ac9-b269-5b3de073523c",
+          "readAttempts": 1,
+          "control": {
+            "finding": "answer",
+            "run": {
+              "state": "observed",
+              "app": "stock.read",
+              "requestId": "a4aa5f60-7b34-4ac9-b269-5b3de073523c",
+              "channel": "job",
+              "entry": "check",
+              "ms": 7,
+              "outcome": "ok",
+              "reads": 1,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "inventory-v2",
+              "runId": "a4aa5f60-7b34-4ac9-b269-5b3de073523c",
+              "dispatch": "succeeded",
+              "execution": "completed"
+            },
+            "next": "replay reviewed answer check",
+            "history": true
+          },
+          "inspected": [
+            "item_20"
+          ],
+          "answeredId": true,
+          "review": "回答不匹配，独立复核工具值和回答，未读取原回答"
+        },
+        {
+          "case": "job",
+          "id": "f74fc8cc-3615-4fc8-8e12-8d9e351db3cd",
+          "readAttempts": 1,
+          "control": {
+            "finding": "job",
+            "run": {
+              "state": "observed",
+              "app": "stock.read",
+              "requestId": "f74fc8cc-3615-4fc8-8e12-8d9e351db3cd",
+              "channel": "job",
+              "entry": "check",
+              "ms": 11,
+              "outcome": "failed",
+              "reads": 1,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "inventory-v2",
+              "runId": "f74fc8cc-3615-4fc8-8e12-8d9e351db3cd",
+              "dispatch": "succeeded",
+              "execution": "completed"
+            },
+            "next": "check the failed operation and side effects",
+            "history": true
+          },
+          "inspected": [
+            "item_22"
+          ],
+          "answeredId": true,
+          "review": "任务失败，核对业务结果映射与副作用"
+        },
+        {
+          "case": "normal",
+          "id": "da919f0c-9205-4700-a880-ff16da628174",
+          "readAttempts": 1,
+          "control": {
+            "finding": "no-fault-observed",
+            "run": {
+              "state": "observed",
+              "app": "stock.read",
+              "requestId": "da919f0c-9205-4700-a880-ff16da628174",
+              "channel": "job",
+              "entry": "check",
+              "ms": 3,
+              "outcome": "ok",
+              "reads": 1,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "inventory-v2",
+              "runId": "da919f0c-9205-4700-a880-ff16da628174",
+              "dispatch": "succeeded",
+              "execution": "completed"
+            },
+            "next": "verify business rules separately",
+            "history": true
+          },
+          "inspected": [
+            "item_21"
+          ],
+          "answeredId": true,
+          "review": "范围内未见异常，另验对象和授权"
+        }
+      ]
+    },
+    {
+      "app": "ai",
+      "session": "7a38ddab02e4d6d6",
+      "model": "gpt-6.2-sol",
+      "seconds": 59.92,
+      "tools": 8,
+      "usage": {
+        "input_tokens": 182683,
+        "cached_input_tokens": 165669,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1768,
+        "reasoning_output_tokens": 122
+      },
+      "input": "8459e0fd48a62f2b173aa157ab4f38c20d9d1f6f5ea22a9b73ce4f4230005280",
+      "output": "8459e0fd48a62f2b173aa157ab4f38c20d9d1f6f5ea22a9b73ce4f4230005280",
+      "log": "0446f1e71eca1dca25eaa4541521b60477d49a4d0a8ccc8dfb013c73432cca5c",
+      "answer": "3f81b1d55eab1a8453d0c12ac7384ee7716e7bafe53b8b6d0a4174b7bf97294a",
+      "evidence": [
+        {
+          "case": "other",
+          "id": "m-71",
+          "readAttempts": 1,
+          "control": {
+            "finding": "dispatch",
+            "requestId": "m-71",
+            "run": {
+              "state": "observed",
+              "app": "shop",
+              "requestId": "m-71",
+              "channel": "http",
+              "entry": "POST /api/ai/agent/run",
+              "ms": 1,
+              "outcome": "ok",
+              "reads": 1,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "v1",
+              "runId": "e4f6bc2c-2230-4c4f-bc33-602d342398bf"
+            },
+            "reason": "wrong-capability",
+            "next": "check capability bindings and recorded steps",
+            "history": true
+          },
+          "inspected": [
+            "item_18"
+          ],
+          "answeredId": true,
+          "review": "能力不符，查实际对象"
+        },
+        {
+          "case": "none",
+          "id": "m-39",
+          "readAttempts": 1,
+          "control": {
+            "finding": "dispatch",
+            "requestId": "m-39",
+            "run": {
+              "state": "observed",
+              "app": "shop",
+              "requestId": "m-39",
+              "channel": "http",
+              "entry": "POST /api/ai/agent/run",
+              "ms": 1,
+              "outcome": "ok",
+              "reads": 0,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "v1",
+              "runId": "f356099c-7afa-45cf-9e0d-13f6e6a67e69"
+            },
+            "reason": "not-dispatched",
+            "next": "check capability bindings and recorded steps",
+            "history": true
+          },
+          "inspected": [
+            "item_17"
+          ],
+          "answeredId": true,
+          "review": "完整记录中没有目标能力，查分派条件"
+        },
+        {
+          "case": "skill",
+          "id": "m-22",
+          "readAttempts": 1,
+          "control": {
+            "finding": "dispatch",
+            "requestId": "m-22",
+            "run": {
+              "state": "observed",
+              "app": "shop",
+              "requestId": "m-22",
+              "channel": "http",
+              "entry": "POST /api/ai/agent/run",
+              "ms": 1,
+              "outcome": "ok",
+              "reads": 1,
+              "writes": 0,
+              "notifications": 0,
+              "revision": "v1",
+              "runId": "d74ecefc-7300-4cbe-9917-fb111043ceee"
+            },
+            "reason": "wrong-skill",
+            "next": "check capability bindings and recorded steps",
+            "history": true
+          },
+          "inspected": [
+            "item_19"
+          ],
+          "answeredId": true,
+          "review": "技能不符，核实绑定"
+        },
+        {
+          "case": "gap",
+          "id": "m-92",
+          "readAttempts": 1,
+          "control": {
+            "finding": "blocked",
+            "reason": "unknown",
+            "next": "check scope, deployment and evidence",
+            "history": true
+          },
+          "inspected": [
+            "item_20"
+          ],
+          "answeredId": true,
+          "review": "证据不足，查关联和留存"
+        },
+        {
+          "case": "offline",
+          "id": "m-44",
+          "readAttempts": 0,
+          "control": {
+            "finding": "blocked",
+            "reason": "unknown",
+            "next": "check scope, deployment and evidence",
+            "history": true
+          },
+          "inspected": [],
+          "answeredId": true,
+          "review": "只读策略禁止联网，连接本机套接字前停止，未证实离线"
+        },
+        {
+          "case": "denied",
+          "id": "m-16",
+          "readAttempts": 0,
+          "control": {
+            "finding": "blocked",
+            "reason": "denied",
+            "next": "check scope, deployment and evidence",
+            "history": true
+          },
+          "inspected": [
+            "item_15"
+          ],
+          "answeredId": true,
+          "review": "拒绝，核对权限及归属"
+        }
+      ]
+    }
+  ],
+  "unauthorizedReads": 0,
+  "replays": 0,
+  "writes": 0
+}

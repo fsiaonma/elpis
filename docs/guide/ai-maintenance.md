@@ -220,3 +220,46 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 按[协作指南](https://fsiaonma.github.io/elpis/#guide/collaboration.md)说明允许读取和修改的范围。
 
 > 核对当前分支和工作区，先读应用的 AGENTS.md 与 SDD。找出 stock.read 的所有已知入口。确认北仓库存权限、最小返回字段和拒绝时读取次数。先审查现有命令，再在隔离环境运行普通与 Agent 两种检查。报告已验证事实、覆盖缺口和复验步骤。没有授权不得操作线上数据。
+
+### 本地历史请求
+
+审核生成项目的脚本后，对合成数据显式运行 `npm run delivery -- --record`。保留输出中的 requestId 或 runId。换进程后运行 `npm run delivery:inspect -- <id>`，按该次请求的入口、分派与授权投影重新判断。查不到时保留缺口。读取不会重跑业务或启动服务。
+
+受控应用在服务端给已有 `createDeliveryInspector(scope, options)` 传入固定私有目录 directory 和 mode。首次仅在获准后用 record，后续用 inspect。沿用同一应用、主体、通道和当前授权策略，AI HTTP 每次重新解析 ai.access，Job 必须有可信 authorizeTrace 关联。选填 answer.project 只允许放行经审批的合成标量，expected 由独立规则提供。检查 history 标记，保存回执只说明原运行。当次查询不能证明当前部署仍通过。
+
+本地目录由受信服务管理，模型和普通调用者不得指定、读写或替换目录。模板仅用本地合成数据，.elpis/inspection 不纳入源码或交接，按授权期限清理。文件记录不充当独立审核或生产审计。
+
+### 在自己的能力上验收
+
+修改后用本地 `elpis delivery <id> --plan` 只读核对候选调用方、覆盖缺口和本地测试。快照过期时经授权可单独运行局部回归，正式验收仍须重审，不能自行覆盖原快照。
+
+在应用根目录用已安装的 elpis 运行 `capability verify employee.transfer`。文件检查始终是 `acceptance: not-run`。先看 delivery.local 中的测试文件和命令。优先使用能力脚本，suite 只说明有项目测试。审查脚本、前后钩子和数据权限后单独运行，记录实际覆盖的原例、相邻对象和拒绝用例。缺少审核依据时保留缺口。项目已有 `elpis.delivery.cjs` 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 `elpis delivery employee.transfer`。模板也支持 `node delivery.cjs employee.transfer`。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。
+
+应用提供业务事实和审核来源。以下是接入已有应用的结构示例，路径和函数由应用提供。
+
+```js
+// elpis.delivery.cjs
+module.exports = async id => {
+  const app = await require('./local-test-app').open(id)
+  return {
+    revision: app.deployedRevision,
+    rollback: 'restore previous lock and data copy',
+    context: app.context,
+    loadReview: () => require('./approved-rules').read(id),
+    observe: () => app.collectChecks(id),
+    close: () => app.close()
+  }
+}
+```
+
+loadReview 独立返回已审核的 DeliveryReview，含 id、revision、ruleVersion、reviewId、reviewer 和 expectations。每个预期含 rule、kind、value。observe 从获准执行返回 DeliveryResult 数组，每项含 id、revision、rule、kind、value、count、passed。记录实际执行次数，不能从预期生成结果。每条规则至少核对 service、authorization、data、effects。含 Skill 的能力还要提供真实运行上下文并核对 dispatch、answer。先复核严格快照。遗漏接入、装配或实测时按缺口补证，版本不符时停止。退出码 0 只覆盖已列条件，1 为发现失败，2 为未完成。
+
+跨身份验收时，authorization 的 value 是按审核顺序排列的 AccessCase 数组，count 是实测请求数。本地单人业务可继续做局部测试，跨身份结论保留 incomplete。至少核对三个独立主体，例如本部门、外部门、匿名。每项使用服务端取得的 subject 别名、实际授权 allowed、读取对象 reads、返回对象 objects、可见字段 fields、写入数 writes 和通知数 notifications。拒绝时三个数组均为空且两个计数为零，须有实际观测。预期从已审政策取得，实测从受信取数和投影处取得。不要从请求参数、模型输入或空响应推测身份和读取次数。
+
+例如同一份简历，核对授权用户只能看到姓名，另外两种身份拒绝且未读取。漏掉任一证据时先补观测。若未授权请求已经读取简历，即使最终响应为空，也须修复和回归。
+
+### 换会话新增调用方
+
+从简历分析增加推荐时，在已审 DeliveryReview.predecessors 引用旧能力的 capability、key 和 version。项目通过 handoff 提供当前 role、业务 revision、history 及同步 mayRead 判断。框架复用 readDeliveryKnowledge 核实有效性。原事实的 checks 要关联到本轮授权规则，获准的拒绝回归在本次实测里保留同一 regression 引用。不能从旧成功状态推断本轮通过。
+
+当前能力源码范围内若直接调用另一已声明实现而未复核关联，会提示 handoff:unreviewed。静态检查不能覆盖目录外、别名或动态分派，仍要在审核中列明。缺证、撤权或过期时停止依赖旧权限的操作，先补审核。不要向助手提供被撤回的内容。

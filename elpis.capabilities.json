@@ -7,7 +7,7 @@
     "entries": ["GET /api/project-summary"],
     "skills": ["project-query"],
     "rules": "examples/project-query/README.md",
-    "evidence": "sdd/part5-elpis-3/v3-02.md",
+    "evidence": "sdd/part5-ai-engineering/release/v3-02.md",
     "verify": "test/capability/project-query.test.js",
     "analysis": {
       "sources": ["examples/project-query/app"],

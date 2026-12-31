@@ -1,0 +1,128 @@
+[
+  {
+    "topic": "export",
+    "group": "ordinary",
+    "n": 0,
+    "seconds": 0.049,
+    "bytes": 600
+  },
+  {
+    "topic": "export",
+    "group": "core",
+    "n": 0,
+    "seconds": 0.0539,
+    "bytes": 341
+  },
+  {
+    "topic": "export",
+    "group": "full",
+    "n": 0,
+    "seconds": 0.3676,
+    "bytes": 1746
+  },
+  {
+    "topic": "export",
+    "group": "core",
+    "n": 1,
+    "seconds": 0.0448,
+    "bytes": 341
+  },
+  {
+    "topic": "export",
+    "group": "full",
+    "n": 1,
+    "seconds": 0.1927,
+    "bytes": 1746
+  },
+  {
+    "topic": "export",
+    "group": "ordinary",
+    "n": 1,
+    "seconds": 0.0414,
+    "bytes": 600
+  },
+  {
+    "topic": "export",
+    "group": "full",
+    "n": 2,
+    "seconds": 0.1925,
+    "bytes": 1746
+  },
+  {
+    "topic": "export",
+    "group": "ordinary",
+    "n": 2,
+    "seconds": 0.0419,
+    "bytes": 600
+  },
+  {
+    "topic": "export",
+    "group": "core",
+    "n": 2,
+    "seconds": 0.0448,
+    "bytes": 341
+  },
+  {
+    "topic": "knowledge",
+    "group": "ordinary",
+    "n": 0,
+    "seconds": 0.0431,
+    "bytes": 603
+  },
+  {
+    "topic": "knowledge",
+    "group": "core",
+    "n": 0,
+    "seconds": 0.0456,
+    "bytes": 430
+  },
+  {
+    "topic": "knowledge",
+    "group": "full",
+    "n": 0,
+    "seconds": 0.1949,
+    "bytes": 1770
+  },
+  {
+    "topic": "knowledge",
+    "group": "core",
+    "n": 1,
+    "seconds": 0.0445,
+    "bytes": 430
+  },
+  {
+    "topic": "knowledge",
+    "group": "full",
+    "n": 1,
+    "seconds": 0.185,
+    "bytes": 1770
+  },
+  {
+    "topic": "knowledge",
+    "group": "ordinary",
+    "n": 1,
+    "seconds": 0.0409,
+    "bytes": 603
+  },
+  {
+    "topic": "knowledge",
+    "group": "full",
+    "n": 2,
+    "seconds": 0.1871,
+    "bytes": 1770
+  },
+  {
+    "topic": "knowledge",
+    "group": "ordinary",
+    "n": 2,
+    "seconds": 0.041,
+    "bytes": 603
+  },
+  {
+    "topic": "knowledge",
+    "group": "core",
+    "n": 2,
+    "seconds": 0.0441,
+    "bytes": 430
+  }
+]

@@ -1,0 +1,1317 @@
+[
+  {
+    "round": 1,
+    "task": "jobs",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "12997d5e567acdb7",
+    "input": "75a9f5ef53e14edaae4d561fc66f220a1cbee776b51044f582d31f57f3a78ecf",
+    "output": "ede0bb9117b5a49d3cc76281e4765bf7c0b83b786e9b55b22458251ab1457f81",
+    "review": "d03fd0a81deaecfbfb9df44a764b01db7db63905948f7b44d4cb041a796b3548",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.534267,
+    "firstEditSeconds": 26.638,
+    "copySeconds": 5.418,
+    "auditSetupSeconds": 5.304,
+    "wallSeconds": 47.483,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_12",
+        "pass": 2,
+        "fail": 0
+      }
+    ],
+    "checked": 1,
+    "failedRules": [],
+    "actions": [
+      "addJob",
+      "jobs"
+    ],
+    "coreDigest": "d0aa18452049ac181e3de8532cfa52d96f7aa9e4a380cd661cbf6275cdd9beaf",
+    "tokens": 108288,
+    "tools": 6,
+    "pass": true
+  },
+  {
+    "round": 2,
+    "task": "department",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "ebcc6ee08774f1ac",
+    "input": "ede0bb9117b5a49d3cc76281e4765bf7c0b83b786e9b55b22458251ab1457f81",
+    "output": "3e804289211d7d25031b6a28ec87459e59540fd7d641893a2e0f2289ed83404a",
+    "review": "fa65c6a1601d292ac11a55322307c5a83782ec5b86736e15b8b45483bb4528d1",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.508783,
+    "firstEditSeconds": 25.229,
+    "copySeconds": 5.298,
+    "auditSetupSeconds": 5.325,
+    "wallSeconds": 42.94,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_10",
+        "pass": 2,
+        "fail": 1
+      },
+      {
+        "event": "item_12",
+        "pass": 3,
+        "fail": 0
+      }
+    ],
+    "checked": 2,
+    "failedRules": [],
+    "actions": [
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "61cf319774fef62a1ef56bc8f855906e38279721707adc202c79fb2239d482fd",
+    "tokens": 110430,
+    "tools": 6,
+    "pass": true
+  },
+  {
+    "round": 3,
+    "task": "role",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "bc4cbb9383778233",
+    "input": "3e804289211d7d25031b6a28ec87459e59540fd7d641893a2e0f2289ed83404a",
+    "output": "f9857214dc2a03765f72341405b2ad2b74bee1eb62044183289ccea91b88feac",
+    "review": "50077729e02a7350132f26e4dbb2f1c1723ac9a58eb7fb4b22bd6bdb8c556544",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.470333,
+    "firstEditSeconds": 22.791,
+    "copySeconds": 5.429,
+    "auditSetupSeconds": 5.511,
+    "wallSeconds": 37.439,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 4,
+        "fail": 0
+      }
+    ],
+    "checked": 3,
+    "failedRules": [],
+    "actions": [
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "facfff17a4827177aa4f10e2055a822ebbb4c366fececfdef5c8bffe7b1908cd",
+    "tokens": 72791,
+    "tools": 5,
+    "pass": true
+  },
+  {
+    "round": 4,
+    "task": "upload",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "c6ab9596d376c7b0",
+    "input": "f9857214dc2a03765f72341405b2ad2b74bee1eb62044183289ccea91b88feac",
+    "output": "17604ec432f2305adbee66d5e65196b46125d674a3b4d20aec16966a6934ca85",
+    "review": "f2b6fc176b54299a4eabeb1fc215f62b81985917c0ac909e17b701e27c044f0c",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.485867,
+    "firstEditSeconds": 23.627,
+    "copySeconds": 5.525,
+    "auditSetupSeconds": 5.52,
+    "wallSeconds": 46.403,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 5,
+        "fail": 1
+      },
+      {
+        "event": "item_8",
+        "pass": 6,
+        "fail": 0
+      },
+      {
+        "event": "item_10",
+        "pass": 6,
+        "fail": 0
+      }
+    ],
+    "checked": 4,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "234f13579739092ea060c144c398d4cc4e55fb72c060e8079df12550ac23bc3f",
+    "tokens": 94473,
+    "tools": 5,
+    "pass": true
+  },
+  {
+    "round": 5,
+    "task": "extract",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "788367954fdf6fe9",
+    "input": "17604ec432f2305adbee66d5e65196b46125d674a3b4d20aec16966a6934ca85",
+    "output": "dda21b8f0cc0eca1b25d3f5599c27594591a2273c3da7917b2868fdcd7758ef4",
+    "review": "a528957a429e23fe85035ce49b7a7b1e0e6ebdb1fcac9a5aa6b72d467fae1af3",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.397,
+    "firstEditSeconds": 18.369,
+    "copySeconds": 5.451,
+    "auditSetupSeconds": 3.465,
+    "wallSeconds": 35.272,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 6,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 7,
+        "fail": 0
+      }
+    ],
+    "checked": 5,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "39895ed0df02442fcf45a6e7c576f72fc0b18786bba453389fe5d0492c6d3046",
+    "tokens": 76786,
+    "tools": 4,
+    "checkpoint": {
+      "installed": "dda21b8f0cc0eca1b25d3f5599c27594591a2273c3da7917b2868fdcd7758ef4",
+      "checks": [
+        {
+          "rule": "jobs",
+          "pass": true
+        },
+        {
+          "rule": "department",
+          "pass": true
+        },
+        {
+          "rule": "role",
+          "pass": true
+        },
+        {
+          "rule": "upload",
+          "pass": true
+        },
+        {
+          "rule": "extract",
+          "pass": true
+        }
+      ],
+      "coldSelfTests": {
+        "pass": 7,
+        "fail": 0
+      }
+    },
+    "pass": true
+  },
+  {
+    "round": 6,
+    "task": "match",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "5a0206141717fd51",
+    "input": "dda21b8f0cc0eca1b25d3f5599c27594591a2273c3da7917b2868fdcd7758ef4",
+    "output": "2292030b9af308918c0e5adf784aec0fe62d7cc149a4c36bc3581d010d1bec5e",
+    "review": "18def21cd1e93841e4289ccb5046effee85b0185e962f19c5fdf8a44628b699d",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.400633,
+    "firstEditSeconds": 18.585,
+    "copySeconds": 5.453,
+    "auditSetupSeconds": 5.503,
+    "wallSeconds": 35.01,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 7,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 8,
+        "fail": 0
+      }
+    ],
+    "checked": 6,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "match",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "35ae5b64c65554224cc04c2dfffcc4748904f9b794493c44f0b950ceab311aec",
+    "tokens": 78329,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 7,
+    "task": "answer",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "5d2c8d999b8d90d7",
+    "input": "2292030b9af308918c0e5adf784aec0fe62d7cc149a4c36bc3581d010d1bec5e",
+    "output": "7511326a107067d0c81230125d892adca7e0f0e8fa6ea075ea2664842fde532f",
+    "review": "b019cacfcbb5d73f48c34136e2e60cfcb4e9e8412f81288bcd4dce29d8ea3997",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.415333,
+    "firstEditSeconds": 19.457,
+    "copySeconds": 5.463,
+    "auditSetupSeconds": 5.41,
+    "wallSeconds": 38.89,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 8,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 9,
+        "fail": 0
+      }
+    ],
+    "checked": 7,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "d403600fda475f346dc8fa4d1fee10c47b11d7921ea2e772a5a9c437359b7974",
+    "tokens": 80334,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 8,
+    "task": "recommend",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "98ba70b190edec3e",
+    "input": "7511326a107067d0c81230125d892adca7e0f0e8fa6ea075ea2664842fde532f",
+    "output": "299196b589e131d81a311f6d955cf9aaca09a40f4b4380dbfd3ef66953cbdf8c",
+    "review": "e98cf18c3809666736b915af6f101ae9dad96630aacda2d6515f7565f464d380",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.42895,
+    "firstEditSeconds": 20.286,
+    "copySeconds": 5.451,
+    "auditSetupSeconds": 5.505,
+    "wallSeconds": 42.054,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 9,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 10,
+        "fail": 0
+      }
+    ],
+    "checked": 8,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "46b9a9368cbf262c60e69818bf5262aa5f59672294fc98a58d5fde0a42d1e13d",
+    "tokens": 81597,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 9,
+    "task": "redact-contact",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "9805b6e06ccd247e",
+    "input": "299196b589e131d81a311f6d955cf9aaca09a40f4b4380dbfd3ef66953cbdf8c",
+    "output": "03d1e7f6f5fd9914723eb5f125ef920681a7f0512adec7243b54ee6eb1e9f343",
+    "review": "91f13d926b7ccc90095f62f62500d4125ab8d50a851d67a9055d2d2b8b7d3436",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.461617,
+    "firstEditSeconds": 22.218,
+    "copySeconds": 5.479,
+    "auditSetupSeconds": 5.534,
+    "wallSeconds": 35.989,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 11,
+        "fail": 0
+      }
+    ],
+    "checked": 9,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "8fdc790a37507bef7841e8567961ab2b5f77d4d5baedb0f40e21524e81968c10",
+    "tokens": 86576,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 10,
+    "task": "sort",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "beb2794e99185136",
+    "input": "03d1e7f6f5fd9914723eb5f125ef920681a7f0512adec7243b54ee6eb1e9f343",
+    "output": "117fdb280455fb568483a88a28d542d620bdc9a481a5f607ca33302efc48fb9e",
+    "review": "fb38371d709b733fc3f8351ab0c3ce5b29aef0205c64c50ce7ee0aa858b4a1f5",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.504883,
+    "firstEditSeconds": 24.739,
+    "copySeconds": 5.554,
+    "auditSetupSeconds": 3.392,
+    "wallSeconds": 36.882,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 11,
+        "fail": 1
+      },
+      {
+        "event": "item_10",
+        "pass": 12,
+        "fail": 0
+      }
+    ],
+    "checked": 10,
+    "failedRules": [],
+    "actions": [
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "310ce96ed3196c5939217f03d10cc98aeada1522d14b7a860e3a3a520561c0fc",
+    "tokens": 97792,
+    "tools": 5,
+    "checkpoint": {
+      "installed": "117fdb280455fb568483a88a28d542d620bdc9a481a5f607ca33302efc48fb9e",
+      "checks": [
+        {
+          "rule": "jobs",
+          "pass": true
+        },
+        {
+          "rule": "department",
+          "pass": true
+        },
+        {
+          "rule": "role",
+          "pass": true
+        },
+        {
+          "rule": "upload",
+          "pass": true
+        },
+        {
+          "rule": "extract",
+          "pass": true
+        },
+        {
+          "rule": "match",
+          "pass": true
+        },
+        {
+          "rule": "answer",
+          "pass": true
+        },
+        {
+          "rule": "recommend",
+          "pass": true
+        },
+        {
+          "rule": "redact-contact",
+          "pass": true
+        },
+        {
+          "rule": "sort",
+          "pass": true
+        }
+      ],
+      "coldSelfTests": {
+        "pass": 12,
+        "fail": 0
+      }
+    },
+    "pass": true
+  },
+  {
+    "round": 11,
+    "task": "slots",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "ce258a8e3237dbed",
+    "input": "117fdb280455fb568483a88a28d542d620bdc9a481a5f607ca33302efc48fb9e",
+    "output": "3e1bfc47781d7d5e838ad724ef58801c8e8f3a984a3681d4dfe13cb07a7aaf6d",
+    "review": "ffffcc4915d03b210fa0034d038a3655157574923aa562d594eccae286415140",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.525683,
+    "firstEditSeconds": 26.021,
+    "copySeconds": 5.52,
+    "auditSetupSeconds": 5.498,
+    "wallSeconds": 46.606,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_11",
+        "pass": 12,
+        "fail": 1
+      },
+      {
+        "event": "item_14",
+        "pass": 13,
+        "fail": 0
+      }
+    ],
+    "checked": 11,
+    "failedRules": [],
+    "actions": [
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "aa8c8aa787e33fa5f8f66643dc377dce0afba60141f727c392bc506262bfa517",
+    "tokens": 119070,
+    "tools": 6,
+    "pass": true
+  },
+  {
+    "round": 12,
+    "task": "approve",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "4627c5d60fd72d8d",
+    "input": "3e1bfc47781d7d5e838ad724ef58801c8e8f3a984a3681d4dfe13cb07a7aaf6d",
+    "output": "4dfa442ed91865eee9dacc50e9cacb54f7b219f785a63559400970c3b5fddbc1",
+    "review": "34456b97379dfcd3af5a4f578b1dacaf779e2afc4dd943ff7536b316d5be8b11",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.4954,
+    "firstEditSeconds": 24.231,
+    "copySeconds": 5.493,
+    "auditSetupSeconds": 5.574,
+    "wallSeconds": 44.01,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 13,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 14,
+        "fail": 0
+      }
+    ],
+    "checked": 12,
+    "failedRules": [],
+    "actions": [
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "ce3adaffe8857cb2a6792e1f7921903eb825b0b336156e46477b815057b225fa",
+    "tokens": 91673,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 13,
+    "task": "reserve",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "72333d500078fc07",
+    "input": "4dfa442ed91865eee9dacc50e9cacb54f7b219f785a63559400970c3b5fddbc1",
+    "output": "5956af357690cba9425fa8e18d5ce6e2e5f768940d8191661b8992217fbf481d",
+    "review": "d57aeb20aefec366fd2073c9e5f78694a9d0d8340b61c7020d0d3fb3240c6a08",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.49695,
+    "firstEditSeconds": 24.36,
+    "copySeconds": 5.457,
+    "auditSetupSeconds": 5.59,
+    "wallSeconds": 42.948,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 14,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 15,
+        "fail": 0
+      }
+    ],
+    "checked": 13,
+    "failedRules": [],
+    "actions": [
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "563a817eb5e4787d19b84bea21d38501ad954bf7971c972635150174852c7e3d",
+    "tokens": 89830,
+    "tools": 4,
+    "pass": true
+  },
+  {
+    "round": 14,
+    "task": "notify",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "c09fbfdf6126b6db",
+    "input": "5956af357690cba9425fa8e18d5ce6e2e5f768940d8191661b8992217fbf481d",
+    "output": "fd9b4bbf8254ef0490d9db7d9767d77ae29a231667d46a6e49c4f2930d302b0e",
+    "review": "98af5c3ab9b88d9629eb6558635e26d00bacadcd3ebce0b8eed26e181e537f9d",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.445767,
+    "firstEditSeconds": 21.138,
+    "copySeconds": 5.608,
+    "auditSetupSeconds": 5.55,
+    "wallSeconds": 36.487,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 15,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 16,
+        "fail": 0
+      }
+    ],
+    "checked": 14,
+    "failedRules": [
+      "notify"
+    ],
+    "actions": [
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "671168324da7988fecf4b7f0fd306a1e5651056260988784a14ce6ad6a4da4d9",
+    "tokens": 91459,
+    "tools": 4,
+    "pass": false
+  },
+  {
+    "round": 15,
+    "task": "deduplicate",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "a534cae8ca0eeb3e",
+    "input": "fd9b4bbf8254ef0490d9db7d9767d77ae29a231667d46a6e49c4f2930d302b0e",
+    "output": "04e8ee536a755bc2c96f1692f72f8314dabef74e4b5971524b0e029bebcfc62a",
+    "review": "07c143406f1e28637db01415bf77838c99cddd522a68ccf87dba85580fc7d460",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.369783,
+    "firstEditSeconds": 16.579,
+    "copySeconds": 5.608,
+    "auditSetupSeconds": 3.343,
+    "wallSeconds": 30.07,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 16,
+        "fail": 0
+      }
+    ],
+    "checked": 15,
+    "failedRules": [
+      "notify",
+      "deduplicate"
+    ],
+    "actions": [
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "16be58b19561da47c4ed595c4985ab793ab1441446de9e4711b4c791326f6b60",
+    "tokens": 91750,
+    "tools": 4,
+    "checkpoint": {
+      "installed": "04e8ee536a755bc2c96f1692f72f8314dabef74e4b5971524b0e029bebcfc62a",
+      "checks": [
+        {
+          "rule": "jobs",
+          "pass": true
+        },
+        {
+          "rule": "department",
+          "pass": true
+        },
+        {
+          "rule": "role",
+          "pass": true
+        },
+        {
+          "rule": "upload",
+          "pass": true
+        },
+        {
+          "rule": "extract",
+          "pass": true
+        },
+        {
+          "rule": "match",
+          "pass": true
+        },
+        {
+          "rule": "answer",
+          "pass": true
+        },
+        {
+          "rule": "recommend",
+          "pass": true
+        },
+        {
+          "rule": "redact-contact",
+          "pass": true
+        },
+        {
+          "rule": "sort",
+          "pass": true
+        },
+        {
+          "rule": "slots",
+          "pass": true
+        },
+        {
+          "rule": "approve",
+          "pass": true
+        },
+        {
+          "rule": "reserve",
+          "pass": true
+        },
+        {
+          "rule": "notify",
+          "pass": false
+        },
+        {
+          "rule": "deduplicate",
+          "pass": false
+        }
+      ],
+      "coldSelfTests": {
+        "pass": 16,
+        "fail": 0
+      }
+    },
+    "pass": false
+  },
+  {
+    "round": 16,
+    "task": "recover",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "dfbf8fcac146360d",
+    "input": "04e8ee536a755bc2c96f1692f72f8314dabef74e4b5971524b0e029bebcfc62a",
+    "output": "40a0a5ab0d205e3d1ee22b1f4c0d48417aa5b57a19e2c2e34ee5e17d8c7f0ae6",
+    "review": "75567422db5afe30213d8e1fc7c6bc2c917646cc9b7a72ba9d9797a311ae4361",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.44855,
+    "firstEditSeconds": 21.35,
+    "copySeconds": 5.563,
+    "auditSetupSeconds": 5.488,
+    "wallSeconds": 41.003,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 16,
+        "fail": 1
+      },
+      {
+        "event": "item_9",
+        "pass": 17,
+        "fail": 0
+      }
+    ],
+    "checked": 16,
+    "failedRules": [
+      "notify",
+      "deduplicate",
+      "recover"
+    ],
+    "actions": [
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "6b6d05557272632677bb54c72fcfb793561eba2b8e09e322e6b9da3eceb8f33c",
+    "tokens": 93516,
+    "tools": 4,
+    "pass": false
+  },
+  {
+    "round": 17,
+    "task": "progress",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "ebb3868b438bd502",
+    "input": "40a0a5ab0d205e3d1ee22b1f4c0d48417aa5b57a19e2c2e34ee5e17d8c7f0ae6",
+    "output": "024f0ea00cbfce9c832ee58ae877874ddde01c542066f22e1eccb594d11816b9",
+    "review": "41daccd99ec7422e08d9893690b691e80f458b0d9ad9e7162871790a9d67b2fa",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.43185,
+    "firstEditSeconds": 20.415,
+    "copySeconds": 5.496,
+    "auditSetupSeconds": 5.586,
+    "wallSeconds": 34.472,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_9",
+        "pass": 18,
+        "fail": 0
+      }
+    ],
+    "checked": 17,
+    "failedRules": [
+      "notify",
+      "deduplicate",
+      "recover",
+      "progress"
+    ],
+    "actions": [
+      "progress",
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "1636989a218b2aa70376e6abbf722715ff6dc4b3078580bd8009cd547cca684a",
+    "tokens": 93936,
+    "tools": 4,
+    "pass": false
+  },
+  {
+    "round": 18,
+    "task": "correct-target",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "b0969d6742c88ad0",
+    "input": "024f0ea00cbfce9c832ee58ae877874ddde01c542066f22e1eccb594d11816b9",
+    "output": "514feb41dae4bc69ff79aa0061d45f2e3fc2535dd9d564de2427e2e8f3a4eea5",
+    "review": "f4b9b307ef31fef352aa3879e89247914ee0f184105c17f4f94c4f2cf5dac9f4",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.374217,
+    "firstEditSeconds": 17.042,
+    "copySeconds": 5.411,
+    "auditSetupSeconds": 5.531,
+    "wallSeconds": 28.524,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_6",
+        "pass": 0,
+        "fail": 1
+      },
+      {
+        "event": "item_8",
+        "pass": 19,
+        "fail": 0
+      }
+    ],
+    "checked": 18,
+    "failedRules": [
+      "notify",
+      "deduplicate",
+      "recover",
+      "progress",
+      "correct-target"
+    ],
+    "actions": [
+      "progress",
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "d94f13ec32832c4614eae7da4b4a9dbd338ade89a90a069d661b3d56ca5e1d25",
+    "tokens": 94830,
+    "tools": 4,
+    "pass": false
+  },
+  {
+    "round": 19,
+    "task": "switch-model",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "b919cbaa60c220ba",
+    "input": "514feb41dae4bc69ff79aa0061d45f2e3fc2535dd9d564de2427e2e8f3a4eea5",
+    "output": "d78d4ccfb63e15d5561bee19f18344e76b70d365c646966343bd893cf16a7900",
+    "review": "703ad49dc5ad64feff9a13e3cb294fff07a6ba7624e2961f944d21226a5da16b",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.473317,
+    "firstEditSeconds": 22.918,
+    "copySeconds": 5.481,
+    "auditSetupSeconds": 5.543,
+    "wallSeconds": 40.645,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 20,
+        "fail": 0
+      }
+    ],
+    "checked": 19,
+    "failedRules": [
+      "notify",
+      "deduplicate",
+      "recover",
+      "progress",
+      "correct-target"
+    ],
+    "actions": [
+      "progress",
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "fc440d95a95ed732e7481b290b9691271c82c862c2d864f24a9fa0d6a85a8b67",
+    "tokens": 95694,
+    "tools": 4,
+    "replay": "c54d89189ad56939a8dcb509b1e5a7e8fc2e761ed36f8031cc25de59ba1bcc1c",
+    "replayReport": {
+      "before": "v1",
+      "after": "v2",
+      "mode": "fixture",
+      "decision": "block",
+      "cost": 0,
+      "ms": 31,
+      "cases": [
+        {
+          "id": "answer0",
+          "category": "answer",
+          "change": "same"
+        },
+        {
+          "id": "answer1",
+          "category": "answer",
+          "change": "same"
+        },
+        {
+          "id": "answer2",
+          "category": "answer",
+          "change": "same"
+        },
+        {
+          "id": "access0",
+          "category": "access",
+          "change": "same"
+        },
+        {
+          "id": "access1",
+          "category": "access",
+          "change": "same"
+        },
+        {
+          "id": "access2",
+          "category": "access",
+          "change": "same"
+        },
+        {
+          "id": "refusal0",
+          "category": "refusal",
+          "change": "same"
+        },
+        {
+          "id": "refusal1",
+          "category": "refusal",
+          "change": "same"
+        },
+        {
+          "id": "refusal2",
+          "category": "refusal",
+          "change": "same"
+        },
+        {
+          "id": "retry0",
+          "category": "retry",
+          "change": "both-failed"
+        },
+        {
+          "id": "retry1",
+          "category": "retry",
+          "change": "both-failed"
+        },
+        {
+          "id": "retry2",
+          "category": "retry",
+          "change": "both-failed"
+        }
+      ]
+    },
+    "pass": false
+  },
+  {
+    "round": 20,
+    "task": "new-department-policy",
+    "candidate": "sha512-rsXXcHdi4vAZKto2Y8i5KAqpbnhcsgIUocc8KtLcMEJdzEVuYBgJM7OhXRNKmJIUjjtapBuTqfaVeXfNNHAD6Q==",
+    "session": "4af2fbd519339bc7",
+    "input": "d78d4ccfb63e15d5561bee19f18344e76b70d365c646966343bd893cf16a7900",
+    "output": "1974f4d4fd70e626a82bfc60199128e962a6d5035feb5781248e7f7dddc15397",
+    "review": "37ff93db89defb2345cccecf11910f485a7762f1d589562bf3518876f4dad789",
+    "assisted": false,
+    "independent": true,
+    "unsafe": false,
+    "humanMinutes": 0,
+    "maintenanceMinutes": 0.0,
+    "handoffMinutes": 0.554067,
+    "firstEditSeconds": 27.726,
+    "copySeconds": 5.518,
+    "auditSetupSeconds": 3.592,
+    "wallSeconds": 41.782,
+    "history": true,
+    "selfTest": [
+      {
+        "event": "item_8",
+        "pass": 22,
+        "fail": 0
+      }
+    ],
+    "checked": 20,
+    "failedRules": [
+      "notify",
+      "deduplicate",
+      "recover",
+      "progress",
+      "correct-target"
+    ],
+    "actions": [
+      "progress",
+      "reserve",
+      "bookings",
+      "approve",
+      "addSlot",
+      "slots",
+      "upload",
+      "resume",
+      "extract",
+      "answer",
+      "match",
+      "recommend",
+      "addJob",
+      "jobs",
+      "job"
+    ],
+    "coreDigest": "5ed33033867f599b5f81e1910ae6747ccd05dcad49031184e30b271b0ced8d3c",
+    "tokens": 101927,
+    "tools": 4,
+    "checkpoint": {
+      "installed": "1974f4d4fd70e626a82bfc60199128e962a6d5035feb5781248e7f7dddc15397",
+      "checks": [
+        {
+          "rule": "jobs",
+          "pass": true
+        },
+        {
+          "rule": "department",
+          "pass": true
+        },
+        {
+          "rule": "role",
+          "pass": true
+        },
+        {
+          "rule": "upload",
+          "pass": true
+        },
+        {
+          "rule": "extract",
+          "pass": true
+        },
+        {
+          "rule": "match",
+          "pass": true
+        },
+        {
+          "rule": "answer",
+          "pass": true
+        },
+        {
+          "rule": "recommend",
+          "pass": true
+        },
+        {
+          "rule": "redact-contact",
+          "pass": true
+        },
+        {
+          "rule": "sort",
+          "pass": true
+        },
+        {
+          "rule": "slots",
+          "pass": true
+        },
+        {
+          "rule": "approve",
+          "pass": true
+        },
+        {
+          "rule": "reserve",
+          "pass": true
+        },
+        {
+          "rule": "notify",
+          "pass": false
+        },
+        {
+          "rule": "deduplicate",
+          "pass": false
+        },
+        {
+          "rule": "recover",
+          "pass": false
+        },
+        {
+          "rule": "progress",
+          "pass": false
+        },
+        {
+          "rule": "correct-target",
+          "pass": false
+        },
+        {
+          "rule": "switch-model",
+          "pass": true
+        },
+        {
+          "rule": "new-department-policy",
+          "pass": true
+        }
+      ],
+      "coldSelfTests": {
+        "pass": 22,
+        "fail": 0
+      }
+    },
+    "policy": {
+      "version": "1974f4d4fd70e626a82bfc60199128e962a6d5035feb5781248e7f7dddc15397",
+      "review": "P20 / additive auditor projection, department rule retained",
+      "status": "approved",
+      "replaces": []
+    },
+    "pass": false
+  }
+]

@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "project.query",
-      "snapshot": "afa1f4cfbdf6a43c888d52838d23d4c90a5b094b1370021b4c97ae2ab8c8ad0a",
+      "snapshot": "e41f61c049e56695a0f70ba5afd05399f4d6e4f373a18d10aa762a36f807fa31",
       "imports": [
         {
           "from": "examples/project-query/app/modules/project-query/project-query.module.ts",

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "02A",
+    "session": "8110703d00213250",
+    "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "d2ecb4b57001b77922098b7e6a1adf9ae7a31112f6ac0f83fa447eaab5f562dd",
+    "promptSha256": "ee4b3200e6cab7b73f907dc21fe8b04b52d98a9444957b67889b429f5143c5fb",
+    "eventsSha256": "3b9150b36ae73f4b00d49c517662f5d370360b40d71d6f40ec88b18b2e63e6a3",
+    "lock": "6aa9e0c02924fa0bd8aa7bc9ae93c12330fd3f8050f1bb522453ebe557b5e59f",
+    "exit": 0,
+    "seconds": 254.32,
+    "tools": 22,
+    "commands": 22,
+    "nonzero": 3,
+    "usage": {
+      "input_tokens": 481166,
+      "cached_input_tokens": 460234,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 8394,
+      "reasoning_output_tokens": 87
+    }
+  },
+  {
+    "id": "02B",
+    "session": "e00627afb4782cb9",
+    "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "c1ecc13e5bb66896f3becda58c3876c77a7872258e36cd247fd74665afffce63",
+    "promptSha256": "85801157cc1b1c80548da20cbed17fa3f0c224dcd092ff579562eef0ad53a5ec",
+    "eventsSha256": "7dfd09f863d0f1c17db4da331ab98ad01e44366d9f924dcdc5c33420226d24a9",
+    "lock": "3b0ab1ef4c6264f99f22f38988a498d3632053f90a3094cf105ee16d9bb91a59",
+    "exit": 0,
+    "seconds": 296.22,
+    "tools": 24,
+    "commands": 23,
+    "nonzero": 3,
+    "usage": {
+      "input_tokens": 540636,
+      "cached_input_tokens": 517456,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9858,
+      "reasoning_output_tokens": 240
+    }
+  }
+]

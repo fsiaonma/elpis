@@ -1,7 +1,8 @@
 {
   "name": "@fsiaonma/elpis",
   "version": "3.0.0",
-  "description": "面向 AI 编程助手的全栈框架，支持传统系统和 AI 应用",
+  "description": "Elpis · 面向 AI 编程助手的 TypeScript 全栈框架 · Build Web and AI apps with coding agents, NestJS and Vite",
+  "keywords": ["elpis", "coding-agent", "typescript", "nestjs", "vite", "langgraph", "全栈框架", "AI编程助手"],
   "homepage": "https://fsiaonma.github.io/elpis/",
   "main": "index.js",
   "engines": {
@@ -33,6 +34,7 @@
     "starter/start.cjs",
     "starter/guide.cjs",
     "starter/handoff.cjs",
+    "starter/delivery.cjs",
     "docs/guide/quick-start.md",
     "docs/guide/crud.md",
     "docs/guide/assistant.md",
@@ -80,7 +82,7 @@
     "verify:v3-07": "node scripts/field/index.js",
     "verify:v3-15": "node scripts/study",
     "verify:release": "node scripts/verify-release.js",
-    "verify:coding-agent": "node sdd/part9-coding-agent/lab/verify.cjs",
+    "verify:coding-agent": "node sdd/part5-ai-engineering/coding-agent/lab/verify.cjs",
     "verify:quick-start": "node scripts/quick-start",
     "docs:build": "node docs/build.mjs"
   },

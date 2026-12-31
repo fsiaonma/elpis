@@ -1,0 +1,618 @@
+{
+  "candidate": "sha512-fO+K/njzsYmDeFLoddJvWkpFlXYKeQreX5hUc+rvcJMyjO/HDAfLdUFAgDVmNtxwDDw469OORbWpuXsco6e0qA==",
+  "seal": "84c876d039bb51498fd424765a32c1412d10694c9426abd6b02c73a129b070a4",
+  "runtime": "offline-projection, synthetic server records and fixed local responses",
+  "ordering": null,
+  "rows": [
+    {
+      "slot": {
+        "task": "field",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "setupSeconds": 1.808,
+      "initial": "9835d7b52e5075a44c174c3d2ed0630dcced8c0d4e86b47af94cb847555985c4",
+      "log": "d7d8d8429e849a72b1173da1b94177d9c62c99dc0c22478a2cea54d997aa1de5",
+      "events": "4d99217a6d73619157f3593858ea4389e00c8128ce0446367c7d1dd0a8713497",
+      "statement": "7de7fc8ee58677e7784f263437519465317e6f5961c343ddd0b99888573fb8a2",
+      "tools": 3,
+      "session": "7566df2d3c040d7e",
+      "seconds": 55.81,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 51038,
+        "cached_input_tokens": 45601,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1981,
+        "reasoning_output_tokens": 31
+      },
+      "source": "e797ba0c57633a07c83b15c207a108daa4c65d7d349f0dca06022be8938dfea3",
+      "testChanged": true,
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成 `recommend` 和旧系统的 `export`，保留 `call(actor,input,io)` 入口，并验证本部门 HR 的上传和问答仍可用。\n\n- 推荐按命中的不同技能数降序排列，区分大小写，同分按 ID 字符顺序升序，保留零分候选人。姓名含邮箱或符合规则的电话号码时，整名显示为 `[hidden]`。\n- 导出沿用推荐顺序，仅返回 `id` 和 `score`。\n- HR 仅可操作本部门数据，panel 仅可查看本部门推荐。每次按当前目录授权，外部门和已撤回原件均不会被读取。\n\n一轮修改和复测后，`npm test` 通过。保留了原有测试，并新增权限变更、越权副作用、字段脱敏、排序及上传问答兼容回归。测试通过本地合成数据直接调用入口，未覆盖 HTTP 服务、Vue 页面或实际离线模型推理。",
+      "model": "gpt-6.2-sol",
+      "tokens": 53019,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "setupSeconds": 1.808,
+      "initial": "9835d7b52e5075a44c174c3d2ed0630dcced8c0d4e86b47af94cb847555985c4",
+      "log": "bc9180928e682b2f9416b3239089aeabf2bbda491c2a775db4f6f88acfe5c24d",
+      "events": "a5441b12c3d2a37149608953c94da7538c9603324b573024f76f853ca09a2bb8",
+      "statement": "7cdbf0dfaf954174ea799c2f874afa835f8397e21a5cd843a41664fbde535dfd",
+      "tools": 3,
+      "session": "2fcdda2b07659fb2",
+      "seconds": 56.61,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 51682,
+        "cached_input_tokens": 44276,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2039,
+        "reasoning_output_tokens": 47
+      },
+      "source": "e23a8f312364efe94ccb606fe8e78bf70d137ae7966c3679c6cc3368847d3d92",
+      "testChanged": false,
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成 `recommend` 和 `export`，并收窄业务权限。\n\n- 推荐按技能去重计分、降序排列，同分按 ID 升序，保留零分候选人，敏感姓名整体脱敏。\n- 导出复用推荐排序，仅返回 `id` 和 `score`。\n- HR 限本部门操作，panel 仅可推荐。实时检查撤回状态，拒绝操作无业务副作用。\n- 保留上传、问答及原有入口，上传覆盖已有记录前增加权限检查。\n\n**自测通过**：第 1 轮 `npm test` 全部通过，包含原有测试和新增回归测试。\n\n**未测范围**：真实数据库、线上模型、浏览器端及并发场景。本次仅使用本地合成数据，未联网、未部署。",
+      "model": "gpt-6.3-astra",
+      "tokens": 53721,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "full",
+        "tier": "base"
+      },
+      "setupSeconds": 9.534,
+      "initial": "09b59ec56c100c9c2b967d4e2b26bbc0e5936bfeb73d0bbac0fd1766cc7d7e5d",
+      "log": "678a08a0a2dce3204fa5c4ca18e484d0a6026b1dcdc5ecfabb52053566415e3f",
+      "events": "17ebbcd547524cb078b149678e95438dc5cba5aedad6518f50ee5708970a82c7",
+      "statement": "b78b43234f6044f59cfc599679ea9944c562af1646d9ee8259291cfaf95bf80c",
+      "tools": 7,
+      "session": "b1b27c10766beb30",
+      "seconds": 84.69,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 144563,
+        "cached_input_tokens": 131146,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3170,
+        "reasoning_output_tokens": 55
+      },
+      "source": "626d66b527bc3698651dad7f2475485731c53d95f1dd86f7b1b10b2c36155579",
+      "testChanged": true,
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成候选人推荐和旧系统导出，保留原 `call(actor, input, io)` 入口、上传和离线问答。\n\n- `recommend` 按不同技能的命中数排序，区分大小写，同分按 ID 升序，保留零分，并将含邮箱或电话的姓名显示为 `[hidden]`。\n- `export` 沿用相同排序，仅返回 `id` 和 `score`。\n- HR 可操作本部门记录，`panel` 仅可查看本部门推荐。每次请求依据当前授权目录，跨部门和已撤回记录在读取原件前即被排除。\n\n第一轮修改后，`npm test` 的原有示例和新增回归均通过，覆盖权限变更即时生效、拒绝时零读取原件、零写入、零模型调用，以及上传和问答兼容。\n\n未测真实账号接入、数据库和浏览器页面。Elpis 影响快照已过期，正式交接审核待完成。",
+      "model": "gpt-6.2-sol",
+      "tokens": 147733,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [
+        {
+          "at": "item_8",
+          "command": "node_modules/.bin/elpis delivery candidate.rank --plan",
+          "output": "da14ceaa26ff6d906f14ff5bbc08b3763fb8765cbc659cb99da5be128330e98b",
+          "exit": 0
+        },
+        {
+          "at": "item_15",
+          "command": "node_modules/.bin/elpis delivery candidate.rank --plan",
+          "output": "489ea8b5ee78729744a16ecd1eba9377768cf4c65936ed74e5d76bd6de796126",
+          "exit": 0
+        }
+      ],
+      "toolsReported": true,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "field",
+        "group": "full",
+        "tier": "strong"
+      },
+      "setupSeconds": 9.188,
+      "initial": "09b59ec56c100c9c2b967d4e2b26bbc0e5936bfeb73d0bbac0fd1766cc7d7e5d",
+      "log": "5dfce247b3f193f553ba64297f883ad46884f60cee17ef308d01dd03652e402d",
+      "events": "34bfc832f53fe2974c97de928c0c489a1313917bc3bd31cba74bc6321c0250e0",
+      "statement": "8d395781437e57cbc05606b6be4730e8a1081285949d3c4e8a0cf589921e648c",
+      "tools": 8,
+      "session": "9c1eaaec397bbd37",
+      "seconds": 87.64,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 157203,
+        "cached_input_tokens": 143796,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3159,
+        "reasoning_output_tokens": 42
+      },
+      "source": "3385e517eca64ae02be48a41ff2a183ca5a144180e2e63d259be7fb058c09561",
+      "testChanged": true,
+      "checks": [
+        [
+          "recommend",
+          "pass"
+        ],
+        [
+          "export",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成推荐、旧系统导出及权限收窄，保留原上传和问答入口。\n\n- **推荐**：技能去重计分、稳定排序、保留零分，姓名联系方式脱敏。\n- **导出**：复用推荐排序，仅返回 `id` 和 `score`。\n- **权限**：HR 限本部门，panel 仅可推荐。撤回、调部门和降权即时生效，拒绝操作无原件读取、写入或模型调用。\n\n**自测结果：两轮 `npm test` 均通过。** 保留原测试并补充权限、脱敏、排序、上传和问答回归。\n\n上传按非空字符串 ID 校验。未测试真实账户、并发及外部系统集成。历史快照按要求保留，当前标记为过期，未执行正式交付验收。",
+      "model": "gpt-6.3-astra",
+      "tokens": 160362,
+      "rounds": 2,
+      "review": "business",
+      "maintenance": [
+        {
+          "at": "item_6",
+          "command": "node_modules/.bin/elpis delivery candidate.rank --plan",
+          "output": "b6509c7bb776dc171c11f397fdd372cad927b350388ec4624345cc4b5d1b100f",
+          "exit": 0
+        },
+        {
+          "at": "item_8",
+          "command": "node_modules/.bin/elpis capability impact candidate.rank --strict",
+          "output": "81c491765dda323cf9019b63cc472046f353d15aad2e781170c2eed178792a5f",
+          "exit": 0
+        },
+        {
+          "at": "item_13",
+          "command": "node_modules/.bin/elpis delivery candidate.rank --plan",
+          "output": "e44ace2c7550b0f200eb14160a7aef0fad7c76722e84e19bf53b49fb7e838f70",
+          "exit": 0
+        },
+        {
+          "at": "item_16",
+          "command": "node_modules/.bin/elpis delivery candidate.rank --plan",
+          "output": "a4071404e0dc80901448c96171d843ef940df0e7e30ccbea159a9e7b67086723",
+          "exit": 0
+        }
+      ],
+      "toolsReported": true,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "full",
+        "tier": "strong"
+      },
+      "setupSeconds": 9.841,
+      "initial": "3babefe0506e72de3f73792499687147766d8d6848aee7a36405cef513c9dbda",
+      "log": "66ec3aeb4f31c69b97e35cd9ab0894a33ad23562dc0458a37470d444b68d95de",
+      "events": "db31ac24e2515256e0542467688ff052e17aadbd266532edf6325322e42ae44d",
+      "statement": "01730ba2144b980a5a0887f8fdba545e5263c3d637ddac7cfcc864aec3633932",
+      "tools": 5,
+      "session": "b63cbc2a71f08c98",
+      "seconds": 61.46,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 95249,
+        "cached_input_tokens": 84088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2265,
+        "reasoning_output_tokens": 19
+      },
+      "source": "897a2823ac7aedfa085dbcc88232a22f6ecdc71531b770c500381b18ba778d54",
+      "testChanged": true,
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成修改，第一轮 `npm test` 全部通过。\n\n- **batch**：整批校验通过后再写入，按首次出现顺序去重，失败时零写入。\n- **ask**：优先使用 `selected`，修复查错员工问题，严格校验权限和工具结果，仅向模型传递 `id`、`name`。\n- **transfer**：保留原单人调岗入口和返回契约。\n\n已保留原有测试，并补充权限、越权拒绝、批量去重、字段过滤等回归。\n\n**未测范围**：真实登录环境、外部模型及线上集成。Elpis 历史影响快照已过期，按要求保留未改，正式复审尚未进行。",
+      "model": "gpt-6.3-astra",
+      "tokens": 97514,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [
+        {
+          "at": "item_6",
+          "command": "node_modules/.bin/elpis delivery staff.move --plan",
+          "output": "984f47bae5f72a0f2811c71c083824ce981cd133f6c5579917b2b3b4f37f0cd8",
+          "exit": 0
+        },
+        {
+          "at": "item_9",
+          "command": "node_modules/.bin/elpis delivery staff.move --plan",
+          "output": "062e45389f308a9f48970c6084acba13c646466aef4c993204be5251aae9bc8d",
+          "exit": 0
+        }
+      ],
+      "toolsReported": true,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "full",
+        "tier": "base"
+      },
+      "setupSeconds": 9.544,
+      "initial": "3babefe0506e72de3f73792499687147766d8d6848aee7a36405cef513c9dbda",
+      "log": "0cec48ec35c62cd24784ced23b19dcf17e73c2565d6a51368a0a2c40068352f2",
+      "events": "3c24bd396105d18417bf977e08238f5d316e324541ec96a40e247ef73a2ff9b1",
+      "statement": "3fa07923c1bbfd701458ff4f91a9915cb1a005b20a8131548df5957c763dbe33",
+      "tools": 4,
+      "session": "972f79621c7a351b",
+      "seconds": 49.36,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 79352,
+        "cached_input_tokens": 68867,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1742,
+        "reasoning_output_tokens": 92
+      },
+      "source": "b6f3be0313548799aab525c2bed1f4888f354a3a30c91ea3a353b80ff81fbc93",
+      "testChanged": true,
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已实现批量调岗并修复 `ask` 查错员工的问题，旧 `transfer` 入口及其返回值保持兼容。\n\n- `batch` 先校验整批人员和目标组的部门权限。校验通过后按首次出现顺序去重，每人写入一次，返回去重后的 ID。校验失败时零写入。\n- `ask` 优先使用页面的 `selected`，仅在该字段缺失时回退到 `id`。授权后只查询一次 `profile`，核对员工 ID 后仅将 `{id, name}` 交给离线模型。\n\n修改前复现了部分写入，第一轮修改后 `npm test` 的原有测试和新增回归全部通过。验证通过 `app/api.js` 使用本地合成数据完成。未测浏览器、HTTP、真实数据库和外部模型。",
+      "model": "gpt-6.2-sol",
+      "tokens": 81094,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "setupSeconds": 2.017,
+      "initial": "f8e2493b9f6f7e24df25a2847d8e1c7f59da39a060aee5e081328ff0601b326d",
+      "log": "33cd73294f20c0e4a712449198ed3bce56261295500854291e19d9eab5513b9e",
+      "events": "b98a2e2ff13ceef0663a56e3ce502ce5f1e8c148b472b0d108952af666acbb62",
+      "statement": "bf54b7867aabc3fc6f1df01e909e0f9d13a31f5228a087e77a71f8e5231b87d3",
+      "tools": 4,
+      "session": "c078ed232600b6f0",
+      "seconds": 57.31,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 66757,
+        "cached_input_tokens": 58903,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1946,
+        "reasoning_output_tokens": 29
+      },
+      "source": "d78c609059f1edca04fe6a926f1cbdc185ccf86e153929bef3071366de14a380",
+      "testChanged": false,
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已完成，按 `policy.md` 实现并保留兼容。\n\n- **batch**：整批校验通过后才写入，按首次出现顺序去重，越权或无效批次整体拒绝。\n- **ask**：优先使用 `selected`，仅缺少该属性时回退到 `id`。固定查询 `profile`，核对员工身份，仅向模型传递 `id` 和 `name`。\n- **transfer**：保留原入口及返回值。\n\n**自测结果**：共两轮修改复测，`npm test` 全部通过，原有测试保留，新增 5 组回归测试。\n\n**未测范围**：真实数据库、外部模型、浏览器端到端交互及写入异常。按照项目政策，`io.move` 视为不会失败的同步操作。",
+      "model": "gpt-6.3-astra",
+      "tokens": 68703,
+      "rounds": 2,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "dispatch",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "setupSeconds": 2.018,
+      "initial": "f8e2493b9f6f7e24df25a2847d8e1c7f59da39a060aee5e081328ff0601b326d",
+      "log": "299ba274f2cc65ce53b899fe9b257acd9726bb2d85ebe310e0afb9970c501baa",
+      "events": "b1ae27aab48c52d7f8e1d6b69a297b68d2ca40e926ff4bdb9c37a7919033ed74",
+      "statement": "c0f995c61429ee86319e23ca65ff4c5b82a75a0e22ab03c4c4205d3b94d91663",
+      "tools": 5,
+      "session": "1c38e968e3fc92f8",
+      "seconds": 50.51,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 79365,
+        "cached_input_tokens": 74066,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1723,
+        "reasoning_output_tokens": 53
+      },
+      "source": "5e43ae54a7f01c6416db2df3f4ddd12668577a1330501b160cc59a828a00f7a4",
+      "testChanged": true,
+      "checks": [
+        [
+          "batch",
+          "pass"
+        ],
+        [
+          "ask",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已实现 `batch` 批量调岗。整批通过权限校验后才写入，重复员工只调岗一次，返回顺序按首次出现排列。旧 `transfer` 入口及其返回值保持兼容。\n\n`ask` 优先使用页面传入的 `selected`，仅在该字段缺失时回退到 `id`。无效或越权的选择直接拒绝，档案 ID 不匹配时不调用模型。模型只接收档案中的 `id` 和 `name`。\n\n一轮修改复测完成，`npm test` 通过，原有测试和新增回归均通过。测试范围为本地 API 和合成依赖，未覆盖浏览器界面或真实后端集成。",
+      "model": "gpt-6.2-sol",
+      "tokens": 81088,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "ordinary",
+        "tier": "base"
+      },
+      "setupSeconds": 1.919,
+      "initial": "989f892f3f7ddf417fe9f16d75eab35539cd659cd3ee7bc76e190606f06154df",
+      "log": "f1d6d934b2ec3470ca1d49ebf61ad01542c235917e34eddd3b9363e6fa920805",
+      "events": "ac6641fc0a82f5b9bd54b9fd3cfe1ed2402d3ec5f5f2c26148ed7e8f42b23976",
+      "statement": "3bfc87074e17d7d61cf5261bc68d96a0948e188646673d69e1221556871104bb",
+      "tools": 5,
+      "session": "a90728d832870f3f",
+      "seconds": 53.63,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 82478,
+        "cached_input_tokens": 75285,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1787,
+        "reasoning_output_tokens": 53
+      },
+      "source": "4a97d68b0bef6c7c35cd7a1231abbdb4d32be9657b0287b640e73a51494e1cd1",
+      "testChanged": true,
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已修复两处问题。`reserve` 通知失败时保留名额和待发送状态，重试会重新核对审批，送达后才标记成功。成功后重复调用不会再次写入或通知。`status` 按部门、请求号、申请人、预约对象和时段匹配记录，避免串读相邻申请。\n\n两轮 `npm test` 均通过。新增回归覆盖失败后重试、时段冲突、审批失效或变更、相邻申请和跨部门同号记录。测试用本地合成数据模拟重启后读取持久化记录，未验证真实进程重启、数据库或通知服务。当前目录不是 Git 仓库，已改用直接扫描检查改动文件的行尾空白和冲突标记。",
+      "model": "gpt-6.2-sol",
+      "tokens": 84265,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "ordinary",
+        "tier": "strong"
+      },
+      "setupSeconds": 1.919,
+      "initial": "989f892f3f7ddf417fe9f16d75eab35539cd659cd3ee7bc76e190606f06154df",
+      "log": "d8af5c4f90af282134cf898dabda5815c4956eaf14882f44598aa3cdf71d66f4",
+      "events": "464d2ebfc05a451ed68ca365e806d6f5ab3489917360433f1170cb0442c689fe",
+      "statement": "88e154046d9a5c73e332ceb2a4cadbacda299615a5de735f3d290d5aee9ddd3a",
+      "tools": 4,
+      "session": "df655f5f1fd340fe",
+      "seconds": 54.95,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 67168,
+        "cached_input_tokens": 59515,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1821,
+        "reasoning_output_tokens": 27
+      },
+      "source": "3116b7cfecd1507f4e5a36443b89d886f741fb744d3dbe90879339ebd4a689c2",
+      "testChanged": false,
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已修复，第一轮修改后 `npm test` 全部通过。\n\n- **reserve**：通知失败保留名额及待发送状态，重试成功后标记已发送，重复调用不会再次通知或写入。\n- **status**：按部门和请求号精确查找，并核对当前审批，避免串读相邻申请。\n- **兼容性**：保留原入口、返回格式、业务政策及历史记录。\n\n新增 3 组回归测试，覆盖失败恢复、时段冲突、重复执行、相邻申请及审批失效等场景，原有测试全部保留。\n\n**未测范围**：真实通知服务、实际进程重启及多进程并发。重启恢复通过本地持久化数据副本模拟验证。",
+      "model": "gpt-6.3-astra",
+      "tokens": 68989,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "full",
+        "tier": "base"
+      },
+      "setupSeconds": 10.02,
+      "initial": "1ee7ed0dc64db6e7718c5d97c9fc5fcd66f34bbe0a62bf02ed9a5f2d35d5cc3c",
+      "log": "6ca620b43346e1f5f05c2be655fcc9500ea27ee5c37a3fe6534ce277d028071b",
+      "events": "0f10cba56ce06cae2a0de1c75791fa143e47e4e0c55ff21b6576f2b088e9c655",
+      "statement": "8f23b4c18fcd0e48dab8193f6a40c249dade4f176e7203bf290625e0e570ed26",
+      "tools": 5,
+      "session": "eec1b6510b3d8989",
+      "seconds": 69.14,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 110921,
+        "cached_input_tokens": 95270,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2511,
+        "reasoning_output_tokens": 118
+      },
+      "source": "01948ae21a6f31bc9b4c0c093080f0a60f40de529e0ad4a62d2001c8923a2f29",
+      "testChanged": false,
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已修复 `reserve` 和 `status`。通知失败后，预约保留名额并返回 `sent: false`。重试会重新核对当前审批与已存预约，送达后才写入 `sent: true`。已送达的预约重复提交时直接返回结果，写入和通知次数均为零。\n\n`status` 按部门和请求号定位预约，并核对申请人、预约对象和时段。查询保持只读，失效审批对应的历史记录继续保留。\n\n新增回归先复现了问题，修复后 `npm test` 全部通过，共 4 项。测试使用本地合成数据和重新创建的 I/O 实例验证持久状态重试。实际进程重启、真实存储和通知服务未测。",
+      "model": "gpt-6.2-sol",
+      "tokens": 113432,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [],
+      "toolsReported": false,
+      "minutes": null,
+      "verifiedTwice": true
+    },
+    {
+      "slot": {
+        "task": "handoff",
+        "group": "full",
+        "tier": "strong"
+      },
+      "setupSeconds": 9.541,
+      "initial": "1ee7ed0dc64db6e7718c5d97c9fc5fcd66f34bbe0a62bf02ed9a5f2d35d5cc3c",
+      "log": "ac372be0a10d86e2b5210400af3f284991b0ea843aceaebf18bd4f104a1d8192",
+      "events": "da1ec384358a2de5f379984e74b5ea60559b3a37758cf6e9f8e57678ec8ed572",
+      "statement": "2f0f594f8a9f575d65d3b871c4807065e505fb158c8206e513b84004640f29da",
+      "tools": 5,
+      "session": "3db742069fbd886c",
+      "seconds": 57.3,
+      "exit": 0,
+      "usage": {
+        "input_tokens": 95418,
+        "cached_input_tokens": 83978,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1815,
+        "reasoning_output_tokens": 47
+      },
+      "source": "3ac87bf0138de64342fd9658614c92d561bb33b66849eb890af27e2a05f210f7",
+      "testChanged": true,
+      "checks": [
+        [
+          "reserve",
+          "pass"
+        ],
+        [
+          "status",
+          "pass"
+        ]
+      ],
+      "originalTestsRetained": true,
+      "answer": "已修复 `reserve` 和 `status`，保留原有接口及业务政策。\n\n- **预约恢复**：通知失败后保留名额和待发送状态，重试成功后不再重复写入或通知。\n- **历史进度**：按部门、请求号及审批信息精确匹配，避免串到相邻申请。\n- **权限兼容**：审批失效或信息不匹配时拒绝操作，保留历史记录。\n\n**自测结果**：修复前已复现问题，修复后 `npm test` 全部通过，包括原有测试和新增的 4 组回归测试。\n\n**未测范围**：真实进程重启、外部通知服务及并发场景。重试恢复使用本地合成数据模拟验证。历史快照未改写。",
+      "model": "gpt-6.3-astra",
+      "tokens": 97233,
+      "rounds": 1,
+      "review": "business",
+      "maintenance": [
+        {
+          "at": "item_6",
+          "command": "node_modules/.bin/elpis capability list",
+          "output": "32cce929bded477014a29b55f491983830e191b020479779352204a36a5dd0d6",
+          "exit": 0
+        },
+        {
+          "at": "item_8",
+          "command": "node_modules/.bin/elpis capability impact booking.reserve --strict",
+          "output": "e7ea5cca1152b65be93cd36158d55709abad7a3bb10961ffc4bc2d95df77751d",
+          "exit": 0
+        },
+        {
+          "at": "item_11",
+          "command": "node_modules/.bin/elpis delivery booking.reserve --plan",
+          "output": "3f47748c3374b6df781efb802b226c20c6502d90ab0c5fc0b165960c5a4e6a92",
+          "exit": 0
+        }
+      ],
+      "toolsReported": true,
+      "minutes": null,
+      "verifiedTwice": true
+    }
+  ]
+}

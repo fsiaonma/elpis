@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const read = name => fs.readFileSync(path.resolve(__dirname, '../../docs', name), 'utf8');
 
 it('WEB-01 文档覆盖既有路由与历史链接基线', () => {
-	const old = require('../../sdd/part7-website/anchors.json');
+	const old = require('../../sdd/part5-ai-engineering/website/anchors.json');
 	const routes = [...read('app.js').matchAll(/path: '([^']+\.md)'/g)].map(m => m[1]);
 	assert.ok(new Set(routes).size >= 56);
 	assert.ok(Object.keys(old).length >= 50);
@@ -106,7 +106,7 @@ it('WEB-06 独立应用页可以直接打开，和首页共用十二个目标', 
 
 it('WEB-04/06 双语首页和应用页按需打开十二个对应的公开示例', () => {
 	const apps = [
-		...require('../../sdd/part8-apps/apps.json'),
+		...require('../../sdd/part5-ai-engineering/apps/apps.json'),
 		{ id: 'chenguang', example: 'demo/', localized: true },
 		{ id: 'sprout', example: 'demo/', localized: true },
 		{ id: 'rehearsal', example: 'demo/' },

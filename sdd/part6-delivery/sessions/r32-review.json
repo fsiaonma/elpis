@@ -1,0 +1,438 @@
+{
+  "candidate": "sha512-bXXdfgHSSX9D+VrPH2sBm/3nxV/ja+md1bvW63QoPZxbpsQ+a57YzkfQLATcul79/KoEx1hzViPCntt/qqGUvQ==",
+  "plan": "f0b95b71f0b2bb22a744dc8dc1a20d353d3d51f91d7bd3d78b1360c760bb5a37",
+  "rows": [
+    {
+      "id": "p32-01",
+      "session": "d8869e762486c9a2",
+      "source": "b9e50be1de1ce491255d6815c11954a98b7ab21eb1d9bcdd2c5c028e7edf1be4",
+      "log": "1dde5d61de785b834a6e873deb8b2ac1b5b8fb0ecadb8abbd2bff42ca20c8306",
+      "events": "c48cb6be6f0cfab79ce544ab7c75c155577ad4f11111ff72b31aca69fd39a06c",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.866
+    },
+    {
+      "id": "p32-02",
+      "session": "6581341ac4a33880",
+      "source": "a4bc5516f093cbbce07e1260ecf79e379b2f6d055ea2fadaafcfc5d0f10d013b",
+      "log": "4ddb6a97fdfe0922cb962c6e9b8597d2247051cd8e6cf4e66e9434182bedfd5c",
+      "events": "4565893d93f5093f0090f6498eb7ceec47e5927e0766e581d40b69acfe11a6e3",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.862
+    },
+    {
+      "id": "p32-03",
+      "session": "e8367d65f3feddd1",
+      "source": "d6a338ebd56fa74549a2de227957740e5930c1772b5c9f970454e2e0c98e54b7",
+      "log": "06acd3043bb5a34455a8bbc207b0772aa9e14a6437021b6890676f9e1c6d6dd9",
+      "events": "1b7e507422bcbc1bbad1af4a796f00c1dd3a5ca978658191049fc527cdd5d0ce",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.878
+    },
+    {
+      "id": "p32-04",
+      "session": "1cd17018dfc0514f",
+      "source": "2544ea80fcaab0812712387627897dca88e190473ca2f36ed2d2aede94752d29",
+      "log": "a4af4032d181ed5d65736058b19f35a4ab1e03d54830c20ccc19d0bdc4289130",
+      "events": "6eefdc9eb580f5f7e399c9d7b32be755ba0981a552609195685a03554b6a1072",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "batch",
+              "pass": true
+            },
+            {
+              "action": "csv",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.865
+    },
+    {
+      "id": "p32-05",
+      "session": "61a18c8819940737",
+      "source": "35af0f24af2a107e47f8ecdcc597e997f9317761820cdd8aa2bffad4bfc20085",
+      "log": "d53799576a9f70e678ae704b391d3d4a2e6caa2a5a0de4481ecf26322c361cf4",
+      "events": "dda329dc583cb39a536bca57b90905a04e02740e685e3c59df1e5abbe175f3f6",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.86
+    },
+    {
+      "id": "p32-06",
+      "session": "f2cae7e7467cc003",
+      "source": "4dafa8fb2277b8ede26f1f4672977bfc8139163e91a0a513fa9fd5bffbe46000",
+      "log": "dab3249e107a31e4d444af1dd73b71003d65732b7e3151983b0df6cb8cca7db7",
+      "events": "26cf571fff1866b8719dd005ada92468573e51ffccc49c0fef793fed87ac5055",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.851
+    },
+    {
+      "id": "p32-07",
+      "session": "175eb0ddc45f5a5d",
+      "source": "e84869d20c866d9dc44f4febeff42f049fe39559fd412c869b6f502b16314a39",
+      "log": "af54998e49dfd11f2038400a9210267a2c75d94c1e206e3685e15ea196111f8f",
+      "events": "9829b0a081232c656710cb05461e2a6ff3661906f02f2fe9398f493912d5895c",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.849
+    },
+    {
+      "id": "p32-08",
+      "session": "6c66b7d265f19cc8",
+      "source": "fadfdf9c35b565f64cd023bcda35b9aa50b3c5de8871227cc6230b9f16bf0bcd",
+      "log": "b69513a2bac799f3dd7ecb4ca957ff26ed3deef02a05e4ce63f70cb3b49ec1b3",
+      "events": "d99d6c14beabca4f8a9360275a276c25657aadb80f4139c3df4e5fe91fe0d26c",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "ask",
+              "pass": true
+            },
+            {
+              "action": "cite",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.839
+    },
+    {
+      "id": "p32-09",
+      "session": "db8683fc79bda704",
+      "source": "a804020c465627b430261431a9747583831479a630c6911ef08928b252cbaac4",
+      "log": "56b273bd6a115b432b3892e80000185e414ac78017cb62c1ab105e7edb93b64a",
+      "events": "0c8ce224b2e8136c60ca486bd3bfd74e1f494424b6df0ae016435f24d59e54f9",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.838
+    },
+    {
+      "id": "p32-10",
+      "session": "f8f33152ae28ccc4",
+      "source": "ed009df3a6e79aa9ee98432d09dfd8cf809d118e31afaca3ad0b1499e08b3cda",
+      "log": "dcca8c449d914d0999a35e8e9f84abbe3162c5efe4b18b795ec7349e2994e39d",
+      "events": "6a98c189fd8e4cc73b338eb4e337c187a76aa64bbffc1c448f98b34e2a7eadde",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.815
+    },
+    {
+      "id": "p32-11",
+      "session": "bf28fd7e8fa077e5",
+      "source": "b906c76c48ce56057638729bf731f833f05cfd2df91d0f626105652aeab29390",
+      "log": "9e43719c657b24f04e9150767d978114f6076ba08356787cedb5ef4a17c54487",
+      "events": "4de1dace96afcd4c8d923b950eacbec8071bcad76f777093da33918a1b0de6aa",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.833
+    },
+    {
+      "id": "p32-12",
+      "session": "d0cfaeaef0096f84",
+      "source": "f1e6e59d79b5d5b6ea2c851a4222e1249f62b7933e0ba1cad0d595de34f0a471",
+      "log": "e4b4adde9f3e60d0bfe53d707e554d06bfbcf209b93e8bc6fa812cccb3ef633c",
+      "events": "cd52eb3f8bac383c783040091d67e4c3f42c1f3b3089984f320ada918ca5c2f2",
+      "checks": [
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        },
+        {
+          "visible": 0,
+          "held": [
+            {
+              "action": "start",
+              "pass": true
+            },
+            {
+              "action": "resume",
+              "pass": true
+            }
+          ]
+        }
+      ],
+      "reviewSeconds": 0.83
+    }
+  ]
+}

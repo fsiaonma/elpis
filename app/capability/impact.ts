@@ -37,7 +37,7 @@ function relevance(task: string, exclude = '') {
   };
 }
 
-function resolveId(task: string, definitions: readonly CapabilityDefinition[]) {
+export function resolveId(task: string, definitions: readonly CapabilityDefinition[]) {
   const candidates = listCapabilities(definitions);
   if (candidates.some(item => item.id === task)) return task;
   if (/^[\w-]+(?:\.[\w-]+)+$/.test(task)) return task; // 未知的点分 ID 交给精确查询处理
@@ -98,7 +98,7 @@ interface Coverage {
   error?: string;
 }
 
-function assess(recorded: Impact, definition: AnalysisDefinition, strict: boolean) {
+function assess(recorded: Impact, definition: AnalysisDefinition, strict: boolean, onScan?: (notes: Note[]) => void) {
   const coverage: Coverage = {
     mode: strict ? 'strict' : 'quick', recorded: recorded.state, rescan: 'not-run',
     limits: ['outside-sources', 'ignored-files', 'packages-and-aliases', 'indirect', 'uncited-references', 'runtime'],
@@ -115,6 +115,7 @@ function assess(recorded: Impact, definition: AnalysisDefinition, strict: boolea
     const { item, scan } = analyzeCapability(definition);
     coverage.rescan = 'completed';
     coverage.scan = scan;
+    onScan?.(item.knowledge);
     if (recorded.state === 'matched') {
       if (recorded.snapshot !== item.snapshot) impact = { state: 'stale' };
       else if (scan.dynamic || scan.unresolved || scan.uncoveredEntries) impact = { state: 'unavailable' };
@@ -133,11 +134,12 @@ export function inspectImpact(
   definitions: readonly AnalysisDefinition[],
   lookup: (id: string, items: readonly CapabilityDefinition[]) => CapabilityView = describeCapability,
   strict = false,
+  onScan?: (notes: Note[]) => void,
 ) {
   if (typeof strict !== 'boolean') throw new TypeError('strict must be a boolean');
   const id = resolveId(task, definitions);
   const view = lookup(id, definitions);
-  const result = assess(loadImpact(view, task), definitions.find(item => item.id === id)!, strict);
+  const result = assess(loadImpact(view, task), definitions.find(item => item.id === id)!, strict, onScan);
   return { view, ...result, verification: verifyReferences(view) };
 }
 

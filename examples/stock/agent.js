@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {
 	jobStart, queryCapability, TraceService, LangGraphOrchestratorService, observeCapabilityRun, stepsSucceeded,
-	createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns
+	createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns, confirmDeliveryRepair
 } = require('@fsiaonma/elpis');
 const { stock, reads } = require('./src/stock');
 const skill = require('./src/stock.skill');
@@ -41,13 +41,15 @@ async function savedTrace(ctx, { runId, output }) {
 	return trace;
 }
 
-async function verify(ctx, revision, executions) {
+async function verify(ctx, revision, executions, inspect) {
 	const agentName = 'clerk';
-	const { bindings } = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
+	const view = queryCapability('stock.read', [stock.definition], ctx, { expectedRevision: revision });
+	const { bindings } = view;
 	assert.equal(bindings[0].verification.state, 'matched');
 	assert.equal(bindings[0].registration, 'registered');
 	assert.deepEqual(bindings[0].agents, [agentName]);
 	const runtime = ctx.get(LangGraphOrchestratorService);
+	let deniedReads;
 	for (const allowed of [false, true]) {
 		const previous = reads();
 		// 调用者身份由服务端提供，忽略工具参数里的伪造权限。
@@ -55,6 +57,7 @@ async function verify(ctx, revision, executions) {
 			subject: 'member-1', warehouse: 'north', canRead: allowed,
 			onRead: record => executions.push({ ...record, revision })
 		} };
+		const startedAt = Date.now();
 		const result = await runtime.run(agentName, '查询 A1', { context });
 		const trace = await savedTrace(ctx, result);
 		assert.equal(trace.agentName, agentName);
@@ -69,15 +72,18 @@ async function verify(ctx, revision, executions) {
 		const step = trace.steps.find(item => item.type === 'skill' && item.name === 'read-stock');
 		if (allowed) {
 			assert.deepEqual(step.result, { sku: 'A1', available: 7 });
-			return trace;
+			const incident = inspect && await inspect({ traces: ctx.get(TraceService), trace, revision,
+				subject: context.caller.subject, ms: Date.now() - startedAt, reads: reads() - previous });
+			return { trace, view, deniedReads, reads: reads() - previous, result: step.result, incident };
 		}
+		deniedReads = reads() - previous;
 		assert.ok(!executions.some(item => item.runId === trace.runId));
 		assert.equal(trace.output, revision === 'inventory-v1' ? '已完成' : '未能查询');
 	}
 }
 
 // 将最小的 Job、Agent 和现有 Skill 装配到一次性目录，不在消费端创建配置和运行数据。
-async function deploy(revision, reply, executions) {
+async function deploy(revision, reply, executions, inspect) {
 	const cwd = process.cwd();
 	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'elpis-stock-'));
 	try {
@@ -92,7 +98,7 @@ async function deploy(revision, reply, executions) {
 		Object.assign(require(path.resolve('dist/skills/stock.skill.js')), skill, {
 			capability: { ...skill.capability, revision }
 		});
-		return await jobStart('check', { input: ctx => verify(ctx, revision, executions), timeoutMs: 10000 });
+		return await jobStart('check', { input: ctx => verify(ctx, revision, executions, inspect), timeoutMs: 10000 });
 	} finally {
 		process.chdir(cwd);
 		fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });
@@ -101,7 +107,7 @@ async function deploy(revision, reply, executions) {
 
 async function main() {
 	const executions = [];
-	const before = await deploy('inventory-v1', () => '已完成', executions);
+	const { trace: before } = await deploy('inventory-v1', () => '已完成', executions);
 	console.log('stock.read binding matched');
 	console.log('stock.read trace saved');
 	console.log('stock.read failed -> succeeded');
@@ -113,16 +119,33 @@ async function main() {
 		candidateId: candidate.id, reviewId: capabilityReviewId(candidate, rule),
 		status: 'confirmed', reviewerId: 'simulated-reviewer'
 	};
-	const after = await deploy('inventory-v2', ({ ok, result }) =>
-		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions);
-	const report = compareCapabilityRuns({ candidate, reviews: [review], rule, before, after, executions });
+	const { trace: after, deniedReads } = await checkCandidate(executions);
+	const pair = { candidate, reviews: [review], rule, before, after, executions };
+	const report = compareCapabilityRuns(pair);
 	assert.equal(report.outcome, 'fixed');
 	assert.equal(report.before.verdict, 'answer-mismatch');
 	assert.equal(report.after.verdict, 'passed');
+	// 只读合成能力无写入和通知渠道。单独运行相邻对象，拒绝记录取自本次 Job。
+	const adjacent = await stock.invoke({ sku: 'A2' }, { warehouse: 'north', canRead: true })
+		.then(() => 'unexpected', error => error.code);
+	const revision = 'inventory-v2';
+	const repair = confirmDeliveryRepair({
+		...pair, baseline: 'inventory-v1', revision, authorized: true, remaining: 1, author: 'fixture',
+		adjacent: { target: 'A2', revision, expected: 'CAPABILITY_NO_RESULT', actual: adjacent },
+		denied: { revision, outcome: 'forbidden', reads: deniedReads, writes: 0, notifications: 0 }
+	});
+	assert.equal(repair.state, 'verified');
+	console.log('stock.read repair verified (simulated review)');
 	console.log(`stock.read ${report.before.verdict} -> ${report.after.verdict} (${report.outcome})`);
 }
 
-main().catch(error => {
+function checkCandidate(executions, inspect) {
+	return deploy('inventory-v2', ({ ok, result }) =>
+		ok ? `${result.sku} 库存 ${result.available}` : '未能查询', executions, inspect);
+}
+
+module.exports = { checkCandidate };
+if (require.main === module) main().catch(error => {
 	console.error(error);
 	process.exitCode = 1;
 });

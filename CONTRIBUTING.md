@@ -30,7 +30,7 @@ npm run lint
 
 - **Docs** — Run `npm run docs:build`, review and commit the generated files. Rerun the build and verify `git diff --exit-code -- docs` against the staged result.
 - **Quick start** — Review the guide and scripts first. With access to npm, Chrome installed and ports 8080 and 9002 free, run `npm run verify:quick-start`. The negative control `npm run verify:quick-start -- --missing-page` must exit 1 with HTTP 500 and a missing `entry.project-list.tpl`. Check cleanup. A download error is inconclusive.
-- **Package** — Run `npm run verify:content` and the [local packaging check](sdd/part6-dx/dx-22.md). Keep release credentials and deployments out of PRs.
+- **Package** — Run `npm run verify:content` and the [local packaging check](sdd/part5-ai-engineering/dx/dx-22.md). Keep release credentials and deployments out of PRs.
 
 ## Send a pull request · 提交变更
 

@@ -41,7 +41,7 @@
 <p>Open an empty folder with Node.js 22.12+ and npm 9+. Copy all four steps or try one at a time. No model key needed. <a href="#guide/assistant.md">Already using skills?</a></p>
 <div class="project-steps">
 <h2>1. Create the project</h2>
-<pre class="request"><code>Use Elpis to build an employee directory with create, read, update and delete operations, departments and access control.
+<pre class="request"><code>Use Elpis (@fsiaonma/elpis) to build an employee directory with create, read, update and delete operations, departments and access control.
 Use synthetic data. Share a local URL and test accounts.</code></pre>
 <p>Add Sam to Engineering. Refresh the page and check that Sam is still listed.</p>
 <h2>2. Monitor a request</h2>
@@ -65,7 +65,7 @@ Use synthetic data. Share a local URL and test accounts.</code></pre>
 <details><summary>More projects · Résumé analysis, handoff and debugging</summary>
 <h2>Build a résumé analyzer</h2>
 <p>Use another empty folder and an environment without service credentials. The optional development skill guides Codex. An application Skill runs when an end user asks a question. You can start with the published 3.0.0 package without installing a development skill.</p>
-<pre class="request"><code>Use Elpis to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code></pre>
+<pre class="request"><code>Use Elpis (@fsiaonma/elpis) to build a résumé analyzer with uploads, text extraction, job matching and chat. Use synthetic résumés and a local mock model. Do not read API keys or call cloud services.</code></pre>
 <ul>
 <li>Upload a Vue and TypeScript résumé and a Python and Django résumé. Switch between frontend and backend jobs. Ask how well each candidate fits. Check the selected record, score and answer.</li>
 <li>Try the first user’s résumé from a different browser session. Confirm denial before any protected read. Check tool results and answers for unnecessary contact details.</li>

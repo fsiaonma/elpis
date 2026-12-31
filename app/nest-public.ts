@@ -84,3 +84,13 @@ export {
   bindCapability, CapabilityError, type CapabilityErrorCode, type CapabilityHandlers,
 } from './capability/execution';
 export { ProjectService } from './modules/project/project.service';
+export * from './delivery/checks';
+export * from './delivery/run';
+export * from './delivery/acceptance';
+export * from './delivery/inspect';
+export * from './delivery/repair';
+export * from './delivery/discover';
+export * from './delivery/knowledge';
+export { replayDeliveryModels, type ReplayFacts, type ReplayObservation, type ReplayScenario,
+  type ReplayOptions, type ReplayDecision } from './delivery/replay';
+export * from './delivery/feedback';

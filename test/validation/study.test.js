@@ -147,10 +147,10 @@ describe('V3-15 受限采集与独立复核', () => {
 
 describe('DX-27 模型对照与成本', () => {
 	let review, historical;
-	before(() => { ({ review, historical } = require('../../sdd/part6-dx/comparison.cjs')); });
+	before(() => { ({ review, historical } = require('../../sdd/part5-ai-engineering/dx/comparison.cjs')); });
 
 	it('按历史判据重算八组，不能将未询问的成功声明与维护成本记为零', () => {
-		const rows = historical(require('../../sdd/part6-dx/replay.json').rows);
+		const rows = historical(require('../../sdd/part5-ai-engineering/dx/replay.json').rows);
 		const result = review(rows);
 		assert.equal(result.passed, 16);
 		assert.equal(result.access, 4);
