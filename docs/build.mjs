@@ -44,7 +44,9 @@ if (!preview) {
   }
 }
 const version = release[1];
-bundle['changelog.md'] = changelog.replaceAll('](./docs/', '](#');
+bundle['changelog.md'] = changelog
+  .replaceAll('](./docs/', '](#')
+  .replaceAll('](./DEVELOPMENT.md)', `](https://github.com/fsiaonma/elpis/blob/v${version}/DEVELOPMENT.md)`);
 
 for (const file of mdFiles) {
   bundle[file] = await readFile(join(docsDir, file), 'utf8');

@@ -83,7 +83,7 @@ async function docs({base,legacy}) {
     }
     checks++;
   };
-  const aliases = {projectjdjs:'projectmainjs','五分钟跑通':'运行前的准备'};
+  const aliases = {'从-220-升级到-300':'从-300-或-220-升级到-310',projectjdjs:'projectmainjs','五分钟跑通':'运行前的准备'};
   for (const [path,old] of Object.entries(base)) {
     if (path==='index.md') continue;
     for (const id of old) await check(path+'#'+id,path,aliases[id] || id);

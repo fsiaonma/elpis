@@ -112,6 +112,9 @@ describe('文档发布产物', () => {
 		assert.match(version, /^3\.\d+\.\d+(?:-rc\.\d+(?:\.\d+)?)?$/);
 		assert.equal(window.ELPIS_VERSION, version);
 		if (version.includes('-rc.')) assert.equal(window.ELPIS_PREVIEW, true);
+		assert.ok(window.DOCS_BUNDLE['changelog.md'].includes(
+			'https://github.com/fsiaonma/elpis/blob/v' + version + '/DEVELOPMENT.md'));
+		assert.ok(read('app.js').includes("'从-220-升级到-300': '从-300-或-220-升级到-310'"));
 		const guide = window.DOCS_BUNDLE['guide/upgrade-3.0.md'];
 		assert.ok(guide.includes('fsiaonma-elpis-' + version + '.tgz'));
 		for (const section of ['发布前试装', '兼容性清单', '回退']) assert.ok(guide.includes('## ' + section));

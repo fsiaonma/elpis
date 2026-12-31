@@ -94,7 +94,7 @@
     {
       label: '版本与社区',
       items: [
-        { path: 'guide/upgrade-3.0.md', label: '从 2.2 升级与回退' },
+        { path: 'guide/upgrade-3.0.md', label: '升级到 3.1 与回退' },
         { path: 'changelog.md', label: '更新日志' },
         { path: 'guide/benchmark-3.0.md', label: '3.0 工程研究', archive: true },
         { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0', archive: true },
@@ -118,6 +118,7 @@
       '五项目联动': '22-历史演示--五项目联动',
       '独立使用': '现在如何验证',
     },
+    'guide/upgrade-3.0.md': { '从-220-升级到-300': '从-300-或-220-升级到-310' },
     'guide/structure.md': { '30的能力模块': '30-的能力模块' },
     'ai/overview.md': { '五分钟跑通': '运行前的准备' },
     'frontend/model.md': { 'projectjdjs': 'projectmainjs' },
