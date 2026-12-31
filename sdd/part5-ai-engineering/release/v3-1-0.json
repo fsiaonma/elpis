@@ -315,5 +315,64 @@
     "asset": "https://github.com/fsiaonma/elpis/releases/download/v3.1.0/fsiaonma-elpis-3.1.0.tgz",
     "digest": "sha256:a64f78c0d21e86f827091b4e8965ddc49a1742d75ba93e64c43457bf595d0ba5",
     "pagesRun": "https://github.com/fsiaonma/elpis/actions/runs/52924417545"
+  },
+  "previousLatest": "3.0.0",
+  "publish": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.1.0",
+    "latest": "3.1.0",
+    "publishedAt": "2026-12-31T07:59:46.253Z",
+    "tarball": "https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-3.1.0.tgz",
+    "integrity": "sha512-pnQu4ejKr4ChXapkh/QOZfq5OLzPRfVJNIrygfyyaiep7NtDXkdc+c979oPjr9OxD6aY4mBPGC0LXENRmZz72Q==",
+    "shasum": "2aa228a75641cdfe8de920900832718a8f54bfcb",
+    "fileCount": 581,
+    "unpackedSize": 1834621
+  },
+  "registryInstalls": [
+    {
+      "node": "v22.22.0",
+      "requested": "@fsiaonma/elpis@3.1.0",
+      "installed": "3.1.0",
+      "offlineCi": true,
+      "lockSha256": "d04c5e9ab2b89914273c33e81357334b0f6f946519f34c08ee44e435820ef4cf",
+      "verifiedFiles": 581,
+      "productionEntries": 324,
+      "productionMatches": 0,
+      "restoredVersions": [
+        "2.2.0",
+        "3.0.0"
+      ],
+      "restoredTraceCount": 2,
+      "forwardTraceCount": 5
+    },
+    {
+      "node": "v24.24.0",
+      "requested": "@fsiaonma/elpis",
+      "installed": "3.1.0",
+      "offlineCi": true,
+      "lockSha256": "ec146f6639414f8d827f58c54c13d4621b274557d5b3c0f24a1274910851db05",
+      "verifiedFiles": 581,
+      "productionEntries": 324,
+      "productionMatches": 0,
+      "restoredVersions": [
+        "2.2.0",
+        "3.0.0"
+      ],
+      "restoredTraceCount": 2,
+      "forwardTraceCount": 5
+    }
+  ],
+  "quickStart": {
+    "modes": [
+      "dev",
+      "prod"
+    ],
+    "widths": [
+      1366,
+      390
+    ],
+    "signedRequest": "passed",
+    "unsignedCode": 445,
+    "recovery": "passed"
   }
 }

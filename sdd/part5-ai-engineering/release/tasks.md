@@ -738,7 +738,7 @@ macOS arm64、Node 22.22.0、npm 10.9.4。最终运行各组有重叠，计数�
 - [x] 核对已推送的 `83b185c`，升级清单、回归、文档与发布说明。
 - [x] 验证候选归档、兼容与回退，登记摘要。
 - [x] 推送正式标签、发布 GitHub Release，核对远端归档及官网。
-- [ ] 发布 npm，核对公开包与回装结果。
+- [x] 发布 npm，核对公开包与回装结果。
 
 整合提交已快进推送，原工作树未提交内容保持不变。[官网部署](https://github.com/fsiaonma/elpis/actions/runs/52921670012)成功。新版本回归先出现 7 个失败，修正目录和版本引用，区分变更日志最新章节、历史命令、旧版回退摘要与本版安装说明。首轮官网内容检查另发现静态入口旧安装号与发布说明漏列示例。保留 3.0.0 正式记录与旧试用分母，OP-08～10 仍待验。
 
@@ -756,3 +756,15 @@ macOS arm64、Node 22.22.0、npm 10.9.4。最终运行各组有重叠，计数�
 `main` 和附注标签 [v3.1.0](https://github.com/fsiaonma/elpis/releases/tag/v3.1.0) 一起推到 `4c98010`。在空目录取回远端标签，核对标签对象和目标提交。用 `npm ci --ignore-scripts --offline`、`npm pack --offline` 和 `npm run verify:content -- <归档>` 重建核验，归档与已验收包逐字节相同。`npm run docs:build` 未产生差异。
 
 从 GitHub 下载 Release 附件后再次逐字节比对。匿名 API 返回的 latest 指向本版。`dx/check-github.cjs` 原先仍比对 3.0.0，先复现标签与说明不匹配，再按本版[封存记录](v3-1-0.json)更新，补查附件名称、大小、摘要与地址。按 [DX-18](../dx/dx-18.md) 用公开响应复验通过。[Pages 部署](https://github.com/fsiaonma/elpis/actions/runs/52924417545)成功，线上中英文首页、文档与脚本共六份文件和本地构建一致。默认入口展示 3.1.0 安装命令。
+
+### 3.1.0 · npm 发布与回装
+
+[公开包](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.1.0)登记于 `2026-12-31T07:59:46.253Z`，`latest` 从 3.0.0 更新为 3.1.0。使用已核验的 `fsiaonma-elpis-3.1.0.tgz` 发布。前两次网页认证到期时注册表仍未收录，重新认证后收到一次发布成功回执。处理期间 `npm view` 曾返回旧版和 404，待注册表更新后复查，未重复提交。
+
+- `npm view @fsiaonma/elpis@latest version` 和 `npm view @fsiaonma/elpis@3.1.0 dist.integrity` 核对版本与摘要。独立缓存 `npm pack @fsiaonma/elpis@3.1.0 --ignore-scripts`、匿名下载的[官方归档](https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-3.1.0.tgz)、GitHub 附件与标签构建件逐字节一致。
+- 两个空应用直接连接 npm 官方源。Node 22.22.0 指定 `@fsiaonma/elpis@3.1.0`，Node 24.24.0 不指定版本，两次均装到 3.1.0。各用 `npm install --save-exact --omit=dev --ignore-scripts --engine-strict` 安装，`npm ls --omit=dev --all` 通过。核对锁中下载地址、完整性及全部 581 个安装文件，再验证根入口、Nest 入口、CLI、Web 和 Agent 模板预览与生成、库存示例和推荐用例。推荐用例修复前拦下 AC-02 多余字段，修复后通过，拒绝路径始终零读取。
+- 两次安装均遇到连接重置。Node 22 的第三方二进制依赖下载中断，在新目录使用本轮独立缓存重试，从官方源补齐。Node 24 在连接停滞后复用本轮快速开始下载的第三方依赖，移除其中的 Elpis 缓存项。首次重试遇到失效索引，`npm cache verify` 后重试。npm 报归档缓存警告并自动重取。元数据和归档请求均由官方源返回 200，摘要与验收包一致。两次均安装 298 个包。npm 10.9.4 与 11.21.3 的锁仅 `libc` 字段有差异，所有包版本、下载地址和完整性相同。两份锁再分别于空目录执行 `npm ci --offline --engine-strict --omit=dev --ignore-scripts`，逐文件核对通过，锁与依赖树各自一致。
+- 两个 Node 版本均用公开下载件执行 `node sdd/part5-ai-engineering/release/v3-23/verify.cjs <下载件>` 并复用本次 3.0.0 回退检查。恢复 2.2.0 与 3.0.0 原锁后均能继续同一会话。原备份与增量备份分别恢复，Trace 条数为 2 和 5。
+- `v3-22/audit.cjs` 对照同一份 OSV 快照，两份新锁各覆盖 324 条生产依赖记录（含 Elpis），均未命中。详见[实测数据](v3-1-0.json)。主仓开发依赖风险仍见上文。
+- `npm run verify:quick-start` 从文档新建应用并安装公开包。开发与生产模式分别用 Chrome 在 1366 和 390 像素宽度验证跳转、签名访问、无签名拒绝与恢复。OP-08～10 保持待验。
+- 收尾执行 `npm run build`、`npm run verify:content -- <npm 下载件>` 和 `dx/check-github.cjs` 均通过。首次指定的 Mocha 路径不存在，改用项目入口 `_ENV=local node node_modules/.bin/mocha 'test/release/*.test.js'`，两版 Node 各通过 125/125。临时发布登录已注销。

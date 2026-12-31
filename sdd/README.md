@@ -12,7 +12,7 @@
 | 2 · Nest | [规格](part2-nest/spec.md) | [方案](part2-nest/plan.md) | [任务板](part2-nest/tasks.md) | |
 | 1 · Vite | [规格](part1-vite/spec.md) | [方案](part1-vite/plan.md) | [任务板](part1-vite/tasks.md) | [Demo 接入约束原文](part1-vite/demo-constraints.md) |
 
-原 Part 5～9 合并为 Part 5，历史任务号 V3、DX、WEB、APP、CA 均可从[专项索引](part5-ai-engineering/README.md)查到。Part 6 使用 VD 编号，Part 7 使用 OP 编号。3.0.0 已正式发布，3.1.0 的正式交付状态见发布任务板。
+原 Part 5～9 合并为 Part 5，历史任务号 V3、DX、WEB、APP、CA 均可从[专项索引](part5-ai-engineering/README.md)查到。Part 6 使用 VD 编号，Part 7 使用 OP 编号。3.1.0 已正式发布，见[回装验收记录](part5-ai-engineering/release/tasks.md#310--2026-12-31)。Part 7 的 OP-08～10 仍待验。
 
 ## spec → plan → tasks → implement
 

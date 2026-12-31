@@ -1,6 +1,10 @@
-# Elpis 3.0 研发与发布记录
+# Elpis 3.x 研发与发布记录
 
 [Part 5 总览](../README.md) · [全部阶段](../../README.md) · [产品决策](product.md) · [规格](spec.md) · [方案](plan.md) · [任务板](tasks.md) · [后续会话](start.md)
+
+## 3.1.0 正式发布
+
+2026-12-31 发布 [GitHub Release](https://github.com/fsiaonma/elpis/releases/tag/v3.1.0) 和 [npm 包](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.1.0)。Node 22、24 的空应用回装通过。见[发布与回装步骤](tasks.md#310--2026-12-31)和[归档、标签与实测数据](v3-1-0.json)。应用现场验收仍以 [Part 7 任务板](../../part7-production/tasks.md)为准。
 
 ## 发布结论
 
