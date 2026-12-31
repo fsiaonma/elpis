@@ -306,4 +306,9 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 双语 3.1.0 指南从 npm 安装走到交付检查，明确未验范围。
 
   首轮两项断言分别缺少 npm 路径和完整交付步骤。改用同一组示例命令生成中英文与无脚本指南，修正英文预览措辞及中文总览的旧版标签页标题，保留旧锚点。已核对正式包生成项目的规则和调用方，审核首次快照后运行 `capability snapshot --check` 和 `npm run delivery`，两者分别返回 matched 和 passed，限合成服务端检查。`npm run docs:build`、coding-agent、docs、website 共 61 项通过。`node scripts/website/prompt.cjs` 初次在换章时读取旧菜单，改为等上一份菜单退出后测位置，保留布局断言。复跑双语 1440、390、320 像素与无脚本路径通过。
-- [ ] 官网沿用 Skill 区和库存案例展示模板选择与回归过程，核对窄屏、无脚本与文档跳转。
+
+- [x] 官网沿用 Skill 区和库存案例展示模板选择与回归过程，核对窄屏、无脚本与文档跳转。
+
+  旧首页缺少可选模板和交付命令，新增断言先失败。现在可键盘选择模板，复制只读预览命令。实测 npm 正式包预览 Web 22 个文件、Agent 14 个文件，均未写入项目。库存示例保留拒绝、错误回答和修复三个结果。两种语言的应用页只更新共享样式摘要。
+
+  `npm run build`、`npm run lint`、`npm run verify:content`、`npm test` 634/634 通过。重跑 `npm run docs:build` 后 146 个跟踪文件逐字节一致。Chrome 运行 `scripts/website/` 下的 `prompt.cjs`、`mobile.cjs`、`home.cjs`、`routes.cjs` 均通过，覆盖 320、390 和 1440 像素、静态指南、键盘与复制、57 页、790 个链接、405 个锚点、16 个英文章节和 70 个历史入口。只更新主仓文档与展示，已发 npm 包内的 README 保持原样，OP-08～10 待验。

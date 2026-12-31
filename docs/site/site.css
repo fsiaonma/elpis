@@ -400,7 +400,32 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .site .preview-link:hover, .site .version-preview a:hover {color:white}
 .site .version-preview {padding:clamp(36px,4.5vw,80px) 0;border-bottom:1px solid var(--rule)}
 .site .version-preview h2 {margin:12px 0;line-height:1.25;font-size:clamp(25px,2.1vw,40px);text-wrap:balance}
-.site .version-preview .skills-intro,.site .version-preview .starter-link {display:flex;flex-wrap:wrap;gap:4px 14px;color:#c2cee3;line-height:1.65}
+.site .version-preview .skills-intro {display:flex;flex-wrap:wrap;gap:4px 14px;color:#c2cee3;line-height:1.65}
+.site .starter-strip {display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center;margin-top:32px}
+.site .starter-strip h3 {font-size:21px}
+.site .starter-strip p,.delivery-steps {color:#bbcbe4;font-size:15px;line-height:1.65}
+.site .starter-strip p {margin:8px 0 12px;text-wrap:pretty}
+.site .starter-strip a {font-size:15px}
+.starter-strip p code {white-space:nowrap;color:#d5e6ff}
+.starter-picker {border:0;padding:0;margin:0;min-width:0;position:relative}
+.starter-picker :is(legend,input) {position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;padding:0}
+.starter-picker label {display:inline-block;cursor:pointer;color:#bbcbe4;padding:7px 16px;border-radius:9px;font-size:14px;font-weight:550}
+.starter-picker label:hover {color:white}
+.starter-picker input:focus-visible + label {outline:3px solid #99c5ff;outline-offset:2px}
+.starter-picker input:checked + label {color:#d5e6ff;background:#20365a}
+.starter-example {display:none}
+#starter-web:checked ~ [data-starter=web],#starter-agent:checked ~ [data-starter=agent] {display:block}
+.starter-picker .command {padding:7px 10px 7px 16px;border:1px solid var(--rule);border-radius:12px;background:#0e182d;position:relative}
+.starter-picker .command code {flex:1;min-width:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere;text-wrap:balance;color:#d5e2fa}
+.starter-picker .command [role=status] {position:absolute;right:0;top:100%;color:#adcbff}
+.delivery-steps {padding-left:1.4em;margin:20px 0 0}
+.delivery-steps li {padding-inline-start:.5em}
+.delivery-steps li + li {margin-top:14px}
+.delivery-steps li::marker {color:#95baff}
+.delivery-steps code {display:block;color:#d5e6ff;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:1050px) {
+  .site .starter-strip {grid-template-columns:1fr;gap:20px}
+}
 .skill-list,.skill-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
 .site .skill-list article {background:#101b32;border:1px solid var(--rule);padding:22px;border-radius:16px}
 .site .skill-list h3 {font-size:20px;margin:0 0 10px}

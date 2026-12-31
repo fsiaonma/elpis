@@ -50,7 +50,7 @@
   </div>
 </noscript>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.1.0-9c2888dbaaf4">
+<link rel="stylesheet" href="./site/site.css?v=3.1.0-f3cb482845d3">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -112,7 +112,28 @@
     <span role="status"></span>
   </div></article>
   </div>
-  <p class="starter-link"><a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">试用 Web 和离线 Agent 模板 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> 自动生成 AGENTS.md，方便下一次接手。</p>
+  <div class="starter-strip">
+    <div>
+      <h3>先试一个模板</h3>
+      <p>安装 Elpis 3.1.0 后可预览文件。核对后加 <code>--write</code> 生成项目和 AGENTS.md。</p>
+      <a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">从创建到验证 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <fieldset class="starter-picker">
+      <legend>选择起步模板</legend>
+      <input type="radio" name="starter" id="starter-web" checked><label for="starter-web">Web</label><input type="radio" name="starter" id="starter-agent"><label for="starter-agent">离线 Agent</label>
+      <div class="starter-example" data-starter="web">
+        <p>在问候页面输入 Mina，核对签名接口的返回值。</p>
+        <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs web my-web</code>
+          <button type="button" data-clip hidden aria-label="复制预览命令 · Web"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
+        </div>
+      </div><div class="starter-example" data-starter="agent">
+        <p>查库存、拒绝越权读取，再验证助手的回答。</p>
+        <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs agent my-agent</code>
+          <button type="button" data-clip hidden aria-label="复制预览命令 · 离线 Agent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
+        </div>
+      </div>
+    </fieldset>
+  </div>
 </section>
 <section class="wrap coding-prompt">
   <p class="kicker">人力资源应用实战</p>
@@ -255,10 +276,14 @@
   <div>
     <p class="kicker">AI WORKFLOW</p>
     <h2>“已完成”就算查到了吗？</h2>
-    <p class="lead">让编程助手检查一次库存查询。先找出谁有权读取，再对照服务端记录和最终回答，看看改动修复了什么。</p>
+    <p class="lead">在离线 Agent 模板里，先查权限，再核对库存和回答。</p>
+    <ol class="delivery-steps">
+      <li><code>./node_modules/.bin/elpis delivery stock.read --plan</code>只读查看候选调用方和建议测试。</li>
+      <li><code>npm run delivery</code>审核快照与脚本，获准后再运行。结果仅覆盖合成数据。</li>
+    </ol>
     <a class="read-on" href="./stock-demo.html">45 秒演示 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="read-on" href="./read/index.html#guide/ai-maintenance.md" data-route="#guide/ai-maintenance.md">复现库存示例 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="read-on" href="./read/index.html#guide/collaboration.md" data-route="#guide/collaboration.md">查看协作对话 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">跟着步骤验证 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="./read/index.html#guide/ai-maintenance.md" data-route="#guide/ai-maintenance.md">排查错误回答 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
   <div class="receipt">
     <div><strong>stock.read</strong><span>合成数据 · 预期结果</span></div>

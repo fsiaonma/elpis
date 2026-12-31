@@ -171,6 +171,30 @@ export function readerHeader(en) {
   return `<div class="site reader-nav">${nav}</div>`;
 }
 
+function starters({guide, tr}, version) {
+  const modes = [
+    ['web', 'Web', tr('在问候页面输入 Mina，核对签名接口的返回值。','Enter Mina on the page and check the signed API response.')],
+    ['agent', tr('离线 Agent','Offline agent'), tr('查库存、拒绝越权读取，再验证助手的回答。','Check stock, deny unauthorized reads and verify the reply.')],
+  ];
+  return `<div class="starter-strip">
+    <div>
+      <h3>${tr('先试一个模板','Try a starter')}</h3>
+      <p>${tr('安装 Elpis '+version+' 后可预览文件。核对后加', 'After installing Elpis '+version+', preview the files. Add')} <code>--write</code> ${tr('生成项目和 AGENTS.md。','to generate the app and AGENTS.md.')}</p>
+      <a href="${guide}#guide/codex-3.1.md">${tr('从创建到验证','From setup to verification')} ${icon('arrow')}</a>
+    </div>
+    <fieldset class="starter-picker">
+      <legend>${tr('选择起步模板','Choose a starter')}</legend>
+      ${modes.map(([id,label],i) => `<input type="radio" name="starter" id="starter-${id}"${i ? '' : ' checked'}><label for="starter-${id}">${label}</label>`).join('')}
+      ${modes.map(([id,label,description]) => `<div class="starter-example" data-starter="${id}">
+        <p>${description}</p>
+        <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs ${id} my-${id}</code>
+          <button type="button" data-clip hidden aria-label="${tr('复制预览命令','Copy preview command')} · ${label}">${icon('copy')}${icon('tick')}</button><span role="status"></span>
+        </div>
+      </div>`).join('')}
+    </fieldset>
+  </div>`;
+}
+
 function landing(ctx, version, {style, sky, script, viewerScript}) {
   const {root, tr, gallery} = ctx;
   return `<link rel="stylesheet" href="${root}site/site.css?v=${style}">
@@ -189,7 +213,7 @@ ${hero(version,ctx)}
     <article><h3>${tr("检查权限","Check access")}</h3>${request(null,tr("检查权限","Check access"),tr("$elpis-security 用测试账号检查只读用户能否删除员工，核对数据有没有变化。","$elpis-security Test a read-only account’s delete request. Did any records change?"),tr)}</article>
     <article><h3>${tr("验证修复","Verify a fix")}</h3>${request(null,tr("验证修复","Verify a fix"),tr("$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。","$elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix."),tr)}</article>
   </div>
-  <p class="starter-link"><a href="${ctx.guide}#guide/codex-3.1.md">${tr('试用 Web 和离线 Agent 模板','Try the Web and offline agent starters')} ${icon('arrow')}</a> ${tr('自动生成 AGENTS.md，方便下一次接手。','Both include AGENTS.md for handoff.')}</p>
+  ${starters(ctx,version)}
 </section>
 ${scenarios(ctx)}
 <section class="wrap showcase" id="applications">

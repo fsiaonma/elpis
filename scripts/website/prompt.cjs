@@ -23,6 +23,25 @@ run(async (open, base) => {
           // Mock clipboard writes. Never touch the host clipboard.
           await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.copied=t;}}}));
         }
+        const picker = page.locator('.starter-picker');
+        for (const mode of ['web','agent']) {
+          if (mode === 'agent') {
+            await picker.locator('#starter-web').focus();
+            await page.keyboard.press('ArrowRight');
+          }
+          assert.ok(await picker.locator('#starter-' + mode).isChecked());
+          const current = picker.locator('.starter-example:visible');
+          assert.equal(await current.count(), 1);
+          const command = 'node node_modules/@fsiaonma/elpis/starter/start.cjs ' + mode + ' my-' + mode;
+          assert.equal(await current.locator('.command code').textContent(), command);
+          assert.ok(await picker.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth));
+          const copy = current.locator('[data-clip]');
+          assert.equal(await copy.isVisible(), javaScriptEnabled);
+          if (javaScriptEnabled) {
+            await copy.click();
+            assert.equal(await page.evaluate(() => window.copied), command);
+          }
+        }
         const skills = page.locator('[data-skill]');
         assert.equal(await skills.count(),4);
         const requests = [];

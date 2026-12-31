@@ -176,3 +176,21 @@ it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
 		.map(file => fs.statSync(path.resolve(__dirname,'../../docs',file)).size);
 	assert.ok(bytes.reduce((a,b)=>a+b) <= 500*1024);
 });
+
+it('WEB-03/08 两种起步模板只复制预览，库存回归区分计划与执行', () => {
+	const guide = read('guide/codex-3.1.md');
+	for (const file of ['index.html', 'en/home/index.html']) {
+		const home = read(file);
+		const picker = home.match(/<fieldset class="starter-picker">([\s\S]*?)<\/fieldset>/)?.[1];
+		assert.ok(picker, file);
+		assert.doesNotMatch(picker, /--write/);
+		for (const mode of ['web', 'agent']) {
+			const command = 'node node_modules/@fsiaonma/elpis/starter/start.cjs ' + mode + ' my-' + mode;
+			assert.ok(picker.replaceAll('<wbr>', '').includes('<code>' + command + '</code>') && guide.includes(command + '\n'));
+		}
+		const flow = home.split('<section class="wrap workflow">')[1].split('</section>')[0];
+		for (const part of ['elpis delivery stock.read --plan', 'npm run delivery', '#guide/codex-3.1.md', 'answer-mismatch', 'passed (fixed)']) {
+			assert.ok(flow.includes(part), file + ' → ' + part);
+		}
+	}
+});
