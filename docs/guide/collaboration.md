@@ -40,7 +40,7 @@
 <details>
 <summary>找不到框架，或需要持续监控？</summary>
 
-- 指定 @fsiaonma/elpis@3.1.0 并附上[快速开始](#guide/quick-start.md)。已有项目保留锁定版本。
+- 指定官方包 @fsiaonma/elpis 并附上[快速开始](#guide/quick-start.md)。已有项目保留锁定版本。
 - 应用负责记录脱敏日志。需要持续告警时，将失败率和延迟接入自己的监控平台。
 - 先核对有效签名的只读身份，再核对缺少签名的管理员请求。[查看服务端鉴权](#server/auth.md)。
 
@@ -66,14 +66,14 @@
 
 ## 换成自己的项目
 
-[配置 Skill 与交接规则](#guide/assistant.md) · [试用 3.1.0 模板](#guide/codex-3.1.md) · [查看清单应用](#guide/crud.md)
+[配置 Skill 与交接规则](#guide/assistant.md) · [试用项目模板](#guide/codex-3.1.md) · [查看清单应用](#guide/crud.md)
 
 <details>
 <summary>更多项目 · 简历分析、增加推荐和面试排错</summary>
 
 ## 创建 AI 简历分析应用
 
-另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。Elpis 开发 Skill 供编程助手参考，3.1.0 也可以不安装它。应用 Skill 则是用户提问时由运行时调用的业务工具。
+另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。编程助手可按需安装 Elpis 开发 Skill。应用 Skill 则是用户提问时由运行时调用的业务工具。
 
 ```text
 请使用 Elpis（@fsiaonma/elpis）帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。

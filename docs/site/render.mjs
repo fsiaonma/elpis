@@ -77,20 +77,21 @@ function scenarios({guide, tr}) {
       <p class="task-check">${icon('tick')}${check}</p>
     </article>`).join('\n    ')}
   </div>
-  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。本指南使用 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. This guide uses ')}<b>@fsiaonma/elpis@3.1.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
+  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。把', 'For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. Share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('发给 Codex。已有项目沿用锁文件。',' with Codex. Keep the lockfile in existing projects.')}</p>
 </section>`;
 }
 
-function hero(version, {guide,tr,en}) {
+function hero({guide,tr,en}) {
   const rings = tr('星环彼岸','Beyond the rings');
   const pause = tr('暂停星空','Pause sky');
   return `<section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
-    <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"${en ? ' ' + external : ''}><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
-      <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('起步模板','Starters')} ${icon('arrow')}</a>
+    <div class="intro-links">
+      <a class="preview-link" href="${guide}#guide/codex-3.1.md"><i></i>${tr('试用模板','Try a starter')} ${icon('right')}</a>
+      <a class="changes-link" href="${tr('#changelog.md',repo+'/releases')}"${en ? ' ' + external : ''}>${tr('更新日志','Release notes')} ${icon(en ? 'out' : 'arrow')}</a>
     </div>
-    <h1>Elpis ${version.split('.', 2).join('.')}</h1>
+    <h1>Elpis</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
@@ -173,7 +174,7 @@ export function readerHeader(en) {
   return `<div class="site reader-nav">${nav}</div>`;
 }
 
-function starters({guide, tr}, version) {
+function starters({guide, tr}) {
   const modes = [
     ['web', 'Web', tr('在问候页面输入 Mina，核对签名接口的返回值。','Enter Mina on the page and check the signed API response.')],
     ['agent', tr('离线 Agent','Offline agent'), tr('查库存、拒绝越权读取，再验证助手的回答。','Check stock, deny unauthorized reads and verify the reply.')],
@@ -181,7 +182,7 @@ function starters({guide, tr}, version) {
   return `<div class="starter-strip">
     <div>
       <h3>${tr('先试一个模板','Try a starter')}</h3>
-      <p>${tr('安装 Elpis '+version+' 后可预览文件。核对后加', 'After installing Elpis '+version+', preview the files. Add')} <code>--write</code> ${tr('生成项目和 AGENTS.md。','to generate the app and AGENTS.md.')}</p>
+      <p>${tr('安装 Elpis 后可预览文件。核对后加', 'After installing Elpis, preview the files. Add')} <code>--write</code> ${tr('生成项目和 AGENTS.md。','to generate the app and AGENTS.md.')}</p>
       <a href="${guide}#guide/codex-3.1.md">${tr('从创建到验证','From setup to verification')} ${icon('arrow')}</a>
     </div>
     <fieldset class="starter-picker">
@@ -197,17 +198,23 @@ function starters({guide, tr}, version) {
   </div>`;
 }
 
-function landing(ctx, version, {style, sky, script, viewerScript}) {
+function landing(ctx, {style, sky, script, viewerScript}) {
   const {root, tr, gallery} = ctx;
   return `<link rel="stylesheet" href="${root}site/site.css?v=${style}">
 <div class="site">
 ${header(ctx)}
 <div data-sky-src="${root}site/sky.js?v=${sky}">
 <div role="main">
-${hero(version,ctx)}
-<section class="wrap version-preview">
-  <p class="kicker">${tr('3.1.0 · 可选开发工具','3.1.0 · Optional developer tools')}</p>
-  <h2>${tr('今天想让 Codex 做什么？','What should Codex do today?')}</h2>
+${hero(ctx)}
+<section class="wrap getting-started">
+  <p class="kicker">${tr('从一个小应用开始','GET STARTED')}</p>
+  <h2>${tr('做一个 Web 应用，或给它加上 AI 助手','Build a Web app or add an AI assistant')}</h2>
+  <p class="lead">${tr('用 Vue 写页面，用 NestJS 写接口。给应用加上 AI 助手时，页面和对话可以共用同一套业务逻辑和权限检查。','Build pages with Vue and APIs with NestJS. Your dashboard and chat assistant can call the same service and share its permission checks.')}</p>
+  ${starters(ctx)}
+</section>
+<section class="wrap getting-started">
+  <p class="kicker">${tr('可选的 Codex Skill','OPTIONAL CODEX SKILLS')}</p>
+  <h2>${tr('让 Codex 开发功能、排查问题和验证修复','Build, debug and verify changes with Codex')}</h2>
   <p class="skills-intro"><a href="${ctx.guide}#guide/assistant.md">${tr('安装四个 Skill','Install the four skills')} ${icon('arrow')}</a> ${tr('重开会话。新项目先按 SDD 写规格、定方案、拆任务。','Start a new session. New projects start with SDD — a spec, a plan and tasks.')}</p>
   <div class="skill-list">
     <article><h3>${tr("开发项目","Start a project")}</h3>${request(null,tr("开发项目","Start a project"),tr("$elpis-dev 帮我建一个员工管理系统，能新增员工、调岗，支持只读账号。","$elpis-dev Build an employee directory with transfers and a read-only role."),tr)}</article>
@@ -215,7 +222,6 @@ ${hero(version,ctx)}
     <article><h3>${tr("检查权限","Check access")}</h3>${request(null,tr("检查权限","Check access"),tr("$elpis-security 用测试账号检查只读用户能否删除员工，核对数据有没有变化。","$elpis-security Test a read-only account’s delete request. Did any records change?"),tr)}</article>
     <article><h3>${tr("验证修复","Verify a fix")}</h3>${request(null,tr("验证修复","Verify a fix"),tr("$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。","$elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix."),tr)}</article>
   </div>
-  ${starters(ctx,version)}
 </section>
 ${scenarios(ctx)}
 <section class="wrap showcase" id="applications">
@@ -240,11 +246,11 @@ function metadata(base, {en,full}) {
   <link rel="alternate" hreflang="x-default" href="${zh}">`;
 }
 
-async function standalone(ctx, assets, version) {
+async function standalone(ctx, assets) {
   const {en, full, root, guide, home, tr} = ctx;
   const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
   const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Ask Codex to build a TypeScript app with Elpis. Try prompts for an employee directory, résumé analysis, candidate ranking and debugging.';
+  const description = full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>
@@ -260,11 +266,11 @@ ${full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
-  <p>${tr(`这 ${applications.length} 个应用都用 Elpis 3.0.0 构建。点击卡片全屏体验，展开「查看实现」了解业务规则和源码。`,`Explore ${applications.length} apps built with Elpis 3.0.0. Select a card for a full-screen demo or expand “Inside the app” to see the business rules and source code.`)}</p>
+  <p>${tr(`用 Elpis 构建的 ${applications.length} 个应用涵盖商品设计、旅行规划和知识检索等场景。点击卡片全屏体验，展开「查看实现」了解业务规则和源码。`,`Explore ${applications.length} apps built with Elpis, from product design and trip planning to knowledge search. Select a card for a full-screen demo or expand “Inside the app” to see the business rules and source code.`)}</p>
   <div class="app-grid">${cards(ctx)}</div>
 </main>
 <footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>
-${viewer(ctx,assets.viewerScript)}` : '<body>\n'+landing(ctx, version, assets)}
+${viewer(ctx,assets.viewerScript)}` : '<body>\n'+landing(ctx, assets)}
 </body>
 </html>
 `;
@@ -273,7 +279,7 @@ ${viewer(ctx,assets.viewerScript)}` : '<body>\n'+landing(ctx, version, assets)}
   await writeFile(new URL('index.html',dir),html);
 }
 
-export async function renderSite(html, version, assetVersion, base) {
+export async function renderSite(html, assetVersion, base) {
   const assets = {
     base,
     style: await assetVersion('site/site.css'),
@@ -282,10 +288,10 @@ export async function renderSite(html, version, assetVersion, base) {
     sky: await assetVersion('site/sky.js'),
   };
   for (const ctx of [context(false,true), context(true,true), context(true,false)]) {
-    await standalone(ctx, assets, version);
+    await standalone(ctx, assets);
   }
   // Plain links remain usable if scripts are disabled or blocked.
-  const markup = landing(context(false,false),version,assets)
+  const markup = landing(context(false,false),assets)
     .replace(/href="(#[^"]+\.md(?:#[^"]+)?)"/g, (_, route) => {
       const chapter = route.split('#')[1];
       const fallback = chapter === 'ai/overview.md' ? './ai/overview.md' : './read/index.html#'+chapter;

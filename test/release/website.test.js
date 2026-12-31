@@ -34,7 +34,7 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => {
 	const html = read('index.html');
 	const landing = html.split('<div class="site"')[1]?.split('<!-- /landing -->')[0];
-	assert.ok(landing && landing.includes('<h1>Elpis 3.1</h1>'));
+	assert.ok(landing && landing.includes('<h1>Elpis</h1>'));
 	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('data-route="'+hash+'"'));
 	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
 	assert.doesNotMatch(landing, /class="sidebar"/);
@@ -56,12 +56,12 @@ it('WEB-03/08 双语首页标语只强调 AI 全栈，中文高亮后留一个�
 	}
 });
 
-it('WEB-03/08 框架定位紧随 Elpis 3.1，品牌口号作为下方描述', () => {
+it('WEB-03/08 框架定位紧随 Elpis，品牌口号作为下方描述', () => {
 	for (const [file, line] of [
 		['index.html', '当 AI 赋予我们穿越星际的速度，Elpis 让我们始终知道方向。'],
 		['en/home/index.html', 'Beyond Code. Guided by Elpis.'],
 	]) {
-		const hero = read(file).match(/<h1>Elpis 3\.1<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
+		const hero = read(file).match(/<h1>Elpis<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
 		assert.ok(hero, file);
 		if (file === 'index.html') assert.doesNotMatch(hero[1], /<br\b/);
 		assert.equal(hero[1].replace(/<[^>]*>/g, ''), line);
@@ -203,5 +203,20 @@ it('WEB-03/08 GitHub 按钮和源码链接保留官网原页', () => {
 			assert.match(link, /target="_blank"/, file + ' ' + link);
 			assert.match(link, /rel="noopener noreferrer"/, file + ' ' + link);
 		}
+	}
+});
+
+it('WEB-03/08 双语产品入口按用途介绍 Elpis，版本变更有独立入口', () => {
+	for (const file of ['index.html','en/home/index.html','applications/index.html','en/applications/index.html']) {
+		const html = read(file);
+		const copy = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+		assert.doesNotMatch(copy, /(?:Elpis |@fsiaonma\/elpis@|v)\d+\.\d+|\b\d+\.\d+\.\d+\b/, file);
+		if (file.includes('applications')) continue;
+		assert.ok(html.includes(file.startsWith('en/') ? 'github.com/fsiaonma/elpis/releases' : '#changelog.md'), file);
+		for (const term of ['Vue', 'NestJS', 'Web', 'Agent']) assert.ok(copy.includes(term), file + ' ' + term);
+	}
+	for (const page of ['index', 'guide/collaboration', 'guide/assistant', 'guide/codex-3.1', 'guide/whats-new']) {
+		const copy = read(page + '.md').replace(/\]\([^)]+\)/g, ']');
+		assert.doesNotMatch(copy, /Elpis \d+\.\d+|@fsiaonma\/elpis@|\b3\.[01]\.\d+\b/, page);
 	}
 });

@@ -21,8 +21,10 @@ function check(root, archive) {
 		assert.ok(body.split('\n').includes(setup), file + ' · ' + setup);
 		assert.doesNotMatch(body, /@fsiaonma\/elpis@/, file);
 	}
-	for (const file of ['docs/guide/quick-start.md',
-		'docs/index.html', 'docs/en/index.html', 'CHANGELOG.md', release]) {
+	const landing = read('docs/index.html');
+	assert.ok(landing.includes('<code>' + setup + '</code>'), 'docs/index.html');
+	assert.doesNotMatch(landing, /@fsiaonma\/elpis@/, 'docs/index.html');
+	for (const file of ['docs/guide/quick-start.md', 'docs/en/index.html', 'CHANGELOG.md', release]) {
 		// Prior releases keep their own exact install commands.
 		const content = file === 'CHANGELOG.md' ? read(file).split(/^## /m)[1] : read(file);
 		assert.ok(content.includes(install), file + ' · ' + install);
@@ -30,8 +32,8 @@ function check(root, archive) {
 			assert.equal(match[0], install, file);
 		}
 	}
-	assert.ok(read('docs/index.html').includes('window.ELPIS_VERSION="' + pkg.version + '"'), 'docs/index.html');
-	assert.ok(read('docs/en/index.html').includes('<small>' + tag + '</small>'), 'docs/en/index.html');
+	assert.ok(landing.includes('window.ELPIS_VERSION="' + pkg.version + '"'), 'docs/index.html');
+	assert.ok(read('docs/en/index.html').includes('<meta name="elpis-version" content="' + pkg.version + '">'), 'docs/en/index.html');
 	assert.ok(read(release).includes('/blob/' + tag + '/'), release);
 	const heading = read('CHANGELOG.md').match(/^## (.*) · \d{4}-\d{2}-\d{2}$/m);
 	assert.ok(heading && heading.index === read('CHANGELOG.md').search(/^## /m) && heading[1] === pkg.version, 'CHANGELOG.md');

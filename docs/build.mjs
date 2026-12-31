@@ -96,7 +96,7 @@ if (bundle['index.md']) {
   const { buildDiagrams } = await import('./site/diagrams.mjs');
   await buildDiagrams();
   const { renderSite } = await import('./site/render.mjs');
-  indexHtml = await renderSite(indexHtml, pkg.version, assetVersion, pkg.homepage);
+  indexHtml = await renderSite(indexHtml, assetVersion, pkg.homepage);
 }
 await writeFile(indexPath, indexHtml, 'utf8');
 console.log(`Bundled ${Object.keys(bundle).length} markdown files → docs.bundle.js (v${version}${preview ? ' 待发布' : ''})`);

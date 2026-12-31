@@ -119,7 +119,7 @@ it('CA-12 首页与 README 展示项目交付流程，指南可逐项试用两�
 			}
 		}
 		const guide = en ? read('docs/en/index.html').split('<article id="' + chapter + '"')[1]?.split('</article>')[0] : read('docs/' + chapter);
-		for (const term of ['3.1.0', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
+		for (const term of ['npm install --save-exact @fsiaonma/elpis', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
 			assert.ok(guide.includes(term), term);
 		}
 		for (const mode of ['web', 'agent']) {
@@ -179,7 +179,7 @@ it('CA-12 双语 README 从正式安装到两种模板预览，再进入应用�
 it('双语与无脚本指南区分只读计划、检查快照和运行交付用例', () => {
 	const chapter = 'guide/codex-3.1.md';
 	const commands = [
-		'npm install --save-exact ' + pkg.name + '@' + pkg.version,
+		'npm install --save-exact ' + pkg.name,
 		'./node_modules/.bin/elpis delivery hello.read --plan',
 		'./node_modules/.bin/elpis delivery stock.read --plan',
 		'./node_modules/.bin/elpis capability snapshot',

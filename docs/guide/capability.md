@@ -23,7 +23,7 @@
 
 ```sh
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
+npm install --save-exact @fsiaonma/elpis
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 ```

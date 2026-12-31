@@ -9,12 +9,14 @@ const pkg = require('../../package.json');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 
 describe('V3-16 本地候选版', () => {
-	it('不再混用原 RC0，双语试装和迁移指南只指向当前包', () => {
+	it('双语产品介绍不绑定归档，升级指南只使用当前包', () => {
 		assert.ok(!['3.0.0-rc.0', '3.0.0-rc.1'].includes(pkg.version));
-		for (const name of ['README.md', 'README.zh-CN.md', 'docs/guide/upgrade-3.0.md']) {
-			const files = read(name).match(/fsiaonma-elpis-[\d.rc-]+\.tgz/g);
-			assert.deepEqual([...new Set(files)], ['fsiaonma-elpis-' + pkg.version + '.tgz']);
+		const archive = /fsiaonma-elpis-[\d.rc-]+\.tgz/g;
+		for (const name of ['README.md', 'README.zh-CN.md']) {
+			assert.equal(read(name).match(archive), null, name);
 		}
+		const files = read('docs/guide/upgrade-3.0.md').match(archive);
+		assert.deepEqual([...new Set(files)], ['fsiaonma-elpis-' + pkg.version + '.tgz']);
 	});
 	it('两份清单和试装入口区分 Node 运行要求与开发锁要求', () => {
 		const lock = require('../../package-lock.json');

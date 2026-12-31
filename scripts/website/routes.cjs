@@ -83,13 +83,17 @@ async function docs({base,legacy}) {
     }
     checks++;
   };
-  const aliases = {'从-220-升级到-300':'从-300-或-220-升级到-310',projectjdjs:'projectmainjs','五分钟跑通':'运行前的准备'};
+  const aliases = {
+    '兼容-22-的外部适配器':'使用外部适配器','30-的能力模块':'业务能力模块',
+    'elpis-30-新能力':'开发与维护工具','从-22-到-30':'按问题选择工具',
+    '从-220-升级到-300':'从-300-或-220-升级到-310',projectjdjs:'projectmainjs','五分钟跑通':'运行前的准备'};
   for (const [path,old] of Object.entries(base)) {
     if (path==='index.md') continue;
     for (const id of old) await check(path+'#'+id,path,aliases[id] || id);
   }
+  await check('guide/codex-3.1.md#310--用-codex-创建和接手应用','guide/codex-3.1.md','用-codex-创建和接手应用');
   for (const [path,old,id] of legacy) {
-    await check(path+'#'+old,path,id);
+    await check(path+'#'+old,path,aliases[id] || id);
     if (path==='changelog.md' && !find('.release-note a[href$="/blob/v3.0.0/CHANGELOG.md"]')) throw Error('Release source');
   }
   const relevant = base['index.md'].filter(id => !id.startsWith('plogo-') && id!=='hero-canvas');

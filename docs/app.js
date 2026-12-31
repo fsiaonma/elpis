@@ -11,8 +11,8 @@
         { path: 'guide/collaboration.md', label: '用 Codex 做项目', keywords: '如何与 AI 协作 创建项目 监控 安全 质量 验收' },
         { path: 'guide/assistant.md', label: '四个 Codex Skill', keywords: '接入编程助手 Codex elpis-dev elpis-observe elpis-security elpis-eval AGENTS.md' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
-        { path: 'guide/codex-3.1.md', label: '3.1.0 · Codex', keywords: '模板 starter elpis delivery 交付验证 --plan AGENTS.md elpis-dev 开发 Skill 交接 SDD 规格驱动开发 需求文档 Spec Kit' },
-        { path: 'guide/whats-new.md', label: '3.0 新能力' },
+        { path: 'guide/codex-3.1.md', label: '项目模板与交接', keywords: '模板 starter elpis delivery 交付验证 --plan AGENTS.md elpis-dev 开发 Skill 交接 SDD 规格驱动开发 需求文档 Spec Kit' },
+        { path: 'guide/whats-new.md', label: '开发与维护工具' },
       ],
     },
     {
@@ -94,11 +94,11 @@
     {
       label: '版本与社区',
       items: [
-        { path: 'guide/upgrade-3.0.md', label: '升级到 3.1 与回退' },
+        { path: 'guide/upgrade-3.0.md', label: '升级与回退' },
         { path: 'changelog.md', label: '更新日志' },
-        { path: 'guide/benchmark-3.0.md', label: '3.0 工程研究', archive: true },
-        { path: 'guide/upgrade-2.2.md', label: '升级到 2.2.0', archive: true },
-        { path: 'guide/harness-integration.md', label: '2.2 联动演示', archive: true },
+        { path: 'guide/benchmark-3.0.md', label: '工程研究', archive: true },
+        { path: 'guide/upgrade-2.2.md', label: '早期版本迁移', archive: true },
+        { path: 'guide/harness-integration.md', label: '历史联动演示', archive: true },
       ],
     },
   ];
@@ -108,14 +108,20 @@
 
   // 旧标题按页面隔离，避免同名小节跳到其他页面。
   const ANCHORS = {
+    'guide/whats-new.md': {
+      'elpis-30-新能力': '开发与维护工具',
+      '从-22-到-30': '按问题选择工具',
+    },
     'guide/codex-3.1.md': {
+      '310--用-codex-创建和接手应用': '用-codex-创建和接手应用',
       '这次新增了什么': '1-安装并预览',
       '1-先预览文件': '1-安装并预览',
       '3-核对版本并安装': '3-核对第一条测试',
       '4-在新会话接手': '5-验证改动并交接',
     },
     'ai/sandbox.md': {
-      'sandbox-外部执行接口': '兼容-22-的外部适配器',
+      'sandbox-外部执行接口': '使用外部适配器',
+      '兼容-22-的外部适配器': '使用外部适配器',
       '在-skill-中使用': '在-skill-中使用适配器',
       '超时取消和清理': '适配器的超时取消和清理',
     },
@@ -125,7 +131,7 @@
       '独立使用': '现在如何验证',
     },
     'guide/upgrade-3.0.md': { '从-220-升级到-300': '从-300-或-220-升级到-310' },
-    'guide/structure.md': { '30的能力模块': '30-的能力模块' },
+    'guide/structure.md': { '30的能力模块': '业务能力模块', '30-的能力模块': '业务能力模块' },
     'ai/overview.md': { '五分钟跑通': '运行前的准备' },
     'frontend/model.md': { 'projectjdjs': 'projectmainjs' },
     'changelog.md': {
@@ -219,7 +225,6 @@
 
   /* ---------- Sidebar ---------- */
   function renderSidebar() {
-    const ver = window.ELPIS_VERSION ? `v${window.ELPIS_VERSION}` : '';
     const navLink = item => {
       const [name, term] = item.label.split(' · ');
       return `<a class="nav-link" href="#${item.path}" data-path="${item.path}">${name}${term ? `<span class="nav-tag">${term}</span>` : ''}</a>`;
@@ -260,7 +265,6 @@
       </nav>
       <div class="sidebar-foot">
         <a href="./read/index.html" title="阅读静态版与 Markdown 原文" data-reader>静态阅读 ↗</a>
-        <span class="brand-version">${ver}</span>
         <button type="button" class="theme-btn" id="theme-btn" aria-label="切换明暗主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -399,7 +403,7 @@
       <div class="home">
         <section class="hero">
           <div class="hero-copy">
-            <a class="hero-badge" href="#changelog.md"><i></i>v${esc(window.ELPIS_VERSION)}${window.ELPIS_PREVIEW ? ' 待发布' : ''}<span>更新日志</span> ›</a>
+            <a class="hero-badge" href="#changelog.md"><i></i><span>更新日志</span> ›</a>
             <h1>Elpis</h1>
             <p class="hero-sub">面向 AI 编程助手的全栈框架</p>
             <p class="hero-desc">用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试连起来，让编程助手在改动前查清影响，改动后验证结果。</p>
@@ -416,7 +420,7 @@
           </a>
         </section>
         <div class="home-content">
-          <a class="preview-link" href="#guide/codex-3.1.md"><strong>3.1.0</strong> 试用 Web 和离线 Agent 模板，用交付检查验证改动 →</a>
+          <a class="preview-link" href="#guide/codex-3.1.md"><strong>从模板开始</strong> 预览 Web 或离线 Agent 项目，跑通第一条测试 →</a>
           <section aria-labelledby="path-title">
             <h2 id="path-title">你想从哪里开始？</h2>
             <div class="paths">
@@ -439,7 +443,7 @@
             <div>
               <h2 id="maintenance-title">用 AI 开发与维护</h2>
               <p>用 <a href="#guide/capability.md">Capability</a> 描述一项业务。需要让服务与 Skill 复用授权和执行逻辑时，通过 <a href="#guide/core.md">Core</a> 显式绑定。</p>
-              <a href="#guide/whats-new.md">了解 3.0 新能力 →</a>
+              <a href="#guide/whats-new.md">查看开发与维护工具 →</a>
             </div>
             <div class="tools">${MAINTENANCE.map(item => `<a href="#${item.path}"><strong>${item.label.split(' · ')[1]}</strong>${item.detail}${arrow}</a>`).join('')}</div>
           </section>
@@ -690,7 +694,7 @@
     if (path === HOME) {
       if (currentDocPath !== HOME) renderHome();
       currentDocPath = HOME;
-      document.title = `Elpis ${window.ELPIS_VERSION.split('.', 2).join('.')} · 面向 AI 编程助手的全栈框架`;
+      document.title = 'Elpis · 面向 AI 编程助手的全栈框架';
       scrollToAnchor(anchor);
       return;
     }
@@ -738,7 +742,7 @@
       if (path === 'changelog.md' && document.getElementById(anchor)) {
         const note = document.createElement('p');
         note.className = 'release-note';
-        note.innerHTML = '你从 3.0 预发布记录进入。下方为正式版对应章节。<a href="' + REPO + '/blob/v3.0.0/CHANGELOG.md">查阅当时的变更记录 ↗</a>';
+        note.innerHTML = '你从 3.0 预发布记录进入。下方为正式版对应章节。<a href="' + REPO + '/blob/v3.0.0/CHANGELOG.md" target="_blank" rel="noopener noreferrer">查阅当时的变更记录 ↗</a>';
         document.getElementById(anchor).after(note);
       }
     }

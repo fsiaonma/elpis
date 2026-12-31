@@ -13,14 +13,14 @@ const pages = ['changelog.md', ...fs.readdirSync(docs, { recursive: true })
 	.filter(file => file.endsWith('.md')).map(file => file.split(path.sep).join('/'))].sort();
 
 describe('文档发布产物', () => {
-	it('3.0 维护能力在基础模块之前可见，首页与双语 README 能直达对应指南', () => {
+	it('维护能力在基础模块之前可见，首页与双语 README 能直达对应指南', () => {
 		const site = read('app.js');
 		const nav = [...site.matchAll(/path: '([^']+\.md)', label: '([^']+)'/g)].map(([, file, label]) => ({ file, label }));
 		const firstModule = nav.findIndex(item => /^(frontend|server)\//.test(item.file));
 		assert.ok(firstModule > 0);
 		const start = nav.slice(0, firstModule);
 		const docsByName = {
-			'3.0 新能力': 'guide/whats-new.md', Core: 'guide/core.md', Context: 'guide/context.md',
+			'开发与维护工具': 'guide/whats-new.md', Core: 'guide/core.md', Context: 'guide/context.md',
 			RepoMap: 'guide/repomap.md', Sandbox: 'ai/sandbox.md', Observe: 'guide/observe.md', Eval: 'guide/eval.md'
 		};
 		for (const [name, file] of Object.entries(docsByName)) {
@@ -33,13 +33,13 @@ describe('文档发布产物', () => {
 		}
 	});
 
-	it('3.0 升级说明将影响分析和纠错实验引向实践，双语 README 保留复验路径', () => {
+	it('维护工具将影响分析和纠错实验引向实践，双语 README 保留复验路径', () => {
 		const changes = read('guide/whats-new.md');
 		for (const id of ['从库存例子开始', '变更前查影响', 'stock-question']) {
 			assert.ok(changes.includes('#guide/ai-maintenance.md#' + id));
 		}
 		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/whats-new.md']) {
-			for (const text of ['2.2', 'aiRuntime']) assert.ok(read(file).includes(text), file + ' → ' + text);
+			for (const text of ['upgrade-3.0.md', 'aiRuntime']) assert.ok(read(file).includes(text), file + ' → ' + text);
 		}
 		for (const file of ['../README.md', '../README.zh-CN.md', 'guide/ai-maintenance.md']) {
 			for (const text of ['stock.read', 'capability impact stock.read --strict', 'answer-mismatch']) {
@@ -367,7 +367,7 @@ describe('DX-03 官网阅读路径', () => {
 		const rows = [...read('../sdd/part5-ai-engineering/dx/dx-02-checks.md').matchAll(/^\| [^|]+ \| `([^`]+)` \| `([^`]+)` \| `([^`]+)` \| 缺定位 \|/gm)];
 		assert.equal(rows.length, 14);
 		for (const [, file, id, target] of rows) {
-			assert.equal(aliases[file][id], target, file + '#' + id);
+			assert.equal(aliases[file][id], aliases[file][target] || target, file + '#' + id);
 		}
 		assert.equal(aliases['ai/overview.md']['五分钟跑通'], '运行前的准备');
 		assert.equal(aliases['frontend/model.md'].projectjdjs, 'projectmainjs');

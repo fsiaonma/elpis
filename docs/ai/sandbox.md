@@ -1,6 +1,6 @@
 # Sandbox 受控执行
 
-从 3.0 起，服务端可用 `createSandbox` 登记一个固定程序。每次调用先按真实身份取得获准输入，再启动一次性 Linux 容器。普通服务、Job 和 Skill 可调用同一个任务。无需其他 Elpis 工程、常驻沙箱服务或大模型。已有 2.2 应用可以继续使用下文的 `runInSandbox` 适配器。
+服务端可用 `createSandbox` 登记一个固定程序。每次调用先按真实身份取得获准输入，再启动一次性 Linux 容器。普通服务、Job 和 Skill 可调用同一个任务。无需其他 Elpis 工程、常驻沙箱服务或大模型。已有 2.2 应用可以继续使用下文的 `runInSandbox` 适配器。
 
 ## 需要单独限制程序资源时再用
 
@@ -97,7 +97,7 @@ export function createLatencyCheck(image: string, save: (r: SandboxReceipt) => P
 
 清理独立计时，内置任务的 `cleanupTimeoutMs` 默认 5000 毫秒。应用遇到未确认清理时按 `elpis.execution=<executionId>` 标签在同一引擎查验并告警。宿主进程崩溃或 Docker 失联时需要运维回收。为 Docker 套接字和执行服务设置访问边界，不向普通用户暴露 Docker API。这条路径仅用于受信任务处理受限输入，未认证可承载任意敌对代码。其他工具、MCP 和普通 Skill 的执行环境保持原样。
 
-## 兼容 2.2 的外部适配器
+## 使用外部适配器
 
 应用也可自行提供 `SandboxAdapter`。以下示例的授权、实际限额、隔离和回收由适配器及其后端实现，使用 `runInSandbox` 时不会自动启用上述容器。
 

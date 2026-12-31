@@ -13,7 +13,7 @@ Elpis 内置了一套基于 [LangGraph](https://langchain-ai.github.io/langgraph
 | 定义一个 Agent | `app/agents/*.agent.ts` | [Agent](#ai/agent.md) |
 | 给 Agent 写能力函数 | `app/skills/*.skill.ts` | [Skill](#ai/skill.md) |
 | 接入外部 MCP 服务 | `config` → `ai.mcp` | [MCP](#ai/mcp.md) |
-| 受控执行单次统计或文档解析 | 3.0 内置 `createSandbox` 或已有 `runInSandbox` 适配器 | [Sandbox 受控执行](#ai/sandbox.md) |
+| 受控执行单次统计或文档解析 | 内置 `createSandbox` 或已有 `runInSandbox` 适配器 | [Sandbox 受控执行](#ai/sandbox.md) |
 | 私有知识库检索 | `config` → `ai.rag` / `ai.embedding` | [RAG](#ai/rag.md) |
 | 多轮对话 | 请求携带 `threadId` | [记忆与多轮](#ai/memory.md) |
 | 多 Agent 协作 | 工具 `invoke_agent` | [多 Agent](#ai/multi-agent.md) |

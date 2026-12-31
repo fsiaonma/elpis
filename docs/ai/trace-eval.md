@@ -1,6 +1,6 @@
 # Trace 与 Eval
 
-3.0 新增[按业务 ID 核对运行](#guide/observe.md)和[严格业务回归](#guide/eval.md)。本页介绍底层记录、保存回执和基础断言。
+需要排查一次业务调用时，参阅[按业务 ID 核对运行](#guide/observe.md)和[严格业务回归](#guide/eval.md)。本页介绍底层记录、保存回执和基础断言。
 
 ## 服务端记录和公开摘要
 

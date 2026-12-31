@@ -49,12 +49,11 @@
   background:linear-gradient(0deg,var(--ink),transparent 13%,transparent 82%,#02050d88);
 }
 .site .intro {position:relative; padding-top:10px}
-.site .new-version, .site .go a {display:inline-flex; align-items:center; justify-content:center; font-weight:550}
-.site .new-version {border:1px solid #8db2ff40; border-radius:40px; padding:6px 13px; font-size:13px; color:#c2d8ff; background:#192a4e55; gap:10px}
-.site .new-version:hover {border-color:#a3c8ff}
-.site .new-version i {width:6px; height:6px; border-radius:50%; background:#88bdff; box-shadow:0 0 10px #598dff}
-.new-version span {border-left:1px solid #a8c4ff40; padding-left:10px; color:#dae5f9}
-.site .new-version svg {width:12px}
+.site .preview-link, .site .go a {display:inline-flex; align-items:center; justify-content:center; font-weight:550}
+.site .preview-link {border:1px solid #8db2ff40; border-radius:40px; padding:6px 13px; font-size:13px; color:#c2d8ff; background:#192a4e55; gap:10px}
+.site .preview-link:hover {border-color:#a3c8ff}
+.site .preview-link i {width:6px; height:6px; border-radius:50%; background:#88bdff; box-shadow:0 0 10px #598dff}
+.site .preview-link svg {width:12px}
 .site .intro h1 {
   width:fit-content; font-size:clamp(110px,min(10.5vw,19.6vh),225px); line-height:1.04; margin:20px 0 23px -.06em;
   letter-spacing:-.055em; font-family:"Helvetica Neue",Arial,sans-serif; font-weight:650;
@@ -393,14 +392,15 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site .task-grid .request {margin-bottom:16px}
 }
 
-.versions, .site .preview-link, .site .version-preview a {display:flex;align-items:center;gap:8px}
-.versions {gap:18px;flex-wrap:wrap}
-.site .preview-link, .site .version-preview a {width:fit-content;color:#aaccff;font-weight:550}
-.site .preview-link {font-size:14px;min-height:34px}
-.site .preview-link:hover, .site .version-preview a:hover {color:white}
-.site .version-preview {padding:clamp(36px,4.5vw,80px) 0;border-bottom:1px solid var(--rule)}
-.site .version-preview h2 {margin:12px 0;line-height:1.25;font-size:clamp(25px,2.1vw,40px);text-wrap:balance}
-.site .version-preview .skills-intro {display:flex;flex-wrap:wrap;gap:4px 14px;color:#c2cee3;line-height:1.65}
+.intro-links, .site .changes-link, .site .getting-started a {display:flex;align-items:center;gap:8px}
+.intro-links {gap:18px;flex-wrap:wrap}
+.site .changes-link, .site .getting-started a {width:fit-content;color:#aaccff;font-weight:550}
+.site .changes-link {font-size:14px;min-height:34px}
+.site .changes-link:hover, .site .getting-started a:hover {color:white}
+.site .getting-started {padding:clamp(36px,4.5vw,80px) 0;border-bottom:1px solid var(--rule)}
+.site .getting-started h2 {margin:12px 0;line-height:1.25;font-size:clamp(25px,2.1vw,40px);text-wrap:balance}
+.site .getting-started .lead,.site .getting-started .skills-intro {color:#c2cee3;line-height:1.65}
+.site .getting-started .skills-intro {display:flex;flex-wrap:wrap;gap:4px 14px}
 .site .starter-strip {display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center;margin-top:32px}
 .site .starter-strip h3 {font-size:21px}
 .site .starter-strip p,.delivery-steps {color:#bbcbe4;font-size:15px;line-height:1.65}
@@ -444,7 +444,7 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site .skill-list article,.skill-grid section {padding:15px}
 }
 @media(max-width:500px) {
-  .versions {gap:8px}
-  .site .preview-link {font-size:13px;gap:3px}
-  .site .new-version {padding:6px 8px;gap:5px;font-size:12px}
+  .intro-links {gap:8px}
+  .site .changes-link {font-size:13px;gap:3px}
+  .site .preview-link {padding:6px 8px;gap:5px;font-size:12px}
 }

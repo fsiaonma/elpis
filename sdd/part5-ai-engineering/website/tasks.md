@@ -323,4 +323,10 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
   先复现三处问题（场景链接过晚、安装命令和模板顺序）。把管理后台、助手复用授权、已有项目回归放在安装之前，安装只指定官方包名并用 `--save-exact` 锁定实际解析结果。`npm run verify:content` 和 coding-agent、project-skills、docs、standalone、website 共 75 项通过。从空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org` 得到 3.1.0。两条预览命令分别列出 22 和 14 个文件，均为 `write: false`，未生成应用。
 
-- [ ] 双语官网按用途介绍能力，保留更新记录入口并复验历史链接和交互。
+- [x] 双语官网按用途介绍能力，保留更新记录入口并复验历史链接和交互。
+
+  保留官网终端的 SDD 说明、星空和品牌标语。首页从 Elpis、试用模板和应用案例进入，以 Web、离线 Agent 和可选开发 Skill 展示用途。将归档与回退说明集中到升级指南，保留更新日志、原文档地址和旧标题跳转。快速开始的固定安装命令用于复现示例，继续与 `starter/guide.cjs` 及归档核验一致。产品介绍不绑定发布版本。
+
+  官网与交付用例先复现版本标题、归档提示和导航问题。修正旧锚点映射后，首轮全量仍有 1 项要求 README 展示归档名。改为检查两种语言都指向升级指南且只有该指南列出当前归档。重跑 `npm run build`、`npm run lint`、`npm run verify:content`、`npm test`（636/636）和 `node --test sdd/part5-ai-engineering/apps/*.test.cjs`（6/6）通过。`npm run docs:build` 重跑后 146 个文件逐字节一致，`node --check docs/app.js` 通过。本机 `npm pack` 首次在受限环境退出 255，使用本机缓存重试并运行 `npm run verify:content -- <临时归档>` 通过。
+
+  Chrome 运行 `scripts/website/` 下的 `home.cjs`、`prompt.cjs`、`mobile.cjs`、`gallery.cjs`、`harness.cjs`、`routes.cjs`，覆盖 104 种布局、57 页、792 个链接、406 个锚点、16 个英文章节和 70 个历史视图。`npm run verify:quick-start` 以 npm 正式包跑通空应用开发和生产模式，1366 与 390 像素下均验证签名、拒绝和恢复，已清理。另用正式包跑通库存与推荐示例。未发布 npm，未修改 OP-08～10 待验结论。

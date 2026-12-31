@@ -7,7 +7,9 @@ run(async (open, base) => {
   const overview = await open();
   await overview.goto(base + '#index.md');
   await overview.waitForSelector('#guide-shell .hero-badge');
-  assert.ok((await overview.title()).includes('Elpis ' + require('../../package.json').version.split('.', 2).join('.')));
+  assert.match(await overview.title(), /^Elpis · /);
+  assert.equal(await overview.locator('.hero-badge').getAttribute('href'), '#changelog.md');
+  assert.doesNotMatch(await overview.locator('#guide-shell').innerText(), /(?:Elpis |v)\d+\.\d+|\b3\.[01]\.\d+\b/);
   await overview.close();
 
   for (const lang of ['', 'en/home/']) {
@@ -108,7 +110,7 @@ run(async (open, base) => {
           assert.match(await page.innerText('body'),/Hello, Mina/);
         }
         await page.goto(base + lang);
-        await page.locator('.versions .preview-link').click();
+        await page.locator('.intro-links .preview-link').click();
         const preview = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/codex-3.1.md"]' : '#md');
         await preview.locator('h1').waitFor();
         const chapter = await preview.innerText();

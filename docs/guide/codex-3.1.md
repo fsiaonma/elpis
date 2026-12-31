@@ -1,4 +1,4 @@
-# 3.1.0 · 用 Codex 创建和接手应用
+# 用 Codex 创建和接手应用
 
 从 npm 安装 Elpis，选一个小项目，走一遍创建、接手和验证。Web 模板提供带签名接口的问候页面。离线 Agent 模板用模拟数据查库存，演示服务端查对了、助手却答错了的情况。两者都不需要模型密钥。
 
@@ -6,11 +6,11 @@
 
 ## 1. 安装并预览
 
-准备 Node.js 22.12+ 和 npm 9+。在空目录运行以下命令（macOS、Linux 或 WSL）。已安装 3.1.0 时只需运行最后两行。两次预览都会列出文件，`write: false` 表示未创建项目。
+准备 Node.js 22.12+ 和 npm 9+。在空目录运行以下命令（macOS、Linux 或 WSL）。已安装 Elpis 时只需运行最后两行。两次预览都会列出文件，`write: false` 表示未创建项目。
 
 ```sh
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
+npm install --save-exact @fsiaonma/elpis
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 ```
@@ -35,7 +35,7 @@ cd my-agent
 
 ## 3. 核对第一条测试
 
-在生成的项目里阅读 `AGENTS.md` 和 `package.json`，确认 Elpis 锁定为 3.1.0。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 [DEVELOPMENT.md](https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md)。
+在生成的项目里阅读 `AGENTS.md` 和 `package.json`，确认项目锁定了生成模板时使用的 Elpis 版本。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 [DEVELOPMENT.md](https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md)。
 
 ```sh
 npm install
@@ -116,7 +116,7 @@ Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例
 <details>
 <summary>怎样启用和检查执行摘要？</summary>
 
-请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。
+先用虚构数据确认所装的 Elpis 支持摘要模式。旧版可能忽略配置、写入原文。[回退前](#guide/upgrade-3.0.md)恢复原来的隐私策略。
 
 1. 在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。
 2. 运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 [实际分派](#guide/observe.md)。写后回读不一致会报保存失败。

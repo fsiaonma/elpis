@@ -63,7 +63,7 @@ Elpis 按当前工作目录扫描 `dist/jobs/**/*.job.js`，按导出的 `name` 
 
 ## 只运行传统业务
 
-在 Elpis 3.0 中，可将上方 `check` 示例的 `bootstrap` 改成 `{ name: 'MyApp', aiRuntime: false }`。框架仍扫描业务模块和 Job，保留依赖注入、超时、取消和关闭钩子。任务可以继续使用 `@fsiaonma/elpis/core` 的授权和结果投影。无需创建 AI 存储目录。
+只运行普通任务时，可将上方 `check` 示例的 `bootstrap` 改成 `{ name: 'MyApp', aiRuntime: false }`。框架仍扫描业务模块和 Job，保留依赖注入、超时、取消和关闭钩子。任务可以继续使用 `@fsiaonma/elpis/core` 的授权和结果投影。无需创建 AI 存储目录。
 
 把选项放在 `bootstrap` 下，放在 `input` 或 Job 选项顶层不会生效。需要使用内置编排器的任务保留默认配置。多个任务可以在同一进程中分别选择，已经载入的模块仍留在 Node 缓存里。
 

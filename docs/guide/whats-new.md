@@ -1,15 +1,15 @@
-# Elpis 3.0 新能力
+# 开发与维护工具
 
-Elpis 2.2 已经能运行 Agent、记录步骤并执行基础断言。3.0 增加了围绕一项业务的开发与维护工具。你可以让编程助手先查依据、分析调用方，再根据实际执行结果检查改动。
+给库存查询增加报表时，哪些页面和工具会受影响？助手能看到进货成本吗？用 Elpis 查找调用方和权限规则，再核对实际返回的数据和回答。
 
 [如何与 AI 协作](#guide/collaboration.md) · [了解业务能力](#guide/capability.md) · [升级与回退](#guide/upgrade-3.0.md)
 
-## 从 2.2 到 3.0
+## 按问题选择工具
 
-| 要解决的问题 | 2.2 已有基础 | 3.0 可以怎么做 |
+| 要解决的问题 | 项目中的线索 | 用 Elpis 检查什么 |
 | --- | --- | --- |
 | 普通服务和 Agent 如何复用规则？ | 应用组织 Service 和 Skill | 通过 [Core](#guide/core.md) 将输入解析、授权、执行和返回字段筛选绑定到一项业务。 |
-| 规则在哪里？ | Nest 模块、Skill 和业务代码 | 用 [Context](#guide/context.md) 从业务 ID 找到约定、决策和测试。 |
+| 规则在哪里？ | 业务 ID 和声明文件 | 用 [Context](#guide/context.md) 从业务 ID 找到约定、决策和测试。 |
 | 有没有遗漏调用方？ | 查项目代码和测试 | 用 [RepoMap](#guide/repomap.md) 重扫声明范围，查找新增引用和无法静态判断的位置。 |
 | 怎样执行受限任务？ | `runInSandbox` 对接应用适配器 | 用 [Sandbox](#ai/sandbox.md) 注册任务，授权后显式调用本机 Docker。原适配器仍可用。 |
 | 实际执行了什么？ | Trace 记录步骤、时间和调用结果 | 用 [Observe](#guide/observe.md) 按业务 ID 核对实现、部署版本与运行结果。 |

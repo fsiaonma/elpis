@@ -8,9 +8,9 @@
 
 先用 `npm view @fsiaonma/elpis name version repository.url homepage` 核对[官方仓库](https://github.com/fsiaonma/elpis)和[官网](https://fsiaonma.github.io/elpis/)。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 `package-lock.json`，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 `npm ci` 回装。版本号相同的本地预览归档也要单独核对。
 
-核对正式归档时，运行 `npm view @fsiaonma/elpis@3.1.0 dist.integrity`。将结果与 [v3.1.0 的归档摘要](https://github.com/fsiaonma/elpis/releases/tag/v3.1.0) 和应用锁核对。仅在回退到 3.0.0 时使用旧值 `sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==`。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 `node_modules/@fsiaonma/elpis/examples/stock` 复制到未占用的 `stock` 目录，在其中运行 `node check.js` 和 `node agent.js`。应看到 `stock.read OK` 和 `answer-mismatch -> passed`。3.1.0 还提供[起步模板和交接说明](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
+按[升级与回退](#guide/upgrade-3.0.md)核对 npm 归档摘要与应用锁，摘要不一致时停止安装。想直接体验现有项目，可以先[预览起步模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。安装后也可以将 `node_modules/@fsiaonma/elpis/examples/stock` 复制到未占用的 `stock` 目录，在其中运行 `node check.js` 和 `node agent.js`。应看到 `stock.read OK` 和 `answer-mismatch -> passed`。
 
-准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 [Elpis 3.1.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.1.0) 和开发工具，无需下载框架仓库。
+准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。本教程使用固定版本的 [Elpis](https://www.npmjs.com/package/@fsiaonma/elpis) 和配套开发工具，无需下载框架仓库。
 
 ```bash
 mkdir my-app && cd my-app
@@ -242,4 +242,4 @@ npm run dev
 - 了解[项目结构](#guide/structure.md)、[页面入口](#frontend/entry.md)或用 [schema-view](#frontend/schema-view.md) 创建管理页。
 - 接入[应用内 Agent](#ai/overview.md) 时，移除 `aiRuntime: false` 并重启服务。已有系统可先看[业务规则](#guide/context.md)与[调用影响](#guide/repomap.md)。
 - [开发与部署](#guide/dev-deploy.md)说明生产构建和本地联调。只有构建框架源码时才建议使用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。
-- 从 2.2 迁移先读[升级与回退](#guide/upgrade-3.0.md)。只想体验免密钥示例可从[实践指南](#guide/ai-maintenance.md)开始。
+- 迁移已有应用先读[升级与回退](#guide/upgrade-3.0.md)。只想体验免密钥示例可从[实践指南](#guide/ai-maintenance.md)开始。

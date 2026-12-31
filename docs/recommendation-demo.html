@@ -10,7 +10,7 @@ p{margin:5px 0}span[lang=en],p[lang=en]{color:#becde1}code,pre{color:#fcda95;whi
 ol{padding:0;list-style:none}li,pre{margin:.6em 0;padding:15px 18px;background:#17263b;border-radius:8px}
 li{border-left:4px solid #344c6e}li.active{border-color:#86e0cb;background:#133536}button{font:inherit;background:#86e0cb;color:#101928;border:0;padding:9px 18px;border-radius:24px;cursor:pointer}
 </style>
-<nav><a href="stock-demo.html">← 3.1.0 库存示例 / Stock</a></nav>
+<nav><a href="stock-demo.html">← 库存示例 / Stock</a></nav>
 <h1>候选人找对了，手机号也跟着出来了<br><span lang="en">Right candidate. One field too many.</span></h1>
 <p>本地复验 · 合成数据 · 两组独立复跑</p>
 <p lang="en">Local replay · synthetic data · two implementations</p>
@@ -30,13 +30,13 @@ li{border-left:4px solid #344c6e}li.active{border-color:#86e0cb;background:#1335
 <p lang="en">A new process reproduces both results. Independent agent handoff, time savings and model gains remain untested.</p></li>
 </ol>
 <h2>本地复跑 / Reproduce</h2>
-<p>在空目录保存<a href="recommendation-demo.cjs" download>对照脚本 / Script</a>，使用 Node 22.12+。使用 3.1.0，3.0.0 缺少本轮接口。</p>
-<p lang="en">Save the script in an empty directory. Use Node 22.12+ and Elpis 3.1.0. The public 3.0.0 package lacks these checks.</p>
+<p>在空目录保存<a href="recommendation-demo.cjs" download>对照脚本 / Script</a>，使用 Node.js 22.12+。</p>
+<p lang="en">Save the script in an empty directory. Use Node.js 22.12+.</p>
 <pre>npm init -y
-npm install --ignore-scripts --save-exact @fsiaonma/elpis@3.1.0
+npm install --ignore-scripts --save-exact @fsiaonma/elpis
 node recommendation-demo.cjs
 node recommendation-demo.cjs</pre>
-<p>核对应用锁与 <a href="https://github.com/fsiaonma/elpis/releases/tag/v3.1.0">v3.1.0</a> 的归档摘要。 / Check the lockfile against the release integrity.</p>
+<p>按锁文件中的版本核对<a href="https://github.com/fsiaonma/elpis/releases" target="_blank" rel="noopener noreferrer">发布记录 / Releases</a>中的归档摘要。<br><span lang="en">Check the lockfile integrity against the matching release.</span></p>
 <p>缺少归档或校验不符时停止。回退只需丢弃临时副本。</p>
 <p lang="en">Stop if the archive is missing or does not match. Discard the temporary copy to undo.</p>
 <script>
