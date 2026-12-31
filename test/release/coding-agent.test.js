@@ -121,8 +121,8 @@ it('CA-12 首页与 README 明示 3.1.0 交付范围，指南可逐项试用两�
 			assert.ok(guide.includes(term), term);
 		}
 		for (const mode of ['web', 'agent']) {
-			const preview = 'node starter/start.cjs ' + mode + ' my-' + mode;
-			assert.ok(guide.includes(preview) && guide.indexOf(preview) < guide.indexOf(preview + ' --write'));
+			const preview = 'node node_modules/' + pkg.name + '/starter/start.cjs ' + mode + ' my-' + mode;
+			assert.ok((guide.includes(preview + '\n') || guide.includes(preview + '</code>')) && guide.indexOf(preview) < guide.indexOf(preview + ' --write'), preview);
 		}
 	}
 });
@@ -169,6 +169,33 @@ it('CA-12 双语 README 从正式安装到两种模板预览，再进入应用�
 		}
 		for (const term of ['elpis delivery stock.read --plan', 'not-run', '#guide/codex-3.1.md']) {
 			assert.ok(next.includes(term), name + ' ' + term);
+		}
+	}
+});
+
+it('双语与无脚本指南区分只读计划、检查快照和运行交付用例', () => {
+	const chapter = 'guide/codex-3.1.md';
+	const commands = [
+		'npm install --save-exact ' + pkg.name + '@' + pkg.version,
+		'./node_modules/.bin/elpis delivery hello.read --plan',
+		'./node_modules/.bin/elpis delivery stock.read --plan',
+		'./node_modules/.bin/elpis capability snapshot',
+		'./node_modules/.bin/elpis capability snapshot --check',
+		'npm run delivery',
+	];
+	for (const file of ['docs/' + chapter, 'docs/en/index.html', 'docs/read/index.html']) {
+		const body = read(file);
+		const guide = file.endsWith('.md') ? body : body.split('id="' + chapter + '"')[1]?.split('</article>')[0];
+		assert.ok(guide, file);
+		assert.doesNotMatch(guide, /the preview adds|3\.1\.0 预览版/i);
+		let prev = -1;
+		for (const cmd of commands) {
+			const pos = guide.indexOf(cmd, prev + 1);
+			assert.ok(pos > prev, file + ' → ' + cmd);
+			prev = pos;
+		}
+		for (const text of ['not-run', 'elpis.impact.json', 'incomplete', 'failed', 'passed', 'runId', 'requestId']) {
+			assert.ok(guide.includes(text), file + ' → ' + text);
 		}
 	}
 });

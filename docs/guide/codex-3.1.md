@@ -1,24 +1,99 @@
 # 3.1.0 · 用 Codex 创建和接手应用
 
-可以在 Codex 里[描述业务需求](#guide/collaboration.md)，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。
+从 npm 安装 Elpis，选一个小项目，走一遍创建、接手和验证。Web 模板提供带签名接口的问候页面。离线 Agent 模板用模拟数据查库存，演示服务端查对了、助手却答错了的情况。两者都不需要模型密钥。
 
-## 这次新增了什么
+也可以[直接向 Codex 描述业务需求](#guide/collaboration.md)。[四个可选 Skill](#guide/assistant.md) 分别用于开发、排查慢请求、检查权限和验证修复。它们供编程助手使用，不会被应用内 Agent 加载。
 
-- **两个起步模板**　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。
-- **随项目交接**　两个模板都生成 AGENTS.md、elpis.capabilities.json 和 check.js。新会话能从项目中查到业务规则、实现入口和验证命令。
-- **四个 Codex Skill**　[创建项目、查慢请求、检查权限、验证修复](#guide/assistant.md)。按需安装，应用运行时不会加载它们。
-- **保护简历隐私**　允许留存执行记录时，可以只保存调用了哪项业务、哪个版本、是否成功。摘要不保存简历和问答原文。
+## 1. 安装并预览
 
-<details>
-<summary>怎样启用和检查执行摘要？</summary>
+准备 Node.js 22.12+ 和 npm 9+。在空目录运行以下命令（macOS、Linux 或 WSL）。已安装 3.1.0 时只需运行最后两行。两次预览都会列出文件，`write: false` 表示未创建项目。
 
-请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。
+```sh
+npm init -y
+npm install --save-exact @fsiaonma/elpis@3.1.0
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+```
 
-1. 在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。
-2. 运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 [实际分派](#guide/observe.md)。写后回读不一致会报保存失败。
-3. 对照受信数据访问记录和本次回答验收。摘要不包含原文，也无法通过浏览器 Trace 接口查看。另行设置日志、记忆和文件清理期限。
+## 2. 选一个模板创建
 
-</details>
+核对清单后，只执行下方一组命令。目标目录必须尚不存在。`--write` 会写入项目文件，不会安装依赖或启动服务。
+
+### Web 问候页面
+
+```sh
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web --write
+cd my-web
+```
+
+### 离线 Agent
+
+```sh
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write
+cd my-agent
+```
+
+## 3. 核对第一条测试
+
+在生成的项目里阅读 `AGENTS.md` 和 `package.json`，确认 Elpis 锁定为 3.1.0。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 [DEVELOPMENT.md](https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md)。
+
+```sh
+npm install
+npm test
+```
+
+- **Web**　看到 `hello.read OK` 说明问候函数通过。页面另验，按 `AGENTS.md` 启动后输入 Mina，页面与接口都应返回 `Hello, Mina`。无签名请求应返回业务码 445。
+- **Agent**　无权时读取 0 次，获准时读取 1 次。测试复现错误回答，再用相同库存核对修复，输出 `stock.read answer-mismatch -> passed (fixed)`。
+
+## 4. 改动前先查影响
+
+在 `elpis.capabilities.json` 找到业务 ID。只运行当前项目对应的命令。
+
+**Web**
+
+```sh
+./node_modules/.bin/elpis delivery hello.read --plan
+```
+
+**Agent**
+
+```sh
+./node_modules/.bin/elpis delivery stock.read --plan
+```
+
+`--plan` 只读。看 `candidateCallers`、`local.command` 和 `gaps`。例如库存模板会列出 `src/stock.skill.js` 和 `npm run verify:stock.read`。`acceptance: not-run` 表示这一步没有运行测试。`identity.state` 为 `unresolved` 时只做合成数据演示，真实身份与访问范围留给应用负责人确认。
+
+## 5. 验证改动并交接
+
+首次在新模板中打印候选快照。按 `elpis.capabilities.json` 核对扫描目录、调用方和业务规则。
+
+```sh
+./node_modules/.bin/elpis capability snapshot
+```
+
+审核后，把这份 JSON 保存为应用根目录的 `elpis.impact.json`。已有快照先对比差异，保留旧基线。检查保存的快照。
+
+```sh
+./node_modules/.bin/elpis capability snapshot --check
+```
+
+确认结果为 `matched`，再审查 `delivery.cjs` 的独立预期、npm 脚本与钩子。获准后运行模板的服务端检查。
+
+```sh
+npm run delivery
+```
+
+- `passed` 只覆盖本次合成数据检查。Web 看 `requestId`，Agent 看 `runId`。页面、真实用户权限和线上模型仍需分别验证。
+- `failed` 时保留失败用例。例如库存为 7，助手却只答“已完成”。按同一个 ID 对照读取记录和回答，修复后复跑，确认拒绝路径仍为零读取。
+- `incomplete` 时先看 `gaps`，补齐证据。已有应用需要自行配置检查。直接运行 `elpis delivery <id>` 会执行应用的 `elpis.delivery.cjs`，须先审核并取得授权。参阅[业务验收指南](#guide/ai-maintenance.md)。
+
+在 `sdd/README.md` 找到对应任务，记录版本、脱敏结果、未验范围和复跑命令。下次会话可使用 `$elpis-dev`，也可以直接发送这段话。
+
+```text
+请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
+找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
+告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
+```
 
 ## 从一份业务需求开始
 
@@ -34,54 +109,19 @@
 
 Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。
 
-## 1. 先预览文件
+## 按需保留执行摘要
 
-使用 Node.js 22.12+、npm 9+。在 [v3.1.0 源码](https://github.com/fsiaonma/elpis/tree/v3.1.0)根目录运行以下命令。若在空目录用 `npm install --save-exact @fsiaonma/elpis@3.1.0` 安装，保持在该目录，将下文的 `node starter/start.cjs` 改为 `node node_modules/@fsiaonma/elpis/starter/start.cjs`。3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。
+获准保留运行记录时，可用 `ai.store.trace.mode = "summary"` 记录业务调用、版本和结果，省去简历和问答原文。已有 Trace 不会自动改写。
 
-```sh
-node starter/start.cjs web my-web
-node starter/start.cjs agent my-agent
-```
+<details>
+<summary>怎样启用和检查执行摘要？</summary>
 
-## 2. 选一个模板创建
+请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。
 
-确认文件清单后，只运行需要的那条。目标目录必须不存在。脚本不会覆盖旧项目、安装依赖或启动服务。
+1. 在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。
+2. 运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 [实际分派](#guide/observe.md)。写后回读不一致会报保存失败。
+3. 对照受信数据访问记录和本次回答验收。摘要不包含原文，也无法通过浏览器 Trace 接口查看。另行设置日志、记忆和文件清理期限。
 
-### Web 问候页面
-
-```sh
-node starter/start.cjs web my-web --write
-```
-
-在 Codex 中打开 my-web。业务 ID 是 hello.read。安装后运行 npm test 检查问候函数，再按 AGENTS.md 启动。输入 Mina 后，页面和接口都应显示 Hello, Mina。无签名请求应返回业务码 445。
-
-### 离线 Agent
-
-```sh
-node starter/start.cjs agent my-agent --write
-```
-
-在 Codex 中打开 my-agent。业务 ID 是 stock.read。安装后运行 npm test，检查无权时读取 0 次，获准时读取 1 次。第一版回答错误，修复后应出现 answer-mismatch → passed (fixed)。任务完成后自动退出。
-
-## 3. 核对版本并安装
-
-1. 进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，应为 3.1.0。
-2. 默认安装会取正式包。若要复验候选包，先按[开发指南](https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md)把依赖指向已审核的同一份本地归档。
-3. 在新应用目录运行下面的命令，保留生成的锁文件。已有项目保留原锁文件和指令，不要重新生成。
-
-```sh
-npm install
-npm test
-```
-
-## 4. 在新会话接手
-
-[配置项目 Skill](#guide/assistant.md) 后可用 $elpis-dev 接手项目。没有安装时，也可以直接发下面的需求。
-
-```text
-请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
-找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
-告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
-```
+</details>
 
 **验收提醒**　最初两份简历应用都把运行记录丢弃了。启用摘要后，仍需分别核对实际读了哪份简历、返回了什么、回答是否正确。缺少证据时标为未验证。[查看如何核验回答](#guide/ai-maintenance.md)。

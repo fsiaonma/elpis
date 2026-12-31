@@ -112,7 +112,7 @@ article summary { color:var(--accent); font-weight:600; cursor:pointer; }
 <h1>Build an app. Check what it actually did.</h1>
 <p>Elpis connects TypeScript, NestJS, Vite and Vue. A coding assistant can inspect business rules and callers before editing your project. An optional agent inside your app can invoke the same authorized operations.</p>
 <p><a href="#guide/collaboration.md">Start with a prompt in Codex →</a> Create an employee directory, monitor transfers, enforce permissions and run regression tests. <a href="#guide/assistant.md">Set up skills and handoff</a>.</p>
-<p><a href="#guide/codex-3.1.md">3.1.0 →</a> Try two starters, generated project instructions and four optional Codex skills.</p>
+<p><a href="#guide/codex-3.1.md">3.1.0 →</a> Try two starters and four optional Codex skills. Plan a change with <code>elpis delivery</code> and run the checks.</p>
 <div class="paths">
 <a href="#guide/quick-start.md"><b>Build a web app →</b>A signed request, then a CRUD list.</a>
 <a href="#guide/adopt.md"><b>Keep your stack →</b>Trace a change across an existing project.</a>
@@ -211,41 +211,61 @@ Review scripts before authorized use. Never read secrets or unapproved traces.</
 </article>
 <article id="guide/codex-3.1.md" data-title="3.1.0 · Codex">
 <h1>Start a project with Codex and hand it off</h1>
-<p><strong>Elpis 3.1.0</strong> The release already lets you <a href="#guide/collaboration.md">describe an app to Codex</a> and inspect rules, callers and tests. The preview adds starter projects and a handoff for your next session.</p>
-<h2>What you get</h2>
+<p>Install Elpis 3.1.0 from npm and try a small project. The Web starter pairs a greeting page with a signed API. The offline agent shows how an assistant can read the right stock level and still give the wrong answer. Neither needs a model key.</p>
+<p>You can also <a href="#guide/collaboration.md">describe your app to Codex</a>. The <a href="#guide/assistant.md">four optional Codex skills</a> help you build, investigate latency, review access and verify fixes. They run in your coding assistant, separate from the agent in your app.</p>
+<h2>1. Install and preview</h2>
+<p>Start in an empty directory with Node.js 22.12+ and npm 9+ on macOS, Linux or WSL. If you already installed 3.1.0, run just the last two commands. Both list files and return <code>write: false</code> without creating a project.</p>
+<pre><code>npm init -y
+npm install --save-exact @fsiaonma/elpis@3.1.0
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent</code></pre>
+<h2>2. Create one project</h2>
+<p>Review the list and choose one block below. The target directory must be new. <code>--write</code> creates the files and leaves installation and startup to you.</p>
+<h3>Web · Signed greeting</h3>
+<pre><code>node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web --write
+cd my-web</code></pre>
+<h3>Agent · Offline inventory</h3>
+<pre><code>node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write
+cd my-agent</code></pre>
+<h2>3. Run the first test</h2>
+<p>Review AGENTS.md and the scripts in package.json inside the generated project. Check that it pins Elpis 3.1.0. Run these commands and keep the new lockfile. For existing apps, preserve the lockfile and instructions. See <a href="https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md">DEVELOPMENT.md</a>.</p>
+<pre><code>npm install
+npm test</code></pre>
 <ul>
-<li><b>Two starters.</b> Choose a Web page with a signed API or an offline inventory agent. Neither needs a model key. Codex builds your business features on top.</li>
-<li><b>Project instructions.</b> Both starters create AGENTS.md, elpis.capabilities.json and check.js. A fresh session can follow the rule to its implementation and test.</li>
-<li><b>Four optional Codex skills.</b> <a href="#guide/assistant.md">Build, investigate slow requests, review permissions and verify fixes.</a> Application agents use separate business Skills.</li>
-<li><b>Protect résumé data.</b> Keep a server-side record of which business Skill ran, its version and outcome. Omit résumés, questions and answers.</li>
+<li><b>Web</b> · <code>hello.read OK</code> covers the greeting function. Check the page separately. Follow AGENTS.md to start the app. Enter Mina and look for Hello, Mina in both the page and the API response. An unsigned request should return code 445.</li>
+<li><b>Agent</b> · Expect zero reads for a denied request and one for an authorized request. The test catches a wrong answer and reports <code>stock.read answer-mismatch -&gt; passed (fixed)</code> after the repair.</li>
 </ul>
-<details><summary>How do I enable execution summaries?</summary>
-<p>Use version 3.1.0. The published 3.0.0 ignores this option and may store full content. Use synthetic data to test. Restore your privacy settings before rolling back.</p>
-<p>If retention is permitted, set ai.store.trace to { mode: 'summary', path: '.elpis/audit' } on the server. Restrict directory access. Use fixed, non-sensitive names and register the Skill binding and revision.</p>
-<p>As an authorized operator, flush and load the same runId after completion. A read-back mismatch fails the save. Check dispatch with Observe and compare trusted data access records and the live answer separately. Summaries are unavailable through the browser Trace endpoint. Manage memory, logs and expiration separately.</p></details>
+<h2>4. Check the impact before editing</h2>
+<p>Look up the ID in <code>elpis.capabilities.json</code>. Run only the command for your project.</p>
+<h3>Web</h3>
+<pre><code>./node_modules/.bin/elpis delivery hello.read --plan</code></pre>
+<h3>Agent</h3>
+<pre><code>./node_modules/.bin/elpis delivery stock.read --plan</code></pre>
+<p><code>--plan</code> is read-only. Check <code>candidateCallers</code>, <code>local.command</code> and <code>gaps</code>. For example, the stock plan lists <code>src/stock.skill.js</code> and <code>npm run verify:stock.read</code>. This step runs no tests (<code>acceptance: not-run</code>). If <code>identity.state</code> is <code>unresolved</code>, stick to synthetic data until the app owner confirms identity and access rules.</p>
+<h2>5. Verify the change and hand it off</h2>
+<p>In a new starter, print a candidate snapshot. Review the source directories, callers and business rules against the capability manifest.</p>
+<pre><code>./node_modules/.bin/elpis capability snapshot</code></pre>
+<p>Save the reviewed JSON as <code>elpis.impact.json</code> at the project root. If a baseline already exists, preserve it and review the differences. Check the saved snapshot.</p>
+<pre><code>./node_modules/.bin/elpis capability snapshot --check</code></pre>
+<p>Look for <code>matched</code>. Review the independent expectations in <code>delivery.cjs</code>, the npm scripts and their hooks. With permission, run the starter’s server checks.</p>
+<pre><code>npm run delivery</code></pre>
+<ul>
+<li><code>passed</code> covers this synthetic example. Look for <code>requestId</code> in Web or <code>runId</code> in Agent. Check the UI, actual user permissions and live models separately.</li>
+<li><code>failed</code> means you should keep the failing case. If the service read 7 units but the agent said “done”, use the same ID to compare reads with the answer. Rerun after the fix and verify zero reads on denial.</li>
+<li><code>incomplete</code> means evidence is missing. Review <code>gaps</code>. Existing apps supply their own checks. Review and authorize <code>elpis.delivery.cjs</code> before running <code>elpis delivery &lt;id&gt;</code>, which executes application code. See the <a href="#guide/ai-maintenance.md">maintenance guide</a>.</li>
+</ul>
+<p>Follow sdd/README.md to the task. Record the revision, redacted results, gaps and rerun command. In a new session, use $elpis-dev or send this request.</p>
+<pre class="request"><code>Read AGENTS.md, sdd/README.md, elpis.capabilities.json and check.js without editing. Find the task, entry point, access rules, tests and callers. Check which evidence still applies, identify the next task and flag gaps.</code></pre>
 <h2>Start with a business requirement</h2>
 <p>Ask Codex to implement transfer approvals from docs/transfers.md and confirm open permission questions before coding. The development skill uses spec-driven development (SDD) for new features and changes across modules or access boundaries. Small fixes can go straight to checks.</p>
 <p>Open sdd/README.md. Follow the feature to spec.md for acceptance criteria, plan.md for affected callers, authorization and rollback, and tasks.md for tests and evidence. For example, AC-02 requires a denied read-only request with zero writes or notifications. T-01 reproduces the failure. T-02 fixes it and retests both denied and authorized requests.</p>
 <p>Each starter generates an unverified example for its own sample. The coding assistant interprets your brief. Keep existing Spec Kit feature directories and IDs. No extra command or installation is required.</p>
-<h2>1. Preview the files</h2>
-<p>If you installed the npm package, replace <code>node starter/start.cjs</code> below with <code>node node_modules/@fsiaonma/elpis/starter/start.cjs</code>. From the <a href="https://github.com/fsiaonma/elpis/tree/v3.1.0">3.1.0 source root</a> with Node.js 22.12+ and npm 9+, run these commands. Both should show <code>write: false</code>. The script is absent from the published 3.0.0 package.</p>
-<pre><code>node starter/start.cjs web my-web
-node starter/start.cjs agent my-agent</code></pre>
-<h2>2. Create one project</h2>
-<p>Pick one command. The target folder must be new. The script leaves dependency installation and startup to you.</p>
-<h3>Web · Signed greeting</h3>
-<pre><code>node starter/start.cjs web my-web --write</code></pre>
-<p>Open my-web in Codex. After installation, run npm test to check hello.read. Follow AGENTS.md to start the app. Enter Mina and look for Hello, Mina in both the page and the API response. An unsigned request should return code 445.</p>
-<h3>Agent · Offline inventory</h3>
-<pre><code>node starter/start.cjs agent my-agent --write</code></pre>
-<p>Open my-agent in Codex. After installation, run npm test to check stock.read. Expect zero reads for a denied request and one for an authorized request. The test catches a wrong answer and reports answer-mismatch → passed (fixed) after the repair.</p>
-<h2>3. Check the dependency before installation</h2>
-<p>The generated package.json pins 3.1.0. To test a candidate, point the dependency at the same reviewed local archive as described in <a href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">DEVELOPMENT.md</a>. Run these commands inside the new app and keep the lockfile. Preserve existing instructions and locked versions when working in an existing app.</p>
-<pre><code>npm install
-npm test</code></pre>
-<h2>4. Continue in a new session</h2>
-<p><a href="#guide/assistant.md">Set up the project skills</a> and start with $elpis-dev, or just send this request.</p>
-<pre class="request"><code>Read AGENTS.md, sdd/README.md, elpis.capabilities.json and check.js without editing. Find the task, entry point, access rules, tests and callers. Check which evidence still applies, identify the next task and flag gaps.</code></pre>
+<h2>Optional execution summaries</h2>
+<p>When retention is authorized, summary mode records the business call, revision and outcome without résumé text, questions or answers. Existing Trace records stay unchanged.</p>
+<details><summary>How do I enable execution summaries?</summary>
+<p>Use version 3.1.0. The published 3.0.0 ignores this option and may store full content. Use synthetic data to test. Restore your privacy settings before rolling back.</p>
+<p>If retention is permitted, set ai.store.trace to { mode: 'summary', path: '.elpis/audit' } on the server. Restrict directory access. Use fixed, non-sensitive names and register the Skill binding and revision.</p>
+<p>As an authorized operator, flush and load the same runId after completion. A read-back mismatch fails the save. Check dispatch with Observe and compare trusted data access records and the live answer separately. Summaries are unavailable through the browser Trace endpoint. Manage memory, logs and expiration separately.</p></details>
 <p><b>Check the answer separately.</b> Both original résumé apps discarded their traces. Even with summaries enabled, verify the actual record, returned fields and answer. Mark missing evidence as unverified.</p>
 </article>
 <article id="guide/quick-start.md" data-title="Quick start · Web app">

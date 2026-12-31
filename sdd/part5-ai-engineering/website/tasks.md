@@ -300,5 +300,7 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 双语 README 补上模板命令与只读交接。
 
   官网应用调整已合入，保留原工作区。新增断言先在 npm 模板命令缺失处失败。`npm ci --offline --ignore-scripts`、`npm run build` 后运行 `node_modules/.bin/mocha test/release/{coding-agent,docs}.test.js`，47 项通过。比对已发布归档的登记摘要后在临时目录生成两个项目，运行 `npm test`，只读计划返回 `acceptance: not-run`。离线安装 Web 开发工具首次缺 minimatch，补取官方依赖后通过。
-- [ ] 双语 3.1.0 指南从 npm 安装走到交付检查，明确未验范围。
+- [x] 双语 3.1.0 指南从 npm 安装走到交付检查，明确未验范围。
+
+  首轮两项断言分别缺少 npm 路径和完整交付步骤。改用同一组示例命令生成中英文与无脚本指南，修正英文预览措辞及中文总览的旧版标签页标题，保留旧锚点。已核对正式包生成项目的规则和调用方，审核首次快照后运行 `capability snapshot --check` 和 `npm run delivery`，两者分别返回 matched 和 passed，限合成服务端检查。`npm run docs:build`、coding-agent、docs、website 共 61 项通过。`node scripts/website/prompt.cjs` 初次在换章时读取旧菜单，改为等上一份菜单退出后测位置，保留布局断言。复跑双语 1440、390、320 像素与无脚本路径通过。
 - [ ] 官网沿用 Skill 区和库存案例展示模板选择与回归过程，核对窄屏、无脚本与文档跳转。

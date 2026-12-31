@@ -4,6 +4,12 @@ const firstMessage = lang => require('node:fs').readFileSync(require.resolve(lan
   .split('```text\n')[1].split('\n```')[0];
 
 run(async (open, base) => {
+  const overview = await open();
+  await overview.goto(base + '#index.md');
+  await overview.waitForSelector('#guide-shell .hero-badge');
+  assert.ok((await overview.title()).includes('Elpis ' + require('../../package.json').version.split('.', 2).join('.')));
+  await overview.close();
+
   for (const lang of ['', 'en/home/']) {
     for (const width of [1440, 390, 320]) {
       for (const javaScriptEnabled of [true, false]) {
@@ -86,7 +92,9 @@ run(async (open, base) => {
         await page.locator('.versions .preview-link').click();
         const preview = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/codex-3.1.md"]' : '#md');
         await preview.locator('h1').waitFor();
-        assert.match(await preview.innerText(),/node starter\/start.cjs agent my-agent --write/);
+        const chapter = await preview.innerText();
+        assert.ok(chapter.includes('node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write'));
+        assert.ok(chapter.includes('elpis delivery stock.read --plan') && chapter.includes('npm run delivery'));
         assert.ok(await preview.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
         await page.close();
       }
@@ -102,7 +110,11 @@ run(async (open, base) => {
     await page.waitForSelector('.exercise-menu');
     await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.copied=t;}}}));
     for (const [index,title] of ['创建传统应用','分析已有变更','给应用增加 Agent'].entries()) {
+      // The first lesson is already visible before the hash navigation re-renders the chapter.
+      const previous = await page.locator('.exercise-menu').elementHandle();
       await page.locator('.exercise-menu a').nth(index).click();
+      await page.waitForFunction(menu => !menu.isConnected, previous);
+      await previous.dispose();
       const active = page.locator('.lesson:visible');
       await active.locator('h3').filter({hasText:title}).waitFor();
       assert.equal(await active.count(),1);

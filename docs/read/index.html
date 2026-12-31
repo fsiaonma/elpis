@@ -73,7 +73,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <article id="index.md"><a href="#contents">返回目录</a> · <a href="../index.md">Markdown 原文</a><h1 id="index.md#elpis-31">Elpis 3.1</h1>
 <p>Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。</p>
 <p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">用 Codex 做项目</a> · <a href="#guide/assistant.md">配置 Skill 与交接</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
-<p><a href="#guide/codex-3.1.md">3.1.0</a> · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和四个 Codex Skill。参阅<a href="../guide/upgrade-3.0.md">升级与回退</a>。</p>
+<p><a href="#guide/codex-3.1.md">3.1.0</a> · 试用 Web 和离线 Agent 模板，了解四个 Codex Skill，用 <code>elpis delivery</code> 查看影响，按计划验证改动。参阅<a href="../guide/upgrade-3.0.md">升级与回退</a>。</p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
 <p>想让 Codex 直接动手？在空目录试试“请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统”。<a href="#guide/collaboration.md">从创建到监控、权限检查和质量回归</a>。</p>
 <table>
@@ -344,25 +344,63 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 </details>
 </article>
 <article id="guide/codex-3.1.md"><a href="#contents">返回目录</a> · <a href="../guide/codex-3.1.md">Markdown 原文</a><h1 id="guide/codex-3.1.md#310--用-codex-创建和接手应用">3.1.0 · 用 Codex 创建和接手应用</h1>
-<p>可以在 Codex 里<a href="#guide/collaboration.md">描述业务需求</a>，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。</p>
-<h2 id="guide/codex-3.1.md#这次新增了什么">这次新增了什么</h2>
+<p>从 npm 安装 Elpis，选一个小项目，走一遍创建、接手和验证。Web 模板提供带签名接口的问候页面。离线 Agent 模板用模拟数据查库存，演示服务端查对了、助手却答错了的情况。两者都不需要模型密钥。</p>
+<p>也可以<a href="#guide/collaboration.md">直接向 Codex 描述业务需求</a>。<a href="#guide/assistant.md">四个可选 Skill</a> 分别用于开发、排查慢请求、检查权限和验证修复。它们供编程助手使用，不会被应用内 Agent 加载。</p>
+<h2 id="guide/codex-3.1.md#1-安装并预览">1. 安装并预览</h2>
+<p>准备 Node.js 22.12+ 和 npm 9+。在空目录运行以下命令（macOS、Linux 或 WSL）。已安装 3.1.0 时只需运行最后两行。两次预览都会列出文件，<code>write: false</code> 表示未创建项目。</p>
+<pre><code class="language-sh">npm init -y
+npm install --save-exact @fsiaonma/elpis@3.1.0
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+</code></pre>
+<h2 id="guide/codex-3.1.md#2-选一个模板创建">2. 选一个模板创建</h2>
+<p>核对清单后，只执行下方一组命令。目标目录必须尚不存在。<code>--write</code> 会写入项目文件，不会安装依赖或启动服务。</p>
+<h3 id="guide/codex-3.1.md#web-问候页面">Web 问候页面</h3>
+<pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web --write
+cd my-web
+</code></pre>
+<h3 id="guide/codex-3.1.md#离线-agent">离线 Agent</h3>
+<pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write
+cd my-agent
+</code></pre>
+<h2 id="guide/codex-3.1.md#3-核对第一条测试">3. 核对第一条测试</h2>
+<p>在生成的项目里阅读 <code>AGENTS.md</code> 和 <code>package.json</code>，确认 Elpis 锁定为 3.1.0。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 <a href="https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md">DEVELOPMENT.md</a>。</p>
+<pre><code class="language-sh">npm install
+npm test
+</code></pre>
 <ul>
-<li><strong>两个起步模板</strong>　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。</li>
-<li><strong>随项目交接</strong>　两个模板都生成 AGENTS.md、elpis.capabilities.json 和 check.js。新会话能从项目中查到业务规则、实现入口和验证命令。</li>
-<li><strong>四个 Codex Skill</strong>　<a href="#guide/assistant.md">创建项目、查慢请求、检查权限、验证修复</a>。按需安装，应用运行时不会加载它们。</li>
-<li><strong>保护简历隐私</strong>　允许留存执行记录时，可以只保存调用了哪项业务、哪个版本、是否成功。摘要不保存简历和问答原文。</li>
+<li><strong>Web</strong>　看到 <code>hello.read OK</code> 说明问候函数通过。页面另验，按 <code>AGENTS.md</code> 启动后输入 Mina，页面与接口都应返回 <code>Hello, Mina</code>。无签名请求应返回业务码 445。</li>
+<li><strong>Agent</strong>　无权时读取 0 次，获准时读取 1 次。测试复现错误回答，再用相同库存核对修复，输出 <code>stock.read answer-mismatch -&gt; passed (fixed)</code>。</li>
 </ul>
-<details>
-<summary>怎样启用和检查执行摘要？</summary>
-
-<p>请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。</p>
-<ol>
-<li>在服务端将 ai.store.trace 设为 { mode: &#39;summary&#39;, path: &#39;.elpis/audit&#39; }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。</li>
-<li>运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 <a href="#guide/observe.md">实际分派</a>。写后回读不一致会报保存失败。</li>
-<li>对照受信数据访问记录和本次回答验收。摘要不包含原文，也无法通过浏览器 Trace 接口查看。另行设置日志、记忆和文件清理期限。</li>
-</ol>
-</details>
-
+<h2 id="guide/codex-3.1.md#4-改动前先查影响">4. 改动前先查影响</h2>
+<p>在 <code>elpis.capabilities.json</code> 找到业务 ID。只运行当前项目对应的命令。</p>
+<p><strong>Web</strong></p>
+<pre><code class="language-sh">./node_modules/.bin/elpis delivery hello.read --plan
+</code></pre>
+<p><strong>Agent</strong></p>
+<pre><code class="language-sh">./node_modules/.bin/elpis delivery stock.read --plan
+</code></pre>
+<p><code>--plan</code> 只读。看 <code>candidateCallers</code>、<code>local.command</code> 和 <code>gaps</code>。例如库存模板会列出 <code>src/stock.skill.js</code> 和 <code>npm run verify:stock.read</code>。<code>acceptance: not-run</code> 表示这一步没有运行测试。<code>identity.state</code> 为 <code>unresolved</code> 时只做合成数据演示，真实身份与访问范围留给应用负责人确认。</p>
+<h2 id="guide/codex-3.1.md#5-验证改动并交接">5. 验证改动并交接</h2>
+<p>首次在新模板中打印候选快照。按 <code>elpis.capabilities.json</code> 核对扫描目录、调用方和业务规则。</p>
+<pre><code class="language-sh">./node_modules/.bin/elpis capability snapshot
+</code></pre>
+<p>审核后，把这份 JSON 保存为应用根目录的 <code>elpis.impact.json</code>。已有快照先对比差异，保留旧基线。检查保存的快照。</p>
+<pre><code class="language-sh">./node_modules/.bin/elpis capability snapshot --check
+</code></pre>
+<p>确认结果为 <code>matched</code>，再审查 <code>delivery.cjs</code> 的独立预期、npm 脚本与钩子。获准后运行模板的服务端检查。</p>
+<pre><code class="language-sh">npm run delivery
+</code></pre>
+<ul>
+<li><code>passed</code> 只覆盖本次合成数据检查。Web 看 <code>requestId</code>，Agent 看 <code>runId</code>。页面、真实用户权限和线上模型仍需分别验证。</li>
+<li><code>failed</code> 时保留失败用例。例如库存为 7，助手却只答“已完成”。按同一个 ID 对照读取记录和回答，修复后复跑，确认拒绝路径仍为零读取。</li>
+<li><code>incomplete</code> 时先看 <code>gaps</code>，补齐证据。已有应用需要自行配置检查。直接运行 <code>elpis delivery &lt;id&gt;</code> 会执行应用的 <code>elpis.delivery.cjs</code>，须先审核并取得授权。参阅<a href="#guide/ai-maintenance.md">业务验收指南</a>。</li>
+</ul>
+<p>在 <code>sdd/README.md</code> 找到对应任务，记录版本、脱敏结果、未验范围和复跑命令。下次会话可使用 <code>$elpis-dev</code>，也可以直接发送这段话。</p>
+<pre><code class="language-text">请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
+找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
+告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
+</code></pre>
 <h2 id="guide/codex-3.1.md#从一份业务需求开始">从一份业务需求开始</h2>
 <p>假设调岗规则写在应用的 docs/调岗.md。可以把下面这句话交给使用开发 Skill 的 Codex。</p>
 <blockquote>
@@ -375,36 +413,19 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 <li><strong>tasks.md</strong> 按条件列出测试、实现和复验任务。例如 T-01 先用只读身份复现 AC-02，T-02 修复后重跑，同时验证有权提交。</li>
 </ul>
 <p>Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。</p>
-<h2 id="guide/codex-3.1.md#1-先预览文件">1. 先预览文件</h2>
-<p>使用 Node.js 22.12+、npm 9+。在 <a href="https://github.com/fsiaonma/elpis/tree/v3.1.0">v3.1.0 源码</a>根目录运行以下命令。若在空目录用 <code>npm install --save-exact @fsiaonma/elpis@3.1.0</code> 安装，保持在该目录，将下文的 <code>node starter/start.cjs</code> 改为 <code>node node_modules/@fsiaonma/elpis/starter/start.cjs</code>。3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
-<pre><code class="language-sh">node starter/start.cjs web my-web
-node starter/start.cjs agent my-agent
-</code></pre>
-<h2 id="guide/codex-3.1.md#2-选一个模板创建">2. 选一个模板创建</h2>
-<p>确认文件清单后，只运行需要的那条。目标目录必须不存在。脚本不会覆盖旧项目、安装依赖或启动服务。</p>
-<h3 id="guide/codex-3.1.md#web-问候页面">Web 问候页面</h3>
-<pre><code class="language-sh">node starter/start.cjs web my-web --write
-</code></pre>
-<p>在 Codex 中打开 my-web。业务 ID 是 hello.read。安装后运行 npm test 检查问候函数，再按 AGENTS.md 启动。输入 Mina 后，页面和接口都应显示 Hello, Mina。无签名请求应返回业务码 445。</p>
-<h3 id="guide/codex-3.1.md#离线-agent">离线 Agent</h3>
-<pre><code class="language-sh">node starter/start.cjs agent my-agent --write
-</code></pre>
-<p>在 Codex 中打开 my-agent。业务 ID 是 stock.read。安装后运行 npm test，检查无权时读取 0 次，获准时读取 1 次。第一版回答错误，修复后应出现 answer-mismatch → passed (fixed)。任务完成后自动退出。</p>
-<h2 id="guide/codex-3.1.md#3-核对版本并安装">3. 核对版本并安装</h2>
+<h2 id="guide/codex-3.1.md#按需保留执行摘要">按需保留执行摘要</h2>
+<p>获准保留运行记录时，可用 <code>ai.store.trace.mode = &quot;summary&quot;</code> 记录业务调用、版本和结果，省去简历和问答原文。已有 Trace 不会自动改写。</p>
+<details>
+<summary>怎样启用和检查执行摘要？</summary>
+
+<p>请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。</p>
 <ol>
-<li>进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，应为 3.1.0。</li>
-<li>默认安装会取正式包。若要复验候选包，先按<a href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">开发指南</a>把依赖指向已审核的同一份本地归档。</li>
-<li>在新应用目录运行下面的命令，保留生成的锁文件。已有项目保留原锁文件和指令，不要重新生成。</li>
+<li>在服务端将 ai.store.trace 设为 { mode: &#39;summary&#39;, path: &#39;.elpis/audit&#39; }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。</li>
+<li>运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 <a href="#guide/observe.md">实际分派</a>。写后回读不一致会报保存失败。</li>
+<li>对照受信数据访问记录和本次回答验收。摘要不包含原文，也无法通过浏览器 Trace 接口查看。另行设置日志、记忆和文件清理期限。</li>
 </ol>
-<pre><code class="language-sh">npm install
-npm test
-</code></pre>
-<h2 id="guide/codex-3.1.md#4-在新会话接手">4. 在新会话接手</h2>
-<p><a href="#guide/assistant.md">配置项目 Skill</a> 后可用 $elpis-dev 接手项目。没有安装时，也可以直接发下面的需求。</p>
-<pre><code class="language-text">请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
-找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
-告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
-</code></pre>
+</details>
+
 <p><strong>验收提醒</strong>　最初两份简历应用都把运行记录丢弃了。启用摘要后，仍需分别核对实际读了哪份简历、返回了什么、回答是否正确。缺少证据时标为未验证。<a href="#guide/ai-maintenance.md">查看如何核验回答</a>。</p>
 </article>
 <article id="guide/quick-start.md"><a href="#contents">返回目录</a> · <a href="../guide/quick-start.md">Markdown 原文</a><h1 id="guide/quick-start.md#快速开始">快速开始</h1>
