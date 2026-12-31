@@ -4,8 +4,8 @@
 
 **A full-stack AI framework built for coding agents**
 
-Tell Codex what you want to build with Elpis and TypeScript.<br>
-Build Web and AI apps, monitor requests, check permissions and run regression tests.
+Build Web apps in TypeScript and give AI assistants access to the same services and permission checks.<br>
+When a requirement changes, follow the business rule to the code and tests with Codex.
 
 **[Website](https://fsiaonma.github.io/elpis/en/home/)** · [Docs](https://fsiaonma.github.io/elpis/en/#index.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md) · [Apps](https://fsiaonma.github.io/elpis/en/applications/)
 
@@ -13,9 +13,35 @@ English · [简体中文](./README.zh-CN.md)
 
 </div>
 
-## Open Codex and paste this request
+## What Elpis does
 
-Start in an empty folder with Node.js 22.12+, npm 9+ and permission to install packages. This example needs no application model key or preinstalled skill.
+- [Build a dashboard](https://fsiaonma.github.io/elpis/en/#guide/crud.md) with Vue and NestJS. List, search and edit products without connecting a model.
+- [Add an AI assistant](https://fsiaonma.github.io/elpis/en/#guide/first-agent.md). When a clerk asks “How many units of A1 are left?”, the same inventory service checks warehouse access and returns the quantity. Purchase costs stay on the server.
+- [Work on an existing app](https://fsiaonma.github.io/elpis/en/#guide/adopt.md). Before adding an inventory report, find the pages and tools that use the lookup, then run the relevant tests to check that the report keeps costs private.
+
+## Quick start
+
+Use Node.js **22.12.0+** and npm **9+**. Install Elpis in an empty directory.
+
+```bash
+npm init -y
+npm install --save-exact @fsiaonma/elpis
+```
+
+**Preview the starters.** Web pairs a greeting page with a signed API. The offline agent checks warehouse access and catches an incorrect stock answer. Neither command writes files or needs a model key.
+
+```bash
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+```
+
+Review the list, then rerun one command with `--write` in a directory where the target does not exist. Open the new project, review its scripts and run `npm install` and `npm test`.
+
+In `my-agent`, run `./node_modules/.bin/elpis delivery stock.read --plan` to find callers and tests. `acceptance: not-run` means this read-only step did not run any tests. [Review the snapshot and run the checks](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md).
+
+## Build an employee directory with Codex
+
+You can also open Codex in a separate empty directory and paste this request. Use the same Node.js and npm prerequisites and allow package installation. You can skip skill setup and model keys for this example.
 
 ```text
 Use Elpis (@fsiaonma/elpis) to build an employee directory with create, read, update and delete operations, departments and access control.
@@ -30,7 +56,7 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 [Follow the four steps](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)
 
-## 3.1.0 · Four Codex skills
+### Develop, debug and verify with Codex skills
 
 [Install them in your project](https://fsiaonma.github.io/elpis/en/#guide/assistant.md), reopen Codex and send one request.
 
@@ -40,8 +66,6 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 - **Verify a fix** — $elpis-eval Transfers disappear on refresh. Reproduce the bug and retest the fix.
 
 **What to verify** — Find the new employee after refreshing. Look up the transfer time by request ID. Check that the rejected delete made zero writes. Run the same test before and after the fix to see it fail, then pass.
-
-**Prefer the terminal?** [Preview a Web app or an offline agent](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) with the npm package. All four Codex skills are optional.
 
 **Start from a brief.** Ask Codex to implement transfer approvals from docs/transfers.md. The development skill first turns the brief into a spec, a plan and testable tasks (SDD). Small edits can go straight to verification.
 
@@ -63,9 +87,7 @@ For in-app agents, use [Observe](https://fsiaonma.github.io/elpis/en/#guide/obse
 
 </div>
 
-## What Elpis does
-
-When you build a product catalog, a **coding agent** can help you edit code and run tests. Store staff can use an **in-app assistant** to check inventory. If they only need a dashboard, the app can run without a model.
+## How a dashboard and an AI assistant share inventory rules
 
 ### Build websites and admin dashboards
 
@@ -120,29 +142,11 @@ Add candidate recommendations to this project. Rank résumés for a job using th
 The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
 ```
 
-**How to check a résumé answer.** Both candidate apps in the original 18 independent trials discarded their traces. Elpis 3.1.0 adds [execution summaries](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). Use the same runId to verify which Skill ran, then check trusted access records and the answer separately. Keep résumé text out of Trace.
+**Check a résumé answer.** Enable [execution summaries](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) and look up the runId to see which tool ran. Compare trusted access records with the answer. Keep résumé text out of Trace.
 
 </details>
 
-## Quick start
-
-Use Node.js **22.12.0+** and npm **9+**. Install Elpis in an empty directory.
-
-```bash
-npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
-```
-
-**Preview the starters.** Web pairs a greeting page with a signed API. The offline agent checks warehouse access and catches an incorrect stock answer. Neither command writes files or needs a model key.
-
-```bash
-node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
-node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
-```
-
-Review the list, then rerun one command with `--write` in a directory where the target does not exist. Open the new project, review its scripts and run `npm install` and `npm test`.
-
-In `my-agent`, run `./node_modules/.bin/elpis delivery stock.read --plan` to find callers and tests. `acceptance: not-run` means this read-only step did not run any tests. [Review the snapshot and run the checks](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md).
+## Run more examples
 
 **[Build a web page](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)** with a Vue form and a NestJS endpoint. Enter `Mina` to see **Hello, Mina** returned by the server.
 
@@ -269,13 +273,13 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 
 ## Resources
 
-[Overview](https://fsiaonma.github.io/elpis/en/#index.md) · [What’s new (ZH)](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Changes](./CHANGELOG.md) · [npm](https://www.npmjs.com/package/@fsiaonma/elpis)
+[Overview](https://fsiaonma.github.io/elpis/en/#index.md) · [Development tools (ZH)](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [Changelog](./CHANGELOG.md) · [npm](https://www.npmjs.com/package/@fsiaonma/elpis)
 
 <details>
 <summary>Deployment and development</summary>
 
 - Before exposing the [built-in AI endpoints](https://fsiaonma.github.io/elpis/#ai/api.md), configure `ai.access` to verify identity, authorize actions and filter responses. The built-in [Sandbox](https://fsiaonma.github.io/elpis/en/#ai/sandbox.md) requires local Docker and an approved image when you explicitly run a registered task. It never falls back to the host.
-- Chinese references cover [deployment](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md), [upgrade and rollback from 2.2](./docs/guide/upgrade-3.0.md), [upgrading to 2.2](./docs/guide/upgrade-2.2.md) and [benchmarks](./docs/guide/benchmark-3.0.md). For offline installation, verify the integrity of `fsiaonma-elpis-3.1.0.tgz` first.
+- Chinese references cover [deployment](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md), [upgrades and rollback](./docs/guide/upgrade-3.0.md), [earlier migrations](./docs/guide/upgrade-2.2.md) and [benchmarks](./docs/guide/benchmark-3.0.md). For offline installation, check the archive integrity against the upgrade guide.
 - To work on the framework itself, use Node.js 22.22.3+ on the 22.x line or 24.15.0+ on 24.x. Run `npm ci`, `npm run build` and `npm test` from the repository root.
 
 </details>

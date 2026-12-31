@@ -4,8 +4,8 @@
 
 **为 Coding Agent 打造的 AI 全栈开发框架**
 
-把业务需求交给 Codex，用 Elpis 和 TypeScript 构建 Web 与 AI 应用。<br>
-创建项目 · 监控请求 · 验证权限 · 质量回归
+用 TypeScript 开发 Web 应用，让 AI 助手复用已有接口和权限规则。<br>
+和 Codex 一起改功能时，从业务规则找到代码和测试，验证改动是否生效。
 
 **[官网](https://fsiaonma.github.io/elpis/)** · [文档](https://fsiaonma.github.io/elpis/#index.md) · [快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md) · [应用案例](https://fsiaonma.github.io/elpis/applications/)
 
@@ -13,9 +13,35 @@
 
 </div>
 
-## 打开 Codex，粘贴这段需求
+## 用 Elpis 可以做什么？
 
-用空目录开始。准备 Node.js 22.12+、npm 9+ 和安装权限。这个例子不用模型密钥，也不用预装 Skill。
+- [搭建管理后台](https://fsiaonma.github.io/elpis/#guide/crud.md)　用 Vue 和 NestJS 做商品列表、搜索和编辑。只做 Web 应用时，无需接入模型。
+- [给应用加 AI 助手](https://fsiaonma.github.io/elpis/#guide/first-agent.md)　店员问「A1 还有几件？」时，助手调用已有的库存查询。服务端按店员权限返回数量，进货成本留在服务端。
+- [接手已有项目](https://fsiaonma.github.io/elpis/#guide/adopt.md)　要加库存报表，先查哪些页面和工具在用同一个函数，再运行相关测试，确认新报表没有泄露成本。
+
+## 快速开始
+
+准备 Node.js **22.12.0+** 和 npm **9+**。在空目录安装 Elpis，无需克隆框架仓库。
+
+```bash
+npm init -y
+npm install --save-exact @fsiaonma/elpis
+```
+
+**预览两个模板**　Web 提供问候页面和签名接口。离线 Agent 演示库存权限检查和错误回答修复。以下命令只列出文件，无需模型密钥。
+
+```bash
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+```
+
+核对清单后，选一条命令，在末尾加 `--write` 再运行。目标目录必须尚不存在。进入生成的项目，审查脚本后运行 `npm install` 和 `npm test`。
+
+在 `my-agent` 中运行 `./node_modules/.bin/elpis delivery stock.read --plan`，查看候选调用方和建议测试。`acceptance: not-run` 表示本次只读规划没有执行测试。[审核快照并验证改动](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
+
+## 用 Codex 开发员工管理系统
+
+也可以在另一个空目录打开 Codex，粘贴下面的需求。准备好上述环境和安装权限即可，无需预装 Skill 或配置应用模型密钥。
 
 ```text
 请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统，支持员工增删改查、部门管理和权限控制。
@@ -30,7 +56,7 @@
 
 [跟着四步做一遍](https://fsiaonma.github.io/elpis/#guide/collaboration.md) · [查看安装指南](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
 
-## 3.1.0 · 四个 Codex Skill
+### 用 Codex Skill 开发、排错和验证
 
 [先装到当前项目](https://fsiaonma.github.io/elpis/#guide/assistant.md)，重开会话后，选一句发给 Codex。
 
@@ -40,8 +66,6 @@
 - **验证修复**　$elpis-eval 调岗后刷新又回到原部门。先复现，再用同一用例验证修复。
 
 **怎么验收**　新增后能查到员工，调岗后能按请求 ID 找到耗时。只读账号删除被拒且写入为零。同一个测试在修复前失败，修复后通过。
-
-**想先在终端试试？**　用 npm 包[预览 Web 或离线 Agent 项目](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。四个 Codex Skill 都可按需安装。
 
 **从需求文档开始**　给 Codex 一句「按 docs/调岗.md 增加调岗审批」。开发 Skill 会先整理需求、方案和验收任务（SDD）。小改动直接验证。
 
@@ -63,9 +87,7 @@
 
 </div>
 
-## 用 Elpis 可以做什么？
-
-假设你要做一套商品管理系统。开发时，**编程助手（Coding Agent）** 帮你找代码、改功能、跑测试。店员需要用自然语言查库存时，你可以再给系统加一个 **AI 助手**。如果只做管理后台，应用本身无需接入模型。
+## 页面和 AI 助手如何共用一套规则
 
 ### 开发网站和管理后台
 
@@ -120,29 +142,11 @@
 用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
 ```
 
-**怎样核对简历回答**　最初 18 次独立开发对照中，两份候选应用都丢弃了 Trace。3.1.0 现可启用[执行摘要](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。按同一 runId 核对调用的业务，再对照访问记录和实际回答，不在 Trace 中保存简历原文。
+**怎样核对简历回答**　启用[执行摘要](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)，按同一 runId 查助手调用了哪个工具，再对照授权访问记录和实际回答。不要把简历原文写入 Trace。
 
 </details>
 
-## 快速开始
-
-准备 Node.js **22.12.0+** 和 npm **9+**。在空目录安装 Elpis，无需克隆框架仓库。
-
-```bash
-npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
-```
-
-**预览两个模板**　Web 提供问候页面和签名接口。离线 Agent 演示库存权限检查和错误回答修复。以下命令只列出文件，无需模型密钥。
-
-```bash
-node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
-node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
-```
-
-核对清单后，选一条命令，在末尾加 `--write` 再运行。目标目录必须尚不存在。进入生成的项目，审查脚本后运行 `npm install` 和 `npm test`。
-
-在 `my-agent` 中运行 `./node_modules/.bin/elpis delivery stock.read --plan`，查看候选调用方和建议测试。`acceptance: not-run` 表示本次只读规划没有执行测试。[审核快照并验证改动](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
+## 运行更多示例
 
 **做一个网页**　按 [全栈入门教程](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 安装开发工具，创建页面和接口。输入 `Mina`，页面会显示后端返回的 **Hello, Mina**。
 
@@ -269,13 +273,13 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 
 ## 参考资料
 
-[框架概览](https://fsiaonma.github.io/elpis/#index.md) · [部署](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md) · [新特性](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [日志](./CHANGELOG.md) · [npm](https://www.npmjs.com/package/@fsiaonma/elpis)
+[框架概览](https://fsiaonma.github.io/elpis/#index.md) · [部署](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md) · [开发与维护工具](https://fsiaonma.github.io/elpis/#guide/whats-new.md) · [更新日志](./CHANGELOG.md) · [npm](https://www.npmjs.com/package/@fsiaonma/elpis)
 
 <details>
 <summary>上线配置、版本升级和框架开发</summary>
 
 - 对外开放[内置 AI 接口](https://fsiaonma.github.io/elpis/#ai/api.md)前，用 `ai.access` 配置身份识别、授权和回答过滤。显式调用内置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md) 执行登记任务时需要本机 Docker 和已审核的镜像，失败时不会回退到宿主机。
-- [从 2.2 升级与回退](./docs/guide/upgrade-3.0.md) · [升级到 2.2](./docs/guide/upgrade-2.2.md) · [工程基准](./docs/guide/benchmark-3.0.md)。离线安装 `fsiaonma-elpis-3.1.0.tgz` 前请核对完整性摘要。
+- [升级与回退](./docs/guide/upgrade-3.0.md) · [早期版本迁移](./docs/guide/upgrade-2.2.md) · [工程基准](./docs/guide/benchmark-3.0.md)。离线安装前，按升级指南核对归档的完整性摘要。
 - 开发框架源码建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。依次执行 `npm ci`、`npm run build`、`npm test`。
 
 </details>

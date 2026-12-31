@@ -319,5 +319,8 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 
   新用例先复现导航缺少 `target="_blank"`。`npm run build`、`npm run docs:build`、`mocha test/release/website.test.js`（15 项）、`node scripts/website/home.cjs` 通过。六个静态入口检查外链属性，Chrome 在中英文首页点击按钮，模拟 GitHub 响应并确认原址和新窗口隔离。
 
-- [ ] 双语 README 从应用价值引导到可执行的第一步，发布材料单独校验。
+- [x] 双语 README 从应用价值引导到可执行的第一步，发布材料单独校验。
+
+  先复现三处问题（场景链接过晚、安装命令和模板顺序）。把管理后台、助手复用授权、已有项目回归放在安装之前，安装只指定官方包名并用 `--save-exact` 锁定实际解析结果。`npm run verify:content` 和 coding-agent、project-skills、docs、standalone、website 共 75 项通过。从空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org` 得到 3.1.0。两条预览命令分别列出 22 和 14 个文件，均为 `write: false`，未生成应用。
+
 - [ ] 双语官网按用途介绍能力，保留更新记录入口并复验历史链接和交互。

@@ -63,6 +63,13 @@ describe('文档发布产物', () => {
 			for (const term of ['TypeScript', prefix ? 'full-stack' : '全栈', 'Web', 'AI']) {
 				assert.ok(intro.includes(term), file + ' → ' + term);
 			}
+			const beforeSetup = body.split('```')[0];
+			for (const route of ['#guide/crud.md', '#guide/first-agent.md', '#guide/adopt.md']) {
+				assert.ok(beforeSetup.includes(route), file + ' → ' + route);
+			}
+			assert.ok(body.includes('](./CHANGELOG.md)'), file);
+			const copy = body.replace(/\]\([^)]+\)/g, ']');
+			assert.doesNotMatch(copy, /@fsiaonma\/elpis@|fsiaonma-elpis-[\d.]|(?:^##.*?|Elpis )\bv?\d+\.\d+|\b3\.1\.0\b/m, file);
 			assert.ok(!body.includes('harness-lab/'), file);
 			const overview = body.split('<details>')[0];
 			for (const term of ['Vue', 'Vite', 'NestJS', 'LangGraph', prefix + '#guide/capability.md']) {
@@ -90,7 +97,7 @@ describe('文档发布产物', () => {
 			.map(match => match[2]);
 		const en = examples('README.md');
 		assert.deepEqual(examples('README.zh-CN.md'), en);
-		assert.ok(en[0].includes('npm install --save-exact @fsiaonma/elpis@' + require('../../package.json').version));
+		assert.equal(en[0], 'npm init -y\nnpm install --save-exact @fsiaonma/elpis\n');
 		const demo = en.find(code => code.includes('node agent.js'));
 		assert.ok(demo && demo.includes('node check.js') && demo.includes('capability verify stock.read'));
 		assert.ok(demo.includes('cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock'));

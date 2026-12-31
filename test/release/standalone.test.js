@@ -8,11 +8,12 @@ const pkg = require('../../package.json');
 const root = path.resolve(__dirname, '../..');
 
 describe('V3-23 单项目交付', () => {
-	it('3.1 正式版本在两种语言和迁移入口使用同一归档，独立项目只留历史说明', () => {
+	it('双语 README 将正式归档核验引向迁移指南，独立项目只留历史说明', () => {
 		assert.match(pkg.version, /^3\.\d+\.\d+$/);
 		for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/upgrade-3.0.md']) {
 			const text = fs.readFileSync(path.join(root, file), 'utf8');
-			assert.ok(text.includes('fsiaonma-elpis-' + pkg.version + '.tgz'), file);
+			if (file.startsWith('README')) assert.ok(text.includes('](./docs/guide/upgrade-3.0.md)'), file);
+			else assert.ok(text.includes('fsiaonma-elpis-' + pkg.version + '.tgz'), file);
 			assert.doesNotMatch(text, /3\.0\.0-rc\.|3\.0 development branch|3\.0 开发分支/);
 			for (const item of ['RepoMap', 'Context', 'Observe', 'Eval', 'Sandbox']) assert.ok(text.includes(item), item);
 		}

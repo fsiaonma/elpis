@@ -11,11 +11,17 @@ function check(root, archive) {
 	const meta = JSON.parse(read('sdd/part5-ai-engineering/dx/github.json'));
 	const tag = 'v' + pkg.version;
 	const release = 'sdd/part5-ai-engineering/dx/release-' + pkg.version + '.md';
-	const install = 'npm install --save-exact ' + pkg.name + '@' + pkg.version;
+	const setup = 'npm install --save-exact ' + pkg.name;
+	const install = setup + '@' + pkg.version;
 	assert.ok(pkg.description.trim() && pkg.repository.url === 'git+https://github.com/fsiaonma/elpis.git', 'package.json');
 	assert.ok(meta.tag === tag && meta.homepage === pkg.homepage && meta.description.trim() &&
 		meta.title.startsWith('Elpis ' + pkg.version + ' '), 'sdd/part5-ai-engineering/dx/github.json');
-	for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/quick-start.md',
+	for (const file of ['README.md', 'README.zh-CN.md']) {
+		const body = read(file);
+		assert.ok(body.split('\n').includes(setup), file + ' · ' + setup);
+		assert.doesNotMatch(body, /@fsiaonma\/elpis@/, file);
+	}
+	for (const file of ['docs/guide/quick-start.md',
 		'docs/index.html', 'docs/en/index.html', 'CHANGELOG.md', release]) {
 		// Prior releases keep their own exact install commands.
 		const content = file === 'CHANGELOG.md' ? read(file).split(/^## /m)[1] : read(file);

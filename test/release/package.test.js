@@ -260,7 +260,7 @@ describe('本地 npm 归档', function() {
 		for (const [file, change] of [
 			['CHANGELOG.md', s => s.replace(/## [^\n]+/, '## 3.0.0 · 待发布')],
 			['CHANGELOG.md', s => s.replace('@fsiaonma/elpis@3.1.0', '@fsiaonma/elpis@3.0.0')],
-			['README.md', s => s.replace('@fsiaonma/elpis@3.1.0', '@fsiaonma/elpis@2.2.0')],
+			['README.md', s => s.replace('npm install --save-exact @fsiaonma/elpis', '$&@2.2.0')],
 			['examples/stock/README.md', s => '候选包\n' + s],
 			['docs/guide/quick-start.md', s => s.replaceAll('@3.1.0', '@2.2.0')],
 		]) {

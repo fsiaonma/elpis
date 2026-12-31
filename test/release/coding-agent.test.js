@@ -99,14 +99,14 @@ it('CA-12 双语首页的开发任务集中在首屏下方，与 README 和指�
 		assert.match(prompts[0][2], en ? /^Use Elpis \(@fsiaonma\/elpis\) to build an employee directory/ : /^请使用 Elpis（@fsiaonma\/elpis）帮我开发一个员工管理系统/);
 		assert.match(prompts[1][2], en ? /synthetic.*local.*cloud/i : /合成.*本地.*云端/);
 		for (const text of [home, readme, guide]) {
-			for (const term of ['@fsiaonma/elpis@3.1.0', 'runId', 'Trace']) assert.ok(text.includes(term), term);
+			for (const term of ['@fsiaonma/elpis', 'runId', 'Trace']) assert.ok(text.includes(term), term);
 		}
 		assert.ok(home.includes('#guide/assistant.md') && home.includes('#guide/quick-start.md'));
 		assert.ok(readme.includes('./DEVELOPMENT.md') && readme.includes('./skills/elpis-dev/SKILL.md'));
 	}
 });
 
-it('CA-12 首页与 README 明示 3.1.0 交付范围，指南可逐项试用两种模板', () => {
+it('CA-12 首页与 README 展示项目交付流程，指南可逐项试用两种模板', () => {
 	for (const en of [false, true]) {
 		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
 		const intro = read(en ? 'README.md' : 'README.zh-CN.md').split('wayplay.webp')[0];
@@ -114,7 +114,7 @@ it('CA-12 首页与 README 明示 3.1.0 交付范围，指南可逐项试用两�
 		const skillsIntro = home.match(/<p class="skills-intro">([\s\S]*?)<\/p>/)?.[1] || '';
 		assert.match(skillsIntro, en ? /SDD.*spec.*plan.*tasks/i : /SDD.*规格.*方案.*任务/);
 		for (const text of [home, intro]) {
-			for (const term of ['3.1.0', '#' + chapter, 'elpis-dev', 'AGENTS.md']) {
+			for (const term of ['#' + chapter, 'elpis-dev', 'AGENTS.md']) {
 				assert.ok(text.includes(term), term);
 			}
 		}
@@ -162,7 +162,8 @@ it('CA-12 复制 README 第一条消息即可要求开发、监控、安全和�
 it('CA-12 双语 README 从正式安装到两种模板预览，再进入应用只读检查', () => {
 	for (const name of ['README.md', 'README.zh-CN.md']) {
 		const body = read(name);
-		const install = body.indexOf('npm install --save-exact ' + pkg.name + '@' + pkg.version);
+		const install = body.indexOf('npm install --save-exact ' + pkg.name + '\n');
+		assert.ok(install > 0 && install < body.indexOf('```text'), name);
 		const next = body.slice(install).split('<details>')[0];
 		for (const mode of ['web', 'agent']) {
 			const command = 'node node_modules/' + pkg.name + '/starter/start.cjs ' + mode + ' my-' + mode;
