@@ -16,7 +16,7 @@
 
 | 应用 | 当前交付 |
 | --- | --- |
-| Radar | 线上 `01a310e`，复用既有 Pages 工作流。两次自动采集已发布，[10:17 复核](op-08.md#radar-定时采集复核)仍过期。`8207aba` 只在本地更新计量说明和测试 |
+| Radar | 线上 `acffa41`，原 Pages 工作流已错峰。[10:51 无模型补采](op-08.md#12-月-31-日错峰与恢复)后公开快照一致，定时稳定性待观察。单次补采授权已用完 |
 | 预演 | `cf5a538` 的镜像与本机 HTTPS 复验通过，`c0f3154` 补入口交接，`6805354` 补测试。真实服务待部署终端提供目标 |
 | 呈光 | 原站第 19 版 `mobile-site@ad3b82b`，来源为本地 `website@51b6f01` 的手机构建。`af4aacb` 补只读复验，`6d66a36` 补超时回归，未推送 website 或改 Pages |
 
@@ -274,3 +274,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 
 - [C06 复查](op-10.md#c06--文案超时后迟到)复用呈光原浏览器脚本。`6d66a36` 仅本地测试，固定文件 SHA-256 为 `94430e82e4f8b166bb42a52eed7f5479265e206f2fe43e2bf01bcd1a237bb4bc`。旧版 7/9，修复和后续提交各 9/9。后续提交未改手机业务源码。未发布或操作真实账户。
 - `af4aacb` 的独立副本两项构建、`npm test` 60/60、`node --import tsx --test tests/consent.test.ts` 4/4 通过。主仓 `node --test sdd/part7-production/test_10.cjs` 3/3，`python3 -B sdd/part7-production/test_08.py` 11/11。无用户反馈批次、付费请求或开发模型实验，实际费用与人工分钟未知。
+
+### 2026-12-31 · OP-08 Radar 单工作流错峰与恢复
+
+- 复核部署交接，没有新增可用目标或域名回执。只改 Radar 现有 Actions 计划与提前跳过条件，保留半小时去重、并发组、模型限额。未新增定时器，未改服务器、域名或其他应用。
+- 在 `8207aba` 隔离副本按锁离线安装并构建，原 Pages 12/12。新增两项回归，旧配置失败一项。修复后 `node --test test/pages.test.mjs` 14/14、`npm test` 140/140、`node scripts/check-site.cjs`、`npm run verify:impact`、`npm run verify:business` 和能力快照通过。主仓 `python3 -B sdd/part7-production/test_08.py` 11/11，两个示例证据不足均拒绝放行。
+- 按授权仅推送 Radar 至 `acffa41`，[核对发布及恢复](op-08.md#12-月-31-日错峰与恢复)。10:17 过期，10:52 复测恢复。尚缺新计划的持续观察、预演现场、共同 14 日及真实使用记录。费用和人工时间未知。
