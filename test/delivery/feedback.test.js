@@ -18,6 +18,13 @@ describe('VD-22 feedback triage and guarded follow-up',()=>{
     assert.equal(triageDeliveryFeedback([input],()=>true,()=>({...review,reviewer:'dev'})).issues.length,0);
     assert.equal(triageDeliveryFeedback([input,{...input,scope:'other'}],()=>true,()=>review).issues.length,2);
   });
+  it('OP-10 refuses self-review even when the author or reviewer ID has edge whitespace',()=>{
+    for(const fields of [{author:' qa'}, {reviewer:'dev\t'}, {reviewer:' dev ',author:'dev\n'}]){
+      const result=triageDeliveryFeedback([input],()=>true,()=>({...review,...fields}));
+      assert.equal(result.counts.unknown,1);
+      assert.equal(result.issues.length,0);
+    }
+  });
   it('retains two distinct candidates from one run and merges reviewed repeats only',()=>{
     const r=triageDeliveryFeedback([input,{...input,candidateId:'b'},input],()=>true,
       ref=>({...review,issue:ref.candidateId}));

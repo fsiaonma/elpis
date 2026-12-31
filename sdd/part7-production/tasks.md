@@ -285,3 +285,8 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 
 - 复用 [首五名统计入口](op-09.md#首五名开发者)，五个合成席位中只有一份答卷获准。旧汇总把已撤回、缺许可和字符串 `"true"` 也算入回访，回归先失败（4 对 1）。修正后，五个席位和初次试用结果保留，回访、复核、继续使用各一份。仅有撤回标记时无需保留原答卷。输入与 DX-26 历史数据未修改。
 - `7debd14` 隔离副本按锁离线安装，`node_modules/.bin/mocha test/delivery/{cohort,reuse,growth}.test.js` 5/5。与下项合并验证，`npm run build` 和 `npm test` 631/631。用现有空记录核对，首批仍为 0/5，两项目标未知。未联系开发者，暂无独立复跑、真实回访或新到期的 Stars 读数。
+
+### 2026-12-31 · OP-10 阻止自审和原目标冒充相邻验证
+
+- 在原[反馈转回归](op-10.md#反馈转回归)路径补两组回归。旧实现接受带首尾空白的同人编号，两处测试先失败，修复后自审不能确认问题或证明修复。补测原对象 `A` 与 ` A ` 也不能组成相邻验证。未调整授权范围、证据键或公开类型。Radar `01a310e..acffa41` 只改工作流、文档与测试，原运行号核对仍适用。
+- 在同一隔离副本重新 `npm run build`，`node_modules/.bin/mocha test/delivery/{growth,cohort,reuse,feedback,repair,replay}.test.js` 17/17，`node --test sdd/part7-production/test_10.cjs` 3/3，`node dist/cli.js capability snapshot --check` 匹配，`npm test` 631/631。均为隔离验证。无获准真实反馈两批、应用配对或开发模型对照，R36 继续暂停。

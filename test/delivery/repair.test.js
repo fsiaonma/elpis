@@ -15,6 +15,9 @@ it('VD-06 protects independent review, budget, revision and adjacent checks', ()
   const run = patch=>confirmDeliveryRepair({candidate,rule,before,after,executions,reviews,author:'dev',
     baseline:'v1',revision:'v2',authorized:true,remaining:1,adjacent,denied,...patch});
   assert.equal(run({}).state,'verified');
+  assert.equal(run({author:' qa '}).state,'not-reviewed');
+  assert.equal(run({reviews:[{...reviews[0],reviewerId:'dev\t'}]}).state,'not-reviewed');
+  assert.equal(run({adjacent:{...adjacent,target:' A '}}).state,'regression');
   for(const patch of [{reviews:[]},{author:'qa'},{executions:[]},{remaining:0},{authorized:false},
     {baseline:'v0'},{reviews:[{...reviews[0],status:'rejected'}]},{adjacent:{...adjacent,actual:7}},
     {denied:{...denied,reads:1}}]) assert.notEqual(run(patch).state,'verified');

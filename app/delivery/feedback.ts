@@ -42,7 +42,7 @@ export function triageDeliveryFeedback(refs: readonly FeedbackRef[], allow: (r: 
     if (key) seen.add(key);
     const decision = review(ref);
     if (!decision || ![decision.reviewer,decision.author,decision.issue,decision.evidence].every(named)
-      || decision.author===decision.reviewer) { counts.unknown++; continue; }
+      || decision.author.trim()===decision.reviewer.trim()) { counts.unknown++; continue; }
     if (!key) {
       const legacy = JSON.stringify([...scopeKey,runId,decision.issue,decision.evidence]);
       if (seen.has(legacy)) { counts.duplicate++; continue; }
