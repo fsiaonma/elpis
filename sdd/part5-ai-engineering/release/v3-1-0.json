@@ -305,5 +305,15 @@
         "traces": 5
       }
     }
-  ]
+  ],
+  "sourceTag": "refs/tags/v3.1.0",
+  "tagObject": "816e7b2472ee0a617047e9f2e33d2dc238824ef7",
+  "sourceCommit": "4c98010637d141f553a7a81d281ba3fda11fca85",
+  "github": {
+    "url": "https://github.com/fsiaonma/elpis/releases/tag/v3.1.0",
+    "publishedAt": "2026-12-31T07:34:57Z",
+    "asset": "https://github.com/fsiaonma/elpis/releases/download/v3.1.0/fsiaonma-elpis-3.1.0.tgz",
+    "digest": "sha256:a64f78c0d21e86f827091b4e8965ddc49a1742d75ba93e64c43457bf595d0ba5",
+    "pagesRun": "https://github.com/fsiaonma/elpis/actions/runs/52924417545"
+  }
 }
