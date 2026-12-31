@@ -51,7 +51,7 @@ jobs:
           bash scripts/elpis-site/build.sh "$GITHUB_SHA" "$RUNNER_TEMP/site-image"
       - name: Check the read-only amd64 image without a network
         run: bash scripts/elpis-site/image.sh "$RUNNER_TEMP/site-image" "$GITHUB_SHA"
-      - name: Push and verify private GHCR version before promoting candidate
+      - name: Push and verify public website GHCR version before promoting candidate
         id: publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

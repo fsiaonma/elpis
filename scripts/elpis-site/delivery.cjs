@@ -36,14 +36,14 @@ async function deliver(c, api, step=()=>{}) {
   assert.equal(await api.head(), c.sha);
   step('visibility-before');
   const visibility = await api.visibility();
-  assert.ok(['absent', 'private'].includes(visibility));
+  assert.equal(visibility,'public');
   step('local-image');
   const image = await api.image('elpis-site:sha-' + c.sha);
   assert.match(image, digest);
   await api.verify(image, c.sha);
   // Do not reassign a commit tag to a different image.
   step('existing-tag');
-  let pin = visibility === 'private' ? await api.existing(version) : null;
+  let pin = await api.existing(version);
   if (pin !== null) {
     assert.match(pin, digest);
     assert.equal(await api.image(version), image);
@@ -53,7 +53,7 @@ async function deliver(c, api, step=()=>{}) {
     assert.match(pin, digest);
   }
   step('visibility-after');
-  assert.equal(await api.visibility(), 'private');
+  assert.equal(await api.visibility(), 'public');
   const immutable = registry + '@' + pin;
   step('pull-version');
   assert.equal(await api.pull(immutable), pin);
@@ -89,7 +89,9 @@ function client(config, token, expected, io = {fetch, run: spawnSync}) {
       stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 2 * 1024 * 1024
     });
     if (result.status === 0) return result.stdout.trim();
-    if (allowAbsent && !result.error && /manifest unknown|manifest_unknown|no such manifest/i.test(result.stderr)) return null;
+    if (allowAbsent && !result.error && !/denied|unauthorized|forbidden/i.test(result.stderr) &&
+        (/manifest unknown|manifest_unknown|no such manifest/i.test(result.stderr) ||
+         result.stderr.includes(args.at(-1)+': not found'))) return null;
     const category = /unauthorized|denied|forbidden/i.test(result.stderr) ? 'access' :
       /manifest|not found/i.test(result.stderr) ? 'manifest' : 'client';
     throw new StageError(program==='bash'?'smoke':args[0],category);
@@ -123,7 +125,7 @@ function client(config, token, expected, io = {fetch, run: spawnSync}) {
       if(pkg===null) return 'absent';
       assert.equal(pkg.name,'elpis-site');
       assert.equal(pkg.package_type,'container');
-      if(pkg.repository) assert.equal(pkg.repository.full_name,repo);
+      if(pkg.repository?.full_name!==repo)throw new StageError('metadata','repository');
       return pkg.visibility;
     },
     image: tag => docker('image','inspect','--format','{{.Id}}',tag),
@@ -170,6 +172,6 @@ async function main() {
 module.exports={ deliver, gate, client, readPin };
 if (require.main===module) main().catch(e=>{
   console.error('Release stop',stage,e instanceof StageError?e.summary:'invariant');
-  console.error('Site release not confirmed. Inspect source, private package access and candidate digest before retrying.');
+  console.error('Site release not confirmed. Inspect source, public site package linkage and candidate digest before retrying.');
   process.exitCode=1;
 });

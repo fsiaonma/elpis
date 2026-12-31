@@ -12,7 +12,7 @@ function mock(opts={}) {
   let reads = 0;
   return {actions, api:{
     head: async()=>++reads > 1 && opts.stale?'e'.repeat(40):sha,
-    visibility:async()=>opts.visibility || 'private',
+    visibility:async()=>opts.visibility || 'public',
     image:async tag=>tag===site+'@'+pin && opts.wrong?'sha256:'+'0'.repeat(64):id,
     existing:async tag=>opts.existing??null,
     push:async(tag, image)=>{assert.equal(image,id);actions.push(tag);return opts.pin||pin},
@@ -35,9 +35,9 @@ test('health and immutable digest readback precede candidate promotion',async()=
     assert.deepEqual(actions,['verify',site+':sha-'+sha,'pull '+site+'@'+pin,'verify',site+':candidate','pull '+site+':candidate']);
   }
 });
-test('block publication to public package and refuse promotion on drift, wrong digest, stale head, failed probe or tag conflict',async()=>{
+test('block publication to missing or non-public package and refuse promotion on drift, wrong digest, stale head, failed probe or tag conflict',async()=>{
   const {deliver}=require('./delivery.cjs');
-  for(const options of [{visibility:'public'},{visibility:'internal'},{stale:true},{wrong:true},{pin:'unknown'},{pulled:'sha256:'+'0'.repeat(64)},{broken:true},{existing:'sha256:'+'e'.repeat(64)}]){
+  for(const options of [{visibility:'absent'},{visibility:'private'},{visibility:'internal'},{stale:true},{wrong:true},{pin:'unknown'},{pulled:'sha256:'+'0'.repeat(64)},{broken:true},{existing:'sha256:'+'e'.repeat(64)}]){
     const {api,actions}=mock(options);
     await assert.rejects(deliver(context,api));
     assert.ok(!actions.includes(site+':candidate'));
@@ -61,8 +61,7 @@ test('simulate GitHub and Docker protocol including privacy checks and readback,
   assert.equal(opt.headers.authorization,'Bearer '+token);
   if(url.endsWith('/git/ref/heads/main'))return Response.json({object:{sha}});
   assert.equal(url,'https://api.github.com/users/fsiaonma/packages/container/elpis-site');
-  if(!calls.some(args=>args.startsWith('docker push')))return new Response('',{status:404});
-  return Response.json({name:'elpis-site',visibility:'private',package_type:'container',repository:{full_name:context.repository}});
+  return Response.json({name:'elpis-site',visibility:'public',package_type:'container',repository:{full_name:context.repository}});
  };
  const fakeRun=(cmd,args,options)=>{
   const call=[cmd,...args].join(' ');
@@ -72,6 +71,7 @@ test('simulate GitHub and Docker protocol including privacy checks and readback,
   let stdout='';
   if(args[0]==='image')stdout=call.includes('RepoDigests')?JSON.stringify([site+'@'+pin]):id;
   if(args[0]==='push')stdout='candidate: digest: '+pin+' size: 524';
+  if(args[0]==='pull'&&args.at(-1).includes(':sha-'))return {status:1,stderr:args.at(-1)+': not found'};
   if(args[0]==='pull')stdout='Digest: '+pin+'\nStatus: downloaded';
   return {status:0,stdout};
  };
@@ -96,4 +96,12 @@ test('digest receipt only from verification job with no permissions',()=>{
  const w=readFileSync(join(__dirname,'../../.github/workflows/elpis-site.yml'),'utf8');
  assert.match(w,/receipt:\n    needs: site\n    permissions: \{\}\n    name: verified-site \$\{\{ needs.site.outputs.digest \}\}/);
  assert.ok(w.includes('digest: ${{ steps.publish.outputs.digest }}'));
+});
+
+test('reject a package lacking the expected repository link',async()=>{
+ const {client}=require('./delivery.cjs');
+ for(const repository of [null,{full_name:'other/elpis'}]){
+  const api=client('/synthetic','fake',id,{fetch:async()=>Response.json({name:'elpis-site',visibility:'public',package_type:'container',repository})});
+  await assert.rejects(api.visibility());
+ }
 });
