@@ -1,0 +1,55 @@
+name: Elpis site image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'CHANGELOG.md'
+      - 'package.json'
+
+permissions: {}
+concurrency:
+  group: elpis-site-ghcr
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: >-
+      github.repository == 'fsiaonma/elpis' &&
+      github.actor == 'fsiaonma' && github.triggering_actor == 'fsiaonma' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'push' && !github.event.forced && !github.event.deleted && github.event.after == github.sha))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22.22.0'
+          package-manager-cache: false
+      - name: Check publisher and offline delivery tests
+        run: |
+          set -euo pipefail
+          node scripts/elpis-site/delivery.cjs --check-context
+          node --test scripts/elpis-site/delivery.test.cjs
+      - name: Build the committed website and test the server
+        env:
+          GOTOOLCHAIN: go1.27.1
+        run: |
+          set -euo pipefail
+          go version
+          bash scripts/elpis-site/build.sh "$GITHUB_SHA" "$RUNNER_TEMP/site-image"
+      - name: Check the read-only amd64 image without a network
+        run: bash scripts/elpis-site/image.sh "$RUNNER_TEMP/site-image" "$GITHUB_SHA"
+      - name: Push and verify private GHCR version before promoting candidate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/elpis-site/delivery.cjs

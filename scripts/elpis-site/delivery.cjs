@@ -1,0 +1,142 @@
+// The workflow supplies a short-lived GitHub token to this step alone.
+// Keep publication decisions independent of Docker and HTTP for offline tests.
+const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
+const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
+const { join } = require('node:path');
+
+const repo = 'fsiaonma/elpis';
+const registry = 'ghcr.io/fsiaonma/elpis-site';
+const digest = /^sha256:[0-9a-f]{64}$/;
+
+function gate(c) {
+  assert.equal(c.repository, repo);
+  assert.equal(c.actor, 'fsiaonma');
+  assert.equal(c.triggeringActor, 'fsiaonma');
+  assert.equal(c.attempt, '1');
+  assert.equal(c.ref, 'refs/heads/main');
+  assert.ok(['push', 'workflow_dispatch'].includes(c.event));
+  assert.match(c.sha, /^[0-9a-f]{40}$/);
+}
+
+async function deliver(c, api) {
+  gate(c);
+  const version = registry + ':sha-' + c.sha;
+  const candidate = registry + ':candidate';
+  assert.equal(await api.head(), c.sha);
+  const visibility = await api.visibility();
+  assert.ok(['absent', 'private'].includes(visibility));
+  const image = await api.image('elpis-site:sha-' + c.sha);
+  assert.match(image, digest);
+  await api.verify(image, c.sha);
+  // Do not reassign a commit tag to a different image.
+  let pin = visibility === 'private' ? await api.existing(version) : null;
+  if (pin !== null) {
+    assert.match(pin, digest);
+    assert.equal(await api.image(version), image);
+  } else {
+    pin = await api.push(version, image);
+    assert.match(pin, digest);
+  }
+  assert.equal(await api.visibility(), 'private');
+  const immutable = registry + '@' + pin;
+  assert.equal(await api.pull(immutable), pin);
+  assert.equal(await api.image(immutable), image);
+  await api.verify(image, c.sha);
+  // A newer main commit supersedes this run even if our build succeeded.
+  assert.equal(await api.head(), c.sha);
+  assert.equal(await api.push(candidate, image), pin);
+  assert.equal(await api.pull(candidate), pin);
+  assert.equal(await api.image(candidate), image);
+  return { revision: c.sha, digest: pin, image: immutable, candidate };
+}
+
+function context(env) {
+  return {
+    repository: env.GITHUB_REPOSITORY, ref: env.GITHUB_REF,
+    sha: env.GITHUB_SHA, actor: env.GITHUB_ACTOR,
+    triggeringActor: env.GITHUB_TRIGGERING_ACTOR,
+    attempt: env.GITHUB_RUN_ATTEMPT, event: env.GITHUB_EVENT_NAME
+  };
+}
+
+function client(config, token, expected, io = {fetch, run: spawnSync}) {
+  const env = { PATH: process.env.PATH, HOME: config, DOCKER_CONFIG: config };
+  function run(program, args, input, allowAbsent = false) {
+    const result = io.run(program, args, {
+      env, encoding: 'utf8', input, timeout: 120000,
+      stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 2 * 1024 * 1024
+    });
+    if (result.status === 0) return result.stdout.trim();
+    if (allowAbsent && !result.error && /manifest unknown|manifest_unknown|no such manifest/i.test(result.stderr)) return null;
+    throw Error('Local image or registry step failed');
+  }
+  const docker = (...args) => run('docker', args);
+  async function metadata(path, allowMissing = false){
+    const res = await io.fetch('https://api.github.com/' + path, {
+      headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json' },
+      redirect: 'error', signal: AbortSignal.timeout(15000)
+    });
+    if (allowMissing && res.status === 404) return null;
+    assert.equal(res.status, 200);
+    return res.json();
+  }
+  let signedIn = false;
+  function login() {
+    if (signedIn) return;
+    run('docker', ['login', 'ghcr.io', '-u', 'fsiaonma', '--password-stdin'], token+'\n');
+    signedIn = true;
+  }
+  function pull(tag, allowAbsent = false){
+    login();
+    const output=run('docker',['pull','--platform','linux/amd64',tag],undefined,allowAbsent);
+    if (output===null) return null;
+    return output.match(/^Digest: (sha256:[0-9a-f]{64})$/m)?.[1];
+  }
+  return {
+    head: async () => (await metadata('repos/'+repo+'/git/ref/heads/main')).object.sha,
+    visibility: async () => {
+      const pkg=await metadata('users/fsiaonma/packages/container/elpis-site', true);
+      if(pkg===null) return 'absent';
+      assert.equal(pkg.name,'elpis-site');
+      assert.equal(pkg.package_type,'container');
+      if(pkg.repository) assert.equal(pkg.repository.full_name,repo);
+      return pkg.visibility;
+    },
+    image: tag => docker('image','inspect','--format','{{.Id}}',tag),
+    existing: tag => pull(tag,true),
+    pull,
+    verify: (image,sha) => {
+      assert.equal(image,expected);
+      run('bash',[join(__dirname,'verify-image.sh'),image,sha]);
+    },
+    push: (tag,image) => {
+      login();
+      docker('tag',image,tag);
+      return docker('push',tag).match(/digest: (sha256:[0-9a-f]{64})(?:\s|$)/)?.[1];
+    }
+  };
+}
+
+async function main() {
+  if(process.env.GITHUB_ACTIONS!=='true') throw Error();
+  const c=context(process.env);
+  gate(c);
+  if(process.argv[2]==='--check-context')return;
+  const tested=readFileSync(join(process.env.RUNNER_TEMP,'site-image','tested-id'),'utf8').trim();
+  assert.match(tested,digest);
+  const token=process.env.GITHUB_TOKEN;
+  if(!token)throw Error();
+  const config=mkdtempSync(join(process.env.RUNNER_TEMP,'site-auth-'));
+  try {
+    const result=await deliver(c,client(config,token,tested));
+    console.log(JSON.stringify(result));
+  } finally {
+    rmSync(config,{recursive:true,force:true});
+  }
+}
+module.exports={ deliver, gate, client };
+if (require.main===module) main().catch(()=>{
+  console.error('Site release not confirmed. Inspect source, private package access and candidate digest before retrying.');
+  process.exitCode=1;
+});
