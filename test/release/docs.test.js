@@ -249,7 +249,12 @@ describe('文档发布产物', () => {
 		assert.deepEqual(nav.sort(), pages);
 		for (const page of pages) {
 			const md = read(page);
-			assert.ok(window.DOCS_BUNDLE[page] === md, page + ' 需要重新执行 npm run docs:build');
+			const bundled = window.DOCS_BUNDLE[page];
+			// The source archive keeps its relative link. Only the website resolves it to the release tag.
+			const source = page === 'changelog.md'
+				? bundled.replaceAll('](https://github.com/fsiaonma/elpis/blob/v' + window.ELPIS_VERSION + '/DEVELOPMENT.md)', '](./DEVELOPMENT.md)')
+				: bundled;
+			assert.ok(source === md, page + ' 需要重新执行 npm run docs:build');
 			for (const [, target] of md.matchAll(/\]\(#([^)]+\.md)\)/g)) {
 				assert.ok(pages.includes(target), page + ' → ' + target);
 			}

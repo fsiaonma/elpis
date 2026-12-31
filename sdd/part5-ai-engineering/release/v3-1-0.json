@@ -8,5 +8,302 @@
     "sha512": "a6742ee1e8caaf80a15daa6487f40e65fab938bccf45f549348af281fcb26a27a9ecdb435e475cf9cf7bf683e3afd3b10fa698e2604f182d0b5c4351999cfbd9",
     "integrity": "sha512-pnQu4ejKr4ChXapkh/QOZfq5OLzPRfVJNIrygfyyaiep7NtDXkdc+c979oPjr9OxD6aY4mBPGC0LXENRmZz72Q==",
     "tarball": "https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-3.1.0.tgz"
-  }
+  },
+  "sourceLockSha256": "bd80ae0a3cb78333e52b31080b3082515f0579864ea6e6639b72c234bd6bcbc2",
+  "standaloneLockSha256": "2e206fb53cb37c5bda1ba3d96ac7f618a01504ce04365df4ec3882bbcb59de5a",
+  "osv": {
+    "date": "2026-12-31",
+    "sha256": "f8551b92992dddfd011bd74ce5149806d58e418697fc9ebfae124e4d3a93aa6b",
+    "records": 235092,
+    "productionEntries": [
+      338,
+      323
+    ],
+    "productionMatches": [
+      0,
+      0
+    ],
+    "devMatches": [
+      {
+        "name": "diff",
+        "version": "3.5.0",
+        "dev": true,
+        "id": "GHSA-73rr-hh4g-fpgx"
+      },
+      {
+        "name": "semver",
+        "version": "6.3.1",
+        "dev": true,
+        "id": "GHSA-rfgr-cjwv-66j6"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.15.2",
+        "dev": true,
+        "id": "GHSA-2xrw-5p2q-h55j"
+      },
+      {
+        "name": "minimatch",
+        "version": "10.2.6",
+        "dev": true,
+        "id": "GHSA-c859-jr93-m5j4"
+      },
+      {
+        "name": "minimatch",
+        "version": "10.2.6",
+        "dev": true,
+        "id": "GHSA-g3hv-75wg-m249"
+      },
+      {
+        "name": "debug",
+        "version": "3.2.6",
+        "dev": true,
+        "id": "GHSA-gxpj-cx7g-858c"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-2883-xcg3-v3hh"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-2xrw-5p2q-h55j"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-52cp-r559-cp3m"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-5p4m-2wfm-xmqj"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-h67p-54hq-rp68"
+      },
+      {
+        "name": "js-yaml",
+        "version": "3.13.1",
+        "dev": true,
+        "id": "GHSA-mh29-5h37-fv8m"
+      },
+      {
+        "name": "minimatch",
+        "version": "3.0.4",
+        "dev": true,
+        "id": "GHSA-23c5-xmqv-rm74"
+      },
+      {
+        "name": "minimatch",
+        "version": "3.0.4",
+        "dev": true,
+        "id": "GHSA-3ppc-4f35-3m26"
+      },
+      {
+        "name": "minimatch",
+        "version": "3.0.4",
+        "dev": true,
+        "id": "GHSA-7r86-cg39-jmmj"
+      },
+      {
+        "name": "minimatch",
+        "version": "3.0.4",
+        "dev": true,
+        "id": "GHSA-f8q6-p94x-37v3"
+      },
+      {
+        "name": "semver",
+        "version": "5.7.2",
+        "dev": true,
+        "id": "GHSA-rfgr-cjwv-66j6"
+      },
+      {
+        "name": "semver",
+        "version": "6.3.1",
+        "dev": true,
+        "id": "GHSA-rfgr-cjwv-66j6"
+      },
+      {
+        "name": "postcss-selector-parser",
+        "version": "6.1.4",
+        "dev": true,
+        "id": "GHSA-67xj-gfww-g738"
+      },
+      {
+        "name": "postcss-selector-parser",
+        "version": "6.1.4",
+        "dev": true,
+        "id": "GHSA-rj75-hqrm-r3gf"
+      },
+      {
+        "name": "semver-regex",
+        "version": "1.0.0",
+        "dev": true,
+        "id": "GHSA-44c6-4v22-4mhx"
+      },
+      {
+        "name": "semver-regex",
+        "version": "1.0.0",
+        "dev": true,
+        "id": "GHSA-4x5v-gmq8-25ch"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "node": "v22.22.0",
+      "upgradeAndRestore": [
+        "2.2.0",
+        "3.0.0"
+      ],
+      "mysql": {
+        "mysql": "9.6.0",
+        "knex": "3.3.0",
+        "driver": "3.27.0",
+        "committed": true,
+        "rollback": true,
+        "rows": [
+          [
+            "north",
+            6
+          ],
+          [
+            "south",
+            7
+          ]
+        ],
+        "ddlDenied": true,
+        "sessionsAfterClose": 0
+      },
+      "dockerCases": 5,
+      "http": [
+        {
+          "name": "direct",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        },
+        {
+          "name": "proxy",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        }
+      ],
+      "nginx": "nginx/1.29.0",
+      "rollback": {
+        "version": "2.2.0",
+        "trusted": "before|restored",
+        "traces": 2
+      },
+      "forward": {
+        "version": "3.1.0",
+        "trusted": "before|candidate|forward",
+        "scoped": "scoped|continued",
+        "traces": 5
+      }
+    },
+    {
+      "node": "v24.24.0",
+      "upgradeAndRestore": [
+        "2.2.0",
+        "3.0.0"
+      ],
+      "mysql": {
+        "mysql": "9.6.0",
+        "knex": "3.3.0",
+        "driver": "3.27.0",
+        "committed": true,
+        "rollback": true,
+        "rows": [
+          [
+            "north",
+            6
+          ],
+          [
+            "south",
+            7
+          ]
+        ],
+        "ddlDenied": true,
+        "sessionsAfterClose": 0
+      },
+      "dockerCases": 5,
+      "http": [
+        {
+          "name": "direct",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        },
+        {
+          "name": "proxy",
+          "rounds": 50,
+          "status": {
+            "200": 152,
+            "201": 252
+          },
+          "success": 300,
+          "codes": {
+            "445": 1,
+            "40301": 2,
+            "40401": 100
+          },
+          "saved": 250,
+          "cancelled": 2
+        }
+      ],
+      "nginx": "nginx/1.29.0",
+      "rollback": {
+        "version": "2.2.0",
+        "trusted": "before|restored",
+        "traces": 2
+      },
+      "forward": {
+        "version": "3.1.0",
+        "trusted": "before|candidate|forward",
+        "scoped": "scoped|continued",
+        "traces": 5
+      }
+    }
+  ]
 }
