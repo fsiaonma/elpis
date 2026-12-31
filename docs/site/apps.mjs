@@ -1,5 +1,21 @@
-// Project marks and addresses from the original gallery (3055d19).
+// Local project marks, including the original gallery (3055d19).
 const PROJECT_LOGOS = {
+  'elpis-chenguang': {
+    from: '#282033', to: '#110f17', glow: 'rgba(196,139,255,0.32)',
+    mark: '<defs><linearGradient id="chenguang-light" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#34cfff"/><stop offset=".42" stop-color="#a780ff"/><stop offset=".76" stop-color="#ffb1bf"/><stop offset="1" stop-color="#fff5d1"/></linearGradient></defs><path d="M33 6Q35 27 57 31Q35 34 31 58Q29 36 7 33Q29 30 33 6Z" fill="url(#chenguang-light)"/>',
+  },
+  'elpis-sprout': {
+    from: '#fffdf3', to: '#ebe5ff', glow: 'rgba(148,118,220,0.32)',
+    mark: '<g transform="translate(10 9)"><path d="M22 20Q22 9 15 8" stroke="#598360" stroke-width="3" fill="none"/><path d="M20 14Q4 15 4 2Q17 0 20 14" fill="#96cb68"/><path d="M21 13Q22-1 40 1Q38 16 21 13" fill="#52ac82"/><path d="M3 30Q3 15 22 15Q41 15 41 30Q41 44 22 44Q3 44 3 30" fill="#8365d4"/><path d="M14 27v3m16-3v3m-11 2q3 4 6 0" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path stroke="#ffb2b9" stroke-width="3" stroke-linecap="round" d="M9 32h2m22 0h2"/></g>',
+  },
+  'elpis-rehearsal': {
+    from: '#968bff', to: '#413882', glow: 'rgba(150,139,255,0.32)',
+    mark: '<g fill="none" stroke-width="7.8" stroke-linecap="round"><path d="M10 32C10 44 22 49 32 32S54 20 54 32" stroke="#ffdbd2"/><path d="M10 32C10 20 22 15 32 32S54 44 54 32" stroke="white"/></g>',
+  },
+  'elpis-mindscape': {
+    from: '#206b66', to: '#154846', glow: 'rgba(64,175,161,0.32)',
+    mark: '<circle cx="44" cy="17.5" r="6.5" fill="#ffcb88"/><path d="M6 39C17 36 18 16 25 16C32 16 29 31 46 34Q55 36 58 39C39 36 29 46 6 39Z" fill="#fff9e9"/><path d="M12 47Q23 51 34 47T54 46" fill="none" stroke="#a5ddd1" stroke-width="4" stroke-linecap="round"/>',
+  },
   'elpis-rag': {
     from: '#40c057', to: '#1b7f46', glow: 'rgba(64,192,87,0.32)',
     mark: '<path d="M32 11l1.8 4.2L38 17l-4.2 1.8L32 23l-1.8-4.2L26 17l4.2-1.8Z" fill="#ffe066"/><path d="M14 27.5c0-2 1.6-3.5 3.6-3.5 5.4 0 10.6 1.8 14.4 5v20.5c-3.8-3-9-4.5-14.4-4.5-2 0-3.6-1.5-3.6-3.5Z" fill="#fff"/><path d="M50 27.5c0-2-1.6-3.5-3.6-3.5-5.4 0-10.6 1.8-14.4 5v20.5c3.8-3 9-4.5 14.4-4.5 2 0 3.6-1.5 3.6-3.5Z" fill="#fff" opacity="0.86"/><path d="M32 29v20.5" stroke="#1b7f46" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 32.5c2.8.3 5.4 1 7.6 2M19.5 38.5c2.8.3 5.4 1 7.6 2M44.5 32.5c-2.8.3-5.4 1-7.6 2M44.5 38.5c-2.8.3-5.4 1-7.6 2" stroke="#1b7f46" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>',
@@ -41,18 +57,46 @@ export function renderProjectLogo(key) {
 }
 
 export const applications = [
-  { id: 'demo', summary: 'Match résumés to jobs.', purpose: '查看简历与岗位的匹配度。', logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
-  { id: 'fitroom', summary: 'Arrange furniture to scale.', purpose: '按户型摆放家具，预留通道。', logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
-  { id: 'wayplay', summary: 'Map trips and plan costs.', purpose: '在地图上规划路线和预算。', logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
-  { id: 'careermap', summary: 'Compare career paths.', purpose: '比较不同职业路径的得失。', logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
-  { id: 'playlab', summary: 'Try interactive simulations.', purpose: '调节参数，用动画看懂原理。', logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
-  { id: 'rag', summary: 'Check answers against docs.', purpose: '向文档提问，查阅原文出处。', logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
-  { id: 'radar', summary: 'Follow AI and open source.', purpose: '追踪 AI 资讯和开源动态。', logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
-  { id: 'lens', summary: 'Replay agent test runs.', purpose: '回放智能体试用产品的过程。', logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
+  { id: 'chenguang', accent: '#ffa471', category: 'Marketing', summary: 'Turn product photos into ads.', purpose: ['用商品照制作', '海报和配文。'], logo: 'elpis-chenguang', name: '呈光 AI', en: 'Chenguang AI', href: 'https://fsiaonma.github.io/elpis-chenguang/', localized: true },
+  { id: 'sprout', accent: '#bc98ff', category: 'Parenting', summary: 'Plan play by age and ability.', purpose: ['记录宝宝成长，', '安排亲子游戏。'], logo: 'elpis-sprout', name: '小芽', en: 'Sprout', href: 'https://fsiaonma.github.io/elpis-sprout/', localized: true },
+  { id: 'radar', accent: '#41dec1', category: 'AI news', summary: 'Follow AI and open source.', purpose: ['追踪 AI 资讯', '和开源动态。'], logo: 'ai-radar', name: 'AI 资讯雷达', en: 'AI Radar', href: 'https://fsiaonma.github.io/elpis-radar/' },
+  { id: 'mindscape', accent: '#56e1cf', category: 'Wellbeing', summary: 'Help teens find support.', purpose: ['陪青少年聊心事，', '一起寻找支持。'], logo: 'elpis-mindscape', name: '心屿', en: 'Mindscape', href: 'https://fsiaonma.github.io/elpis-mindscape/', localized: true },
+  { id: 'demo', accent: '#a39bff', category: 'Recruiting', summary: 'Match résumés to jobs.', purpose: ['查看简历与岗位', '的匹配度。'], logo: 'resume-studio', name: '智能简历分析', en: 'Resume Studio', href: 'https://fsiaonma.github.io/elpis-demo/' },
+  { id: 'fitroom', accent: '#ff924e', category: 'Interiors', summary: 'Arrange furniture to scale.', purpose: ['按户型摆放家具，', '预留通道。'], logo: 'elpis-fitroom', name: '小屋沙盘', en: 'FitRoom', href: 'https://fsiaonma.github.io/elpis-fitroom/' },
+  { id: 'wayplay', accent: '#49caff', category: 'Travel', summary: 'Map trips and plan costs.', purpose: ['在地图上规划', '路线和预算。'], logo: 'elpis-wayplay', name: '途演行程规划', en: 'Wayplay', href: 'https://fsiaonma.github.io/elpis-wayplay/' },
+  { id: 'careermap', accent: '#44edb0', category: 'Careers', summary: 'Compare career paths.', purpose: ['比较不同职业路径', '各自的得失。'], logo: 'elpis-careermap', name: '职途职业沙盘', en: 'Careermap', href: 'https://fsiaonma.github.io/elpis-careermap/' },
+  { id: 'playlab', accent: '#bd89ff', category: 'Learning', summary: 'Try interactive simulations.', purpose: ['调节参数，', '用动画看懂原理。'], logo: 'elpis-playlab', name: '万物互联实验室', en: 'Playlab', href: 'https://fsiaonma.github.io/elpis-playlab/' },
+  { id: 'rag', accent: '#ffbf55', category: 'Knowledge', summary: 'Check answers against docs.', purpose: ['向文档提问，', '查阅原文出处。'], logo: 'elpis-rag', name: '智能知识问答', en: 'Elpis RAG', href: 'https://fsiaonma.github.io/elpis-rag/' },
+  { id: 'rehearsal', accent: '#8da2ff', category: 'Role play', summary: 'Practice a tough negotiation.', purpose: ['和多个角色', '排练加薪谈判。'], logo: 'elpis-rehearsal', name: '预演', en: 'Rehearsal', href: 'https://fsiaonma.github.io/elpis-rehearsal/' },
+  { id: 'lens', accent: '#70dfea', category: 'Testing', summary: 'Replay agent test runs.', purpose: ['回放智能体', '试用产品的过程。'], logo: 'elpis-lens', name: '体验之镜', en: 'Elpis Lens', href: 'https://fsiaonma.github.io/elpis-lens/' },
 ];
 
 // Public, deliberately small projections from the reviewed application examples.
 export const examples = {
+  chenguang: {
+    demo: 'demo/', readme: ['整单核价与报价', 'check-a-bulk-quote'],
+    id: 'sea.quote', source: 'app/modules/sea/core.ts',
+    flow: ['礼盒订单 → 单批库存核对 → 客户报价', 'Gift box order → stock check by lot → customer quote'],
+    check: ['每盒用 150 克干贝，20 盒需同一批次备足 3000 克。仅剩 2999 克时，该批次不能用于报价。', 'For 20 boxes with 150 g of scallops each, one lot must cover all 3,000 g. A lot with 2,999 g is ineligible.'],
+  },
+  sprout: {
+    demo: 'demo/', readme: ['使用示例', 'try-an-example'],
+    id: 'family.plan', source: 'app/core/guide.ts',
+    flow: ['家庭观察 → 月龄筛选 → 亲子活动计划', 'Family observations → age filter → play plan'],
+    check: ['月龄用来筛选活动。家人记录宝宝扶着沙发挪步后，计划才会把扶走当作已观察到的能力。', 'Age narrows the activity list. The plan treats cruising along a sofa as an observed skill only when the family records it.'],
+  },
+  rehearsal: {
+    demo: 'demo/', readme: ['围桌讨论', 'at-the-table'],
+    id: 'rehearsal.context', source: 'app/modules/room/core.ts',
+    flow: ['选择发言人 → 筛选角色记忆 → 生成回应', 'Choose a speaker → filter memories → generate a reply'],
+    check: ['主管和人力资源负责人能看到同一段公开对话。轮到主管发言时，只带入主管自己的私有笔记。', 'The manager and HR share the public discussion. When the manager speaks, only the manager’s private notes are included.'],
+  },
+  mindscape: {
+    demo: 'demo/', readme: ['咨询与求助', 'find-support-and-prepare-a-note'],
+    id: 'youth.referral', source: 'app/domain/bridge.ts',
+    flow: ['选择机构 → 勾选分享内容 → 预览沟通单', 'Choose a provider → select details → preview the note'],
+    check: ['沟通单只包含本人勾选的可用信息。可以先核对再复制或下载，页面不会自动发给机构。', 'Only selected details appear in the note. Review it before copying or downloading. Nothing is sent automatically to the provider.'],
+  },
   radar: {
     demo: 'index.html',
     id: 'radar.rank', source: 'lib/rank.mjs',

@@ -22,18 +22,33 @@ describe('APP-18 · Applications', function() {
 		it('每个应用的结构、业务示例和实现链接可在静态页面读取 ' + (lang || 'zh'), function() {
 			const html = read(lang + 'applications/index.html');
 			const cards = Array.from(html.matchAll(/<article id="elpis-([\w-]+)">([\s\S]*?)<\/article>/g));
-			assert.equal(cards.length, 8);
+			assert.equal(cards.length, 12);
 			const ids = new Set();
+			const additions = {
+				chenguang: ['sea.quote', 'app/modules/sea/core.ts'],
+				sprout: ['family.plan', 'app/core/guide.ts'],
+				rehearsal: ['rehearsal.context', 'app/modules/room/core.ts'],
+				mindscape: ['youth.referral', 'app/domain/bridge.ts'],
+			};
 			for (const [, name, card] of cards) {
 				const id = card.match(/<code>([\w-]+\.[\w-]+)<\/code>/)?.[1];
 				assert.ok(id, name);
 				ids.add(id);
-				const path = name === 'radar' ? 'business.html' : 'site/business.html';
-				assert.ok(card.includes('https://fsiaonma.github.io/elpis-' + name + '/' + path));
+				const repo = 'https://github.com/fsiaonma/elpis-' + name + '/blob/main/';
+				assert.ok(card.includes(repo + 'elpis.capabilities.json'));
+				if (additions[name]) {
+					const [capability, source] = additions[name];
+					assert.equal(id, capability);
+					assert.ok(card.includes(repo + source));
+					assert.ok(card.includes(repo + (lang ? 'README.md#' : 'README.zh-CN.md#')));
+				} else {
+					const path = name === 'radar' ? 'business.html' : 'site/business.html';
+					assert.ok(card.includes('https://fsiaonma.github.io/elpis-' + name + '/' + path));
+				}
 				assert.match(card, new RegExp('github.com/fsiaonma/elpis-' + name + '/blob/main/[^"]+\\.(ts|mjs)"'));
 				assert.ok(card.includes(' → '));
 			}
-			assert.equal(ids.size, 8);
+			assert.equal(ids.size, 12);
 		});
 	}
 });

@@ -5,9 +5,9 @@ run(async (open, base) => {
   const page = await open({ javaScriptEnabled: false });
   for (const lang of ['', 'en/']) {
     await page.goto(base + lang + 'applications/');
-    assert.equal(await page.locator('.app-card[href^="https://fsiaonma.github.io/elpis-"][target="_blank"]').count(), 8);
+    assert.equal(await page.locator('.app-card[href^="https://fsiaonma.github.io/elpis-"][target="_blank"]').count(), 12);
     const panels = page.locator('.architecture');
-    assert.equal(await panels.count(), 8);
+    assert.equal(await panels.count(), 12);
     for (const panel of await panels.all()) {
       await panel.locator('summary').press('Enter');
       assert.equal(await panel.locator('a:visible').count(), 3);
@@ -18,7 +18,7 @@ run(async (open, base) => {
     }
   }
   await page.close();
-  console.log('16 architecture summaries, 48 links, keyboard and no scripts');
+  console.log('24 architecture summaries, 72 links, keyboard and no scripts');
 
   const viewer = await open();
   // Exercise iframe navigation without depending on external sites in CI.
@@ -29,18 +29,24 @@ run(async (open, base) => {
     await viewer.setViewportSize({ width, height: 800 });
     await viewer.goto(base + path);
     await viewer.evaluate(() => document.fonts.ready);
-    for (const viewport of [320, 390, 600, 601, 760, 761, 1024, 1190, 1191, 1440, 1524]) {
+    for (const viewport of [320, 390, 600, 601, 760, 761, 1024, 1190, 1191, 1200, 1280, 1440, 1524, 1920]) {
       await viewer.setViewportSize({ width: viewport, height: 800 });
-      const wrapped = await viewer.locator('.app-card .purpose').evaluateAll(items => items
+      const collection = path.includes('applications/');
+      const columns = await viewer.locator('.app-grid').evaluate(grid =>
+        [...grid.children].filter(card => card.offsetTop === grid.firstElementChild.offsetTop).length);
+      if (viewport >= 1200) assert.equal(columns, collection ? 3 : 6, path + ' at ' + viewport);
+      if (viewport <= 390) assert.equal(columns, 1);
+      const lines = collection ? 1 : 2;
+      const wrapped = await viewer.locator('.app-card .purpose').evaluateAll((items, lines) => items
         .filter(item => {
           const range = document.createRange();
           range.selectNodeContents(item);
           const text = range.getBoundingClientRect();
           const style = getComputedStyle(item);
           const available = item.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-          return text.height > parseFloat(style.lineHeight) + 1 || text.width > available + 1;
+          return text.height > lines * parseFloat(style.lineHeight) + 1 || text.width > available + 1;
         })
-        .map(item => item.innerText));
+        .map(item => item.innerText), lines);
       assert.deepEqual(wrapped, [], `${path || '/'} at ${viewport}px: ${wrapped.join(' / ')}`);
     }
     await viewer.setViewportSize({ width, height: 800 });
@@ -48,7 +54,7 @@ run(async (open, base) => {
     const frame = viewer.locator('.app-viewer iframe');
     assert.equal(await frame.count(), 0);
     const cards = await viewer.locator('.app-card').all();
-    assert.equal(cards.length, 8);
+    assert.equal(cards.length, 12);
     for (const [i, card] of cards.entries()) {
       const name = await card.locator('h3').innerText();
       const demo = await card.getAttribute('data-demo');
@@ -91,5 +97,5 @@ run(async (open, base) => {
     }
   }
   await viewer.close();
-  console.log('32 full-screen demos, external links, Escape, close, scroll and focus restoration');
+  console.log('48 full-screen demos, external links, Escape, close, scroll and focus restoration');
 });

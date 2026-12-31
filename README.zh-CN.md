@@ -59,7 +59,7 @@
 <a href="https://fsiaonma.github.io/elpis/applications/#elpis-fitroom"><img src="https://fsiaonma.github.io/elpis/site/previews/fitroom.webp" width="32%" alt="小屋沙盘"></a>
 <a href="https://fsiaonma.github.io/elpis/applications/#elpis-playlab"><img src="https://fsiaonma.github.io/elpis/site/previews/playlab.webp" width="32%" alt="万物互联实验室"></a>
 
-[探索全部 8 个应用及源码 →](https://fsiaonma.github.io/elpis/applications/)
+[探索全部 12 个应用及源码 →](https://fsiaonma.github.io/elpis/applications/)
 
 </div>
 

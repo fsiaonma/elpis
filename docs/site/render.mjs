@@ -88,7 +88,7 @@ function hero(version, {guide,tr}) {
     <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
       <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('3.1.0 预览','3.1.0 preview')} ${icon('arrow')}</a>
     </div>
-    <h1>Elpis</h1>
+    <h1>Elpis ${version.split('.', 2).join('.')}</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
@@ -107,11 +107,23 @@ function hero(version, {guide,tr}) {
 function cards({en,root,tr,full}) {
   return applications.map(app => {
     const example = examples[app.id];
+    const lang = en && app.localized ? '?lang=en' : '';
+    const source = `${repo}-${app.id}/blob/main/`;
+    const business = example.readme
+      ? source + tr('README.zh-CN.md#','README.md#') + tr(...example.readme)
+      : app.href + (app.id === 'radar' ? '' : 'site/') + 'business.html';
     const preview = root+'site/previews/'+app.id+'.webp';
-    const card = `<a class="app-card" href="${app.href}" data-demo="${app.href}${example.demo}" target="_blank" rel="noopener noreferrer">
-    <img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">
-    <div class="app-title">${renderProjectLogo(app.logo)}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>
-    <p class="purpose">${tr(app.purpose,app.summary)}</p>
+    const image = `<img class="preview" src="${preview}" width="800" height="500" loading="lazy" decoding="async" alt="">`;
+    const logo = renderProjectLogo(app.logo);
+    const heading = full
+      ? `${image}
+    <div class="app-title">${logo}<div><h3>${app.en}</h3><p>${en ? 'elpis-'+app.id : app.name}</p></div>${icon('out')}</div>`
+      : `<div class="app-brand">${logo}<span>${tr(app.en,app.category)}</span></div>
+    <h3>${tr(app.name,app.en)}</h3>`;
+    const card = `<a class="app-card" href="${app.href}${lang}" data-demo="${app.href}${example.demo}${lang}" target="_blank" rel="noopener noreferrer"${full ? '' : ' style="--accent:'+app.accent+'"'}>
+    ${heading}
+    <p class="purpose">${tr(app.purpose.join(full ? '' : '\n'),app.summary)}</p>${full ? '' : `
+    <div class="app-window" aria-hidden="true">${image}</div>`}
   </a>`;
     return full ? `<article id="elpis-${app.id}">
     ${card}
@@ -119,9 +131,9 @@ function cards({en,root,tr,full}) {
       <summary><code>${example.id}</code>${tr('查看实现','Inside the app')}</summary>
       <p>${tr(...example.flow)}</p>
       <p>${tr(...example.check)}</p>
-      <div><a href="${app.href}${app.id==='radar'?'':'site/'}business.html">${tr('业务样例','Example')} ↗</a>
-      <a href="${repo}-${app.id}/blob/main/${example.source}">${tr('源码','Source')} ↗</a>
-      <a href="${repo}-${app.id}/blob/main/elpis.capabilities.json">${tr('能力声明','Manifest')} ↗</a></div>
+      <div><a href="${business}">${tr('业务样例','Example')} ↗</a>
+      <a href="${source}${example.source}">${tr('源码','Source')} ↗</a>
+      <a href="${source}elpis.capabilities.json">${tr('能力声明','Manifest')} ↗</a></div>
     </details>
     <div class="detail-links"><a href="#elpis-${app.id}"># elpis-${app.id}</a><a href="${preview}" target="_blank" rel="noopener">${tr('查看大图','View image')} ${icon('out')}</a></div>
   </article>` : card;
@@ -206,7 +218,7 @@ async function standalone(ctx, assets, version) {
   const {en, full, root, guide, home, tr} = ctx;
   const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
   const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = full ? tr('浏览 Elpis 的八个公开应用，从智能简历分析、空间规划到知识问答和产品试用。','Explore eight Elpis projects, from room planning to document search.') : 'Ask Codex to build a TypeScript app with Elpis. Try prompts for an employee directory, résumé analysis, candidate ranking and debugging.';
+  const description = full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Ask Codex to build a TypeScript app with Elpis. Try prompts for an employee directory, résumé analysis, candidate ranking and debugging.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>
@@ -222,7 +234,7 @@ ${full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
-  <p>${tr('八个独立应用，均使用 Elpis 3.0.0。点击卡片全屏体验示例，展开业务能力查看调用路径、规则和源码。','Eight independent apps built with Elpis 3.0.0. Select a card to try the demo in full screen or expand a capability to see the code path, rule and source.')}</p>
+  <p>${tr(`这 ${applications.length} 个应用都用 Elpis 3.0.0 构建。点击卡片全屏体验，展开「查看实现」了解业务规则和源码。`,`Explore ${applications.length} apps built with Elpis 3.0.0. Select a card for a full-screen demo or expand “Inside the app” to see the business rules and source code.`)}</p>
   <div class="app-grid">${cards(ctx)}</div>
 </main>
 <footer class="wrap"><a href="${home}">${tr('返回首页','Back home')}</a><a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')}</a></footer>

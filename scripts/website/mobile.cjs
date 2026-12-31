@@ -7,6 +7,11 @@ async function checkHomepage(p, view) {
     const errors = [];
     const center = rect => rect.top + rect.height / 2;
     const range = document.createRange();
+    const heading = document.querySelector('.intro h1');
+    range.selectNodeContents(heading);
+    if (range.getClientRects().length !== 1 || range.getBoundingClientRect().right > heading.parentElement.getBoundingClientRect().right + 1) {
+      errors.push('homepage title wraps or overflows');
+    }
     for (const el of document.querySelectorAll('.go a, .layer-list a > span')) {
       const box = el.getBoundingClientRect();
       const label = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
@@ -38,7 +43,7 @@ run(async (open, base) => {
   const phone = {viewport:{width:390,height:844}};
   const plain = await open({...phone,javaScriptEnabled:false});
   await plain.goto(base);
-  assert.equal(await plain.locator('.app-card:visible').count(),8);
+  assert.equal(await plain.locator('.app-card:visible').count(), 12);
   await plain.locator('.go a').first().click();
   await plain.waitForURL(base+'read/index.html#guide/quick-start.md');
   assert.equal(await plain.locator('article').count(),18);
@@ -64,7 +69,7 @@ run(async (open, base) => {
   const views = ['', 'applications/', 'en/home/', 'en/applications/'];
   for (const view of views) {
     await p.goto(base+view);
-    assert.equal(await p.locator('.app-card:visible').count(),8);
+    assert.equal(await p.locator('.app-card:visible').count(), 12);
     assert.equal(await p.locator('canvas:visible').count(),0);
     for (const width of widths) {
       await p.setViewportSize({width,height:844});

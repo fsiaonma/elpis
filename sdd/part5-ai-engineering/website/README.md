@@ -11,7 +11,7 @@
 | `./`、`index.html` | 新访客了解框架、安装、进入应用或文档。星空仅作背景，可切换和暂停。 |
 | `#index.md` | 中文文档概览、图解和历史入口。保留旧短锚、双井号及直接打开文件。 |
 | `#guide/quick-start.md` | 空应用安装教程，继续沿用既有版本和代码。 |
-| `applications/` | 查看八个公开应用及对应网站。应用独立运行，展示不代表后端验收。 |
+| `applications/` | 查看十二个公开应用及对应网站。应用独立运行，展示不代表后端验收。 |
 | `en/home/`、`en/applications/` | 英文品牌页和应用页。`en/` 留给英文指南，章节与中文互链。 |
 | `read/`、`harness/` | 无脚本阅读和历史对比，保留原路径。 |
 
@@ -30,12 +30,13 @@ npm run verify:content
 npm test
 npm run lint
 node scripts/website/home.cjs
+node scripts/website/gallery.cjs
 node scripts/website/mobile.cjs
 node scripts/website/routes.cjs
 git diff --exit-code -- docs
 ```
 
-- `home.cjs` 检查首次访问、绘制像素、真实导航、八个公开地址、图片解码、双语切换、搜索和历史记录。仅记录单次浏览器加载时间。
+- `home.cjs` 检查首次访问、绘制像素、真实导航、十二个公开地址、图片解码、双语切换、搜索和历史记录。仅记录单次浏览器加载时间。
 - `mobile.cjs` 查无脚本正文、四页各十种宽度、键盘、暂停、离屏停绘和 GPU 降级。`routes.cjs` 复核中文文档与历史入口。给脚本加 `--live` 可在部署后对 package.json 的官网地址执行同一套验收。
 - 首页与应用页由 [render.mjs](../../../docs/site/render.mjs) 生成。修改展示资料先查 [apps.mjs](../../../docs/site/apps.mjs)。英文指南和无脚本阅读有各自的生成器。中文主入口保留文档壳和构建标记，标记之间的产物由构建更新。
 - GitHub Actions 在 PR 内运行三项浏览器验收，Pages 由 main 的既有工作流部署。发布后应匹配部署 SHA 并核实线上关键资源与目标 docs/ 的字节内容。

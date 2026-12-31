@@ -262,3 +262,35 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 - [x] 精简八条双语简介并检查首页和应用页各断点，随 CA-19 交付。
 - 首轮 Chrome 在 320 px 复现八条中文简介换行。第一次缩短后仍有一条在 1191 px 四列布局换行，再次精简后通过。保留字号、预览和链接，无裁切或省略号。
 - 运行 `node scripts/website/gallery.cjs` 核对中英文首页与应用页各 11 种视口宽度，352 次单行检查和 32 次演示打开通过。`node scripts/website/mobile.cjs` 的 104 组布局通过，使用模拟视口。构建、文档生成、lint、归档内容校验、差异检查、官网专项 13 项、应用专项 6 项与 `npm test` 493 项通过。
+
+### WEB-04 与 WEB-06 补充 · 四个新应用
+
+- [x] 接入呈光 AI、小芽、预演和心屿，核对双语入口、静态链接、预览图与全屏示例。
+
+新应用排在前四位，保留原八项和对应锚点。四张官网截图以 800 × 500 WebP 保存。按四个仓库本地的 `origin/main` 核对能力声明、源码和中英文 README 章节。呈光使用公开仓库名 `elpis-chenguang`。
+
+- 更新断言后先复现 7 项失败。基于 main 单独构建，运行 `npm run build`、`npm run docs:build`、`npm run verify:content`、`git diff --check` 通过。Mocha 的 website、part8、docs 专项 54 项和 `node --test sdd/part8-apps/*.test.cjs` 6 项通过。
+- 开发时用 Chrome 核对 104 组布局、48 次模拟演示交互、无脚本访问和首页导航。另从本地双语应用页打开四个真实 Pages 演示，确认首屏控件可见。预演通过 EN 按钮切换语言，其余三项支持英文直达。仅使用模拟手机视口，未验证业务后端。
+
+### WEB-05 与 WEB-06 · 首页六列和应用页三列
+
+- [x] 十二个项目统一官网首页预览，分别调整品牌首页和独立应用页的布局，验证中英文页面。
+
+保留四张新项目官网首页截图，重新采集原八站根路径的首屏，统一为 800 × 500 WebP。1200 px 起首页六列，独立应用页三列。首页窗口用 CSS 透视，手机单列时文字与图片左右并排。独立页沿用平面卡片和查看大图入口。
+
+- 先在 1200 px 复现原版首页四列，手机复查发现网格拉伸标题，调整后通过。Chrome 运行 `scripts/website/{gallery,mobile,home}.cjs`，104 组布局、48 次演示交互、图片解码、导航与键盘检查通过。手机为模拟视口。
+- `npm run build`、重复 `npm run docs:build` 的四页比对、`npm run verify:content`、`npm run lint`、`git diff --check`、官网和文档专项 54 项及 `npm test` 553 项通过。部署结果由 main 分支的 Pages 工作流记录。
+
+### WEB-04 与 WEB-06 · 雷达与预演换位
+
+- [x] 中英文首页及应用页将 AI 资讯雷达移至第 3 位，预演移至第 11 位。交换共享清单中的两项，保留各自链接及其余十项顺序。
+
+按上一版 1d95813 的四个页面交换整张卡片生成预期内容，改前顺序检查失败，改后逐字节一致。`npm run build`、`npm run docs:build`、官网和文档专项 54 项、`git diff --check` 通过。全量测试与浏览器回归由 PR 工作流执行。
+
+### WEB-03 与 WEB-08 · 首页标题显示版本
+
+- [x] 将中英文首页大标题改为 Elpis 3.0，复核手机和桌面布局。
+
+共用模板从包版本生成主、次版本号。改前 WEB-03 两项标题断言失败。加上版本号后在 320 px 复现换行，手机字号增加视口宽度上限。Chrome 运行 `node scripts/website/mobile.cjs` 和 `node scripts/website/home.cjs`，104 组布局与首页交互通过。手机使用模拟视口，未测真机。
+
+独立工作树的 .git 是文件，ghooks 安装失败后用 `npm ci --offline --ignore-scripts` 安装依赖。`npm run build`、`npm run docs:build` 重复构建比对、官网与文档专项 50 项、`npm run lint`、`npm run verify:content` 和 `git diff --check` 通过。`npm test` 日志记录 493 项通过，无失败。

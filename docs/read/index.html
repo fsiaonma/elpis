@@ -4,7 +4,7 @@
 <title>Elpis 中文指南 · 静态阅读</title>
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../site/site.css?v=3.0.0-1518516c9b6f">
+<link rel="stylesheet" href="../site/site.css?v=3.0.0-9c2888dbaaf4">
 <style>
 :root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
 html { scroll-padding-top: var(--site-nav-height); }
@@ -412,6 +412,7 @@ npm test
 <p>给编程助手的第一条需求可以写成「请使用 Elpis（@fsiaonma/elpis）从空目录创建一个问候页面并验证签名请求」。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
 <h2 id="guide/quick-start.md#1-安装框架">1. 安装框架</h2>
 <p>先用 <code>npm view @fsiaonma/elpis name version repository.url homepage</code> 核对<a href="https://github.com/fsiaonma/elpis">官方仓库</a>和<a href="https://fsiaonma.github.io/elpis/">官网</a>。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 <code>package-lock.json</code>，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 <code>npm ci</code> 回装。版本号相同的本地预览归档也要单独核对。</p>
+<p>核对正式归档时，运行 <code>npm view @fsiaonma/elpis@3.0.0 dist.integrity</code>。已发布的 3.0.0 应为 <code>sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==</code>。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 <code>node_modules/@fsiaonma/elpis/examples/stock</code> 复制到未占用的 <code>stock</code> 目录，在其中运行 <code>node check.js</code> 和 <code>node agent.js</code>。应看到 <code>stock.read OK</code> 和 <code>answer-mismatch -&gt; passed</code>。本地预览的模板和交付命令不适用于该正式包。</p>
 <p>准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 <a href="https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0">Elpis 3.0.0</a> 和开发工具，无需下载框架仓库。</p>
 <pre><code class="language-bash">mkdir my-app &amp;&amp; cd my-app
 npm init -y
@@ -1875,7 +1876,8 @@ const report = compareCapabilityRuns({ candidate, reviews, rule, before, after, 
 <p>受控应用在服务端给已有 <code>createDeliveryInspector(scope, options)</code> 传入固定私有目录 directory 和 mode。首次仅在获准后用 record，后续用 inspect。沿用同一应用、主体、通道和当前授权策略，AI HTTP 每次重新解析 ai.access，Job 必须有可信 authorizeTrace 关联。选填 answer.project 只允许放行经审批的合成标量，expected 由独立规则提供。检查 history 标记，保存回执只说明原运行。当次查询不能证明当前部署仍通过。</p>
 <p>本地目录由受信服务管理，模型和普通调用者不得指定、读写或替换目录。模板仅用本地合成数据，.elpis/inspection 不纳入源码或交接，按授权期限清理。文件记录不充当独立审核或生产审计。</p>
 <h3 id="guide/ai-maintenance.md#在自己的能力上验收">在自己的能力上验收</h3>
-<p>在应用根目录用已安装的 elpis 运行 <code>capability verify employee.transfer</code>。文件检查始终是 <code>acceptance: not-run</code>。项目已有 <code>elpis.delivery.cjs</code> 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 <code>elpis delivery employee.transfer</code>。模板也支持 <code>node delivery.cjs employee.transfer</code>。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。</p>
+<p>修改后用本地 <code>elpis delivery &lt;id&gt; --plan</code> 只读核对候选调用方、覆盖缺口和本地测试。快照过期时经授权可单独运行局部回归，正式验收仍须重审，不能自行覆盖原快照。</p>
+<p>在应用根目录用已安装的 elpis 运行 <code>capability verify employee.transfer</code>。文件检查始终是 <code>acceptance: not-run</code>。先看 delivery.local 中的测试文件和命令。优先使用能力脚本，suite 只说明有项目测试。审查脚本、前后钩子和数据权限后单独运行，记录实际覆盖的原例、相邻对象和拒绝用例。缺少审核依据时保留缺口。项目已有 <code>elpis.delivery.cjs</code> 时，delivery.command 给出单独运行的参数。审查这个文件、它加载的代码、数据范围与副作用，获准后才执行 <code>elpis delivery employee.transfer</code>。模板也支持 <code>node delivery.cjs employee.transfer</code>。命令只从应用根目录加载固定文件，运行权限与本地 Node 进程相同。</p>
 <p>应用提供业务事实和审核来源。以下是接入已有应用的结构示例，路径和函数由应用提供。</p>
 <pre><code class="language-js">// elpis.delivery.cjs
 module.exports = async id =&gt; {

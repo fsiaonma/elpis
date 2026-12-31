@@ -124,26 +124,35 @@
 .site .showcase {padding:48px 0 clamp(56px,5vw,80px)}
 .section-head {display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:32px}
 .site .section-head h2 {font-size:clamp(34px,3.25vw,54px); line-height:1.15; letter-spacing:-.05em}
-.app-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px}
+.app-grid {display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.showcase .app-grid {--columns:6; gap:clamp(12px,1vw,20px)}
+.collection .app-grid {--columns:3; gap:40px clamp(20px,2vw,32px)}
 .site .app-card {display:block; border:1px solid var(--rule); border-radius:17px; background:#0d121f; overflow:hidden}
-.site .app-card:hover {background:#111b2e; border-color:#7ba8fb99}
+.collection .app-card:hover {background:#111b2e; border-color:#7ba8fb99}
 .app-title {display:flex; gap:13px; align-items:center; padding:20px}
-.site .app-title .eco-icon {width:42px; height:42px; filter:drop-shadow(0 3px 12px var(--glow))}
+.site .eco-icon {width:42px; height:42px; filter:drop-shadow(0 3px 12px var(--glow))}
 .app-title h3 {font-size:18px; letter-spacing:-.025em}
 .app-title p {color:var(--hint); font-size:14px}
 .app-title>svg:last-child {margin-left:auto; color:var(--hint)}
-@media(max-width:1190px) {
-  .app-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1199px) {
+  .showcase .app-grid {--columns:4}
+  .collection .app-grid {--columns:2}
+}
+@media(max-width:899px) {
+  .showcase .app-grid {--columns:3}
 }
 @media(max-width:760px) {
   .site-tools a:first-child svg {display:none}
   .site-nav {gap:15px}
   .site-nav nav {gap:13px}
   .site .showcase {padding:30px 0 56px}
-  .app-grid {gap:16px}
+  .collection .app-grid {--columns:1; gap:32px}
 }
-@media(max-width:600px) {
-  .app-grid {grid-template-columns:minmax(0,1fr)}
+@media(max-width:659px) {
+  .showcase .app-grid {--columns:2}
+}
+@media(max-width:439px) {
+  .showcase .app-grid {--columns:1}
 }
 @media(max-width:365px) {
   .site .go a {padding-inline:12px}
@@ -152,11 +161,58 @@
 .app-card .preview {display:block; width:100%; height:auto; background:#18233b; border-bottom:1px solid var(--rule)}
 .app-card .purpose {padding:0 20px 22px; font-size:14px; color:#b6c3da; line-height:1.7; text-wrap:balance}
 .app-card .app-title {padding-bottom:13px}
-.showcase .app-card {container-type:inline-size}
-@container (max-width:280px) {
-  .showcase .app-title {gap:10px; padding:16px 16px 10px}
-  .showcase .app-title h3 {font-size:17px}
-  .showcase .purpose {padding:0 16px 18px}
+.showcase .app-card {
+  --tint:color-mix(in srgb,var(--accent) 34%,transparent);
+  --pad:clamp(13px,1.18vw,22px);
+  position:relative; isolation:isolate; display:flex; flex-direction:column;
+  container-type:inline-size; border-color:var(--tint); border-radius:15px;
+  padding:var(--pad); background:
+    radial-gradient(100% 58% at 80% 100%,var(--tint),transparent),
+    linear-gradient(145deg,#0c1323,#080c19 65%);
+}
+.showcase .app-card::before {
+  content:""; position:absolute; z-index:-1; inset:0; opacity:.4;
+  background-image:linear-gradient(#aacbff22 1px,transparent 1px),linear-gradient(90deg,#aacbff22 1px,transparent 1px);
+  background-size:23px 23px; mask-image:linear-gradient(130deg,transparent 10%,black 80%);
+}
+.showcase .app-brand {
+  display:flex; align-items:center; gap:clamp(7px,5cqi,11px); color:var(--accent);
+  font-size:clamp(10px,6.5cqi,12px); text-transform:uppercase; letter-spacing:.065em; font-weight:700;
+}
+.showcase .eco-icon {width:clamp(27px,19cqi,38px); height:auto}
+.showcase h3 {margin:14px 0 5px; font-size:clamp(17px,12cqi,23px); line-height:1.25; letter-spacing:-.025em}
+.showcase .purpose {padding:0 0 17px; color:#c4cede; font-size:clamp(13px,8.6cqi,15px); line-height:1.5}
+.showcase:lang(zh) .purpose {white-space:pre-line}
+.app-window {
+  position:relative; width:100%; margin-top:auto; border:1px solid #ffffff32; border-radius:7px;
+  overflow:hidden; background:linear-gradient(110deg,#272f45,#141a2b);
+  box-shadow:0 0 21px var(--tint),0 8px 20px #0007;
+  transform:perspective(470px) rotateY(-14deg) rotateX(5deg) rotateZ(-2deg);
+}
+.app-window::before {
+  content:""; display:block; width:4px; height:4px; border-radius:50%; margin:5px 7px;
+  background:#ff716f; box-shadow:7px 0 #ffbe58,14px 0 #4adb94;
+}
+.app-window .preview {border:0}
+.showcase .app-card:is(:hover,:focus-visible) {
+  border-color:var(--accent); box-shadow:0 4px 24px -10px var(--tint);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .showcase .app-card {transition:transform .25s,border-color .25s,box-shadow .25s}
+  .app-window {transition:transform .36s cubic-bezier(.2,.7,.2,1)}
+  .showcase .app-card:is(:hover,:focus-visible) {transform:translateY(-4px)}
+  .showcase .app-card:is(:hover,:focus-visible) .app-window {transform:scale(1.025)}
+}
+@media(max-width:439px) {
+  .showcase .app-card {
+    --pad:16px; display:grid; grid-template-columns:54% 46%; align-items:center;
+    background:radial-gradient(65% 95% at 100% 65%,var(--tint),transparent),#090f20;
+  }
+  .showcase .app-brand {font-size:10px; gap:7px}
+  .showcase .eco-icon {width:27px}
+  .showcase h3 {font-size:17px; margin-top:10px}
+  .showcase .purpose {font-size:13px; padding:0 5px 0 0}
+  .showcase .app-window {grid-column:2; grid-row:1 / 4; margin:auto 0; width:100%}
 }
 
 html:has(.app-viewer[open]) {overflow:hidden}
@@ -191,7 +247,6 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .collection main {padding:74px 0}
 .collection h1 {text-wrap:balance; font-size:clamp(40px,6vw,90px); letter-spacing:-.06em; line-height:1.2}
 .collection main>p {max-width:46em; text-wrap:balance; font-size:17px; color:var(--hint); margin:16px 0 42px}
-.collection .app-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px}
 .collection article {display:flex; flex-direction:column; scroll-margin:26px}
 .collection article:target .app-card {border-color:#8ab3ff; box-shadow:0 0 0 4px #73a6ff30}
 .collection .app-card {flex:1}
@@ -203,7 +258,6 @@ html:has(.app-viewer[open]) {overflow:hidden}
 .collection .detail-links a:first-child {font-family:ui-monospace,monospace; color:var(--hint)}
 @media(max-width:760px) {
   .collection main {padding:38px 0}
-  .collection .app-grid {grid-template-columns:minmax(0,1fr); gap:32px}
   .collection .app-title {padding:16px 16px 10px}
   .collection .purpose {padding:0 16px 16px}
   .collection .detail-links {padding-top:4px}
@@ -292,7 +346,7 @@ html:has(.app-viewer[open]) {overflow:hidden}
   .site-nav {display:grid; grid-template-columns:1fr auto; gap:0; padding-top:6px}
   .site-nav nav {grid-row:2; grid-column:1 / -1; justify-content:space-between; gap:4px; font-size:clamp(12px,3.55vw,15px)}
   .site .cosmos {--sky-room:max(318px,40svh); padding-top:114px}
-  .site .intro h1 {font-size:clamp(74px,10.7svh,94px); margin-block:13px 10px}
+  .site .intro h1 {font-size:min(22vw,clamp(74px,10.7svh,94px)); margin-block:13px 10px}
   .site .pitch:lang(en) {max-width:34ch}
   .site .go {margin:19px 0 7px}
   .site .go a {min-height:44px}

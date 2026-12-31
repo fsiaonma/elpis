@@ -6,11 +6,11 @@
 
 ## 新终端从这里开始
 
-在现有 `elpis` 工作目录和 `dev-delivery` 分支继续。OP-01 核对时 HEAD 为 `3d3ab1c`，其他终端正在处理网站和部署。先看 `git status -sb`、`git log -1 --oneline` 和相关差异，不能用干净检出替换工作区。若版本变化先核对差异，不回退他人的提交。
+后续以含本次整合的 `main` 为基线。原 `dev-delivery` 工作区保留了其他终端的未提交内容。请在独立工作树继续，避免切换或覆盖原工作区。先看 `git status -sb`、`git log -1 --oneline` 和相关差异，不能用干净检出替换工作区。若版本变化先核对差异，不回退他人的提交。
 
 可直接复制以下指令开始下一次工作。
 
-> 在 elpis 的 dev-delivery 分支接手。先读 AGENTS.md、sdd/README.md、sdd/part7-production/ 下的 spec.md、plan.md、tasks.md 和 op-01.md。从 OP-08 核对部署终端新回执及授权，OP-09、10 分别核对独立参与者与真实反馈。OP-02 临时节点已退役，勿复用旧绑定。保留其他终端改动，不推送、不接管发布、不调用真实模型。
+> 在 elpis 中基于合入 Part 7 的 main 接手。先读 AGENTS.md、sdd/README.md、sdd/part7-production/ 下的 spec.md、plan.md、tasks.md 和 op-01.md。从 OP-08 核对部署终端新回执及授权，OP-09、10 分别核对独立参与者与真实反馈。OP-02 临时节点已退役，勿复用旧绑定。保留其他终端改动，不推送、不接管发布、不调用真实模型。
 
 当前应用版本见下表与最新 OP-08 记录。OP-01 保留接手时的原版本，历史验收和授权不可直接沿用。
 
@@ -295,3 +295,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 
 - 通过 `gh api`、`gh run list`、公开快照与两条归档复核。工作流启用且配置一致，11:00 至 11:30 无运行创建记录，11:53 仍未见新的自动运行。一次读超时后重新获取，两份快照均与 10:51 批次相同，已发布提示脚本再次显示过期。[首小时记录](op-08.md#错峰后首小时复核)保留失败，不据此推断平台根因。
 - 未重复补采、增加定时器或改动部署。后续核对自动任务、发布及公开内容，若更换调度来源须另行交接。
+
+### 2026-12-31 · 合入主线前的工程复验
+
+- 官网终端已将四次网站更新合入 `main@f06a7aa`。本次在独立工作树整合 `dev-delivery@5e1243d` 和该版本，未纳入原工作区的 37 项未提交改动。官网计划及测试沿用迁移后的 Part 5 路径，保留 12 个应用、双语 Elpis 3.0 标题、Radar 第 3 位和预演第 11 位。第一次 `npm run docs:build` 补齐两个自动合并的页面，重建后 `git diff --exit-code -- docs` 通过。
+- `npm ci --offline --ignore-scripts --no-audit --no-fund`、`npm run build`、`npm test` 631/631、`npm run lint` 通过。官网、应用和 Coding Agent 相关 Mocha 用例 26/26，`node --test sdd/part5-ai-engineering/apps/*.test.cjs` 6/6。按 CI 在本机 Chrome 执行 `gallery`、`harness`、`home`、`mobile`、`routes`，包含 48 次示例打开和关闭、104 组布局、70 个历史视图。离线打包后 `npm run verify:content` 通过。
+- `python3 -B sdd/part7-production/test_08.py` 11/11、`node --test sdd/part7-production/test_10.cjs` 3/3，能力快照匹配。OP-08～10 继续待验。合并未新增现场、真实用户或模型对照证据，未发布 npm 包或变更线上服务。
