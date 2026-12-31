@@ -6,13 +6,13 @@
 | --- | --- | --- | --- | --- |
 | 7 · 部署基建与已有应用产品化 | [规格](part7-production/spec.md) | [方案](part7-production/plan.md) | [任务板](part7-production/tasks.md) | OP-01～10 · Radar、预演、呈光 AI |
 | 6 · 持续交付与产品验证 | [规格](part6-delivery/spec.md) | [方案](part6-delivery/plan.md) | [任务板](part6-delivery/tasks.md) | [已结项 · 工程与产品结论](part6-delivery/closeout.md) |
-| 5 · AI 应用工程化 | [规格](part5-ai-engineering/spec.md) | [方案](part5-ai-engineering/plan.md) | [任务板](part5-ai-engineering/tasks.md) | [专项索引](part5-ai-engineering/README.md) · [3.0.0 正式交付](part5-ai-engineering/release/README.md) · [3.1.0 预览](part5-ai-engineering/coding-agent/results.md) |
+| 5 · AI 应用工程化 | [规格](part5-ai-engineering/spec.md) | [方案](part5-ai-engineering/plan.md) | [任务板](part5-ai-engineering/tasks.md) | [专项索引](part5-ai-engineering/README.md) · [3.0.0 正式交付](part5-ai-engineering/release/README.md) · [3.1.0 交付](part5-ai-engineering/release/tasks.md#310--2026-12-31) |
 | 4 · Harness 2.2 | [规格](part4-harness/spec.md) | [方案](part4-harness/plan.md) | [任务板](part4-harness/tasks.md) | [多项目兼容](part4-harness/compat.md) · [历史联动](part4-harness/integration/README.md) |
 | 3 · Agent | [规格](part3-agent/spec.md) | [方案](part3-agent/plan.md) | [任务板](part3-agent/tasks.md) | |
 | 2 · Nest | [规格](part2-nest/spec.md) | [方案](part2-nest/plan.md) | [任务板](part2-nest/tasks.md) | |
 | 1 · Vite | [规格](part1-vite/spec.md) | [方案](part1-vite/plan.md) | [任务板](part1-vite/tasks.md) | [Demo 接入约束原文](part1-vite/demo-constraints.md) |
 
-原 Part 5～9 合并为 Part 5，历史任务号 V3、DX、WEB、APP、CA 均可从[专项索引](part5-ai-engineering/README.md)查到。Part 6 使用 VD 编号，Part 7 使用 OP 编号。3.0.0 已正式发布，3.1.0 按预览记录。
+原 Part 5～9 合并为 Part 5，历史任务号 V3、DX、WEB、APP、CA 均可从[专项索引](part5-ai-engineering/README.md)查到。Part 6 使用 VD 编号，Part 7 使用 OP 编号。3.0.0 已正式发布，3.1.0 的正式交付状态见发布任务板。
 
 ## spec → plan → tasks → implement
 

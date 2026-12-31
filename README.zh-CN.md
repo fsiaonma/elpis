@@ -30,7 +30,7 @@
 
 [跟着四步做一遍](https://fsiaonma.github.io/elpis/#guide/collaboration.md) · [查看安装指南](https://fsiaonma.github.io/elpis/#guide/quick-start.md)
 
-## 3.1.0 预览 · 四个 Codex Skill
+## 3.1.0 · 四个 Codex Skill
 
 [先装到当前项目](https://fsiaonma.github.io/elpis/#guide/assistant.md)，重开会话后，选一句发给 Codex。
 
@@ -41,7 +41,7 @@
 
 **怎么验收**　新增后能查到员工，调岗后能按请求 ID 找到耗时。只读账号删除被拒且写入为零。同一个测试在修复前失败，修复后通过。
 
-**从正式版开始**　npm 3.0.0 可以直接用上面的完整需求。四个 Skill 和两种起步模板随 3.1.0 预览源码提供，尚未发布到 npm。
+**使用 3.1.0**　npm 包内含 Web 和离线 Agent 两种起步模板，以及四个可选 Skill。按需安装，先预览将生成的文件，再写入新项目。
 
 **从需求文档开始**　给 Codex 一句「按 docs/调岗.md 增加调岗审批」。开发 Skill 会先整理需求、方案和验收任务（SDD）。小改动直接验证。
 
@@ -120,7 +120,7 @@
 用户反馈 AI 助手查到的面试进度不对。请先写测试复现问题，再核对查了谁、返回了什么、助手怎么回答，修复后重跑测试。
 ```
 
-**怎样核对简历回答**　最初 18 次独立开发对照中，两份候选应用都丢弃了 Trace。3.1.0 预览现可启用[执行摘要](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。按同一 runId 核对调用的业务，再对照访问记录和实际回答，不在 Trace 中保存简历原文。
+**怎样核对简历回答**　最初 18 次独立开发对照中，两份候选应用都丢弃了 Trace。3.1.0 现可启用[执行摘要](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。按同一 runId 核对调用的业务，再对照访问记录和实际回答，不在 Trace 中保存简历原文。
 
 </details>
 
@@ -130,7 +130,7 @@
 
 ```bash
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 ```
 
 **做一个网页**　按 [全栈入门教程](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 安装开发工具，创建页面和接口。输入 `Mina`，页面会显示后端返回的 **Hello, Mina**。
@@ -264,7 +264,7 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 <summary>上线配置、版本升级和框架开发</summary>
 
 - 对外开放[内置 AI 接口](https://fsiaonma.github.io/elpis/#ai/api.md)前，用 `ai.access` 配置身份识别、授权和回答过滤。显式调用内置 [Sandbox](https://fsiaonma.github.io/elpis/#ai/sandbox.md) 执行登记任务时需要本机 Docker 和已审核的镜像，失败时不会回退到宿主机。
-- [从 2.2 升级与回退](./docs/guide/upgrade-3.0.md) · [升级到 2.2](./docs/guide/upgrade-2.2.md) · [工程基准](./docs/guide/benchmark-3.0.md)。离线安装 `fsiaonma-elpis-3.0.0.tgz` 前请核对完整性摘要。
+- [从 2.2 升级与回退](./docs/guide/upgrade-3.0.md) · [升级到 2.2](./docs/guide/upgrade-2.2.md) · [工程基准](./docs/guide/benchmark-3.0.md)。离线安装 `fsiaonma-elpis-3.1.0.tgz` 前请核对完整性摘要。
 - 开发框架源码建议使用 Node.js 22.x 的 22.22.3 及以上版本，或 24.x 的 24.15.0 及以上版本。依次执行 `npm ci`、`npm run build`、`npm test`。
 
 </details>

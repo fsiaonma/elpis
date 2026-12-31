@@ -1,0 +1,12 @@
+{
+  "archive": {
+    "name": "@fsiaonma/elpis",
+    "version": "3.1.0",
+    "filename": "fsiaonma-elpis-3.1.0.tgz",
+    "files": 581,
+    "bytes": 754263,
+    "sha512": "a6742ee1e8caaf80a15daa6487f40e65fab938bccf45f549348af281fcb26a27a9ecdb435e475cf9cf7bf683e3afd3b10fa698e2604f182d0b5c4351999cfbd9",
+    "integrity": "sha512-pnQu4ejKr4ChXapkh/QOZfq5OLzPRfVJNIrygfyyaiep7NtDXkdc+c979oPjr9OxD6aY4mBPGC0LXENRmZz72Q==",
+    "tarball": "https://registry.npmjs.org/@fsiaonma/elpis/-/elpis-3.1.0.tgz"
+  }
+}

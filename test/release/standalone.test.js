@@ -8,7 +8,7 @@ const pkg = require('../../package.json');
 const root = path.resolve(__dirname, '../..');
 
 describe('V3-23 单项目交付', () => {
-	it('3.0 正式版本在两种语言和迁移入口使用同一归档，独立项目只留历史说明', () => {
+	it('3.1 正式版本在两种语言和迁移入口使用同一归档，独立项目只留历史说明', () => {
 		assert.match(pkg.version, /^3\.\d+\.\d+$/);
 		for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/upgrade-3.0.md']) {
 			const text = fs.readFileSync(path.join(root, file), 'utf8');
@@ -58,7 +58,7 @@ describe('V3-23 单项目交付', () => {
 			const integrity = 'sha512-' + createHash('sha512').update(fs.readFileSync(file)).digest('base64');
 			const pin = { ...manifest, integrity };
 			assert.equal(checkArchive(file, pin).integrity, integrity);
-			for (const bad of [undefined, {}, manifest, { ...pin, version: '2.2.0' }, { ...pin, name: 'other' }]) {
+			for (const bad of [undefined, {}, manifest, { ...pin, version: '2.2.0' }, { ...pin, version: '3.0.0' }, { ...pin, name: 'other' }]) {
 				assert.throws(() => checkArchive(file, bad));
 			}
 			fs.writeFileSync(path.join(dir, 'package/extra.js'), 'throw Error()');
@@ -94,16 +94,19 @@ describe('V3-23 单项目交付', () => {
 	});
 });
 
-it('DX-18 GitHub 文案只引用已归档 3.0.0 的正式标签与安装方法', () => {
+it('DX-18 GitHub 文案核对当前标签和安装方法，同时保留 3.0.0 旧证据', () => {
 	const plan = require('../../sdd/part5-ai-engineering/dx/github.json');
 	const { sourceTag, publish } = require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json');
 	assert.equal(plan.homepage, pkg.homepage);
-	assert.equal(plan.tag, sourceTag.split('/').pop());
+	assert.equal(sourceTag.split('/').pop(), 'v3.0.0');
+	assert.equal(plan.tag, 'v'+pkg.version);
 	assert.ok(plan.description.includes('AI') && plan.description.includes('full-stack'));
 	assert.equal(new Set(plan.topics).size, plan.topics.length);
 	assert.ok(plan.topics.length && plan.topics.every(name => /^[a-z0-9-]+$/.test(name)));
-	const notes = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.0.0.md'), 'utf8');
-	assert.ok(notes.includes('npm install --save-exact ' + publish.name + '@' + publish.version));
+	const notes = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.1.0.md'), 'utf8');
+	const old = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.0.0.md'), 'utf8');
+	assert.ok(old.includes('npm install --save-exact ' + publish.name + '@' + publish.version));
+	assert.ok(notes.includes('npm install --save-exact ' + pkg.name + '@' + pkg.version));
 	assert.ok(notes.includes('/blob/' + plan.tag + '/docs/guide/upgrade-3.0.md'));
 	assert.doesNotMatch(notes, /\/main\/|--preview|@latest/);
 });

@@ -4,7 +4,7 @@
 <title>Elpis 中文指南 · 静态阅读</title>
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../site/site.css?v=3.0.0-9c2888dbaaf4">
+<link rel="stylesheet" href="../site/site.css?v=3.1.0-9c2888dbaaf4">
 <style>
 :root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
 html { scroll-padding-top: var(--site-nav-height); }
@@ -52,10 +52,10 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <main id="contents"><h1>Elpis 中文指南</h1>
 <p><a href="../index.html#index.md">交互版</a> · <a href="../en/index.html">English</a> · <a href="#sources">全部原文</a></p>
 <p>以下核心教程可在浏览器中直接查找。按 Ctrl+F 或 ⌘F 搜索命令和错误码。</p>
-<ul class="index"><li><a href="#index.md">Elpis 3.0</a></li>
+<ul class="index"><li><a href="#index.md">Elpis 3.1</a></li>
 <li><a href="#guide/collaboration.md">用 Codex 做一个员工管理系统</a></li>
 <li><a href="#guide/assistant.md">给 Codex 选一个 Skill</a></li>
-<li><a href="#guide/codex-3.1.md">3.1.0 预览 · 用 Codex 创建和接手应用</a></li>
+<li><a href="#guide/codex-3.1.md">3.1.0 · 用 Codex 创建和接手应用</a></li>
 <li><a href="#guide/quick-start.md">快速开始</a></li>
 <li><a href="#guide/crud.md">第一个清单应用</a></li>
 <li><a href="#guide/first-agent.md">第一个离线 Agent</a></li>
@@ -70,10 +70,10 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <li><a href="#guide/ai-maintenance.md">让 AI 接手一项业务</a></li>
 <li><a href="#guide/capability-reference.md">Capability 声明与核验</a></li>
 <li><a href="#guide/maintenance-reference.md">维护命令与结果速查</a></li></ul>
-<article id="index.md"><a href="#contents">返回目录</a> · <a href="../index.md">Markdown 原文</a><h1 id="index.md#elpis-30">Elpis 3.0</h1>
+<article id="index.md"><a href="#contents">返回目录</a> · <a href="../index.md">Markdown 原文</a><h1 id="index.md#elpis-31">Elpis 3.1</h1>
 <p>Elpis 是面向 AI 编程助手的全栈框架，用 Vue 和 NestJS 构建传统系统与 AI 应用。把业务规则、实现和测试关联起来，编程助手就能在改动前查清影响，改动后验证结果。</p>
 <p><a href="#guide/quick-start.md">快速开始</a> · <a href="#guide/collaboration.md">用 Codex 做项目</a> · <a href="#guide/assistant.md">配置 Skill 与交接</a> · <a href="#index.md#fig-architecture">框架架构与运行流程</a> · <a href="https://github.com/fsiaonma/elpis">GitHub</a></p>
-<p><a href="#guide/codex-3.1.md">3.1.0 预览</a> · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和四个 Codex Skill。npm 正式版仍为 3.0.0。</p>
+<p><a href="#guide/codex-3.1.md">3.1.0</a> · 试用 Web 和离线 Agent 模板，了解自动生成的交接文件和四个 Codex Skill。参阅<a href="../guide/upgrade-3.0.md">升级与回退</a>。</p>
 <h2 id="index.md#从哪里开始">从哪里开始</h2>
 <p>想让 Codex 直接动手？在空目录试试“请使用 Elpis（@fsiaonma/elpis）帮我开发一个员工管理系统”。<a href="#guide/collaboration.md">从创建到监控、权限检查和质量回归</a>。</p>
 <table>
@@ -106,7 +106,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <li><a href="#guide/eval.md">Eval</a> · 执行结果和回答符合预期吗？</li>
 </ul>
 <h2 id="index.md#验证第一个页面">验证第一个页面</h2>
-<p>在空目录运行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>，再按<a href="#guide/quick-start.md">快速开始</a>安装开发工具并补齐页面和接口。在两个终端分别执行 <code>npm run build:dev</code> 和 <code>npm run dev</code>。打开 <code>http://127.0.0.1:8080/</code>，确认页面显示 <code>Hello, Elpis</code>，再改名核对响应。</p>
+<p>在空目录运行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis@3.1.0</code>，再按<a href="#guide/quick-start.md">快速开始</a>安装开发工具并补齐页面和接口。在两个终端分别执行 <code>npm run build:dev</code> 和 <code>npm run dev</code>。打开 <code>http://127.0.0.1:8080/</code>，确认页面显示 <code>Hello, Elpis</code>，再改名核对响应。</p>
 <h2 id="index.md#构建应用">构建应用</h2>
 <p><a href="../guide/structure.md">项目结构</a> · <a href="../server/controller.md">服务端接口</a> · <a href="../frontend/entry.md">前端页面</a> · <a href="#guide/ai-maintenance.md">无密钥实践</a></p>
 <p><a href="../guide/whats-new.md">3.0 新能力</a> · <a href="../guide/upgrade-3.0.md">从 2.2 升级</a> · <a href="#changelog.md">更新日志</a></p>
@@ -149,7 +149,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <summary>找不到框架，或需要持续监控？</summary>
 
 <ul>
-<li>指定 @fsiaonma/<a href="mailto:elpis@3.0.0">elpis@3.0.0</a> 并附上<a href="#guide/quick-start.md">快速开始</a>。已有项目保留锁定版本。</li>
+<li>指定 @fsiaonma/<a href="mailto:elpis@3.1.0">elpis@3.1.0</a> 并附上<a href="#guide/quick-start.md">快速开始</a>。已有项目保留锁定版本。</li>
 <li>应用负责记录脱敏日志。需要持续告警时，将失败率和延迟接入自己的监控平台。</li>
 <li>先核对有效签名的只读身份，再核对缺少签名的管理员请求。<a href="../server/auth.md">查看服务端鉴权</a>。</li>
 </ul>
@@ -176,7 +176,7 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <summary>更多项目 · 简历分析、增加推荐和面试排错</summary>
 
 <h2 id="guide/collaboration.md#创建-ai-简历分析应用">创建 AI 简历分析应用</h2>
-<p>另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。Elpis 开发 Skill 供编程助手参考，正式 3.0.0 不要求安装它。应用 Skill 则是用户提问时由运行时调用的业务工具。</p>
+<p>另开一个空目录。只用测试资料，确保运行环境里没有真实服务密钥。Elpis 开发 Skill 供编程助手参考，3.1.0 也可以不安装它。应用 Skill 则是用户提问时由运行时调用的业务工具。</p>
 <pre><code class="language-text">请使用 Elpis（@fsiaonma/elpis）帮我开发一个 AI 简历分析系统，支持上传、信息提取、职位匹配和对话。只用合成简历和本地模拟模型，不读取密钥或调用云端服务。
 </code></pre>
 <ul>
@@ -270,13 +270,13 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 </details>
 </article>
 <article id="guide/assistant.md"><a href="#contents">返回目录</a> · <a href="../guide/assistant.md">Markdown 原文</a><h1 id="guide/assistant.md#给-codex-选一个-skill">给 Codex 选一个 Skill</h1>
-<p>3.1.0 预览提供四个项目 Skill。安装后重开会话，选一句发给 Codex。</p>
+<p>3.1.0 提供四个项目 Skill。安装后重开会话，选一句发给 Codex。</p>
 <details>
 <summary>第一次使用？安装到当前项目</summary>
 
 <p>正式 3.0.0 没有这些文件。<a href="#guide/collaboration.md">不安装，直接做项目</a> 也可以。</p>
-<p><strong>有预览源码</strong>　审核 skills 目录和安装脚本。把需要的 Skill 文件夹复制到应用目录的 .agents/skills/ 下。例如，开发项目只需 .agents/skills/elpis-dev/SKILL.md。</p>
-<p><strong>已在应用中安装本地候选包</strong>　在应用根目录执行第一条命令预览。核对路径后再执行第二条。</p>
+<p><strong>有对应版本的源码</strong>　审核 skills 目录和安装脚本。把需要的 Skill 文件夹复制到应用目录的 .agents/skills/ 下。例如，开发项目只需 .agents/skills/elpis-dev/SKILL.md。</p>
+<p><strong>已在应用中安装 3.1.0</strong>　在应用根目录执行第一条命令预览。核对路径后再执行第二条。</p>
 <pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/skills.cjs
 </code></pre>
 <pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/skills.cjs --write
@@ -343,8 +343,8 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 <p><a href="#guide/ai-maintenance.md">试跑库存示例</a></p>
 </details>
 </article>
-<article id="guide/codex-3.1.md"><a href="#contents">返回目录</a> · <a href="../guide/codex-3.1.md">Markdown 原文</a><h1 id="guide/codex-3.1.md#310-预览--用-codex-创建和接手应用">3.1.0 预览 · 用 Codex 创建和接手应用</h1>
-<p><strong>npm 正式版仍为 3.0.0。</strong> 已经可以在 Codex 里<a href="#guide/collaboration.md">描述业务需求</a>，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。</p>
+<article id="guide/codex-3.1.md"><a href="#contents">返回目录</a> · <a href="../guide/codex-3.1.md">Markdown 原文</a><h1 id="guide/codex-3.1.md#310--用-codex-创建和接手应用">3.1.0 · 用 Codex 创建和接手应用</h1>
+<p>可以在 Codex 里<a href="#guide/collaboration.md">描述业务需求</a>，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。</p>
 <h2 id="guide/codex-3.1.md#这次新增了什么">这次新增了什么</h2>
 <ul>
 <li><strong>两个起步模板</strong>　web 生成带签名接口的问候页面，agent 生成离线库存查询任务。两个都无需模型密钥。员工管理和简历分析仍需按需求开发。</li>
@@ -355,7 +355,7 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 <details>
 <summary>怎样启用和检查执行摘要？</summary>
 
-<p>仅适用于支持此选项的 3.1.0 候选归档。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。</p>
+<p>请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。</p>
 <ol>
 <li>在服务端将 ai.store.trace 设为 { mode: &#39;summary&#39;, path: &#39;.elpis/audit&#39; }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。</li>
 <li>运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 <a href="#guide/observe.md">实际分派</a>。写后回读不一致会报保存失败。</li>
@@ -376,7 +376,7 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 </ul>
 <p>Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。</p>
 <h2 id="guide/codex-3.1.md#1-先预览文件">1. 先预览文件</h2>
-<p>使用 Node.js 22.12+、npm 9+。在包含 starter/start.cjs 的 <a href="https://github.com/fsiaonma/elpis">Elpis 源码</a>根目录运行。正式 3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
+<p>使用 Node.js 22.12+、npm 9+。在 <a href="https://github.com/fsiaonma/elpis/tree/v3.1.0">v3.1.0 源码</a>根目录运行以下命令。若在空目录用 <code>npm install --save-exact @fsiaonma/elpis@3.1.0</code> 安装，保持在该目录，将下文的 <code>node starter/start.cjs</code> 改为 <code>node node_modules/@fsiaonma/elpis/starter/start.cjs</code>。3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。</p>
 <pre><code class="language-sh">node starter/start.cjs web my-web
 node starter/start.cjs agent my-agent
 </code></pre>
@@ -392,7 +392,7 @@ node starter/start.cjs agent my-agent
 <p>在 Codex 中打开 my-agent。业务 ID 是 stock.read。安装后运行 npm test，检查无权时读取 0 次，获准时读取 1 次。第一版回答错误，修复后应出现 answer-mismatch → passed (fixed)。任务完成后自动退出。</p>
 <h2 id="guide/codex-3.1.md#3-核对版本并安装">3. 核对版本并安装</h2>
 <ol>
-<li>进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，目前也写作 3.0.0。</li>
+<li>进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，应为 3.1.0。</li>
 <li>默认安装会取正式包。若要复验候选包，先按<a href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">开发指南</a>把依赖指向已审核的同一份本地归档。</li>
 <li>在新应用目录运行下面的命令，保留生成的锁文件。已有项目保留原锁文件和指令，不要重新生成。</li>
 </ol>
@@ -412,11 +412,11 @@ npm test
 <p>给编程助手的第一条需求可以写成「请使用 Elpis（@fsiaonma/elpis）从空目录创建一个问候页面并验证签名请求」。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
 <h2 id="guide/quick-start.md#1-安装框架">1. 安装框架</h2>
 <p>先用 <code>npm view @fsiaonma/elpis name version repository.url homepage</code> 核对<a href="https://github.com/fsiaonma/elpis">官方仓库</a>和<a href="https://fsiaonma.github.io/elpis/">官网</a>。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 <code>package-lock.json</code>，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 <code>npm ci</code> 回装。版本号相同的本地预览归档也要单独核对。</p>
-<p>核对正式归档时，运行 <code>npm view @fsiaonma/elpis@3.0.0 dist.integrity</code>。已发布的 3.0.0 应为 <code>sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==</code>。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 <code>node_modules/@fsiaonma/elpis/examples/stock</code> 复制到未占用的 <code>stock</code> 目录，在其中运行 <code>node check.js</code> 和 <code>node agent.js</code>。应看到 <code>stock.read OK</code> 和 <code>answer-mismatch -&gt; passed</code>。本地预览的模板和交付命令不适用于该正式包。</p>
-<p>准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 <a href="https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0">Elpis 3.0.0</a> 和开发工具，无需下载框架仓库。</p>
+<p>核对正式归档时，运行 <code>npm view @fsiaonma/elpis@3.1.0 dist.integrity</code>。将结果与 <a href="https://github.com/fsiaonma/elpis/releases/tag/v3.1.0">v3.1.0 的归档摘要</a> 和应用锁核对。仅在回退到 3.0.0 时使用旧值 <code>sha512-NhUyRGwgxxNjacjYIQH9z+yP+zODzCkn1PReWbopBBJdcNjjNwlu9ZdAAY+CK8jCPxHSY+dIcbQSvOHqaGV8iw==</code>。与锁文件的 integrity 不一致时停止，先查明来源。正式版安装后可在空应用根目录将 <code>node_modules/@fsiaonma/elpis/examples/stock</code> 复制到未占用的 <code>stock</code> 目录，在其中运行 <code>node check.js</code> 和 <code>node agent.js</code>。应看到 <code>stock.read OK</code> 和 <code>answer-mismatch -&gt; passed</code>。3.1.0 还提供<a href="#guide/codex-3.1.md">起步模板和交接说明</a>。</p>
+<p>准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。从 npm 安装 <a href="https://www.npmjs.com/package/@fsiaonma/elpis/v/3.1.0">Elpis 3.1.0</a> 和开发工具，无需下载框架仓库。</p>
 <pre><code class="language-bash">mkdir my-app &amp;&amp; cd my-app
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 npm install -D typescript@6 @types/node@22 @types/express@5 nodemon
 mkdir -p app/modules/hello app/pages/project-list config
 touch config/config.default.js config/config.local.js config/config.prod.js
@@ -621,7 +621,7 @@ button { color: white; background: #2454cf; border-color: #2454cf; cursor: point
 <h2 id="guide/crud.md#交给编程助手">交给编程助手</h2>
 <pre><code class="language-text">只在新建的快速开始副本里操作。先确认首页问候可用、aiRuntime 已关闭、没有未保存改动，停止该副本的服务。按本页只替换两个文件。用浏览器新增“整理书架”，刷新后改成“整理桌面”，再删除。核对真实响应，检查空标题是否被拒绝，不关闭签名。
 </code></pre>
-<p>沿用 Node.js 22.12+、<code>@fsiaonma/elpis@3.0.0</code> 和 <code>server.js</code> 中的 <code>aiRuntime: false</code>。保留模块、入口、配置和 npm 脚本。这个单进程练习的列表由所有访问者共享，只适合本机合成数据。上线前要补身份认证、逐条授权、持久化和并发控制。</p>
+<p>沿用 Node.js 22.12+、<code>@fsiaonma/elpis@3.1.0</code> 和 <code>server.js</code> 中的 <code>aiRuntime: false</code>。保留模块、入口、配置和 npm 脚本。这个单进程练习的列表由所有访问者共享，只适合本机合成数据。上线前要补身份认证、逐条授权、持久化和并发控制。</p>
 <h2 id="guide/crud.md#让服务保存清单">让服务保存清单</h2>
 <p>替换 <code>app/modules/hello/hello.controller.ts</code>。保留类名便于模块继续引用。服务端分配 ID，修改与删除使用同一 ID。</p>
 <pre><code class="language-ts">import { Body, Controller, Delete, Get, Param, Post, Put } from &#39;@nestjs/common&#39;;
@@ -765,7 +765,7 @@ npm run prod
 </code></pre>
 <p>使用 Node.js 22.12+，在新的目录执行。只复用<a href="#guide/ai-maintenance.md">库存示例</a>已有的声明和服务。先核对 <code>src/stock.js</code> 与 <code>src/stock.skill.js</code>。第一项检查应显示 <code>stock.read OK</code>。</p>
 <pre><code class="language-sh">npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./clerk
 cd clerk
 node check.js
@@ -875,7 +875,7 @@ console.log(&#39;price OK&#39;);
 </code></pre>
 <p>先运行 <code>node verify.js</code>，看到 <code>price OK</code> 再继续。以上文件没有引用 Elpis。</p>
 <h2 id="guide/adopt.md#只登记一项能力">只登记一项能力</h2>
-<p>在本例根目录运行 <code>npm install -D --save-exact @fsiaonma/elpis@3.0.0</code>。新增两个文件。若已有声明数组，检查 ID 后合并条目，保留其他内容。</p>
+<p>在本例根目录运行 <code>npm install -D --save-exact @fsiaonma/elpis@3.1.0</code>。新增两个文件。若已有声明数组，检查 ID 后合并条目，保留其他内容。</p>
 <p><code>rules.md</code></p>
 <pre><code class="language-md">商品单价以分为单位。合成示例的单价是 250 分。
 </code></pre>
@@ -951,7 +951,7 @@ node -e &quot;require(&#39;node:assert/strict&#39;).equal(require(&#39;./src/rep
 <h2 id="guide/capability.md#先找到一项能力">先找到一项能力</h2>
 <p>用 Node.js 22.12.0 或更高版本，在空目录复制正式包的库存示例。示例使用合成数据和固定模型，无需密钥、数据库或 Docker。已经按<a href="#guide/ai-maintenance.md">实践教程</a>进入 <code>stock/</code> 的读者可直接运行第二组命令。</p>
 <pre><code class="language-sh">npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 </code></pre>
@@ -1605,7 +1605,7 @@ console.log(report.outcome, report.before?.verdict, report.after?.verdict);
 <h2 id="guide/ai-maintenance.md#从库存例子开始">从库存例子开始</h2>
 <p>一位助手说“已完成”，但它有权查库存吗？用 Node.js 22.12.0 及以上版本，在空目录执行以下命令。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。</p>
 <pre><code class="language-sh">npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 node check.js
@@ -1632,7 +1632,7 @@ node agent.js
 </tr>
 </tbody></table>
 <h2 id="guide/ai-maintenance.md#从普通服务接入-agent">从普通服务接入 Agent</h2>
-<p>这是一条独立练习，配合<a href="#guide/collaboration.md#给应用增加-agent">给应用增加 Agent 的对话</a>使用。先在空目录执行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis@3.0.0</code>。已经安装过的读者可以回到含 <code>node_modules/</code> 的练习根目录。只在新建的 <code>service/</code> 中操作，不修改安装包。</p>
+<p>这是一条独立练习，配合<a href="#guide/collaboration.md#给应用增加-agent">给应用增加 Agent 的对话</a>使用。先在空目录执行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis@3.1.0</code>。已经安装过的读者可以回到含 <code>node_modules/</code> 的练习根目录。只在新建的 <code>service/</code> 中操作，不修改安装包。</p>
 <p><strong>先验证普通服务。</strong> 读过随包的 <code>examples/stock/</code> 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。</p>
 <pre><code class="language-sh">mkdir service &amp;&amp; cd service &amp;&amp;
 sample=../node_modules/@fsiaonma/elpis/examples/stock &amp;&amp;
@@ -2037,7 +2037,7 @@ function inspectStock(definitions, ctx, expectedRevision) {
 </ul>
 <p>即使 <code>matched</code>，也只确认查询时的 ID、实现引用和版本标记一致。继续检查<a href="#guide/core.md">入口是否实际调用绑定</a>，再用运行记录和独立预期<a href="#guide/ai-maintenance.md#核对实际访问和回答">验证结果</a>。</p>
 <h2 id="guide/capability-reference.md#终端里怎样恢复">终端里怎样恢复</h2>
-<p>以下排查步骤适用于 3.0.0。开发分支在标准输出和标准错误都是终端时，还会向标准错误写入中文提示。已发布的 3.0.0 只需看 JSON。脚本按原有字段及退出码判断，不能依赖提示文字。</p>
+<p>以下排查步骤适用于 3.1.0。当前版本在标准输出和标准错误都是终端时，还会向标准错误写入中文提示。已发布的 3.0.0 只需看 JSON。脚本按原有字段及退出码判断，不能依赖提示文字。</p>
 <ol>
 <li>缺少声明先核对工作目录。能列出却不能查看时，检查目标条目的 <code>contract</code> 和 <code>implementation</code> 及可选字段类型。</li>
 <li>引用不完整时按 <code>checks</code> 找字段。例如 <code>verify=missing</code> 需要确认文件是否随当前版本交付。未知的历史决定保留缺口。</li>
@@ -2141,7 +2141,7 @@ function inspectStock(definitions, ctx, expectedRevision) {
 <li id="guide/harness-integration.md"><a href="../guide/harness-integration.md">2.2 历史演示 · 五项目联动</a></li>
 <li id="guide/structure.md"><a href="../guide/structure.md">项目结构与扫描约定</a></li>
 <li id="guide/upgrade-2.2.md"><a href="../guide/upgrade-2.2.md">从 2.1.6 升级到 2.2.0</a></li>
-<li id="guide/upgrade-3.0.md"><a href="../guide/upgrade-3.0.md">从 2.2.0 升级到 3.0.0</a></li>
+<li id="guide/upgrade-3.0.md"><a href="../guide/upgrade-3.0.md">从 3.0.0 或 2.2.0 升级到 3.1.0</a></li>
 <li id="guide/whats-new.md"><a href="../guide/whats-new.md">Elpis 3.0 新能力</a></li>
 <li id="server/auth.md"><a href="../server/auth.md">鉴权与 Guard</a></li>
 <li id="server/builtin-api.md"><a href="../server/builtin-api.md">内置接口</a></li>

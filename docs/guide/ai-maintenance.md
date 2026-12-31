@@ -10,7 +10,7 @@
 
 ```sh
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
 cd stock
 node check.js
@@ -25,7 +25,7 @@ node agent.js
 
 ## 从普通服务接入 Agent
 
-这是一条独立练习，配合[给应用增加 Agent 的对话](https://fsiaonma.github.io/elpis/#guide/collaboration.md#给应用增加-agent)使用。先在空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis@3.0.0`。已经安装过的读者可以回到含 `node_modules/` 的练习根目录。只在新建的 `service/` 中操作，不修改安装包。
+这是一条独立练习，配合[给应用增加 Agent 的对话](https://fsiaonma.github.io/elpis/#guide/collaboration.md#给应用增加-agent)使用。先在空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis@3.1.0`。已经安装过的读者可以回到含 `node_modules/` 的练习根目录。只在新建的 `service/` 中操作，不修改安装包。
 
 **先验证普通服务。** 读过随包的 `examples/stock/` 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。
 

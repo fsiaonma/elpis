@@ -52,7 +52,7 @@ describe('本地 npm 归档', function() {
 			fs.cpSync(path.join(root, file), path.join(source, file), { recursive: true });
 		}
 		for (const file of ['scripts/release-content.js', 'scripts/compat/candidate-archive.js',
-			'sdd/part5-ai-engineering/dx/github.json', 'sdd/part5-ai-engineering/dx/release-3.0.0.md', 'docs/index.html',
+			'sdd/part5-ai-engineering/dx/github.json', 'sdd/part5-ai-engineering/dx/release-3.1.0.md', 'docs/index.html',
 			'docs/guide/quick-start.md', 'docs/en/index.html']) {
 			if (fs.existsSync(path.join(root, file))) fs.cpSync(path.join(root, file), path.join(source, file));
 		}
@@ -259,9 +259,10 @@ describe('本地 npm 归档', function() {
 		assert.match(require('../../package.json').scripts.prepack, /release-content/);
 		for (const [file, change] of [
 			['CHANGELOG.md', s => s.replace(/## [^\n]+/, '## 3.0.0 · 待发布')],
-			['README.md', s => s.replace('@fsiaonma/elpis@3.0.0', '@fsiaonma/elpis@2.2.0')],
+			['CHANGELOG.md', s => s.replace('@fsiaonma/elpis@3.1.0', '@fsiaonma/elpis@3.0.0')],
+			['README.md', s => s.replace('@fsiaonma/elpis@3.1.0', '@fsiaonma/elpis@2.2.0')],
 			['examples/stock/README.md', s => '候选包\n' + s],
-			['docs/guide/quick-start.md', s => s.replaceAll('@3.0.0', '@2.2.0')],
+			['docs/guide/quick-start.md', s => s.replaceAll('@3.1.0', '@2.2.0')],
 		]) {
 			const location = path.join(source, file);
 			const original = fs.readFileSync(location, 'utf8');

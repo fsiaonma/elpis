@@ -1,7 +1,8 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-it('R08 identifies the official npm package in both first prompts and keeps preview steps separate',()=>{
+it('R08 identifies the official npm package in both first prompts and distinguishes the 3.1 package from the historical baseline',()=>{
   const pkg=require('../../package.json');
+  assert.equal(pkg.version,'3.1.0');
   assert.equal(pkg.name,'@fsiaonma/elpis');
   assert.equal(pkg.homepage,'https://fsiaonma.github.io/elpis/');
   assert.equal(pkg.repository.url,'git+https://github.com/fsiaonma/elpis.git');
@@ -13,16 +14,17 @@ it('R08 identifies the official npm package in both first prompts and keeps prev
     assert.ok(prompts?.length>=2,file);
     assert.ok(prompts.slice(0,2).every(p=>p.includes(pkg.name)),file);
     assert.ok(text.includes(pkg.name+'@'+pkg.version),file);
-    if(!file.includes('guide')) assert.match(text,/3\.1\.0 (?:预览|preview)/);
+    if(!file.includes('guide')) assert.doesNotMatch(text,/3\.1\.0 (?:预览|preview)/);
   }
   const quick=fs.readFileSync('docs/guide/quick-start.md','utf8');
   for(const term of ['npm view @fsiaonma/elpis','github.com/fsiaonma/elpis','package-lock.json']) assert.ok(quick.includes(term));
 });
 
-it('R19 binds the documented public start to the published integrity, not the preview version',()=>{
+it('R19 separates the current integrity check from the pinned 3.0 rollback',()=>{
   const published=require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json').publish;
   const guide=fs.readFileSync('docs/guide/quick-start.md','utf8');
-  assert.ok(guide.includes('npm view @fsiaonma/elpis@3.0.0 dist.integrity'));
+  assert.ok(guide.includes('npm view @fsiaonma/elpis@3.1.0 dist.integrity'));
+  assert.ok(guide.includes('3.0.0'));
   assert.ok(guide.includes(published.integrity));
   assert.ok(guide.includes('examples/stock'));
 });

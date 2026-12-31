@@ -1,15 +1,15 @@
 # 给 Codex 选一个 Skill
 
-3.1.0 预览提供四个项目 Skill。安装后重开会话，选一句发给 Codex。
+3.1.0 提供四个项目 Skill。安装后重开会话，选一句发给 Codex。
 
 <details>
 <summary>第一次使用？安装到当前项目</summary>
 
 正式 3.0.0 没有这些文件。[不安装，直接做项目](https://fsiaonma.github.io/elpis/#guide/collaboration.md) 也可以。
 
-**有预览源码**　审核 skills 目录和安装脚本。把需要的 Skill 文件夹复制到应用目录的 .agents/skills/ 下。例如，开发项目只需 .agents/skills/elpis-dev/SKILL.md。
+**有对应版本的源码**　审核 skills 目录和安装脚本。把需要的 Skill 文件夹复制到应用目录的 .agents/skills/ 下。例如，开发项目只需 .agents/skills/elpis-dev/SKILL.md。
 
-**已在应用中安装本地候选包**　在应用根目录执行第一条命令预览。核对路径后再执行第二条。
+**已在应用中安装 3.1.0**　在应用根目录执行第一条命令预览。核对路径后再执行第二条。
 
 ```sh
 node node_modules/@fsiaonma/elpis/starter/skills.cjs

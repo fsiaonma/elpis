@@ -17,7 +17,8 @@ function check(root, archive) {
 		meta.title.startsWith('Elpis ' + pkg.version + ' '), 'sdd/part5-ai-engineering/dx/github.json');
 	for (const file of ['README.md', 'README.zh-CN.md', 'docs/guide/quick-start.md',
 		'docs/index.html', 'docs/en/index.html', 'CHANGELOG.md', release]) {
-		const content = read(file);
+		// Prior releases keep their own exact install commands.
+		const content = file === 'CHANGELOG.md' ? read(file).split(/^## /m)[1] : read(file);
 		assert.ok(content.includes(install), file + ' · ' + install);
 		for (const match of content.matchAll(/npm install --save-exact @fsiaonma\/elpis@[\w.-]+/g)) {
 			assert.equal(match[0], install, file);

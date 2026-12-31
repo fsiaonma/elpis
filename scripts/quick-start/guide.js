@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { publish } = require('../../sdd/part5-ai-engineering/release/v3-23-npm-results.json');
+const { archive: publish } = require('../../sdd/part5-ai-engineering/release/v3-1-0.json');
 const { read } = require('../compat/projects');
 
 const { parseGuide: parse, entry } = require('../../starter/guide.cjs');

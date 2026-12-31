@@ -34,7 +34,7 @@ it('WEB-02 星空独立于 GENESIS 其他场景，不接管滚动与音频', () 
 it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => {
 	const html = read('index.html');
 	const landing = html.split('<div class="site"')[1]?.split('<!-- /landing -->')[0];
-	assert.ok(landing && landing.includes('<h1>Elpis 3.0</h1>'));
+	assert.ok(landing && landing.includes('<h1>Elpis 3.1</h1>'));
 	for (const hash of ['#index.md', '#guide/quick-start.md', '#changelog.md']) assert.ok(landing.includes('data-route="'+hash+'"'));
 	assert.match(html, /<template id="guide-assets">[\s\S]*?docs\.bundle\.js[\s\S]*?app\.js[\s\S]*?<\/template>/);
 	assert.doesNotMatch(landing, /class="sidebar"/);
@@ -56,12 +56,12 @@ it('WEB-03/08 双语首页标语只强调 AI 全栈，中文高亮后留一个�
 	}
 });
 
-it('WEB-03/08 框架定位紧随 Elpis 3.0，品牌口号作为下方描述', () => {
+it('WEB-03/08 框架定位紧随 Elpis 3.1，品牌口号作为下方描述', () => {
 	for (const [file, line] of [
 		['index.html', '当 AI 赋予我们穿越星际的速度，Elpis 让我们始终知道方向。'],
 		['en/home/index.html', 'Beyond Code. Guided by Elpis.'],
 	]) {
-		const hero = read(file).match(/<h1>Elpis 3\.0<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
+		const hero = read(file).match(/<h1>Elpis 3\.1<\/h1>\s*<p class="pitch">.+?<\/p>\s*<p class="motto">(.+?)<\/p>/);
 		assert.ok(hero, file);
 		if (file === 'index.html') assert.doesNotMatch(hero[1], /<br\b/);
 		assert.equal(hero[1].replace(/<[^>]*>/g, ''), line);

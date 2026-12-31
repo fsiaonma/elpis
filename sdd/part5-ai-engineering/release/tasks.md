@@ -732,3 +732,11 @@ macOS arm64、Node 22.22.0、npm 10.9.4。最终运行各组有重叠，计数�
 - **执行与回答**。运行 Core 指南代码和 `node check.js`，未授权时 `CAPABILITY_FORBIDDEN` 且读取 0 次，授权后仅返回商品编号和数量。`node agent.js` 验证绑定、Trace 保存和 `failed -> succeeded`。相同授权下，两版应用都查到 A1 库存 7，回答从遗漏数量到正确，Eval 从 `answer-mismatch` 变为 `passed`。Observe 和 Eval 的服务端片段单做语法检查，实际行为由随包脚本验证。
 - **构建与测试**。Node.js 22.22.0 和 24.24.0 分别运行 `npm run build`、`npm run docs:build`、`npm run lint`、`npm test`。后者使用隔离副本和 `npm ci --offline --ignore-scripts --engine-strict`。两边各通过 406 项，包含文档用例。站点构建一致。历史演示独立套件 21 项通过，`node dist/cli.js capability snapshot --check` 为 `matched`。保留原有 i18n 文件的模块类型提示。
 - **浏览器与交付**。本地首页测 9 种宽度，47 页在 320、390、1440 像素共检查 141 次。按 [Pages 部署提交](https://github.com/fsiaonma/elpis/actions/runs/52475773919)回读资源后，无登录状态访问正式站点，桌面和手机共检查 94 次。验证六项能力的导航和搜索、主题、三种库存回放、升级入口、日志折叠及中英历史演示，未发现加载失败或页面横向溢出。[结项记录](README.md#线上验收与结项)列出 GitHub 和 npm 结果。沿用首轮的实机与外部验证范围，未改运行时代码。
+
+## 3.1.0 · 2026-12-31
+
+- [x] 核对已推送的 `83b185c`，升级清单、回归、文档与发布说明。
+- [ ] 验证候选归档、兼容与回退，登记摘要。
+- [ ] 发布正式标签、GitHub Release、npm，核对公开包与回装结果。
+
+整合提交已快进推送，原工作树未提交内容保持不变。[官网部署](https://github.com/fsiaonma/elpis/actions/runs/52921670012)成功。新版本回归先出现 7 个失败，修正目录和版本引用，区分变更日志最新章节、历史命令、旧版回退摘要与本版安装说明。首轮官网内容检查另发现静态入口旧安装号与发布说明漏列示例。保留 3.0.0 正式记录与旧试用分母，OP-08～10 仍待验。

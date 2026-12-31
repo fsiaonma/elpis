@@ -1,5 +1,18 @@
 # Elpis 更新日志
 
+## 3.1.0 · 2026-12-31
+
+### 3.0.0 → 3.1.0
+
+`npm install --save-exact @fsiaonma/elpis@3.1.0`。已有项目先保存代码、锁、配置与数据备份，按[升级和回退指南](./docs/guide/upgrade-3.0.md)在副本验证。
+
+- 开发者可预览 Web 和离线 Agent 两种起步模板，确认后生成项目、AGENTS.md、业务清单和首个回归用例。随包附四个可选 Codex Skill，分别用于开发、排障、权限检查和修复验证。
+- `elpis delivery` 支持从需求、文件或能力 ID 查找相关业务并生成验证计划。应用仍负责授权、独立预期和发布决策。反馈评审拒绝编号只差首尾空白的自审。
+- 有权保留执行记录的应用可选择 `ai.store.trace.mode = 'summary'`。摘要用 runId 关联已执行的业务，保留旧 Trace 的读取支持。既有记录不会自动脱敏，回退到 3.0.0 前须恢复旧版留存策略。
+- 运行时不再直接依赖 `superagent`、`generate-password` 和 npm 的 `path` 包。应用直接使用的第三方包应由应用声明。最低 Node.js 版本仍为 22.12.0。
+
+[开发与模板](./DEVELOPMENT.md) · [版本差异](https://github.com/fsiaonma/elpis/compare/v3.0.0...v3.1.0)
+
 ## 3.0.0 · 2026-12-29
 
 [Elpis 3.0.0](https://www.npmjs.com/package/@fsiaonma/elpis/v/3.0.0) 已在 npm 发布。使用 `npm install --save-exact @fsiaonma/elpis@3.0.0` 安装。

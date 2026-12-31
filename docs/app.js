@@ -11,7 +11,7 @@
         { path: 'guide/collaboration.md', label: '用 Codex 做项目', keywords: '如何与 AI 协作 创建项目 监控 安全 质量 验收' },
         { path: 'guide/assistant.md', label: '四个 Codex Skill', keywords: '接入编程助手 Codex elpis-dev elpis-observe elpis-security elpis-eval AGENTS.md' },
         { path: 'guide/quick-start.md', label: '快速开始', keywords: 'Quick Start 第一个全栈页面' },
-        { path: 'guide/codex-3.1.md', label: '3.1.0 预览 · Codex', keywords: '模板 starter AGENTS.md elpis-dev 开发 Skill 交接 SDD 规格驱动开发 需求文档 Spec Kit' },
+        { path: 'guide/codex-3.1.md', label: '3.1.0 · Codex', keywords: '模板 starter AGENTS.md elpis-dev 开发 Skill 交接 SDD 规格驱动开发 需求文档 Spec Kit' },
         { path: 'guide/whats-new.md', label: '3.0 新能力' },
       ],
     },
@@ -409,7 +409,7 @@
           </a>
         </section>
         <div class="home-content">
-          <a class="preview-link" href="#guide/codex-3.1.md"><strong>3.1.0 预览</strong> 试用 Web 和离线 Agent 模板，了解项目交接和四个 Codex Skill →</a>
+          <a class="preview-link" href="#guide/codex-3.1.md"><strong>3.1.0</strong> 试用 Web 和离线 Agent 模板，了解项目交接和四个 Codex Skill →</a>
           <section aria-labelledby="path-title">
             <h2 id="path-title">你想从哪里开始？</h2>
             <div class="paths">

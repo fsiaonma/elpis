@@ -99,25 +99,25 @@ it('CA-12 双语首页的开发任务集中在首屏下方，与 README 和指�
 		assert.match(prompts[0][2], en ? /^Use Elpis \(@fsiaonma\/elpis\) to build an employee directory/ : /^请使用 Elpis（@fsiaonma\/elpis）帮我开发一个员工管理系统/);
 		assert.match(prompts[1][2], en ? /synthetic.*local.*cloud/i : /合成.*本地.*云端/);
 		for (const text of [home, readme, guide]) {
-			for (const term of ['@fsiaonma/elpis@3.0.0', 'runId', 'Trace']) assert.ok(text.includes(term), term);
+			for (const term of ['@fsiaonma/elpis@3.1.0', 'runId', 'Trace']) assert.ok(text.includes(term), term);
 		}
 		assert.ok(home.includes('#guide/assistant.md') && home.includes('#guide/quick-start.md'));
 		assert.ok(readme.includes('./DEVELOPMENT.md') && readme.includes('./skills/elpis-dev/SKILL.md'));
 	}
 });
 
-it('CA-12 首页与 README 明示 3.1.0 预览范围，指南可逐项试用两种模板', () => {
+it('CA-12 首页与 README 明示 3.1.0 交付范围，指南可逐项试用两种模板', () => {
 	for (const en of [false, true]) {
 		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
 		const intro = read(en ? 'README.md' : 'README.zh-CN.md').split('wayplay.webp')[0];
 		const chapter = 'guide/codex-3.1.md';
 		for (const text of [home, intro]) {
-			for (const term of [en ? '3.1.0 preview' : '3.1.0 预览', '#' + chapter, 'elpis-dev', 'AGENTS.md']) {
+			for (const term of ['3.1.0', '#' + chapter, 'elpis-dev', 'AGENTS.md']) {
 				assert.ok(text.includes(term), term);
 			}
 		}
 		const guide = en ? read('docs/en/index.html').split('<article id="' + chapter + '"')[1]?.split('</article>')[0] : read('docs/' + chapter);
-		for (const term of ['3.0.0', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
+		for (const term of ['3.1.0', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
 			assert.ok(guide.includes(term), term);
 		}
 		for (const mode of ['web', 'agent']) {

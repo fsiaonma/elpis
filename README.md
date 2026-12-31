@@ -30,7 +30,7 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 [Follow the four steps](https://fsiaonma.github.io/elpis/en/#guide/collaboration.md) · [Quick start](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)
 
-## 3.1.0 preview · Four Codex skills
+## 3.1.0 · Four Codex skills
 
 [Install them in your project](https://fsiaonma.github.io/elpis/en/#guide/assistant.md), reopen Codex and send one request.
 
@@ -41,7 +41,7 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 **What to verify** — Find the new employee after refreshing. Look up the transfer time by request ID. Check that the rejected delete made zero writes. Run the same test before and after the fix to see it fail, then pass.
 
-**Using the npm release?** The full request above works as a starting point with 3.0.0. The four skills and two starters are available in the 3.1.0 preview source and have not shipped to npm.
+**Getting started with 3.1.0**  The npm package includes both starters and all four skills. Install only the skills you need. Review the generated files before writing them into a new project.
 
 **Start from a brief.** Ask Codex to implement transfer approvals from docs/transfers.md. The development skill first turns the brief into a spec, a plan and testable tasks (SDD). Small edits can go straight to verification.
 
@@ -120,7 +120,7 @@ Add candidate recommendations to this project. Rank résumés for a job using th
 The assistant reported the wrong interview stage. Reproduce it in a failing test. Check whose record it read, what the service returned and what the assistant said. Fix the cause and rerun the tests.
 ```
 
-**How to check a résumé answer.** Both candidate apps in the original 18 independent trials discarded their traces. The 3.1.0 preview now offers [execution summaries](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). Use the same runId to verify which Skill ran, then check trusted access records and the answer separately. Keep résumé text out of Trace.
+**How to check a résumé answer.** Both candidate apps in the original 18 independent trials discarded their traces. Elpis 3.1.0 adds [execution summaries](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md). Use the same runId to verify which Skill ran, then check trusted access records and the answer separately. Keep résumé text out of Trace.
 
 </details>
 
@@ -130,7 +130,7 @@ Use Node.js **22.12.0+** and npm **9+**. Install Elpis in an empty directory.
 
 ```bash
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.0.0
+npm install --save-exact @fsiaonma/elpis@3.1.0
 ```
 
 **[Build a web page](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)** with a Vue form and a NestJS endpoint. Enter `Mina` to see **Hello, Mina** returned by the server.
@@ -264,7 +264,7 @@ node -e "require('@fsiaonma/elpis').jobStart('digest', { input: 'hello' }).then(
 <summary>Deployment and development</summary>
 
 - Before exposing the [built-in AI endpoints](https://fsiaonma.github.io/elpis/#ai/api.md), configure `ai.access` to verify identity, authorize actions and filter responses. The built-in [Sandbox](https://fsiaonma.github.io/elpis/en/#ai/sandbox.md) requires local Docker and an approved image when you explicitly run a registered task. It never falls back to the host.
-- Chinese references cover [deployment](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md), [upgrade and rollback from 2.2](./docs/guide/upgrade-3.0.md), [upgrading to 2.2](./docs/guide/upgrade-2.2.md) and [benchmarks](./docs/guide/benchmark-3.0.md). For offline installation, verify the integrity of `fsiaonma-elpis-3.0.0.tgz` first.
+- Chinese references cover [deployment](https://fsiaonma.github.io/elpis/#guide/dev-deploy.md), [upgrade and rollback from 2.2](./docs/guide/upgrade-3.0.md), [upgrading to 2.2](./docs/guide/upgrade-2.2.md) and [benchmarks](./docs/guide/benchmark-3.0.md). For offline installation, verify the integrity of `fsiaonma-elpis-3.1.0.tgz` first.
 - To work on the framework itself, use Node.js 22.22.3+ on the 22.x line or 24.15.0+ on 24.x. Run `npm ci`, `npm run build` and `npm test` from the repository root.
 
 </details>

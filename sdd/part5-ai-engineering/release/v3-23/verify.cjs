@@ -10,7 +10,7 @@ const { drill } = require('../v3-20/recover.cjs');
 function checkArchive(file, pin) {
   const actual = candidateArchive(file);
   assert.equal(pin.name, '@fsiaonma/elpis');
-  assert.equal(pin.version, '3.0.0');
+  assert.equal(pin.version, require('../../../../package.json').version);
   assert.equal(actual.version, pin.version);
   assert.equal(actual.integrity, pin.integrity, 'Unexpected archive integrity');
   return actual;
@@ -18,7 +18,7 @@ function checkArchive(file, pin) {
 
 if (require.main === module) {
   assert.equal(process.argv.length, 3, 'verify.cjs <reviewed-local-archive.tgz>');
-  const pin = require('../v3-23-results.json').archive;
+  const pin = require('../v3-1-0.json').archive;
   const source = checkArchive(process.argv[2], pin);
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ep23-')));
   try {

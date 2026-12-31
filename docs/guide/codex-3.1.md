@@ -1,6 +1,6 @@
-# 3.1.0 预览 · 用 Codex 创建和接手应用
+# 3.1.0 · 用 Codex 创建和接手应用
 
-**npm 正式版仍为 3.0.0。** 已经可以在 Codex 里[描述业务需求](#guide/collaboration.md)，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。
+可以在 Codex 里[描述业务需求](#guide/collaboration.md)，用 3.0 的能力声明、调用分析和运行记录维护项目。3.1.0 把建项目、写交接说明和准备第一条测试的工作放进了模板。
 
 ## 这次新增了什么
 
@@ -12,7 +12,7 @@
 <details>
 <summary>怎样启用和检查执行摘要？</summary>
 
-仅适用于支持此选项的 3.1.0 候选归档。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。
+请在 3.1.0 中启用。正式 3.0.0 会忽略新选项，可能写入原文。先用虚构数据验证，回退前恢复原来的隐私策略。
 
 1. 在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。使用受限目录和固定的非敏感名称，登记业务 Skill 和版本。
 2. 运行结束后，有权限的操作者按同一 runId 等待 flush 并读取 load。检查终态和 [实际分派](#guide/observe.md)。写后回读不一致会报保存失败。
@@ -36,7 +36,7 @@ Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例
 
 ## 1. 先预览文件
 
-使用 Node.js 22.12+、npm 9+。在包含 starter/start.cjs 的 [Elpis 源码](https://github.com/fsiaonma/elpis)根目录运行。正式 3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。
+使用 Node.js 22.12+、npm 9+。在 [v3.1.0 源码](https://github.com/fsiaonma/elpis/tree/v3.1.0)根目录运行以下命令。若在空目录用 `npm install --save-exact @fsiaonma/elpis@3.1.0` 安装，保持在该目录，将下文的 `node starter/start.cjs` 改为 `node node_modules/@fsiaonma/elpis/starter/start.cjs`。3.0.0 包没有此脚本。以下两条命令只列文件，输出中的 write 应为 false。
 
 ```sh
 node starter/start.cjs web my-web
@@ -65,7 +65,7 @@ node starter/start.cjs agent my-agent --write
 
 ## 3. 核对版本并安装
 
-1. 进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，目前也写作 3.0.0。
+1. 进入刚创建的 my-web 或 my-agent，检查 package.json 和 AGENTS.md。生成的依赖版本沿用源码包版本号，应为 3.1.0。
 2. 默认安装会取正式包。若要复验候选包，先按[开发指南](https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md)把依赖指向已审核的同一份本地归档。
 3. 在新应用目录运行下面的命令，保留生成的锁文件。已有项目保留原锁文件和指令，不要重新生成。
 

@@ -45,7 +45,7 @@ console.log('price OK');
 
 ## 只登记一项能力
 
-在本例根目录运行 `npm install -D --save-exact @fsiaonma/elpis@3.0.0`。新增两个文件。若已有声明数组，检查 ID 后合并条目，保留其他内容。
+在本例根目录运行 `npm install -D --save-exact @fsiaonma/elpis@3.1.0`。新增两个文件。若已有声明数组，检查 ID 后合并条目，保留其他内容。
 
 `rules.md`
 

@@ -75,7 +75,7 @@ function scenarios({guide, tr}) {
       <p class="task-check">${icon('tick')}${check}</p>
     </article>`).join('\n    ')}
   </div>
-  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。本指南使用 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. This guide uses ')}<b>@fsiaonma/elpis@3.0.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
+  <p class="setup">${tr('新建项目需要 Node.js 22.12+、npm 9+ 和安装权限。本指南使用 ','For a new project, use Node.js 22.12+, npm 9+ and permission to install packages. This guide uses ')}<b>@fsiaonma/elpis@3.1.0</b>${tr('，附上', ' and share the ')}<a href="${guide}#guide/quick-start.md">${tr('快速开始','quick start')}</a>${tr('。已有项目保留锁定版本。','. Keep the locked version in existing apps.')}</p>
 </section>`;
 }
 
@@ -86,7 +86,7 @@ function hero(version, {guide,tr}) {
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
     <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
-      <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('3.1.0 预览','3.1.0 preview')} ${icon('arrow')}</a>
+      <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('起步模板','Starters')} ${icon('arrow')}</a>
     </div>
     <h1>Elpis ${version.split('.', 2).join('.')}</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
@@ -180,7 +180,7 @@ ${header(ctx)}
 <div role="main">
 ${hero(version,ctx)}
 <section class="wrap version-preview">
-  <p class="kicker">${tr('3.1.0 预览 · 尚未发布到 npm','3.1.0 preview · Not yet on npm')}</p>
+  <p class="kicker">${tr('3.1.0 · 可选开发工具','3.1.0 · Optional developer tools')}</p>
   <h2>${tr('今天想让 Codex 做什么？','What should Codex do today?')}</h2>
   <p class="skills-intro"><a href="${ctx.guide}#guide/assistant.md">${tr('安装四个 Skill','Install the four skills')} ${icon('arrow')}</a> ${tr('重开会话，复制一句试试。','Start a fresh session and copy a request.')}</p>
   <div class="skill-list">
