@@ -130,7 +130,7 @@ Review scripts before authorized use. Never read secrets or unapproved traces.</
 <h3>Agent · Offline inventory</h3>
 {{guide/codex-3.1:2:sh}}
 <h2>3. Run the first test</h2>
-<p>Review AGENTS.md and the scripts in package.json inside the generated project. Check that it pins Elpis 3.1.0. Run these commands and keep the new lockfile. For existing apps, preserve the lockfile and instructions. See <a href="https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md">DEVELOPMENT.md</a>.</p>
+<p>Review AGENTS.md and the scripts in package.json inside the generated project. Check that it pins Elpis 3.1.0. Run these commands and keep the new lockfile. For existing apps, preserve the lockfile and instructions. See <a href="https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">DEVELOPMENT.md</a>.</p>
 {{guide/codex-3.1:3:sh}}
 <ul>
 <li><b>Web</b> · <code>hello.read OK</code> covers the greeting function. Check the page separately. Follow AGENTS.md to start the app. Enter Mina and look for Hello, Mina in both the page and the API response. An unsigned request should return code 445.</li>

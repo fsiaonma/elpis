@@ -194,3 +194,14 @@ it('WEB-03/08 两种起步模板只复制预览，库存回归区分计划与执
 		}
 	}
 });
+
+it('WEB-03/08 GitHub 按钮和源码链接保留官网原页', () => {
+	for (const file of ['index.html','en/home/index.html','applications/index.html','en/applications/index.html','read/index.html','en/index.html']) {
+		const links = read(file).match(/<a [^>]*href="https:\/\/github\.com\/[^"]*"[^>]*>/g) || [];
+		assert.equal(links.filter(tag => tag.includes('aria-label="GitHub"') && tag.includes('href="https://github.com/fsiaonma/elpis"')).length, 1, file);
+		for (const link of links) {
+			assert.match(link, /target="_blank"/, file + ' ' + link);
+			assert.match(link, /rel="noopener noreferrer"/, file + ' ' + link);
+		}
+	}
+});

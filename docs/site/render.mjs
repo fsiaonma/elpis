@@ -20,6 +20,8 @@ const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" st
 const github = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>';
 const repo = 'https://github.com/fsiaonma/elpis';
 
+const external = 'target="_blank" rel="noopener noreferrer"';
+
 function header({en, root, guide, gallery, home, full, tr, reader}) {
   const current = condition => condition ? ' aria-current="page"' : '';
   const other = full ? 'applications/' : '';
@@ -33,7 +35,7 @@ function header({en, root, guide, gallery, home, full, tr, reader}) {
   </nav>
   <div class="site-tools">
     <a${reader && en ? ' id="language"' : ''} href="${language}index.html" lang="${tr('en','zh-CN')}" aria-label="${tr('English','Simplified Chinese')}">${icon('globe')} ${tr('EN','ZH')}</a>
-    <a href="${repo}" aria-label="GitHub">${github} <span>GitHub</span>${icon('out')}</a>
+    <a href="${repo}" aria-label="GitHub" ${external}>${github} <span>GitHub</span>${icon('out')}</a>
   </div>
 </header>`;
 }
@@ -79,13 +81,13 @@ function scenarios({guide, tr}) {
 </section>`;
 }
 
-function hero(version, {guide,tr}) {
+function hero(version, {guide,tr,en}) {
   const rings = tr('星环彼岸','Beyond the rings');
   const pause = tr('暂停星空','Pause sky');
   return `<section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
-    <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
+    <div class="versions"><a class="new-version" href="${tr('#changelog.md',repo+'/releases')}"${en ? ' ' + external : ''}><i></i>v${version} <span>${tr('更新日志','Release notes')}</span>${icon('right')}</a>
       <a class="preview-link" href="${guide}#guide/codex-3.1.md">${tr('起步模板','Starters')} ${icon('arrow')}</a>
     </div>
     <h1>Elpis ${version.split('.', 2).join('.')}</h1>
@@ -131,9 +133,9 @@ function cards({en,root,tr,full}) {
       <summary><code>${example.id}</code>${tr('查看实现','Inside the app')}</summary>
       <p>${tr(...example.flow)}</p>
       <p>${tr(...example.check)}</p>
-      <div><a href="${business}">${tr('业务样例','Example')} ↗</a>
-      <a href="${source}${example.source}">${tr('源码','Source')} ↗</a>
-      <a href="${source}elpis.capabilities.json">${tr('能力声明','Manifest')} ↗</a></div>
+      <div><a href="${business}" ${external}>${tr('业务样例','Example')} ↗</a>
+      <a href="${source}${example.source}" ${external}>${tr('源码','Source')} ↗</a>
+      <a href="${source}elpis.capabilities.json" ${external}>${tr('能力声明','Manifest')} ↗</a></div>
     </details>
     <div class="detail-links"><a href="#elpis-${app.id}"># elpis-${app.id}</a><a href="${preview}" target="_blank" rel="noopener">${tr('查看大图','View image')} ${icon('out')}</a></div>
   </article>` : card;

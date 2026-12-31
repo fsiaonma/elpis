@@ -24,7 +24,9 @@ export async function buildReader(bundle, chapters, homepage, siteStyle) {
 </picture>`;
   }).join('\n');
   const articles = [...pages].map(file => {
-    const html = marked.parse(bundle[file]).replace(/<h([1-3])>(.*?)<\/h\1>/g, (_, level, label) => {
+    const html = marked.parse(bundle[file])
+      .replaceAll('<a href="https://github.com/', '<a target="_blank" rel="noopener noreferrer" href="https://github.com/')
+      .replace(/<h([1-3])>(.*?)<\/h\1>/g, (_, level, label) => {
       const name = file + '#' + slug(label);
       let key = name;
       for (let i = 1; targets.has(key); i++) key = name + '-' + i;
@@ -90,7 +92,7 @@ ${readerHeader(false)}
 <ul class="index">${links.join('\n')}</ul>
 ${body}
 <h2 id="sources">更多 Markdown 原文</h2>
-<ul class="index">${extra.join('\n')}<li id="changelog.md"><a href="https://github.com/fsiaonma/elpis/blob/main/CHANGELOG.md">更新日志</a></li></ul>
+<ul class="index">${extra.join('\n')}<li id="changelog.md"><a href="https://github.com/fsiaonma/elpis/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">更新日志</a></li></ul>
 </main></body></html>
 `;
   await writeFile(new URL('index.html', import.meta.url), content);

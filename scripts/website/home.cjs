@@ -62,6 +62,24 @@ async function firstPaint(open, base, asset, width) {
 }
 
 run(async (open,base) => {
+  for (const lang of ['', 'en/home/']) {
+    const page = await open();
+    const repo = 'https://github.com/fsiaonma/elpis';
+    await page.context().route(repo, route => route.fulfill({contentType:'text/html',body:'GitHub'}));
+    await page.goto(base + lang);
+    const source = page.url();
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.locator('.site-nav [aria-label="GitHub"]').click(),
+    ]);
+    await popup.waitForLoadState();
+    assert.equal(popup.url(), repo);
+    assert.equal(await popup.evaluate(() => window.opener), null);
+    assert.equal(page.url(), source);
+    await popup.close();
+    await page.close();
+  }
+
   await firstPaint(open,base,'site/site.js',1728);
   await firstPaint(open,base,'styles.css',1728);
   await firstPaint(open,base,'styles.css',390);

@@ -312,3 +312,12 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
   旧首页缺少可选模板和交付命令，新增断言先失败。现在可键盘选择模板，复制只读预览命令。实测 npm 正式包预览 Web 22 个文件、Agent 14 个文件，均未写入项目。库存示例保留拒绝、错误回答和修复三个结果。两种语言的应用页只更新共享样式摘要。
 
   `npm run build`、`npm run lint`、`npm run verify:content`、`npm test` 634/634 通过。重跑 `npm run docs:build` 后 146 个跟踪文件逐字节一致。Chrome 运行 `scripts/website/` 下的 `prompt.cjs`、`mobile.cjs`、`home.cjs`、`routes.cjs` 均通过，覆盖 320、390 和 1440 像素、静态指南、键盘与复制、57 页、790 个链接、405 个锚点、16 个英文章节和 70 个历史入口。只更新主仓文档与展示，已发 npm 包内的 README 保持原样，OP-08～10 待验。
+
+### WEB-03 / WEB-08 · 产品入口
+
+- [x] 共享导航与 GitHub 外链在新标签页打开，验证原页保留。
+
+  新用例先复现导航缺少 `target="_blank"`。`npm run build`、`npm run docs:build`、`mocha test/release/website.test.js`（15 项）、`node scripts/website/home.cjs` 通过。六个静态入口检查外链属性，Chrome 在中英文首页点击按钮，模拟 GitHub 响应并确认原址和新窗口隔离。
+
+- [ ] 双语 README 从应用价值引导到可执行的第一步，发布材料单独校验。
+- [ ] 双语官网按用途介绍能力，保留更新记录入口并复验历史链接和交互。
