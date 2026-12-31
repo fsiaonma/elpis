@@ -70,7 +70,7 @@ test('simulate GitHub and Docker protocol including privacy checks and readback,
   calls.push(call);
   if(options.input)inputs.push(options.input.trim());
   let stdout='';
-  if(args[0]==='image')stdout=id;
+  if(args[0]==='image')stdout=call.includes('RepoDigests')?JSON.stringify([site+'@'+pin]):id;
   if(args[0]==='push')stdout='candidate: digest: '+pin+' size: 524';
   if(args[0]==='pull')stdout='Digest: '+pin+'\nStatus: downloaded';
   return {status:0,stdout};
@@ -81,4 +81,19 @@ test('simulate GitHub and Docker protocol including privacy checks and readback,
  assert.deepEqual(inputs,[token]);
  assert.ok(calls.includes('docker pull --platform linux/amd64 '+site+'@'+pin));
  assert.equal(calls.filter(x=>x.includes('verify-image.sh')).length,2);
+});
+test('read back registry digest without depending on the Docker progress renderer',()=>{
+ const {readPin}=require('./delivery.cjs');
+ const refs=[site+'@'+pin,'ghcr.io/other/site@'+'sha256:'+'f'.repeat(64)];
+ assert.equal(readPin('',refs),pin);
+ assert.equal(readPin('Digest: '+pin,refs),pin);
+ for(const raw of [[],[...refs,site+'@sha256:'+'d'.repeat(64)],[site+'@latest']]){
+   assert.throws(()=>readPin('',raw));
+ }
+ assert.throws(()=>readPin('Digest: sha256:'+'e'.repeat(64),refs));
+});
+test('digest receipt only from verification job with no permissions',()=>{
+ const w=readFileSync(join(__dirname,'../../.github/workflows/elpis-site.yml'),'utf8');
+ assert.match(w,/receipt:\n    needs: site\n    permissions: \{\}\n    name: verified-site \$\{\{ needs.site.outputs.digest \}\}/);
+ assert.ok(w.includes('digest: ${{ steps.publish.outputs.digest }}'));
 });

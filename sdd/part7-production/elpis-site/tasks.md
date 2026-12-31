@@ -14,3 +14,5 @@
 - 本机旧构建器把零文件基础层标成了 arm64，改为 Buildx 后用 `bash scripts/elpis-site/image.sh 构建目录 完整提交` 验证实际 linux/amd64 容器。只读根，UID/GID 65532，禁网。再以临时合成证书挂载 TLS，容器内回环探测 HTTP 8080 与 HTTPS 8443 各 7 个路径均为 200，版本为精确 40 字节，拒绝错误主机名。测试容器、标签和临时证书已清理。
 - 独立副本执行 `npm run build` 和 `npm test`。首次沙箱禁止监听，随后仓内临时应用沿父目录解析到另一份框架。改用独立于 npm 项目的测试目录后 **636/636 通过**。未改变既有测试。两组 `npm pack --offline --ignore-scripts --dry-run --json` 的 581 个文件与 integrity 相同。docs、已有 Pages/CI、package.json 与锁文件无改动。
 - 此处仅完成镜像和工作流的本机验收。尚未确认托管 Runner、私有 GHCR 的授权和费用、真实包可见性、K3s 内网发布及恢复。须由主协调窗口独立核验。未使用现场密钥、外部入口或真实 CI，未提交、推送或发布 npm。
+
+- [ ] 修复首次托管运行的可观测性，回归镜像清单复核和只读回执，复验真实 Actions。
