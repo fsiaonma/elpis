@@ -41,13 +41,13 @@
 
 **怎么验收**　新增后能查到员工，调岗后能按请求 ID 找到耗时。只读账号删除被拒且写入为零。同一个测试在修复前失败，修复后通过。
 
-**想先在终端试试？**　用 npm 包[预览 Web 或离线 Agent 项目](#快速开始)。四个 Codex Skill 都可按需安装。
+**想先在终端试试？**　用 npm 包[预览 Web 或离线 Agent 项目](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。四个 Codex Skill 都可按需安装。
 
 **从需求文档开始**　给 Codex 一句「按 docs/调岗.md 增加调岗审批」。开发 Skill 会先整理需求、方案和验收任务（SDD）。小改动直接验证。
 
 **换个会话继续**　从模板生成的 `AGENTS.md` 和 `sdd/README.md` 找到当前任务，再按 `elpis.capabilities.json` 从业务规则定位实现和 `check.js` 里的回归用例。
 
-[试用模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md) · [本地安装说明](./DEVELOPMENT.md) · [查看开发 Skill](./skills/elpis-dev/SKILL.md)
+[本地安装说明](./DEVELOPMENT.md) · [查看开发 Skill](./skills/elpis-dev/SKILL.md)
 
 应用里有 AI 助手时，用 [Observe](https://fsiaonma.github.io/elpis/#guide/observe.md) 按 runId 查获准查看的运行记录，用 [Eval](https://fsiaonma.github.io/elpis/#guide/eval.md) 比对数据与回答。持续告警、服务端授权和业务测试仍需应用接入。
 

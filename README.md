@@ -41,13 +41,13 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 **What to verify** — Find the new employee after refreshing. Look up the transfer time by request ID. Check that the rejected delete made zero writes. Run the same test before and after the fix to see it fail, then pass.
 
-**Prefer the terminal?** [Preview a Web app or an offline agent](#quick-start) with the npm package. All four Codex skills are optional.
+**Prefer the terminal?** [Preview a Web app or an offline agent](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) with the npm package. All four Codex skills are optional.
 
 **Start from a brief.** Ask Codex to implement transfer approvals from docs/transfers.md. The development skill first turns the brief into a spec, a plan and testable tasks (SDD). Small edits can go straight to verification.
 
 **Continue in a new session.** Start with the generated `AGENTS.md` and `sdd/README.md`. Follow `elpis.capabilities.json` from a business rule to the implementation and its test in `check.js`.
 
-[Try the starters](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) · [Local setup](./DEVELOPMENT.md) · [Development skill](./skills/elpis-dev/SKILL.md)
+[Local setup](./DEVELOPMENT.md) · [Development skill](./skills/elpis-dev/SKILL.md)
 
 For in-app agents, use [Observe](https://fsiaonma.github.io/elpis/en/#guide/observe.md) to check an authorized run by runId and [Eval](https://fsiaonma.github.io/elpis/en/#guide/eval.md) to compare data and answers. The app still needs alerting, server-side access controls and business tests.
 
