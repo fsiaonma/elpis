@@ -206,7 +206,7 @@ ${hero(version,ctx)}
 <section class="wrap version-preview">
   <p class="kicker">${tr('3.1.0 · 可选开发工具','3.1.0 · Optional developer tools')}</p>
   <h2>${tr('今天想让 Codex 做什么？','What should Codex do today?')}</h2>
-  <p class="skills-intro"><a href="${ctx.guide}#guide/assistant.md">${tr('安装四个 Skill','Install the four skills')} ${icon('arrow')}</a> ${tr('重开会话，复制一句试试。','Start a fresh session and copy a request.')}</p>
+  <p class="skills-intro"><a href="${ctx.guide}#guide/assistant.md">${tr('安装四个 Skill','Install the four skills')} ${icon('arrow')}</a> ${tr('重开会话。新项目先按 SDD 写规格、定方案、拆任务。','Start a new session. New projects start with SDD — a spec, a plan and tasks.')}</p>
   <div class="skill-list">
     <article><h3>${tr("开发项目","Start a project")}</h3>${request(null,tr("开发项目","Start a project"),tr("$elpis-dev 帮我建一个员工管理系统，能新增员工、调岗，支持只读账号。","$elpis-dev Build an employee directory with transfers and a read-only role."),tr)}</article>
     <article><h3>${tr("排查慢请求","Investigate latency")}</h3>${request(null,tr("排查慢请求","Investigate latency"),tr("$elpis-observe 调岗很慢。用脱敏日志查这次请求，告诉我时间花在哪。","$elpis-observe A transfer was slow. Use redacted logs to locate the delay."),tr)}</article>

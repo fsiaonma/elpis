@@ -118,3 +118,9 @@
 - `npm pack --offline` 后以本地归档运行 `node scripts/release-content.js <tgz>` 和 `node sdd/part5-ai-engineering/coding-agent/starters.cjs <tgz>`。独立安装通过。Web 在桌面和移动视口验证签名成功、无签名 445 与恢复。离线 Agent 检出错误回答，修正后通过。用桌面版自带的 Codex 运行同目录 `discovery.cjs` 与 `explicit.cjs <解包目录>`，验证应用指令的有无及显式选择四个 Skill，使用本地接收端。
 - **已有应用迭代**。在独立安装的库存示例中用合成需求文档增加北仓零库存 A3，沿用 stock.read 与 001 目录。按规格、方案、任务顺序追加 AC-04、AC-05 和 T-03 至 T-05。先运行 `npm run verify:stock.read` 复现 CAPABILITY_NO_RESULT。补合成记录后，普通服务和 read-stock 的 execute 均只返回商品号和数量 0，各读一次，无权与跨仓均拒绝且零读取。复跑同一命令及 `npm test` 通过，保留 A1、A2 和离线回答对照。失败、修复与旧快照过期写回样例任务。此演练由当前助手完成，未测 A3 的模型回答。
 - **边界和回退**。未重跑独立模型开发对照，未调用外部 Spec Kit 或验证生产部署。示例与文件检查无法证明真实模型自主完成率。保留 3.0.0 包版本，未发布。回退时保留应用任务历史，先恢复 rules 所指向的规则和相应声明，复核原快照及回归，再切回原模板和项目 Skill。
+
+#### CA-19 · 首页说明
+
+- [x] 在中英文首页现有开发流程中补充 SDD，验证展示与复制。
+- 原工作区记录。新增首页引导语检查，先复现缺失 SDD 说明。更新共享渲染后，`npm run build`、`npm run docs:build`、官网与 Coding Agent 专项 22 项、`npm test` 493 项、lint、内容校验、差异检查均通过。Chrome 运行 scripts/website 下的 prompt.cjs 和 mobile.cjs 通过，覆盖双语示例复制、静态指南和 104 组布局。手机使用模拟视口。
+- 2026-12-31 在 `dfd3ed9` 的独立副本中先移入原断言，复现 CA-12 缺少 SDD 引导语。保留 3.1.0 模板选择与交付示例，恢复双语引导语并重新生成首页。官网、Coding Agent、Part 8 与文档专项 66 项通过。首次全量运行被沙箱拒绝本地监听，允许测试服务监听后 `npm test` 634 项通过。离线 Chrome 复核双语复制、示例选择和 104 组布局通过。未在本轮发布。

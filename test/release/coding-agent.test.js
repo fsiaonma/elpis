@@ -111,6 +111,8 @@ it('CA-12 首页与 README 明示 3.1.0 交付范围，指南可逐项试用两�
 		const home = read(en ? 'docs/en/home/index.html' : 'docs/index.html');
 		const intro = read(en ? 'README.md' : 'README.zh-CN.md').split('wayplay.webp')[0];
 		const chapter = 'guide/codex-3.1.md';
+		const skillsIntro = home.match(/<p class="skills-intro">([\s\S]*?)<\/p>/)?.[1] || '';
+		assert.match(skillsIntro, en ? /SDD.*spec.*plan.*tasks/i : /SDD.*规格.*方案.*任务/);
 		for (const text of [home, intro]) {
 			for (const term of ['3.1.0', '#' + chapter, 'elpis-dev', 'AGENTS.md']) {
 				assert.ok(text.includes(term), term);
