@@ -41,11 +41,11 @@
 
 **怎么验收**　新增后能查到员工，调岗后能按请求 ID 找到耗时。只读账号删除被拒且写入为零。同一个测试在修复前失败，修复后通过。
 
-**使用 3.1.0**　npm 包内含 Web 和离线 Agent 两种起步模板，以及四个可选 Skill。按需安装，先预览将生成的文件，再写入新项目。
+**想先在终端试试？**　用 npm 包[预览 Web 或离线 Agent 项目](#快速开始)。四个 Codex Skill 都可按需安装。
 
 **从需求文档开始**　给 Codex 一句「按 docs/调岗.md 增加调岗审批」。开发 Skill 会先整理需求、方案和验收任务（SDD）。小改动直接验证。
 
-**换个会话继续**　Web 和离线 Agent 模板会生成 AGENTS.md、业务声明与测试。通过 sdd/README.md 找到任务、验证记录和下一步。
+**换个会话继续**　从模板生成的 `AGENTS.md` 和 `sdd/README.md` 找到当前任务，再按 `elpis.capabilities.json` 从业务规则定位实现和 `check.js` 里的回归用例。
 
 [试用模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md) · [本地安装说明](./DEVELOPMENT.md) · [查看开发 Skill](./skills/elpis-dev/SKILL.md)
 
@@ -132,6 +132,17 @@
 npm init -y
 npm install --save-exact @fsiaonma/elpis@3.1.0
 ```
+
+**预览两个模板**　Web 提供问候页面和签名接口。离线 Agent 演示库存权限检查和错误回答修复。以下命令只列出文件，无需模型密钥。
+
+```bash
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+```
+
+核对清单后，选一条命令，在末尾加 `--write` 再运行。目标目录必须尚不存在。进入生成的项目，审查脚本后运行 `npm install` 和 `npm test`。
+
+在 `my-agent` 中运行 `./node_modules/.bin/elpis delivery stock.read --plan`，查看候选调用方和建议测试。`acceptance: not-run` 表示本次只读规划没有执行测试。[审核快照并验证改动](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
 
 **做一个网页**　按 [全栈入门教程](https://fsiaonma.github.io/elpis/#guide/quick-start.md) 安装开发工具，创建页面和接口。输入 `Mina`，页面会显示后端返回的 **Hello, Mina**。
 

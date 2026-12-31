@@ -156,3 +156,19 @@ it('CA-12 复制 README 第一条消息即可要求开发、监控、安全和�
 		}
 	}
 });
+
+it('CA-12 双语 README 从正式安装到两种模板预览，再进入应用只读检查', () => {
+	for (const name of ['README.md', 'README.zh-CN.md']) {
+		const body = read(name);
+		const install = body.indexOf('npm install --save-exact ' + pkg.name + '@' + pkg.version);
+		const next = body.slice(install).split('<details>')[0];
+		for (const mode of ['web', 'agent']) {
+			const command = 'node node_modules/' + pkg.name + '/starter/start.cjs ' + mode + ' my-' + mode;
+			assert.ok(next.includes(command + '\n'), name + ' ' + command);
+			assert.ok(next.indexOf(command) < next.indexOf('--write'));
+		}
+		for (const term of ['elpis delivery stock.read --plan', 'not-run', '#guide/codex-3.1.md']) {
+			assert.ok(next.includes(term), name + ' ' + term);
+		}
+	}
+});

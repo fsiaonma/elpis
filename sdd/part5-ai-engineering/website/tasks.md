@@ -294,3 +294,11 @@ Chrome 1440 宽度从文档返回首页，旧版回归检出三栏箭头和底�
 共用模板从包版本生成主、次版本号。改前 WEB-03 两项标题断言失败。加上版本号后在 320 px 复现换行，手机字号增加视口宽度上限。Chrome 运行 `node scripts/website/mobile.cjs` 和 `node scripts/website/home.cjs`，104 组布局与首页交互通过。手机使用模拟视口，未测真机。
 
 独立工作树的 .git 是文件，ghooks 安装失败后用 `npm ci --offline --ignore-scripts` 安装依赖。`npm run build`、`npm run docs:build` 重复构建比对、官网与文档专项 50 项、`npm run lint`、`npm run verify:content` 和 `git diff --check` 通过。`npm test` 日志记录 493 项通过，无失败。
+
+### 3.1.0 · 模板与交付验证（2026-12-31）
+
+- [x] 双语 README 补上模板命令与只读交接。
+
+  官网应用调整已合入，保留原工作区。新增断言先在 npm 模板命令缺失处失败。`npm ci --offline --ignore-scripts`、`npm run build` 后运行 `node_modules/.bin/mocha test/release/{coding-agent,docs}.test.js`，47 项通过。比对已发布归档的登记摘要后在临时目录生成两个项目，运行 `npm test`，只读计划返回 `acceptance: not-run`。离线安装 Web 开发工具首次缺 minimatch，补取官方依赖后通过。
+- [ ] 双语 3.1.0 指南从 npm 安装走到交付检查，明确未验范围。
+- [ ] 官网沿用 Skill 区和库存案例展示模板选择与回归过程，核对窄屏、无脚本与文档跳转。

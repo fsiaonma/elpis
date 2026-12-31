@@ -41,11 +41,11 @@ Run regression tests for creation, transfers, refresh and access. List gaps and 
 
 **What to verify** — Find the new employee after refreshing. Look up the transfer time by request ID. Check that the rejected delete made zero writes. Run the same test before and after the fix to see it fail, then pass.
 
-**Getting started with 3.1.0**  The npm package includes both starters and all four skills. Install only the skills you need. Review the generated files before writing them into a new project.
+**Prefer the terminal?** [Preview a Web app or an offline agent](#quick-start) with the npm package. All four Codex skills are optional.
 
 **Start from a brief.** Ask Codex to implement transfer approvals from docs/transfers.md. The development skill first turns the brief into a spec, a plan and testable tasks (SDD). Small edits can go straight to verification.
 
-**Continue in a new session.** Both starters generate AGENTS.md, a capability manifest and tests. Follow sdd/README.md to the tasks, verification history and next step.
+**Continue in a new session.** Start with the generated `AGENTS.md` and `sdd/README.md`. Follow `elpis.capabilities.json` from a business rule to the implementation and its test in `check.js`.
 
 [Try the starters](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md) · [Local setup](./DEVELOPMENT.md) · [Development skill](./skills/elpis-dev/SKILL.md)
 
@@ -132,6 +132,17 @@ Use Node.js **22.12.0+** and npm **9+**. Install Elpis in an empty directory.
 npm init -y
 npm install --save-exact @fsiaonma/elpis@3.1.0
 ```
+
+**Preview the starters.** Web pairs a greeting page with a signed API. The offline agent checks warehouse access and catches an incorrect stock answer. Neither command writes files or needs a model key.
+
+```bash
+node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
+node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
+```
+
+Review the list, then rerun one command with `--write` in a directory where the target does not exist. Open the new project, review its scripts and run `npm install` and `npm test`.
+
+In `my-agent`, run `./node_modules/.bin/elpis delivery stock.read --plan` to find callers and tests. `acceptance: not-run` means this read-only step did not run any tests. [Review the snapshot and run the checks](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md).
 
 **[Build a web page](https://fsiaonma.github.io/elpis/en/#guide/quick-start.md)** with a Vue form and a NestJS endpoint. Enter `Mina` to see **Hello, Mina** returned by the server.
 
