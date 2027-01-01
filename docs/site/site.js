@@ -49,9 +49,13 @@
       select.selectedIndex = index;
       moves[0].disabled = index === 0;
       moves[1].disabled = index === steps.length - 1;
-      const core = index < 4;
-      const group = core ? (en ? 'Step' : '基础练习') : (en ? 'Optional' : '进阶选做');
-      tutorial.querySelector('.shop-progress').textContent = group + '  ' + (core ? index+1 : index-3) + (core ? ' / 4' : ' / 5');
+      tutorial.querySelector('.shop-progress').textContent = steps[index].dataset.progress;
+      tutorial.querySelector('.shop-shortcut').hidden = steps[index].id === 'how-to-scope';
+      const nav = links[index].parentElement;
+      const top = links[index].getBoundingClientRect().top - nav.getBoundingClientRect().top;
+      const bottom = top + links[index].offsetHeight;
+      if (top < -1) nav.scrollTop += top;
+      else if (bottom > nav.clientHeight+1) nav.scrollTop += bottom-nav.clientHeight;
       language.href = homeLanguage + location.hash;
       pane.scrollTop = 0;
     }
@@ -61,11 +65,25 @@
       history.pushState(null, '', '#' + steps[index].id);
       lesson();
     }
-    links.forEach((link,i) => link.onclick = event => {
+    for (const link of tutorial.querySelectorAll('a[href^="#how-to-"]')) link.onclick = event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
       event.preventDefault();
-      navigate(i);
-    });
+      navigate(steps.findIndex(step => '#' + step.id === link.hash));
+    };
+    for (const lab of tutorial.querySelectorAll('.shop-lab')) {
+      const picker = lab.querySelector('.lab-pick');
+      const choices = [...picker.querySelectorAll('button')];
+      const results = lab.querySelectorAll('.lab-results div');
+      function show(index) {
+        choices.forEach((button,i) => {
+          results[i].hidden = i !== index;
+          button.setAttribute('aria-pressed',String(i === index));
+        });
+      }
+      choices.forEach((button,i) => button.onclick = () => show(i));
+      picker.hidden = false;
+      show(0);
+    }
     select.onchange = () => navigate(select.selectedIndex);
     for (const button of moves) button.onclick = () => navigate(current + Number(button.dataset.move));
     window.addEventListener('popstate',lesson);
@@ -92,7 +110,7 @@
   let sky = false;
   function route() {
     const hash = location.hash;
-    if (/^#how-to(-[1-9])?$/.test(hash)) {
+    if (/^#how-to(-[a-z1-9]+)?$/.test(hash)) {
       const target = menu.querySelector('a[href$="tutorial/index.html"]').href;
       location.replace(target + (hash === '#how-to' ? '' : hash));
       return;

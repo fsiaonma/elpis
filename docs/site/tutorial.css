@@ -30,14 +30,14 @@
 .quantity b {color:white; width:30px; font-size:18px; font-variant-numeric:tabular-nums}
 .shop button:disabled {opacity:.4; cursor:default}
 .shop-body {display:grid; grid-template-columns:clamp(192px,17.5vw,248px) minmax(0,1fr); gap:clamp(22px,3.3vw,52px)}
-.shop-steps {border-right:1px solid var(--rule); padding:clamp(15px,3.2vh,34px) 20px 28px 0}
-.shop-steps h2 {color:var(--hint); margin:0 14px 10px}
-.shop-steps h2:not(:first-child) {margin-top:clamp(16px,3.5vh,36px)}
-.shop-steps a {padding:0 14px; margin-top:3px; height:clamp(38px,5vh,50px); font-size:16px; gap:14px; border-radius:9px; color:#c6d2e7}
-.shop-steps a:lang(en) {font-size:14px; line-height:1.25}
+.shop-steps {border-right:1px solid var(--rule); padding:10px 16px 10px 0}
+.shop-steps h2 {color:var(--hint); margin:0 12px; line-height:23px}
+.shop-steps h2:not(:first-child) {margin-top:8px}
+.shop-steps a {transition:none; padding:0 12px; height:38px; font-size:15px; gap:10px; border-radius:9px; color:#c6d2e7}
+.shop-steps a:lang(en) {font-size:14px; line-height:1.12}
 .shop-steps a:hover {background:#17243b}
 .shop-steps a[aria-current] {color:white; background:#1b355b; font-weight:600}
-.shop-steps span {font:600 13px ui-monospace,monospace; color:#869bbd}
+.shop-steps span {flex:none; font:600 13px ui-monospace,monospace; color:#869bbd}
 .shop-steps a[aria-current] span {color:#a6cfff}
 .shop-steps a[aria-current]::after {content:""; margin-left:auto; width:7px; height:7px; flex:none; background:#92c5ff; border-radius:50%}
 .shop-controls {padding:clamp(10px,2.1vh,24px) 16px 10px 0; gap:8px}
@@ -68,12 +68,36 @@
 .shop-difference:lang(en), .shop-check:lang(en) {grid-template-columns:9em 1fr}
 .shop-difference strong {color:var(--blue)}
 .shop-check strong {gap:5px; color:#8ae3d2; align-self:start}
-.shop-help {border-top:1px solid var(--rule); margin-top:20px; padding:14px 0; font-size:15px}
-.shop-help summary {color:#b1c6e5; cursor:pointer}
-.shop-help summary:hover {color:white}
-.shop-help p {margin:14px 0}
-.shop-help a {display:block; margin-top:12px; color:var(--blue)}
-.shop-help [role=status] {margin-left:8px}
+:is(.shop-help,.shop-skills) {border-top:1px solid var(--rule); margin-top:20px; padding:14px 0; font-size:15px}
+:is(.shop-help,.shop-skills) summary {color:#b1c6e5; cursor:pointer}
+:is(.shop-help,.shop-skills) summary:hover {color:white}
+:is(.shop-help,.shop-skills) p {margin:14px 0}
+:is(.shop-help,.shop-skills) a {display:block; margin-top:12px; color:var(--blue)}
+:is(.shop-help,.shop-skills) [role=status] {margin-left:8px}
+
+.shop-controls .shop-shortcut {display:inline-flex; gap:6px; align-items:center; font-size:14px; color:var(--blue); margin-right:12px}
+.shop-shortcut:hover, .shop-lab a:hover {text-decoration:underline; text-underline-offset:4px}
+.shop-lab {padding:14px 18px; margin-top:15px; border:1px solid #324659; background:#0d1a28; border-radius:12px; font-size:15px}
+.lab-title, .lab-results div {display:flex; align-items:center; flex-wrap:wrap; column-gap:16px; justify-content:space-between}
+.lab-title {font-weight:600; color:#edf4ff}
+.lab-title span {font-size:12px; font-weight:400; color:#a6bdce}
+.lab-pick {display:flex; gap:8px; flex-wrap:wrap; margin:9px 0}
+.lab-pick button {background:#192738; border:1px solid #3b516d; padding:5px 13px; border-radius:7px; font-size:14px}
+.lab-pick button[aria-pressed=true], .lab-pick button:hover {background:#24436b; border-color:#82b8fc; color:white}
+.lab-results code {color:#ffd3a4; font-size:.94em}
+.lab-results div:nth-child(2) code {color:#80e1c9}
+.in-session .lab-results span {display:none}
+.shop-lab p {border-top:1px solid var(--rule); padding-top:9px; margin:10px 0 0; font-size:14px; color:#afc2d8}
+.shop-lab a {font-weight:600; margin-right:6px; color:var(--blue)}
+.shop-help small {display:block; margin-top:10px}
+@media(max-width:960px) {
+  .shop-controls .shop-shortcut {display:none}
+  .shop-lab {font-size:14px; padding:12px}
+  .lab-pick {gap:6px}
+  .lab-pick button {padding:7px 9px; font-size:13px}
+  .lab-results code {width:100%}
+}
+
 
 /* With scripts off the links remain plain anchors and all lessons stay readable. */
 .lessons:not(.in-session) [data-adjust] {display:none}
@@ -82,6 +106,8 @@
 .in-session :is(.shop,.lesson-pane) {display:flex; min-width:0; flex-direction:column}
 .in-session :is(.shop,.shop-body,.lesson-pane,.shop-content) {min-height:0; flex:1}
 .in-session .shop-body {grid-template-rows:minmax(0,1fr)}
+.in-session .shop-steps {container-type:size}
+.in-session .shop-steps a {height:clamp(30px,calc((100cqh - 117px) / 15),48px)}
 .in-session :is(.shop-content,.shop-steps) {overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#435675 transparent}
 .shop :is(.shop-content,.shop-steps a,.quantity button):focus-visible {outline-offset:-3px}
 
@@ -145,7 +171,6 @@
   .shop h1 {font-size:30px; margin:0 0 6px}
   .order {padding-block:12px}
   .shop-controls {padding-block:10px 6px}
-  .shop-steps {padding-top:14px}
   .shop-prompts {margin:12px 0 16px}
   .shop-prompts section {padding-block:14px; gap:6px}
   .shop {font-size:15px}

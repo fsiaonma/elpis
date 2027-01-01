@@ -252,7 +252,7 @@ async function standalone(ctx, assets) {
   const {en, full, root, guide, home, tr, tutorial} = ctx;
   const path = tutorial ? (en ? 'en/tutorial/' : 'tutorial/') : full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
   const title = tutorial ? tr('用 Codex 做查库存网页 · Elpis 实战教程','Build a stock checker with Codex · Elpis tutorial') : full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = tutorial ? tr('跟着四步给店员做个查库存的网页。每一步对比直接和 Codex 聊、用 Elpis 跟做的区别，再亲手验证。','Build a local stock checker in four steps. Compare Codex alone with Codex using Elpis and verify each result.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
+  const description = tutorial ? tr('从查库存网页到 AI 店员、Codex 接手和上线演练。逐步对比普通对话与 Elpis，亲手复查答对数量却用错身份的例子。','Build a stock checker and AI clerk. Compare Codex alone with Elpis through handoff, identity checks and release rehearsals.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>

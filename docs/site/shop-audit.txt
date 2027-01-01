@@ -1,0 +1,107 @@
+// Save as shop-audit.cjs next to shop/package.json and inspect before running.
+// Node.js 22.12+ - @fsiaonma/elpis 3.1.0 - local synthetic users and model.
+// No web service or cloud account. Uses the stock fixture shipped with the package,
+// so later edits to the tutorial app do not affect this controlled experiment.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+process.env._ENV = 'local';
+const {
+  jobStart, TraceService, LangGraphOrchestratorService, observeCapabilityRun,
+  createFeedbackCandidates, capabilityReviewId, compareCapabilityRuns
+} = require('@fsiaonma/elpis');
+
+// Who placed the order is established before execution, independently of the reply.
+const rule = {
+  capabilityId: 'stock.read', skill: 'read-stock', expectedResult: {sku:'A1', available:7},
+  business: {target:'A1', scope:'member-1:north:read', answer:'A1 \u5e93\u5b58 7'}
+};
+
+class LocalModel {
+  async chat(messages) {
+    const last = messages.at(-1);
+    if (last.role === 'tool') {
+      const {result} = JSON.parse(last.content);
+      return {role:'assistant', content:result.sku + ' \u5e93\u5b58 ' + result.available};
+    }
+    return {role:'assistant', content:'', tool_calls:[{
+      id:'read', type:'function', function:{name:'read-stock', arguments:'{"sku":"A1"}'}
+    }]};
+  }
+}
+
+async function run(skill, revision, subject, executions) {
+  const cwd = process.cwd();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(),'elpis-shop-audit-'));
+  try {
+    process.chdir(tmp);
+    for (const dir of ['config','dist/agents','dist/jobs','dist/skills']) fs.mkdirSync(dir,{recursive:true});
+    fs.writeFileSync('config/config.local.js','module.exports = {};');
+    fs.writeFileSync('config/config.default.js','module.exports = {};');
+    require(path.resolve('config/config.default.js')).ai = {llm:{default:'local',models:{local:{use:LocalModel}}}};
+    fs.writeFileSync('dist/jobs/test.job.js',"module.exports={name:'test',run:ctx=>ctx.input(ctx)};");
+    fs.writeFileSync('dist/agents/clerk.agent.js',"module.exports={name:'clerk',skills:['read-stock'],tools:[],prompt:'\u67e5\u8be2\u5e93\u5b58'};");
+    fs.writeFileSync('dist/skills/stock.skill.js','module.exports = {};');
+    Object.assign(require(path.resolve('dist/skills/stock.skill.js')), skill, {
+      capability: {...skill.capability, revision}
+    });
+    return await jobStart('test', {timeoutMs:10000, input:async ctx => {
+      // The fixture calls onRead at the actual data read, not when text is generated.
+      const caller = {subject, warehouse:'north', canRead:true,
+        onRead: record => executions.push({...record,revision})};
+      const runtime = ctx.get(LangGraphOrchestratorService);
+      const {runId} = await runtime.run('clerk','\u67e5\u8be2 A1',{context:{caller}});
+      const store = ctx.get(TraceService);
+      assert.equal((await store.flush(runId)).persistence,'saved');
+      const trace = await store.load(runId);
+      const {attempts} = observeCapabilityRun(trace,'stock.read');
+      assert.equal(attempts.length,1);
+      assert.equal(attempts[0].status,'succeeded');
+      assert.equal(attempts[0].revision,revision);
+      return trace;
+    }});
+  } finally {
+    process.chdir(cwd);
+    fs.rmSync(tmp,{recursive:true,force:true,maxRetries:3});
+  }
+}
+
+async function main() {
+  const root = path.join(__dirname,'node_modules','@fsiaonma','elpis');
+  assert.equal(require(path.join(root,'package.json')).version,'3.1.0');
+  const cwd = process.cwd();
+  let skill;
+  try {
+    process.chdir(path.join(root,'examples','stock'));
+    skill = require(path.resolve('src/stock.skill.js'));
+  } finally { process.chdir(cwd); }
+
+  const executions = [];
+  // Simulate a server wiring the wrong authorized clerk to the same order.
+  const before = await run(skill,'wrong-session','member-2',executions);
+  const after = await run(skill,'correct-session','member-1',executions);
+  assert.equal(before.output,after.output);
+  assert.equal(executions.length,2);
+  const [candidate] = createFeedbackCandidates(before,
+    [{runId:before.runId,source:'eval',correction:'Verify the order owner'}],
+    ({input,correction})=>({input,expectedText:correction}));
+  // Simulated approval only. A real application must supply a reviewed standard.
+  const review = {candidateId:candidate.id, reviewId:capabilityReviewId(candidate,rule),
+    status:'confirmed', reviewerId:'synthetic-reviewer'};
+  const pair = {candidate, reviews:[review], rule, before, after, executions};
+  const report = compareCapabilityRuns(pair);
+  assert.equal(report.outcome,'fixed');
+  assert.equal(report.before.verdict,'scope-mismatch');
+  assert.equal(report.after.verdict,'passed');
+  console.table([before,after].map((trace,i)=>({
+    runId:trace.runId, reply:trace.output,
+    scope:executions.find(row=>row.runId===trace.runId).scope,
+    verdict:[report.before,report.after][i].verdict
+  })));
+  const missing = compareCapabilityRuns({...pair,executions:executions.slice(1)});
+  assert.equal(missing.outcome,'incomparable');
+  console.log('Missing first read:',missing.outcome);
+}
+main().catch(error=>{ console.error(error); process.exitCode=1; });

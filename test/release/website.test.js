@@ -40,6 +40,8 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
+const shopOrder = ['1', '2', '3', '4', 'agent', '5', 'vendor', '6', '7', 'slow', 'scope', '8', 'infra', 'deploy', '9'];
+
 it('五金店教程从首页首屏和全站导航可达，每一步有需求、验收和求助方式', () => {
 	for (const prefix of ['', 'en/']) {
 		const home = read(prefix + (prefix ? 'home/' : '') + 'index.html');
@@ -52,16 +54,16 @@ it('五金店教程从首页首屏和全站导航可达，每一步有需求、�
 		assert.match(lesson, /aria-current="page" href="[^"]*tutorial\/index.html"/);
 		assert.match(lesson, /delivery:inspect/);
 		assert.match(lesson, /data-compare/);
-		const steps = [...lesson.matchAll(/<article id="(how-to-\d+)"[\s\S]*?<\/article>/g)];
-		assert.equal(steps.length, 9);
+		const steps = [...lesson.matchAll(/<article id="(how-to-\w+)"[\s\S]*?<\/article>/g)];
+		assert.equal(steps.length, shopOrder.length);
 		steps.forEach(([html, id], i) => {
-			assert.equal(id, 'how-to-' + (i + 1));
+			assert.equal(id, 'how-to-' + shopOrder[i]);
 			assert.ok(lesson.includes('href="#' + id + '"'));
 			for (const key of ['data-clip', 'shop-check', 'shop-difference', 'shop-help']) assert.ok(html.includes(key), id + key);
 		});
 		for (const word of ['@fsiaonma/elpis', 'starter/start.cjs', 'A1', 'stock.read', 'Trace', 'runId', 'Eval', 'Memory', 'RAG',
 			'createSandbox', 'SANDBOX_FORBIDDEN', 'Docker', 'AGENTS.md', 'HTTPS']) assert.ok(lesson.includes(word), word);
-		assert.match(steps[8][0], prefix ? /do not deploy/i : /不要部署/);
+		assert.match(steps.at(-1)[0], prefix ? /do not deploy/i : /不要部署/);
 	}
 });
 
@@ -69,8 +71,18 @@ it('每一步都能看见同一需求的两种说法、真实差异和亲手验�
 	for (const en of [false, true]) {
 		const lesson = read(en ? 'en/tutorial/index.html' : 'tutorial/index.html');
 		assert.match(lesson, en ? /short by 3/i : /还差 3 把/);
-		const steps = [...lesson.matchAll(/<article id="how-to-\d+"[\s\S]*?<\/article>/g)].map(([html]) => html);
-		for (const step of steps) {
+		const all = [...lesson.matchAll(/<article id="how-to-(\w+)"[\s\S]*?<\/article>/g)];
+		const steps = all.filter(([,id]) => /^\d+$/.test(id)).map(([html]) => html);
+		const byId = Object.fromEntries(all.map(([html,id]) => [id, html]));
+		assert.equal(lesson.match(/<optgroup /g)?.length, 4);
+		for (const [id, terms] of Object.entries({
+			agent: ['read-stock', 'Guardrail', 'stock.invoke'], vendor: ['invoke_agent', 'MCP'],
+			7: ['elpis-dev', 'capability show', 'stock.read --plan', 'src/web.js', 'candidateCallers'], slow: ['elpis-observe', 'runId', 'SSE'],
+			scope: ['scope-mismatch', 'compareCapabilityRuns', 'incomparable', 'shop-audit.cjs', 'elpis-eval'],
+			infra: ['stateless-check', 'steadyFits', 'rolloutFits', 'podSlots'],
+			deploy: ['stateless-review', 'https.revision', 'checks.response'],
+		})) for (const term of terms) assert.ok(byId[id].includes(term), id + ' ' + term);
+		for (const [step] of all) {
 			assert.match(step, en ? /Codex alone/ : /直接和 Codex 聊/);
 			assert.match(step, en ? /Codex with Elpis/ : /用 Elpis 跟做/);
 			assert.match(step, /class="shop-plain"[\s\S]*?data-clip[\s\S]*?class="shop-elpis"[\s\S]*?data-clip/);

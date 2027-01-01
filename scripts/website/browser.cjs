@@ -19,7 +19,8 @@ async function run(test) {
     });
     if (!live) {
       // Recreate the Pages subpath without a server or a network dependency.
-      await p.route('**/*', async route => {
+      // Include the initial request when a lesson opens its source in a new tab.
+      await p.context().route('**/*', async route => {
         const url = route.request().url();
         if (!url.startsWith(base)) return route.abort();
         const path = decodeURIComponent(new URL(url).pathname.slice('/elpis/'.length));
