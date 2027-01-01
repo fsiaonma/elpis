@@ -110,7 +110,7 @@ run(async (open, base) => {
           assert.match(await page.innerText('body'),/Hello, Mina/);
         }
         await page.goto(base + lang);
-        await page.locator('.intro-links .preview-link').click();
+        await page.locator('.starter-strip a').click();
         const preview = page.locator(lang || !javaScriptEnabled ? 'article[id="guide/codex-3.1.md"]' : '#md');
         await preview.locator('h1').waitFor();
         const chapter = await preview.innerText();

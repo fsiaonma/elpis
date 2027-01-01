@@ -44,19 +44,19 @@ run(async (open, base) => {
   const plain = await open({...phone,javaScriptEnabled:false});
   await plain.goto(base);
   assert.equal(await plain.locator('.app-card:visible').count(), 12);
-  await plain.locator('.go a').first().click();
+  await plain.locator('.intro .preview-link').click();
   await plain.waitForURL(base+'read/index.html#guide/quick-start.md');
   assert.equal(await plain.locator('article').count(),18);
   assert.match(await plain.locator('article:target').innerText(),/Hello, Mina/);
   await plain.goto(base+'en/home/');
-  await plain.locator('.go a').first().click();
+  await plain.locator('.intro .preview-link').click();
   assert.equal(await plain.locator('article:visible').count(),16);
   await plain.close();
   console.log('Static guides 18 + 16');
 
   const p = await open();
   await p.goto(base);
-  await p.locator('.go a').first().press('Enter');
+  await p.locator('.intro .preview-link').press('Enter');
   await p.waitForSelector('#md h1');
   await p.goBack();
   await p.waitForSelector('.cosmos');
@@ -182,7 +182,7 @@ run(async (open, base) => {
     }
     assert.equal(await sky.locator('canvas:visible,[data-sky-controls]:visible').count(),0);
     assert.ok(await sky.locator('.cosmos').evaluate(e=>getComputedStyle(e).backgroundImage.includes('rings-tall.webp')));
-    await sky.locator('.go a').first().click();
+    await sky.locator('.intro .preview-link').click();
     await sky.waitForSelector('#md h1');
     await sky.close();
     console.log('Sky',mode,'OK');

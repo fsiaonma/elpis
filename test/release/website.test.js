@@ -40,6 +40,57 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
+it('五金店教程从首页首屏和全站导航可达，每一步有需求、验收和求助方式', () => {
+	for (const prefix of ['', 'en/']) {
+		const home = read(prefix + (prefix ? 'home/' : '') + 'index.html');
+		for (const page of [home, read(prefix+'applications/index.html'), read((prefix || 'read/') + 'index.html')]) {
+			assert.ok(page.split('</nav>')[0].includes('#how-to"'), '教程应出现在主导航');
+		}
+		assert.ok(home.split('<section class="cosmos">')[1].split('</section>')[0].includes('href="#how-to"'));
+		const lesson = home.split('id="how-to"')[1].split('</section>')[0];
+		const steps = [...lesson.matchAll(/<article id="(how-to-\d+)"[\s\S]*?<\/article>/g)];
+		assert.equal(steps.length, 9);
+		steps.forEach(([html, id], i) => {
+			assert.equal(id, 'how-to-' + (i + 1));
+			assert.ok(lesson.includes('href="#' + id + '"'));
+			for (const key of ['data-clip', 'shop-check', 'shop-brief', 'shop-help']) assert.ok(html.includes(key), id + key);
+		});
+		for (const word of ['@fsiaonma/elpis', 'starter/start.cjs', 'A1', 'stock.read', 'Trace', 'runId', 'Eval', 'Memory', 'RAG',
+			'createSandbox', 'SANDBOX_FORBIDDEN', 'Docker', 'AGENTS.md', 'HTTPS']) assert.ok(lesson.includes(word), word);
+		assert.match(steps[0][0], /answer-mismatch -&gt; passed \(fixed\)/);
+		assert.match(steps[8][0], prefix ? /do not deploy/i : /不要部署/);
+	}
+});
+
+it('五金店店主能看懂示例、切换身份、交接进度并区分试算、打包和发布', () => {
+	for (const en of [false, true]) {
+		const home = read(en ? 'en/home/index.html' : 'index.html');
+		const lesson = home.split('id="how-to"')[1].split('</section>')[0];
+		const steps = [...lesson.matchAll(/<article id="how-to-\d+"[\s\S]*?<\/article>/g)].map(([html]) => html);
+		const section = (i, name) => steps[i - 1].split('class="shop-' + name + '"')[1].split('</p>')[0];
+		assert.match(lesson.split('<article')[0], en ? /same chat/i : /同一.*对话/);
+		assert.match(section(1, 'check'), en ? /0 reads/ : /读取 0 次/);
+		assert.match(section(2, 'brief'), en ? /keep .*running/i : /保持.*运行/);
+		assert.match(section(3, 'check'), en ? /switch back/i : /切回北仓/);
+		assert.match(section(4, 'prompt'), en ? /step 1/i : /第 1 步/);
+		const preference = section(5, 'check');
+		for (const action of en ? ['Lin', 'Wu', 'Decline', 'Remember', 'Delete'] : ['小林', '小吴', '不同意', '同意记住', '删除']) {
+			assert.ok(preference.includes(action), action);
+		}
+		assert.match(section(6, 'brief'), en ? /handoff/i : /交接/);
+		assert.match(section(6, 'check'), en ? /skip/i : /跳过/);
+		assert.match(section(7, 'before'), /shop/);
+		assert.match(section(7, 'check'), en ? /south.*north/i : /查南店 A1.*查北仓 A1/);
+		assert.match(section(8, 'check'), en ? /version/i : /版本/);
+		assert.match(section(9, 'check'), en ? /localhost/i : /本机地址/);
+		assert.match(section(9, 'help'), en ? /do not deploy/i : /不部署/);
+		const later = steps[8].split('</button>').at(-1);
+		assert.match(later, en ? /approved test environment.*roll back/i : /已批准的测试环境.*回退/);
+		assert.ok(!later.includes('data-clip'));
+		for (const step of steps) assert.match(step, /class="shop-help"[\s\S]+data-clip/);
+	}
+});
+
 it('WEB-03/08 双语首页标语只强调 AI 全栈，中文高亮后留一个空格', () => {
 	for (const [file, slogan, accent] of [
 		['index.html', '为 Coding Agent 打造的 AI 全栈开发框架', 'AI 全栈'],

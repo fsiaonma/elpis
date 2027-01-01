@@ -45,7 +45,7 @@ async function firstPaint(open, base, asset, width) {
     held.resolve();
   }
   if (width === 390) {
-    await p.locator('.go a').first().click();
+    await p.locator('.intro .preview-link').click();
     await p.waitForSelector('#md h1');
     assert.match(await p.innerText('#md'),/Hello, Mina/);
   } else {
@@ -145,7 +145,7 @@ run(async (open,base) => {
     await p.waitForSelector('html[lang="en"] .cosmos');
     const english = await navigation(p,'Home');
     // The English home starts a fresh canvas. Its first interaction also waits for WebGL.
-    await p.locator('.go a').first().click(firstFrame);
+    await p.locator('.intro .preview-link').click(firstFrame);
     await p.waitForSelector('article[id="guide/quick-start.md"]:visible');
     assert.deepEqual(await navigation(p,'Docs'),english);
     assert.equal(await p.locator('#chapters a').count(),16);

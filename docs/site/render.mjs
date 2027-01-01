@@ -1,4 +1,5 @@
 import { workflow } from './workflow.mjs';
+import { shop } from './shop.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { applications, examples, renderProjectLogo } from './apps.mjs';
 
@@ -30,6 +31,7 @@ function header({en, root, guide, gallery, home, full, tr, reader}) {
   <a class="wordmark" href="${home}"><img src="${root}assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="${tr('主导航','Main')}">
     <a${current(!full && !reader)} href="${home}">${tr('首页','Home')}</a>
+    <a href="${reader || full ? home : ''}#how-to">${tr('怎么用','How to use')}</a>
     <a${current(reader)} href="${guide}#index.md">${tr('文档','Docs')}</a>
     <a${current(full)} href="${gallery}">Applications</a>
   </nav>
@@ -88,14 +90,14 @@ function hero({guide,tr,en}) {
   <canvas data-sky hidden aria-hidden="true"></canvas>
   <div class="intro wrap">
     <div class="intro-links">
-      <a class="preview-link" href="${guide}#guide/codex-3.1.md"><i></i>${tr('试用模板','Try a starter')} ${icon('right')}</a>
+      <a class="preview-link" href="${guide}#guide/quick-start.md"><i></i>${tr('开发者快速开始','Developer quick start')} ${icon('right')}</a>
       <a class="changes-link" href="${tr('#changelog.md',repo+'/releases')}"${en ? ' ' + external : ''}>${tr('更新日志','Release notes')} ${icon(en ? 'out' : 'arrow')}</a>
     </div>
     <h1>Elpis</h1>
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
-      <a href="${guide}#guide/quick-start.md">${tr('快速开始','Get started')} ${icon('arrow')}</a>
+      <a href="#how-to">${tr('跟着做 AI 店员','Build an AI clerk')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
@@ -206,6 +208,7 @@ ${header(ctx)}
 <div data-sky-src="${root}site/sky.js?v=${sky}">
 <div role="main">
 ${hero(ctx)}
+${shop(ctx, icon)}
 <section class="wrap getting-started">
   <p class="kicker">${tr('从一个小应用开始','GET STARTED')}</p>
   <h2>${tr('做一个 Web 应用，或给它加上 AI 助手','Build a Web app or add an AI assistant')}</h2>

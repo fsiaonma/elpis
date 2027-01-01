@@ -10,13 +10,66 @@ run(async (open, base) => {
       for (const width of [320, 561, 760, 1440]) {
         await page.setViewportSize({ width, height: 840 });
         const links = page.locator('.site-nav nav a:visible');
-        assert.deepEqual(await links.allTextContents(), en ? ['Home', 'Docs', 'Applications'] : ['首页', '文档', 'Applications']);
+        assert.deepEqual(await links.allTextContents(), en ? ['Home', 'How to use', 'Docs', 'Applications'] : ['首页', '怎么用', '文档', 'Applications']);
       }
     }
+    await page.locator('.site-nav a[href$="#how-to"]').click();
+    assert.equal(await page.locator('#how-to article:visible').count(), 9);
+    await page.locator('.shop-steps a').last().click();
+    assert.ok(await page.locator('#how-to-9:target').isVisible());
     await page.goto(root+'harness-lab/');
     await page.waitForURL(root+(en ? '' : 'read/')+'index.html#guide/ai-maintenance.md');
     assert.equal(await page.locator('html').getAttribute('lang'), en ? 'en' : 'zh-CN');
     assert.ok(await page.locator('article:target').isVisible());
   }
   console.log('Bilingual navigation and retired Harness links without JS');
+
+  for (const lang of ['', 'en/home/']) {
+    for (const width of [1440,390,320]) {
+      const p = await open({viewport:{width,height:840}});
+      await p.goto(base + lang);
+      await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+      await p.locator('.intro .go a').first().click();
+      await p.waitForURL(base + lang + '#how-to');
+      for (let n = 1; n <= 9; n++) {
+        const step = p.locator('#how-to-' + n);
+        await step.waitFor();
+        assert.equal(await p.locator('#how-to article:visible').count(), 1);
+        assert.equal(await p.locator('.shop-steps [aria-current]').getAttribute('href'), '#how-to-' + n);
+        await step.locator('.shop-message [data-clip]').click();
+        const prompt = await step.locator('.shop-prompt').textContent();
+        const brief = await step.locator('.shop-brief p').textContent();
+        assert.equal(await p.evaluate(() => window.copied), prompt + '\n\n' + brief);
+        await step.locator('.shop-brief summary').click();
+        await step.locator('.shop-help summary').click();
+        await step.locator('.shop-help [data-clip]').click();
+        assert.equal(await p.evaluate(() => window.copied), await step.locator('.shop-help p').first().textContent());
+        assert.ok(await step.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth));
+        if (n < 9) await step.locator('.shop-next').click();
+      }
+      await p.reload();
+      await p.locator('#how-to-9').waitFor();
+      assert.ok(!await p.evaluate(() => !!window.DOCS_BUNDLE));
+      await p.goBack();
+      await p.locator('#how-to-8').waitFor();
+      assert.ok((await p.locator('.site-tools [lang]').getAttribute('href')).endsWith('#how-to-8'));
+      await p.evaluate(() => {navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'));});
+      await p.locator('#how-to-8 .shop-message [data-clip]').click();
+      await p.waitForFunction(() => {
+        const selection = getSelection().toString();
+        return [...document.querySelectorAll('#how-to-8 .shop-message p')].every(item => selection.includes(item.textContent));
+      });
+      const help = p.locator('#how-to-8 .shop-help');
+      if (!await help.locator('p').isVisible()) await help.locator('summary').click();
+      await help.locator('[data-clip]').click();
+      await p.waitForFunction(() => getSelection().toString() === document.querySelector('#how-to-8 .shop-help p').textContent);
+      assert.match(await help.locator('[role=status]').innerText(), lang ? /copy manually/i : /手动复制/);
+      await p.locator('.site-nav nav a[href$="#index.md"]').click();
+      await p.waitForSelector(lang ? 'article[id="index.md"]' : '#guide-shell .hero');
+      await p.locator('.site-nav nav a[href$="#how-to"]').click();
+      await p.locator('#how-to-1').waitFor();
+      await p.close();
+    }
+  }
+  console.log('Shop tutorial steps, copy, deep links and docs navigation OK');
 });

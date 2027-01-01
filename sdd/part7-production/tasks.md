@@ -301,3 +301,9 @@ OP-04 的双版本恢复与卷隔离已补齐。复核预演 `57a7485` 在同一
 - 官网终端已将四次网站更新合入 `main@f06a7aa`。本次在独立工作树整合 `dev-delivery@5e1243d` 和该版本，未纳入原工作区的 37 项未提交改动。官网计划及测试沿用迁移后的 Part 5 路径，保留 12 个应用、双语 Elpis 3.0 标题、Radar 第 3 位和预演第 11 位。第一次 `npm run docs:build` 补齐两个自动合并的页面，重建后 `git diff --exit-code -- docs` 通过。
 - `npm ci --offline --ignore-scripts --no-audit --no-fund`、`npm run build`、`npm test` 631/631、`npm run lint` 通过。官网、应用和 Coding Agent 相关 Mocha 用例 26/26，`node --test sdd/part5-ai-engineering/apps/*.test.cjs` 6/6。按 CI 在本机 Chrome 执行 `gallery`、`harness`、`home`、`mobile`、`routes`，包含 48 次示例打开和关闭、104 组布局、70 个历史视图。离线打包后 `npm run verify:content` 通过。
 - `python3 -B sdd/part7-production/test_08.py` 11/11、`node --test sdd/part7-production/test_10.cjs` 3/3，能力快照匹配。OP-08～10 继续待验。合并未新增现场、真实用户或模型对照证据，未发布 npm 包或变更线上服务。
+
+### 2027-01-01 · 官网「怎么用」新手教程
+
+- 中英文首页和主导航加入[五金店 AI 店员九步教程](site-tutorial/tasks.md)，在临时空目录验证 npm 正式包的离线库存演示，并用最小查询页复查权限。官网构建、双语浏览器检查和临时域名转换通过，最终 `npm test` 637/637。
+- 后续按原教程[模拟店主逐步试做](site-tutorial/walkthrough.md)，实际构建本机练习应用。核实授权后的单次沙箱计算、重启和两店隔离。优化双语操作、交接、求助和部署前确认，再跑 `npm test` 638/638。
+- 本机练习店只使用虚构数据，未将维护者试做计为独立用户复现，OP-08～10 仍待验。官网教程按授权随 main 发布，范围见[发布记录](site-tutorial/tasks.md#官网发布)。
