@@ -1,0 +1,35 @@
+{
+  "name": "shop",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "3.1.0"
+  },
+  "scripts": {
+    "start": "node ops/desk.js",
+    "test": "node check.js && node --test test.cjs",
+    "plan": "elpis delivery stock.read --plan",
+    "snapshot": "node ops/snapshot.js",
+    "delivery": "npm test && node delivery.cjs",
+    "delivery:inspect": "node delivery.cjs --inspect",
+    "quantity": "node ops/check.js quantity",
+    "roles": "node ops/check.js roles",
+    "agent": "node ops/check.js agent",
+    "stores": "node ops/check.js stores",
+    "replicas": "node ops/check.js replicas",
+    "incident": "node ops/check.js incident",
+    "audit": "node ops/check.js audit",
+    "compare": "node ops/check.js compare",
+    "slow": "node ops/check.js slow",
+    "preflight": "node ops/release.js preflight",
+    "deploy": "node ops/release.js deploy",
+    "wrong": "node ops/release.js wrong",
+    "upgrade": "node ops/release.js upgrade",
+    "rollback": "node ops/release.js rollback",
+    "stop": "node ops/release.js stop",
+    "lesson": "node ops/lesson.js",
+    "trace": "node ops/trace.js"
+  }
+}

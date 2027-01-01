@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
-const order = ['1','2','3','4','agent','5','vendor','6','7','slow','scope','8','infra','deploy','9'];
+const order = ['1','2','3','agent','7','8','infra','deploy','replicas','4','slow','scope','repair','upgrade','9'];
 
 run(async (open, base) => {
   const page = await open({ javaScriptEnabled: false });
@@ -68,22 +68,14 @@ run(async (open, base) => {
         await step.waitFor();
         if (n <= 5 || width === 1354) assert.equal(await navY(),first);
         const lab = step.locator('.shop-lab');
-        if (['7','scope','infra','deploy'].includes(id)) {
+        if (['scope','infra','repair'].includes(id)) {
           const options = lab.locator('.lab-pick button');
-          const expected = {7:['src/stock.skill.js','src/stock.skill.js + src/web.js'],scope:['scope-mismatch','passed','incomparable'],infra:['rolloutFits=false','rolloutFits=true'],
-            deploy:['checks.response=false','checks.response=true']}[id];
+          const expected = {scope:['scope-mismatch','passed','incomparable'],infra:['rolloutFits=false','rolloutFits=true'],
+            repair:['version-mismatch','verify']}[id];
           for (let i=0;i<expected.length;i++) {
             await options.nth(i).click();
             assert.equal(await lab.locator('code:visible').textContent(),expected[i]);
             assert.equal(await options.nth(i).getAttribute('aria-pressed'),'true');
-          }
-          if (id==='scope') {
-            const [source] = await Promise.all([p.waitForEvent('popup'),lab.locator('a').click()]);
-            await source.waitForLoadState('domcontentloaded');
-            const fs = require('node:fs');
-            const text = fs.readFileSync(require.resolve('../../docs/site/shop-audit.txt'),'utf8');
-            assert.equal((await source.locator('body').innerText()).trim(),text.trim());
-            await source.close();
           }
         }
         assert.deepEqual(await position(),start);
@@ -104,28 +96,28 @@ run(async (open, base) => {
       await p.locator('#how-to-9').waitFor();
       assert.deepEqual(await position(),start);
       assert.ok(!await p.evaluate(() => !!window.DOCS_BUNDLE));
-      for (const id of ['deploy','infra','8']) {
+      for (const id of ['upgrade','repair','scope']) {
         await p.goBack();
         await p.locator('#how-to-' + id).waitFor();
       }
-      assert.ok((await p.locator('.site-tools [lang]').getAttribute('href')).endsWith('#how-to-8'));
+      assert.ok((await p.locator('.site-tools [lang]').getAttribute('href')).endsWith('#how-to-scope'));
       await p.evaluate(() => {navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'));});
       for (const kind of ['elpis','help']) {
-        const box = p.locator('#how-to-8 .shop-' + kind);
+        const box = p.locator('#how-to-scope .shop-' + kind);
         if (kind==='help' && !await box.locator('p').isVisible()) await box.locator('summary').click();
         await box.locator('[data-clip]').click();
         await p.waitForFunction(selector=>getSelection().toString()===document.querySelector(selector).textContent,
-          '#how-to-8 .shop-'+kind+' p');
+          '#how-to-scope .shop-'+kind+' p');
         assert.match(await box.locator('[role=status]').innerText(),lang ? /copy manually/i : /手动复制/);
       }
       await p.locator('[data-move="-1"]').press('Enter');
-      await p.locator('#how-to-scope').waitFor();
+      await p.locator('#how-to-slow').waitFor();
       await p.locator('[data-move="1"]').click();
-      await p.locator('#how-to-8').waitFor();
+      await p.locator('#how-to-scope').waitFor();
       assert.deepEqual(await position(),start);
       await p.locator('.site-tools [lang]').click();
-      await p.waitForURL(base+(lang ? '' : 'en/')+'tutorial/index.html#how-to-8');
-      await p.locator('#how-to-8').waitFor();
+      await p.waitForURL(base+(lang ? '' : 'en/')+'tutorial/index.html#how-to-scope');
+      await p.locator('#how-to-scope').waitFor();
       await p.goto(base+lang+'#how-to-4');
       await p.waitForURL(course+'#how-to-4');
       await p.locator('#how-to-4').waitFor();

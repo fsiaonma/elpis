@@ -1,0 +1,8 @@
+node_modules/
+.shop/
+.elpis/
+dist/
+logs/
+config/
+elpis.impact.json
+*.log

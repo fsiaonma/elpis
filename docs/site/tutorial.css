@@ -66,6 +66,10 @@
 .shop [role=status] {align-self:center; font-size:13px; color:#9fecd8}
 .shop-difference, .shop-check {display:grid; grid-template-columns:6.25em 1fr; margin-bottom:14px}
 .shop-difference:lang(en), .shop-check:lang(en) {grid-template-columns:9em 1fr}
+.shop-kit {margin:10px 0; font-size:14px; color:#bfd0e6}
+.shop-kit a {font-weight:600; color:var(--blue)}
+.shop-kit a:hover {text-decoration:underline}
+.shop-difference {margin-top:15px; padding:12px 15px; background:#111f33; border-left:3px solid #7db4ff; border-radius:0 8px 8px 0; font-size:15px}
 .shop-difference strong {color:var(--blue)}
 .shop-check strong {gap:5px; color:#8ae3d2; align-self:start}
 :is(.shop-help,.shop-skills) {border-top:1px solid var(--rule); margin-top:20px; padding:14px 0; font-size:15px}

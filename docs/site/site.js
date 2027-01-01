@@ -36,6 +36,8 @@
     const pane = tutorial.querySelector('.shop-content');
     const select = tutorial.querySelector('select');
     const moves = tutorial.querySelectorAll('[data-move]');
+    const previous = {'#how-to-5':'3','#how-to-vendor':'agent','#how-to-6':'infra'};
+    if (Object.hasOwn(previous,location.hash)) history.replaceState(null, '', '#how-to-'+previous[location.hash]);
     let current = -1;
     function lesson() {
       const index = Math.max(0, steps.findIndex(step => '#' + step.id === location.hash));

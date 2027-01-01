@@ -40,7 +40,7 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
-const shopOrder = ['1', '2', '3', '4', 'agent', '5', 'vendor', '6', '7', 'slow', 'scope', '8', 'infra', 'deploy', '9'];
+const shopOrder = ['1', '2', '3', 'agent', '7', '8', 'infra', 'deploy', 'replicas', '4', 'slow', 'scope', 'repair', 'upgrade', '9'];
 
 it('五金店教程从首页首屏和全站导航可达，每一步有需求、验收和求助方式', () => {
 	for (const prefix of ['', 'en/']) {
@@ -61,8 +61,8 @@ it('五金店教程从首页首屏和全站导航可达，每一步有需求、�
 			assert.ok(lesson.includes('href="#' + id + '"'));
 			for (const key of ['data-clip', 'shop-check', 'shop-difference', 'shop-help']) assert.ok(html.includes(key), id + key);
 		});
-		for (const word of ['@fsiaonma/elpis', 'starter/start.cjs', 'A1', 'stock.read', 'Trace', 'runId', 'Eval', 'Memory', 'RAG',
-			'createSandbox', 'SANDBOX_FORBIDDEN', 'Docker', 'AGENTS.md', 'HTTPS']) assert.ok(lesson.includes(word), word);
+		for (const word of ['@fsiaonma/elpis', 'examples/shop-lab', 'A1', 'stock.read', 'Trace', 'runId', 'Eval',
+			'npm run roles', 'npm run upgrade', 'npm run rollback', 'Docker', 'README', 'HTTPS']) assert.ok(lesson.includes(word), word);
 		assert.match(steps.at(-1)[0], prefix ? /do not deploy/i : /不要部署/);
 	}
 });
@@ -72,33 +72,36 @@ it('每一步都能看见同一需求的两种说法、真实差异和亲手验�
 		const lesson = read(en ? 'en/tutorial/index.html' : 'tutorial/index.html');
 		assert.match(lesson, en ? /short by 3/i : /还差 3 把/);
 		const all = [...lesson.matchAll(/<article id="how-to-(\w+)"[\s\S]*?<\/article>/g)];
-		const steps = all.filter(([,id]) => /^\d+$/.test(id)).map(([html]) => html);
+		const steps = all.map(([html]) => html);
 		const byId = Object.fromEntries(all.map(([html,id]) => [id, html]));
 		assert.equal(lesson.match(/<optgroup /g)?.length, 4);
 		for (const [id, terms] of Object.entries({
-			agent: ['read-stock', 'Guardrail', 'stock.invoke'], vendor: ['invoke_agent', 'MCP'],
-			7: ['elpis-dev', 'capability show', 'stock.read --plan', 'src/web.js', 'candidateCallers'], slow: ['elpis-observe', 'runId', 'SSE'],
-			scope: ['scope-mismatch', 'compareCapabilityRuns', 'incomparable', 'shop-audit.cjs', 'elpis-eval'],
-			infra: ['stateless-check', 'steadyFits', 'rolloutFits', 'podSlots'],
-			deploy: ['stateless-review', 'https.revision', 'checks.response'],
+			agent: ['read-stock','Guardrail','stock.invoke'],
+			7: ['npm run plan','stock.read --plan','src/web.js','npm run stores'],
+			8: ['strict','--reviewed','npm run delivery -- --record','history=true'],
+			slow: ['npm run slow','npm run trace','read-stock','plan'],
+			scope: ['scope-mismatch','compareCapabilityRuns','incomparable','npm run audit'],
+			infra: ['npm run preflight','rolloutFits','SHOP_INFRA'],
+			deploy: ['npm run deploy','release-deploy','v1'],
+			replicas: ['npm run replicas','403'],
+			repair: ['version-mismatch','previous-verified','npm run wrong'],
+			upgrade: ['npm run upgrade','npm run compare','window-upgrade'],
+			9: ['npm run rollback','window-rollback','npm run stop'],
 		})) for (const term of terms) assert.ok(byId[id].includes(term), id + ' ' + term);
 		for (const [step] of all) {
 			assert.match(step, en ? /Codex alone/ : /直接和 Codex 聊/);
 			assert.match(step, en ? /Codex with Elpis/ : /用 Elpis 跟做/);
 			assert.match(step, /class="shop-plain"[\s\S]*?data-clip[\s\S]*?class="shop-elpis"[\s\S]*?data-clip/);
-			assert.match(step, /class="shop-difference"[\s\S]+class="shop-check"[\s\S]+class="shop-help"[\s\S]+data-clip/);
+			assert.match(step, /class="shop-difference"[\s\S]+class="shop-prompts"[\s\S]+class="shop-check"[\s\S]+class="shop-help"[\s\S]+data-clip/);
 		}
 		assert.match(steps[0], /@fsiaonma\/elpis@3.1.0/);
 		assert.match(steps[0], /A2/);
-		assert.match(steps[0], /CAPABILITY_NOT_FOUND/);
+		assert.match(steps[0], /npm ci --ignore-scripts/);
 		assert.match(steps[1], /10.*3.*6/);
 		assert.match(steps[2], en ? /0 reads/ : /读取 0 次/);
-		assert.match(steps[3], /answer-mismatch -&gt; passed \(fixed\)/);
-		assert.match(steps[4], en ? /Lin.*Wu.*[Dd]elete/ : /小林.*小吴.*删除/);
-		assert.match(steps[5], en ? /skip/i : /跳过/);
-		assert.match(steps[6], /stock.read --plan/);
-		assert.match(steps[7], en ? /version/i : /版本/);
-		assert.match(steps[8], en ? /localhost/i : /本机地址/);
+		assert.match(steps[2], en ? /Wu.*Lin.*delete/ : /小吴.*小林.*删除/);
+		assert.match(steps[14], en ? /localhost/i : /本机地址/);
+		assert.ok(!lesson.includes('undefined'));
 	}
 });
 
