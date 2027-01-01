@@ -25,75 +25,84 @@ run(async (open, base) => {
   console.log('Bilingual navigation and retired Harness links without JS');
 
   for (const lang of ['', 'en/home/']) {
-    for (const width of [1440,390,320]) {
-      const p = await open({viewport:{width,height:840}});
+    for (const width of [1354, 1024, 390, 320]) {
+      const desktop = width > 960;
+      const height = width === 1354 ? 963 : 760;
+      const p = await open({viewport:{width,height}});
       await p.goto(base + lang);
       await p.locator('.intro .go a').first().click();
       const course = base + (lang ? 'en/' : '') + 'tutorial/index.html';
       await p.waitForURL(course);
+      await p.waitForSelector('.in-session');
       await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
-      await p.locator('label[for="case-1"]').click();
-      assert.ok(await p.locator('.answer-1').isVisible());
-      await p.locator('label[for="case-2"]').click();
-      assert.ok(await p.locator('.answer-2').isVisible());
-      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await p.locator('.shop-cta a[href="#how-to-1"]').click();
-      for (let n = 1; n <= 9; n++) {
+      const position = () => p.evaluate(() => {
+        const top = selector => document.querySelector(selector).getBoundingClientRect().top;
+        return [scrollY,top('.shop-steps a'),top('.shop-controls'),top('.shop-content')];
+      });
+      const start = await position();
+      assert.equal(start[0],0);
+      const minus = p.locator('[data-adjust="-1"]');
+      const result = p.locator('.order output');
+      assert.equal(await result.textContent(),lang ? 'Short by 3' : '还差 3 把');
+      for (let i=0;i<3;i++) await minus.click();
+      assert.equal(await result.textContent(),lang ? 'Exact fit' : '刚好够卖');
+      await minus.click();
+      assert.equal(await result.textContent(),lang ? 'Enough' : '够卖');
+      await p.locator('[data-adjust="1"]').click();
+      const select = p.locator('.shop-controls select');
+      for (const n of [4,2,5,1,3,6,7,8,9]) {
+        if (desktop) await p.locator('.shop-steps a').nth(n-1).click();
+        else await select.selectOption(String(n-1));
         const step = p.locator('#how-to-' + n);
         await step.waitFor();
-        assert.equal(await p.locator('#how-to article:visible').count(), 1);
+        assert.deepEqual(await position(),start);
+        assert.equal(await p.locator('.shop-content').evaluate(el=>el.scrollTop),0);
+        assert.equal(await p.locator('#how-to article:visible').count(),1);
         assert.equal(await p.locator('.shop-steps [aria-current]').getAttribute('href'), '#how-to-' + n);
-        await step.locator('.shop-message [data-clip]').click();
-        const prompt = await step.locator('.shop-prompt').textContent();
-        const brief = await step.locator('.shop-brief p').textContent();
-        assert.equal(await p.evaluate(() => window.copied), prompt + '\n\n' + brief);
-        await step.locator('.shop-brief summary').click();
-        await step.locator('.shop-help summary').click();
-        await step.locator('.shop-help [data-clip]').click();
-        assert.equal(await p.evaluate(() => window.copied), await step.locator('.shop-help p').first().textContent());
+        for (const kind of ['plain','elpis','help']) {
+          const box = step.locator('.shop-' + kind);
+          if (kind==='help') await box.locator('summary').click();
+          await box.locator('[data-clip]').click();
+          assert.equal(await p.evaluate(() => window.copied),await box.locator('p').textContent());
+        }
         assert.ok(await step.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth));
-        if (n < 9) await step.locator('.shop-next').click();
+        await p.locator('.shop-content').evaluate(el => {el.scrollTop=el.scrollHeight;});
+        assert.deepEqual(await position(),start);
       }
       await p.reload();
       await p.locator('#how-to-9').waitFor();
+      assert.deepEqual(await position(),start);
       assert.ok(!await p.evaluate(() => !!window.DOCS_BUNDLE));
       await p.goBack();
       await p.locator('#how-to-8').waitFor();
       assert.ok((await p.locator('.site-tools [lang]').getAttribute('href')).endsWith('#how-to-8'));
       await p.evaluate(() => {navigator.clipboard.writeText=()=>Promise.reject(new Error('blocked'));});
-      await p.locator('#how-to-8 .shop-message [data-clip]').click();
-      await p.waitForFunction(() => {
-        const selection = getSelection().toString();
-        return [...document.querySelectorAll('#how-to-8 .shop-message p')].every(item => selection.includes(item.textContent));
-      });
-      const help = p.locator('#how-to-8 .shop-help');
-      if (!await help.locator('p').isVisible()) await help.locator('summary').click();
-      await help.locator('[data-clip]').click();
-      await p.waitForFunction(() => getSelection().toString() === document.querySelector('#how-to-8 .shop-help p').textContent);
-      assert.match(await help.locator('[role=status]').innerText(), lang ? /copy manually/i : /手动复制/);
+      for (const kind of ['elpis','help']) {
+        const box = p.locator('#how-to-8 .shop-' + kind);
+        if (kind==='help' && !await box.locator('p').isVisible()) await box.locator('summary').click();
+        await box.locator('[data-clip]').click();
+        await p.waitForFunction(selector=>getSelection().toString()===document.querySelector(selector).textContent,
+          '#how-to-8 .shop-'+kind+' p');
+        assert.match(await box.locator('[role=status]').innerText(),lang ? /copy manually/i : /手动复制/);
+      }
+      await p.locator('[data-move="-1"]').press('Enter');
+      await p.locator('#how-to-7').waitFor();
+      await p.locator('[data-move="1"]').click();
+      await p.locator('#how-to-8').waitFor();
+      assert.deepEqual(await position(),start);
+      await p.locator('.site-tools [lang]').click();
+      await p.waitForURL(base+(lang ? '' : 'en/')+'tutorial/index.html#how-to-8');
+      await p.locator('#how-to-8').waitFor();
+      await p.goto(base+lang+'#how-to-4');
+      await p.waitForURL(course+'#how-to-4');
+      await p.locator('#how-to-4').waitFor();
+      assert.deepEqual(await position(),start);
       await p.locator('.site-nav nav a[href$="#index.md"]').click();
       await p.waitForSelector(lang ? 'article[id="index.md"]' : '#guide-shell .hero');
       await p.locator('.site-nav nav a[href$="tutorial/index.html"]').click();
       await p.locator('#how-to-1').waitFor();
-      await p.locator('[data-resume]').click();
-      await p.locator('#how-to-8').waitFor();
-      await p.locator('.shop-cta a[href="#compare"]').click();
-      await p.locator('#compare p').first().waitFor();
-      await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
-      for (const block of await p.locator('#compare>div').all()) {
-        await block.locator('button').click();
-        assert.equal(await p.evaluate(() => window.copied), await block.locator('p').textContent());
-      }
-      await p.locator('#compare a[href="#how-to-7"]').click();
-      await p.locator('#how-to-7').waitFor();
-      await p.locator('.site-tools [lang]').click();
-      await p.waitForURL(base+(lang ? '' : 'en/')+'tutorial/index.html#how-to-7');
-      await p.locator('#how-to-7').waitFor();
-      await p.goto(base+lang+'#how-to-4');
-      await p.waitForURL(course+'#how-to-4');
-      await p.locator('#how-to-4').waitFor();
       await p.close();
+      console.log(lang || 'zh', width, 'stationary controls, visible-only copy, history, locale, docs OK');
     }
   }
-  console.log('Shop tutorial steps, copy, deep links and docs navigation OK');
 });

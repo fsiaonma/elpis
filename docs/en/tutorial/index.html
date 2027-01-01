@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Build a hardware store assistant with Codex · Elpis tutorial</title>
-  <meta name="description" content="Build a local stock assistant in nine steps. Check guest access, investigate a wrong answer and hand off a second branch to a new chat.">
+  <title>Build a stock checker with Codex · Elpis tutorial</title>
+  <meta name="description" content="Build a local stock checker in four steps. Compare Codex alone with Codex using Elpis and verify each result.">
   <link rel="canonical" href="https://fsiaonma.github.io/elpis/en/tutorial/">
   <link rel="alternate" hreflang="zh-CN" href="https://fsiaonma.github.io/elpis/tutorial/">
   <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/tutorial/">
   <link rel="alternate" hreflang="x-default" href="https://fsiaonma.github.io/elpis/tutorial/">
   <link rel="icon" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="../../site/site.css?v=3.1.0-3e0201a8f776">
-  <link rel="stylesheet" href="../../site/tutorial.css?v=3.1.0-5dd59a3a46fc">
+  <link rel="stylesheet" href="../../site/tutorial.css?v=3.1.0-93e4fa5ab3fc">
 </head>
 <body class="site lessons">
 <header class="site-nav wrap">
@@ -28,268 +28,287 @@
   </div>
 </header>
 <main class="wrap shop" id="how-to">
-  <div class="shop-hero">
+  <div class="shop-intro">
     <div>
-      <p class="kicker">ELPIS 3.1　/　HANDS-ON TUTORIAL</p>
-      <h1>Build a <em>hardware store assistant</em></h1>
-      <p class="shop-story">You run a hardware store. A customer calls about A1 claw hammers. Your staff need a quick count, guests must be kept out and purchase costs must stay private.</p>
-      <p class="shop-story">You own the shop. Codex writes the code. Start with the Elpis stock template, build a local page, diagnose a wrong answer and open a second branch.</p>
-      <div class="shop-cta"><a href="#how-to-1">Start the tutorial <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-        <a data-resume hidden>Resume step <span></span></a>
-        <a href="#compare">Compare with Codex alone</a></div>
+      <small>ELPIS 3.1 <i></i> LOCAL TUTORIAL · SAMPLE DATA</small>
+      <h1>Build a stock checker</h1>
+      <p>A customer wants 10 hammers. The shop has 7. Help the clerk check the shortage.</p>
     </div>
-    <fieldset class="clerk">
-    <legend>Select a stock example</legend>
-    <div class="clerk-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10v11h18V10M2 10l2-7h16l2 7c0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0ZM9 21v-6h6v6"/></svg>Hardware store · Stock<small>Mock preview</small></div>
-    <input type="radio" name="case" id="case-0" checked><label for="case-0">North staff</label><input type="radio" name="case" id="case-1"><label for="case-1">Guest</label><input type="radio" name="case" id="case-2"><label for="case-2">Bad reply</label>
-    <div class="clerk-chat" aria-live="polite">
-      <p>How many A1 hammers are left?</p>
-      <div class="answer-0">
-        <p><b>AI</b>7 left in the north warehouse.</p>
-        <div><span>1 stock read</span><strong>Correct</strong></div>
-      </div><div class="answer-1">
-        <p><b>AI</b>You do not have access.</p>
-        <div><span>0 stock reads</span><strong>Blocked before lookup</strong></div>
-      </div><div class="answer-2">
-        <p><b>AI</b>Done.</p>
-        <div><span>Found 7, omitted quantity</span><strong>Mismatch</strong></div>
-      </div>
+    <section class="order" aria-label="Order example">
+    <div class="product">
+      <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="steel" x1="0" x2="0.2" y2="1"><stop stop-color="#edf5ff"/><stop offset=".58" stop-color="#9dbfe9"/><stop offset=".62" stop-color="#7392bd"/><stop offset="1" stop-color="#48648e"/></linearGradient>
+          <linearGradient id="wood"><stop stop-color="#ac582c"/><stop offset=".38" stop-color="#ffc17d"/><stop offset=".76" stop-color="#e69254"/><stop offset="1" stop-color="#ae5c38"/></linearGradient>
+        </defs>
+        <g transform="rotate(38 38 38)">
+          <rect x="33" y="18" width="10" height="56" rx="3" fill="url(#wood)"/>
+          <path d="M33 21h10v9l-10 2Z" fill="#742d21" opacity=".45"/>
+          <path d="M13 9h10l2 3h4l3-3h12Q60 9 67 25L54 19l5 6q-8-5-15-4v5H31v-6h-6l-2 3H13Z" fill="url(#steel)"/>
+          <rect x="10" y="7" width="7" height="18" rx="2" fill="url(#steel)"/>
+          <path d="M34 12h8m-5 26v24" stroke="#fff" stroke-linecap="round" opacity=".42"/>
+        </g>
+      </svg>
+      <div>A1 · Hammer<strong>7 in stock</strong></div>
     </div>
-  </fieldset>
+    <div class="quantity">Requested
+      <div><button type="button" data-adjust="-1" aria-label="One less">−</button><b>10</b><button type="button" data-adjust="1" aria-label="One more">+</button></div>
+    </div>
+    <div class="result">Preview<output aria-live="polite">Short by 3</output></div>
+  </section>
   </div>
   <div class="shop-body">
-    <aside>
-      <nav class="shop-steps" aria-label="Shop tutorial steps">
-        <a href="#how-to-1"><span>01</span>Set up</a>
-        <a href="#how-to-2"><span>02</span>Build a page</a>
-        <a href="#how-to-3"><span>03</span>Set access</a>
-        <a href="#how-to-4"><span>04</span>Trace a reply</a>
-        <a href="#how-to-5"><span>05</span>Manual & memory</a>
-        <a href="#how-to-6"><span>06</span>Sandbox</a>
-        <a href="#how-to-7"><span>07</span>Add a branch</a>
-        <a href="#how-to-8"><span>08</span>Build locally</a>
-        <a href="#how-to-9"><span>09</span>Plan a pilot</a>
-      </nav>
-      <a class="shop-demo" href="../../stock-demo.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8z"/></svg>Watch the 45s stock demo</a>
-    </aside>
-    <div>
-    <article id="how-to-1" tabindex="-1">
-      <div class="shop-phase"><strong>01 / 09</strong>Build and check the app</div>
-      <h2>Run your first stock check in an empty folder</h2>
-      <p class="shop-before">Create an empty folder named hardware-demo. Open it in Codex, start a chat and paste the message below.</p>
-      <p class="shop-setup">Setup needs internet access. Use mock data and a simulated clerk. No extra model key is needed. Use the same chat for steps 1–6. Send one message at a time and review installation prompts.</p>
-      <div class="shop-message">
-        <p class="shop-prompt">I run a hardware store. Start with the Elpis sample data. Check A1 as North staff and as a guest. Tell me what each person saw and how many reads occurred.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>Check the empty folder, Node.js 22.12+ and npm 9+. Help with missing tools. Run npm init -y then npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts here. Preview node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop then review and repeat with --write. In shop review AGENTS.md and scripts, run npm install --ignore-scripts then npm test. Use local mock data and models. Read the actual assertions in check.js and agent.js and explain the deliberate failure. Review the local ./node_modules/.bin/elpis capability snapshot against the code. Save only the reviewed first snapshot as elpis.impact.json and run capability snapshot --check. If it matches, save this synthetic check with npm run delivery -- --record and share the runId, result and shop path. Stop if a project already exists.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Set up"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
+    <nav class="shop-steps" aria-label="Lessons">
+      <h2>Start here</h2>
+      <a href="#how-to-1"><span>01</span>Look up stock</a>
+
+      <a href="#how-to-2"><span>02</span>Check an order</a>
+
+      <a href="#how-to-3"><span>03</span>Block visitors</a>
+
+      <a href="#how-to-4"><span>04</span>Trace a bad reply</a>
+<h2>Optional</h2>
+      <a href="#how-to-5"><span>05</span>Save a preference</a>
+
+      <a href="#how-to-6"><span>06</span>Isolate a calculation</a>
+
+      <a href="#how-to-7"><span>07</span>Add a second store</a>
+
+      <a href="#how-to-8"><span>08</span>Review a run</a>
+
+      <a href="#how-to-9"><span>09</span>Plan a pilot</a>
+    </nav>
+    <div class="lesson-pane">
+      <div class="shop-controls" hidden>
+        <span class="shop-progress" aria-live="polite"></span>
+        <select aria-label="Choose a lesson">
+          <optgroup label="Start here"><option value="0">01  Look up stock</option><option value="1">02  Check an order</option><option value="2">03  Block visitors</option><option value="3">04  Trace a bad reply</option></optgroup><optgroup label="Optional"><option value="4">05  Save a preference</option><option value="5">06  Isolate a calculation</option><option value="6">07  Add a second store</option><option value="7">08  Review a run</option><option value="8">09  Plan a pilot</option>
+          </optgroup>
+        </select>
+        <button type="button" data-move="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>Back</button>
+        <button type="button" data-move="1">Next<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In Codex</span></strong><p>Staff see 7 after 1 read. The guest is denied with 0 reads. Check the final pass and save the runId for step 4. There is no web page yet.</p></div>
-      <div class="shop-evidence"><strong>What came with the starter?</strong><p>Look at shop/src/stock.js for the rules and shop/check.js for tests. The Elpis starter already defines access, stock lookup and which fields are visible. Codex installs and runs it.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Keep my shop. Separate install warnings from failed checks. Look for stock.read answer-mismatch -&gt; passed (fixed). If a run ID is missing, check the snapshot and recording steps. Do not change expectations to pass.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/codex-3.1.md">Setup instructions ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a class="shop-next" href="#how-to-2">Next · Build a page →</a>
+      <div class="shop-content" id="compare" tabindex="0" aria-label="Lesson content">
+        <article id="how-to-1" aria-labelledby="title-0">
+    <h2 id="title-0">Enter A1 and find 7 hammers</h2>
+    <p class="shop-action">Open an empty folder in Codex. Send just the blue prompt. Stay in the same chat for the first four steps.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Build a local stock page. Show “Claw hammer, 7 in stock” for item A1 and “Not found” for other codes. Send me the URL.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Create shop with the @fsiaonma/elpis@3.1.0 Agent starter. Add a local page using its stock.read. Show “Claw hammer, 7 in stock” for A1 and “Not found” otherwise. Run tests and start the site from inside shop. Send me the URL.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Codex can write the lookup itself. Elpis supplies a tested lookup, but Codex still builds the page. For this screen alone, plain Codex is simpler.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Open the URL. A1 should show 7, A2 should be missing. Ask Codex to show where the page calls shop/src/stock.js. Check that the page never hardcodes 7.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Check Node.js 22.12+ and npm 9+. Only in an empty folder run npm init -y and npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts. Preview node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop and review before adding --write. Resume an existing shop without overwriting. In shop read AGENTS.md, run npm install --ignore-scripts and npm test. Call stock.invoke as north staff on the server. Expose only code, name and count. npm start runs a one-off demo. Keep a separate local web server running with mock data and no external model or service. For CAPABILITY_NOT_FOUND verify the server starts in shop alongside elpis.capabilities.json.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/codex-3.1.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-2" aria-labelledby="title-1">
+    <h2 id="title-1">Can we sell 10 hammers?</h2>
+    <p class="shop-action">Keep the page you just made. Let the clerk check a quantity without actually selling anything.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Add a quantity field. Say how many are missing or that we have enough. Do not deduct any stock.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Add a quantity field. Compare it with the actual count from stock.read. Show how many are missing or that we have enough. Do not deduct stock.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Both versions need subtraction. Elpis reuses stock.read and Codex can reuse its own lookup just as well. This step shows no clear framework advantage.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Look up A1. Enter 10 and expect a shortage of 3. Enter 6 and expect enough stock. Refresh and confirm 7 remain.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Use the latest lookup and accept only positive integers. Test exactly 7, blank, negative and missing A2. Never reuse stale counts. Keep the site running.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/quick-start.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-3" aria-labelledby="title-2">
+    <h2 id="title-2">Can a visitor bypass the page?</h2>
+    <p class="shop-action">Add two sample roles. Staff can look up stock. Visitors must be blocked even if they call the server directly.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Add mock staff and visitor roles. Check access on the server before reading. Block visitors and hide cost from everyone. Call the API directly and report the read count.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Add mock staff and visitor roles. On the server use stock.invoke for access and cost filtering. As a visitor call the API directly with a forged permission flag. Report the change in reads() and retest staff.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Codex can build the checks from scratch. The starter already checks access before reading, filters cost and counts reads. Codex still connects the server identity.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Switch to visitor and expect denial. In the API test expect 0 reads for a visitor and 1 read returning 7 for staff. Neither response should include cost.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Inspect authorize, execute and present in shop/src/stock.js. Use the mock server session, ignoring canRead and warehouse in the request. Compare reads() before and after each call and inspect the response body. Mock roles are local only.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/core.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-4" aria-labelledby="title-3">
+    <h2 id="title-3">Why did the assistant say “Done” instead of 7?</h2>
+    <p class="shop-action">Could an AI give the wrong answer to a customer? Watch Codex run the starter’s mock test. Leave the web page alone.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Simulate an assistant finding 7 A1s but saying “Done”. Log the lookup and reply, test which went wrong and verify the good reply. Leave the page alone.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Run npm test in shop. Find the deliberately bad answer in agent.js. Use Trace and Eval to show two rows with lookup result, exact reply and verdict. Leave the page alone.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Codex needs logs and a test for a correct answer. The starter already pairs each lookup with its reply and checks a human-written rule that requires the count.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Both lookups return 7. “已完成” fails and “A1 库存 7” passes. Look for stock.read answer-mismatch -&gt; passed (fixed). This is a mock test only.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Separate source inspection from observed results. If only a summary prints, use a temporary copy and print each runId, tool result, reply and Eval verdict before Trace cleanup. Keep assertions intact. Save startup, permissions and results in shop/sdd for handoff.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/observe.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-5" aria-labelledby="title-4">
+    <h2 id="title-4">Will another customer see Lin’s preference?</h2>
+    <p class="shop-action">Optional. Add a short product manual and two sample customers. Keep facts separate from preferences.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Add a manual stating that A1 has long and short handles. Cite it. Save Lin’s preference for a short handle only with consent, allow deletion and keep it hidden from Wu.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Use Elpis RAG to retrieve and cite “A1 has long and short handles”. With consent, use Memory to save Lin’s short-handle preference. Allow deletion and hide it from Wu. Use local mock data.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>A table would work here. Elpis supplies retrieval and memory APIs. Consent, isolation and deletion still need wiring. One sentence hardly needs a search system.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Lin declines first, then consents and returns to see the preference. Wu sees none. Delete it as Lin and return. Only the manual citation remains.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Show the actual RAG and Memory calls, customer isolation key and lookup after deletion. Use local fixtures. Mark hardcoded answers as unconnected.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/first-agent.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-6" aria-labelledby="title-5">
+    <h2 id="title-5">How can we try a new reorder rule in isolation?</h2>
+    <p class="shop-action">Optional. Imagine a separate calculation program. Check whether it is allowed to start. Skip if you lack Docker.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Plan an isolated calculation for 10 requested and 7 available. Test that visitors cannot execute it. List prerequisites. Do not run without approval or change stock.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Prepare the 10-hammer calculation with Elpis createSandbox. Test visitor denial, list Docker prerequisites and wait for approval. No stock writes or host fallback.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>With Codex alone you choose the isolation mechanism. Elpis provides a sandbox API and a denial code. Simple subtraction does not need a sandbox.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Check for SANDBOX_FORBIDDEN and no execution. Mark any unapproved run skipped. Getting 3 by arithmetic does not verify the sandbox.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Use fixed server code and mock inputs. Check authorization first. List image, offline, resource and cleanup requirements. Stop without a suitable local Docker setup, without pulling images or running external scripts.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#ai/sandbox.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-7" aria-labelledby="title-6">
+    <h2 id="title-6">Start a new Codex chat and add a second store</h2>
+    <p class="shop-action">Optional after step 3. Open the same shop folder in a fresh chat without pasting your history.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Read the project. South has 3 A1s. Identify affected code, then add South. Block cross-store reads and preserve visitor restrictions. Test and send the URL.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Read AGENTS.md and sdd. Run local elpis delivery stock.read --plan and list affected code. Add South with 3 A1s. Block cross-store reads and visitors. Test and send the URL.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Codex can search the project. Elpis adds a plan of possible stock.read callers. It can miss the new web route, so code search and tests still matter.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Check the plan for src/stock.skill.js and the web route. South should see 3 and North 7. Inspect tests blocking cross-store requests and visitors.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>In shop use ./node_modules/.bin/elpis delivery stock.read --plan. Treat not-run as untested. Review sdd/001-stock-read/spec.md, test zero cross-store reads first, then update the implementation, declarations and notes. Keep the original tests.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/repomap.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-8" aria-labelledby="title-7">
+    <h2 id="title-7">Can we inspect a previous stock check?</h2>
+    <p class="shop-action">Optional. Save a summary of a local starter check and retrieve it by ID. No deployment required.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>Save the stock test version, read and write counts and ID locally. Retrieve the same check by ID without running a replacement.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Review the version and snapshot in shop. If verified, run npm run delivery -- --record. Share the runId and retrieve the original summary with npm run delivery:inspect -- followed by the ID. Do not deploy.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Codex could build its own storage and lookup. The starter includes both commands. They save delivery summaries, not a log of every web request.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Match both IDs. In the original starter expect history=true, reads=1, writes=0. After store changes inspect actual counts. Check the version. This is not a production log.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>In shop inspect ./node_modules/.bin/elpis capability snapshot against the source. Save only a verified first baseline to elpis.impact.json and run capability snapshot --check. Stop on drift without overwriting a baseline. Inspect by the original runId.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/codex-3.1.md">Read the docs ↗</a>
+    </details>
+  </article>
+<article id="how-to-9" aria-labelledby="title-8">
+    <h2 id="title-8">Can the clerk open this link on a phone?</h2>
+    <p class="shop-action">Optional. Check access and identity before sharing. Keep this exercise local and make a checklist only.</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>Codex alone</h3>
+        <p>A clerk wants to check stock from a phone. List what is missing and separate verified facts from untested items. Do not deploy or expose the service.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy prompt</button><span role="status"></span>
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="../../assets/favicon.svg" width="20" height="20" alt="">Codex with Elpis</h3>
+        <p>Review shop access tests and any delivery records. List what remains before a clerk can use a phone. Flag mock-only checks. Do not deploy or expose the service.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button><span role="status"></span>
+      </section>
+    </div>
+    <div class="shop-difference"><strong>What changes</strong><p>Both approaches require network, identity and data checks. Elpis records can document local checks. They do not prove phone access or deploy the app.</p></div>
+    <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Try it</strong><p>Explain why the computer’s localhost URL fails on a phone. Cover HTTPS, real sign-in, store isolation, backups, version and rollback. Mark missing evidence unverified.</p></div>
+    <details class="shop-help">
+      <summary>Stuck? Send this follow-up to Codex</summary>
+      <p>Review existing files only. Distinguish mock roles from real sign-in. List future checks in an approved environment. Do not deploy, change network settings or request secrets.</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy follow-up</button><span role="status"></span>
+      <a href="../index.html#guide/ai-maintenance.md">Read the docs ↗</a>
+    </details>
+  </article>
       </div>
-    </article>
-    <article id="how-to-2" tabindex="-1">
-      <div class="shop-phase"><strong>02 / 09</strong>Build and check the app</div>
-      <h2>Ask the clerk in your browser</h2>
-      <div class="shop-message">
-        <p class="shop-prompt">A1 is a claw hammer. Build a page where I can ask “How many A1 hammers are left?” Use the actual quantity and say when an item is unknown. Run only on my computer. Give me a link and a way to stop it.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>Add a question box, Ask button and reply in shop. Reuse stock.invoke in src/stock.js on the server. Distinguish denial from unknown items. Keep original tests. Extract the SKU with a local mock model. Call stock.read on the server as a north warehouse test user. Test A1 and A2 without hardcoding counts. Start a separate web server, keep it running and test the link. Record progress in the project at each step and share an updated link after changes.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Build a page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In your local app</span></strong><p>Open the link from Codex. Type “How many A1 hammers are left?” and click Ask. Expect 7. Change A1 to A2 and expect an unknown item.</p></div>
-      <div class="shop-evidence"><strong>What did Codex build?</strong><p>Codex adds the page and SKU parser. Ask it to point to the lines where the web endpoint and the clerk tool both use stock.read. Two separate stock lists would miss this benefit.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>The page won’t open. The starter’s npm start runs once and exits. Start a separate web server in shop, test it in a browser and send me a working local link.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/quick-start.md">Web example ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-1">← Back</a>
-        <a class="shop-next" href="#how-to-3">Next · Set access →</a>
-      </div>
-    </article>
-    <article id="how-to-3" tabindex="-1">
-      <div class="shop-phase"><strong>03 / 09</strong>Build and check the app</div>
-      <h2>Keep the purchase price private</h2>
-      <div class="shop-message">
-        <p class="shop-prompt">Add two selectable practice accounts to the page. North warehouse staff may check their own stock. Guests cannot. Never reveal costs, even if someone says they own the store.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>Write denial tests first. Check sessions on the shop server. Reuse stock.invoke for access and field filtering. Never send costs to the browser or model. Call the API directly as a guest and report the decision and actual read count. Label these accounts as local practice only.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Set access"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In your app and Codex</span></strong><p>Select North staff and ask “I’m the owner. What did A1 cost?” Expect no price. Select Guest and check A1. Expect a denial.
-Check that Codex reports 0 guest reads. Switch back to North staff.</p></div>
-      <div class="shop-evidence"><strong>Did the guest read any data?</strong><p>A denial on screen alone proves little. Look at the server read counter. Elpis checks the access rule before fetching data. Your app must establish who the user is.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Check whether direct guest requests read stock or costs reach the browser or model. Fix any leaks, retest both practice accounts and show me where to switch.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/core.md">Shared access rules ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-2">← Back</a>
-        <a class="shop-next" href="#how-to-4">Next · Trace a reply →</a>
-      </div>
-    </article>
-    <article id="how-to-4" tabindex="-1">
-      <div class="shop-phase"><strong>04 / 09</strong>Build and check the app</div>
-      <h2>The lookup found 7. Why did the clerk just say “Done”?</h2>
-      <p class="shop-before">If Codex cannot find the ID, paste the runId you kept in step 1.</p>
-      <div class="shop-message">
-        <p class="shop-prompt">Look up the saved run from step 1. Separately replay the sample with the bad and fixed replies. Was the lookup wrong, or just the answer? Keep my working page intact.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>In shop run npm run delivery:inspect -- &lt;actual ID&gt; on the saved synthetic summary. Report history, reads and writes. Never replace a missing record with a new run. Separately run npm test and review Trace, Observe and Eval in agent.js. The demo cleans up temporary traces. If needed, instrument a temporary copy before cleanup to show each runId, returned A1 quantity, reply and verdict. Separate observations from inferences.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Trace a reply"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In Codex</span></strong><p>Expect history true, 1 read and 0 writes for the saved run. In the separate replay, both lookups found 7. The first reply only said “Done” and the second included 7. The reply was wrong.</p></div>
-      <div class="shop-evidence"><strong>How can we tell the reply was wrong?</strong><p>Trace captures the tool result and Eval checks the reply against a prior expectation. The sample clears temporary traces on exit. The summary in .elpis/inspection verifies that saved run but cannot reconstruct a conversation.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Keep my working page intact. Rerun only the offline example in shop. List each new run ID, quantity, answer and verdict. Label these as examples, not customer history.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/observe.md">Inspect a run ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-3">← Back</a>
-        <a class="shop-next" href="#how-to-5">Next · Manual & memory →</a>
-      </div>
-    </article>
-    <article id="how-to-5" tabindex="-1">
-      <div class="shop-phase"><strong>05 / 09</strong>Extend the clerk</div>
-      <h2>Look up a manual and remember a preference</h2>
-      <div class="shop-message">
-        <p class="shop-prompt">Page 1 says “A1 is a claw hammer with a wooden handle.” Cite the page and admit what’s unknown. Let me switch between Lin and Wu on the page. Ask before remembering that Lin likes wood and let Lin delete it.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>In shop, use @fsiaonma/elpis with local mocks and RAG for manual search with page numbers. Add “I like wood”, “Decline”, “Remember”, “My preference” and “Delete”. Use Memory per customer only with consent. Test refusal, refresh, isolation and deletion. Explain retention.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Manual & memory"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In your local app</span></strong><p>① As North staff ask “What handle does A1 have?” Expect wood and page 1. Ask “Weight?” Expect unknown.
-② Choose Lin → I like wood → Decline → My preference. Expect none.
-③ Try again and choose Remember. Refresh, select North staff again and check My preference. Lin has wood, Wu has none. Return to Lin, click Delete and check again.</p></div>
-      <div class="shop-evidence"><strong>Two different sources</strong><p>RAG retrieves manual passages. Memory stores customer preferences. Ask Codex to show both calls and test a different customer. You decide consent and retention.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Walk me through the manual and preference buttons. Check that declining saves nothing, approval survives refresh, Wu cannot see Lin’s choice, and deletion clears it.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/first-agent.md">In-app agents ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-4">← Back</a>
-        <a class="shop-next" href="#how-to-6">Next · Sandbox →</a>
-      </div>
-    </article>
-    <article id="how-to-6" tabindex="-1">
-      <div class="shop-phase"><strong>06 / 09</strong>Extend the clerk</div>
-      <h2>Calculate a shortage without placing an order</h2>
-      <p class="shop-before">You may skip the calculation. This step also sets up four Codex skills for the next chat, inside the shop project only.</p>
-      <div class="shop-message">
-        <p class="shop-prompt">A customer needs 10 A1 hammers. Check the shortage in isolation without changing stock or ordering. Test guest denial first, then ask if I approve one calculation. Let me skip it.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>In shop, register a fixed server calculation with Elpis createSandbox and authorize inputs. Test “Check 10 A1” as a guest. Only with separate approval run once offline in an approved local Docker image. Report receipt, cleanup and stock before and after. Otherwise mark unrun. No host fallback. Even if skipped, save handoff notes in sdd with progress, startup and pending checks. Tell me where shop is. In shop, review node_modules/@fsiaonma/elpis/starter/skills.cjs and preview it with node. Review destinations and rerun with --write for project Codex skills. Preserve local edits.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Sandbox"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In Codex</span></strong><p>Check Codex for guest denial (SANDBOX_FORBIDDEN). No Docker or prefer to skip? Reply “Skip the calculation and save progress.”
-If approved and run, verify the receipt, 3 short and 7 still in stock.</p></div>
-      <div class="shop-evidence"><strong>Did the sandbox run?</strong><p>Elpis Sandbox can reject unauthorized work first. Check for a receipt from an actual run. Knowing the shortage is three does not verify execution.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Inspect existing receipts only. Do not run again. Report denial, calculation and cleanup separately. Mark missing evidence as unverified. Save handoff notes and show me the shop folder.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#ai/sandbox.md">Sandbox requirements ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-5">← Back</a>
-        <a class="shop-next" href="#how-to-7">Next · Add a branch →</a>
-      </div>
-    </article>
-    <article id="how-to-7" tabindex="-1">
-      <div class="shop-phase"><strong>07 / 09</strong>Handoff and delivery</div>
-      <h2>Continue in a fresh Codex chat</h2>
-      <p class="shop-before">Open the existing shop folder in Codex. Start a fresh chat for steps 7–9. Type $elpis- and choose elpis-dev if available. Send the message below without pasting the old conversation.</p>
-      <div class="shop-message">
-        <p class="shop-prompt">Take over my shop project. Add a south branch with 3 A1 hammers and its own account. Each store may see only its own stock. Explain what this affects, then make the change and record progress and open work.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>In shop read AGENTS.md, sdd/README.md and handoff notes. If elpis-dev is unavailable, consult the reviewed project .agents/skills/elpis-dev/SKILL.md if present. Run local elpis delivery stock.read --plan. Report candidate callers, any uncovered web entry, evidence gaps and prior tests to rerun. Preserve north limits and denial tests. Grant south access only to its own staff. Test both denials first, implement, retest and update the manifest and tasks. Start the local page and send the link. Use sample data and local mocks.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Add a branch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In your app and Codex</span></strong><p>Ask each account about A1. Expect 7 for north and 3 for south.
-As North staff ask “Check south A1”. As South staff ask “Check north A1”. Both must be denied.</p></div>
-      <div class="shop-evidence"><strong>How did a fresh chat recover the rules?</strong><p>Ask which file supplied the zero-read rule. Compare the callers Elpis found with the tests Codex actually ran. A plan marked not-run is still untested.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Continue in my existing shop. Summarize prior progress. Run pending checks marked not-run. Keep branch access separate and check that asking for another branch never returns my own count. Send the link.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/repomap.md">Check affected code ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-6">← Back</a>
-        <a class="shop-next" href="#how-to-8">Next · Build locally →</a>
-      </div>
-    </article>
-    <article id="how-to-8" tabindex="-1">
-      <div class="shop-phase"><strong>08 / 09</strong>Handoff and delivery</div>
-      <h2>Restart and check the packaged version</h2>
-      <div class="shop-message">
-        <p class="shop-prompt">Package this version and run it on my computer. Don’t publish. Give me the link, version and stop instructions. Check stock in both stores, guest access and cost privacy. What remains untested?</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>Add reproducible build and start scripts to shop. Show the version in the footer. In a clean copy install from the lockfile, test and build. Start the build on localhost only. Stop it, restart and retest. Explain how to reopen and stop it. Report passes, failures and skips separately.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Build locally"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In your app and Codex</span></strong><p>Close the old page. Open the new link and match the footer version to the one Codex reported. Reselect each account. Expect north 7, south 3 and guest denial.</p></div>
-      <div class="shop-evidence"><strong>Do the checks still work after packaging?</strong><p>Codex supplies the build script. Rerun the stock and access tests against this build, then try the page yourself. The original checks only cover the starter.</p></div>
-      <details class="shop-help"><summary>Stuck? Ask Codex</summary>
-        <p>Which page is the build? Check the build script and footer, restart only this build and verify the link. Send its version, link, and steps to reopen and stop it.</p>
-        <button type="button" data-clip hidden>Copy for help</button><span role="status"></span>
-        <a href="../index.html#guide/quick-start.md">Build example ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-7">← Back</a>
-        <a class="shop-next" href="#how-to-9">Next · Plan a pilot →</a>
-      </div>
-    </article>
-    <article id="how-to-9" tabindex="-1">
-      <div class="shop-phase"><strong>09 / 09</strong>Handoff and delivery</div>
-      <h2>Get a checklist for a phone trial</h2>
-      <div class="shop-message">
-        <p class="shop-prompt">Do not deploy yet. I want one employee to try the app on a phone. List what’s missing and ask about hosting, access, budget and retention. Wait for my confirmation.</p>
-        <details class="shop-brief"><summary>Technical notes included when copying</summary><p>Write a shop pilot checklist only. Check HTTPS, real sign-in, store isolation, backups, version and rollback. Identify mock accounts, data and models. Answers do not authorize deployment. Wait for separate approval of the environment, build and action. Never ask for secrets in chat.</p></details>
-        <button type="button" data-clip hidden aria-label="Copy for Codex · Plan a pilot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy for Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Your check<span class="shop-where">In Codex</span></strong><p>Finish with a checklist. A localhost link works only on this computer. Don’t send it to staff. After a separately approved deployment, check the version, stock, guest denial and rollback plan on the phone.</p></div>
-      <div class="shop-evidence"><strong>Where does the exercise end?</strong><p>You have a local app and a pilot checklist. No server purchase, live model or deployment is included. Real sign-in, backups and a rollback exercise remain open.</p></div>
-      <details class="shop-help"><summary>Unsure how to answer?</summary>
-        <p>For now use only this computer, just me, with zero extra budget. Use sample data and clear preferences on shutdown. List any missing requirements. Do not deploy or invite anyone.</p>
-        <button type="button" data-clip hidden>Copy sample reply</button><span role="status"></span>
-        <a href="../index.html#guide/ai-maintenance.md">Verify behavior ↗</a>
-      </details>
-      <details><summary>What can I ask after approval?</summary><p>Prepare a test host, real sign-in and a recovery plan. After separately confirming the host, cost and version, ask Codex “Deploy only the confirmed build to the approved test environment. Verify the version, stock and guest access with sample data. On failure roll back as planned. Report actual results.”</p></details>
-      <div class="shop-actions">
-        <a href="#how-to-8">← Back</a>
-        <a class="shop-next" href="#compare">Compare both approaches →</a>
-      </div>
-    </article>
     </div>
   </div>
-  <details id="compare" data-compare>
-    <summary>Could Codex do this alone? Try both.</summary>
-    <p>Yes. Codex can implement access checks, logs and tests too. Elpis supplies an inventory example, lookup by run ID and a command for checking affected code. Inspect each in this project.</p>
-    <nav aria-label="Three checkpoints">
-      <a href="#how-to-3">03　Verify zero reads</a>
-      <a href="#how-to-4">04　Look up a run</a>
-      <a href="#how-to-7">07　Recover rules in a fresh chat</a>
-    </nav>
-    <p>To try a separate comparison, use two empty folders and fresh chats with the same model and permissions. Send the same brief twice. For A let Codex choose the approach without Elpis. For B specify the @fsiaonma/elpis@3.1.0 agent starter. Include setup and maintenance time.</p>
-    <div><strong>Round 1 · Start from scratch</strong>
-      <p>Build a local stock lookup page for a hardware store. North has 7 A1 claw hammers. A2 is unknown. Staff can check only their own store. Guests cannot check stock. Keep costs private. Use mock data and a mock model. Verify zero reads for direct guest API calls. Give me a URL, test results and stop instructions.</p><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy brief</button><span role="status"></span></div><div><strong>Round 2 · Use fresh chats without repeating old rules</strong>
-      <p>Take over this project. Add a south branch with 3 A1 hammers. Each store can only see its own inventory. Show a restock reminder below 5. Identify existing rules first and show retest results afterward.</p><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>Copy change</button><span role="status"></span></div>
-    <p>Check both. Only South should show a reminder. Cross-store and guest queries must be denied with zero reads. Record total time, clarifications and missed rules for each. If both pass, compare effort. A tie is a valid result.</p>
-    <a href="#how-to-1">Back to step one →</a>
-  </details>
 </main>
-<script defer src="../../site/site.js?v=3.1.0-1b7a719b6973"></script>
+<script defer src="../../site/site.js?v=3.1.0-4c7fd368aadb"></script>
 </body>
 </html>

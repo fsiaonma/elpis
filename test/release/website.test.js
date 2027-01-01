@@ -57,40 +57,36 @@ it('五金店教程从首页首屏和全站导航可达，每一步有需求、�
 		steps.forEach(([html, id], i) => {
 			assert.equal(id, 'how-to-' + (i + 1));
 			assert.ok(lesson.includes('href="#' + id + '"'));
-			for (const key of ['data-clip', 'shop-check', 'shop-brief', 'shop-help', 'shop-evidence', 'shop-where']) assert.ok(html.includes(key), id + key);
+			for (const key of ['data-clip', 'shop-check', 'shop-difference', 'shop-help']) assert.ok(html.includes(key), id + key);
 		});
 		for (const word of ['@fsiaonma/elpis', 'starter/start.cjs', 'A1', 'stock.read', 'Trace', 'runId', 'Eval', 'Memory', 'RAG',
 			'createSandbox', 'SANDBOX_FORBIDDEN', 'Docker', 'AGENTS.md', 'HTTPS']) assert.ok(lesson.includes(word), word);
-		assert.match(steps[0][0], /answer-mismatch -&gt; passed \(fixed\)/);
 		assert.match(steps[8][0], prefix ? /do not deploy/i : /不要部署/);
 	}
 });
 
-it('五金店店主能看懂示例、切换身份、交接进度并区分试算、打包和发布', () => {
+it('每一步都能看见同一需求的两种说法、真实差异和亲手验收方式', () => {
 	for (const en of [false, true]) {
 		const lesson = read(en ? 'en/tutorial/index.html' : 'tutorial/index.html');
+		assert.match(lesson, en ? /short by 3/i : /还差 3 把/);
 		const steps = [...lesson.matchAll(/<article id="how-to-\d+"[\s\S]*?<\/article>/g)].map(([html]) => html);
-		const section = (i, name) => steps[i - 1].split('class="shop-' + name + '"')[1].split('</p>')[0];
-		assert.match(steps[0], en ? /same chat/i : /同一.*对话/);
-		assert.match(section(1, 'check'), en ? /0 reads/ : /读取 0 次/);
-		assert.match(section(2, 'brief'), en ? /keep .*running/i : /保持.*运行/);
-		assert.match(section(3, 'check'), en ? /switch back/i : /切回北仓/);
-		assert.match(section(4, 'prompt'), en ? /step 1/i : /第 1 步/);
-		const preference = section(5, 'check');
-		for (const action of en ? ['Lin', 'Wu', 'Decline', 'Remember', 'Delete'] : ['小林', '小吴', '不同意', '同意记住', '删除']) {
-			assert.ok(preference.includes(action), action);
+		for (const step of steps) {
+			assert.match(step, en ? /Codex alone/ : /直接和 Codex 聊/);
+			assert.match(step, en ? /Codex with Elpis/ : /用 Elpis 跟做/);
+			assert.match(step, /class="shop-plain"[\s\S]*?data-clip[\s\S]*?class="shop-elpis"[\s\S]*?data-clip/);
+			assert.match(step, /class="shop-difference"[\s\S]+class="shop-check"[\s\S]+class="shop-help"[\s\S]+data-clip/);
 		}
-		assert.match(section(6, 'brief'), en ? /handoff/i : /交接/);
-		assert.match(section(6, 'check'), en ? /skip/i : /跳过/);
-		assert.match(section(7, 'before'), /shop/);
-		assert.match(section(7, 'check'), en ? /south.*north/i : /查南店 A1.*查北仓 A1/);
-		assert.match(section(8, 'check'), en ? /version/i : /版本/);
-		assert.match(section(9, 'check'), en ? /localhost/i : /本机地址/);
-		assert.match(section(9, 'help'), en ? /do not deploy/i : /不部署/);
-		const later = steps[8].split('</button>').at(-1);
-		assert.match(later, en ? /approved test environment.*roll back/i : /已批准的测试环境.*回退/);
-		assert.ok(!later.includes('data-clip'));
-		for (const step of steps) assert.match(step, /class="shop-help"[\s\S]+data-clip/);
+		assert.match(steps[0], /@fsiaonma\/elpis@3.1.0/);
+		assert.match(steps[0], /A2/);
+		assert.match(steps[0], /CAPABILITY_NOT_FOUND/);
+		assert.match(steps[1], /10.*3.*6/);
+		assert.match(steps[2], en ? /0 reads/ : /读取 0 次/);
+		assert.match(steps[3], /answer-mismatch -&gt; passed \(fixed\)/);
+		assert.match(steps[4], en ? /Lin.*Wu.*[Dd]elete/ : /小林.*小吴.*删除/);
+		assert.match(steps[5], en ? /skip/i : /跳过/);
+		assert.match(steps[6], /stock.read --plan/);
+		assert.match(steps[7], en ? /version/i : /版本/);
+		assert.match(steps[8], en ? /localhost/i : /本机地址/);
 	}
 });
 

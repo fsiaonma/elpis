@@ -12,24 +12,14 @@
     copy.hidden = false;
     copy.onclick = async () => {
       const block = copy.previousElementSibling;
-      const shopMessage = block.matches('.shop-brief');
-      const text = shopMessage
-        ? block.previousElementSibling.textContent + '\n\n' + block.querySelector('p').textContent
-        : block.textContent;
+      const text = block.textContent;
       const status = copy.nextElementSibling;
       try {
         await navigator.clipboard.writeText(text);
         copy.classList.add('copied');
         status.textContent = document.documentElement.lang === 'en' ? 'Copied' : '已复制';
       } catch {
-        if (shopMessage) {
-          block.open = true;
-          const range = document.createRange();
-          range.setStartBefore(block.previousElementSibling);
-          range.setEndAfter(block);
-          getSelection().removeAllRanges();
-          getSelection().addRange(range);
-        } else getSelection().selectAllChildren(block);
+        getSelection().selectAllChildren(block);
         const english = document.documentElement.lang === 'en';
         status.textContent = tutorial
           ? (english ? 'Selected. Copy manually.' : '已选中，请手动复制')
@@ -40,43 +30,60 @@
   }
 
   if (tutorial) {
+    const en = document.documentElement.lang === 'en';
     const steps = [...tutorial.querySelectorAll('article')];
-    const compare = document.getElementById('compare');
-    const resume = document.querySelector('[data-resume]');
-    const key = 'elpis-shop-v1-step';
-    function restore() {
-      try {
-        const id = localStorage.getItem(key);
-        const i = steps.findIndex(step => step.id === id);
-        resume.hidden = i < 1;
-        if (i > 0) {
-          resume.href = '#' + id;
-          resume.querySelector('span').textContent = String(i + 1);
-        }
-      } catch { resume.hidden = true; }
-    }
+    const links = [...tutorial.querySelectorAll('.shop-steps a')];
+    const pane = tutorial.querySelector('.shop-content');
+    const select = tutorial.querySelector('select');
+    const moves = tutorial.querySelectorAll('[data-move]');
+    let current = -1;
     function lesson() {
-      const hash = location.hash;
-      const match = steps.find(step => '#' + step.id === hash);
-      const active = match || steps[0];
-      if (hash !== '#compare') {
-        for (const item of steps) item.hidden = item !== active;
-        tutorial.querySelector('[aria-current]')?.removeAttribute('aria-current');
-        tutorial.querySelector('.shop-steps a[href="#' + active.id + '"]').setAttribute('aria-current', 'step');
-      }
-      language.href = homeLanguage + hash;
-      if (match) {
-        try { localStorage.setItem(key, active.id); } catch { /* optional */ }
-        restore();
-        active.focus({preventScroll:true});
-        tutorial.querySelector('.shop-body').scrollIntoView();
-      } else if (hash === '#compare') {
-        compare.open = true;
-        compare.scrollIntoView();
-      } else window.scrollTo(0, 0);
+      const index = Math.max(0, steps.findIndex(step => '#' + step.id === location.hash));
+      if (current === index) return;
+      current = index;
+      steps.forEach((step,i) => {
+        step.hidden = i !== index;
+        if (i === index) links[i].setAttribute('aria-current','step');
+        else links[i].removeAttribute('aria-current');
+      });
+      select.selectedIndex = index;
+      moves[0].disabled = index === 0;
+      moves[1].disabled = index === steps.length - 1;
+      const core = index < 4;
+      const group = core ? (en ? 'Step' : '基础练习') : (en ? 'Optional' : '进阶选做');
+      tutorial.querySelector('.shop-progress').textContent = group + '  ' + (core ? index+1 : index-3) + (core ? ' / 4' : ' / 5');
+      language.href = homeLanguage + location.hash;
+      pane.scrollTop = 0;
     }
-    restore();
-    window.addEventListener('hashchange', lesson);
+    // The fragment is a shareable address. Only the reading pane changes position.
+    function navigate(index) {
+      if (index === current || !steps[index]) return;
+      history.pushState(null, '', '#' + steps[index].id);
+      lesson();
+    }
+    links.forEach((link,i) => link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      navigate(i);
+    });
+    select.onchange = () => navigate(select.selectedIndex);
+    for (const button of moves) button.onclick = () => navigate(current + Number(button.dataset.move));
+    window.addEventListener('popstate',lesson);
+    window.addEventListener('hashchange',lesson);
+    const quantity = tutorial.querySelector('.quantity b');
+    const output = tutorial.querySelector('output');
+    const adjust = tutorial.querySelectorAll('[data-adjust]');
+    for (const button of adjust) button.onclick = () => {
+      const count = Number(quantity.textContent) + Number(button.dataset.adjust);
+      quantity.textContent = count;
+      adjust[0].disabled = count <= 1;
+      adjust[1].disabled = count >= 99;
+      output.classList.toggle('enough', count <= 7);
+      output.textContent = count > 7 ? (en ? 'Short by ' + (count-7) : '还差 ' + (count-7) + ' 把')
+        : count === 7 ? (en ? 'Exact fit' : '刚好够卖') : (en ? 'Enough' : '够卖');
+    };
+    tutorial.querySelector('.shop-controls').hidden = false;
+    site.classList.add('in-session');
     lesson();
     return;
   }

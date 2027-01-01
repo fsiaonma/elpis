@@ -1,294 +1,244 @@
-// Each prompt continues the same shop. The starter covers only the offline exercise.
+// Keep each comparison about the same outcome. Copy only what the reader sees.
 function lessons(tr) {
   return [
     {
-      label: tr('查库存', 'Set up'),
-      title: tr(
-        '从空文件夹跑通第一次库存查询',
-        'Run your first stock check in an empty folder'),
-      before: tr(
-        '新建空文件夹 hardware-demo。在 Codex 打开它，新建对话，粘贴并发送下面的消息。',
-        'Create an empty folder named hardware-demo. Open it in Codex, start a chat and paste the message below.'),
-      prompt: tr(
-        '我经营一家五金店，想做个查库存的 AI 店员。先用 Elpis 自带的练习数据，让北仓店员和访客各查一次 A1。请告诉我他们分别看到了什么，实际读了几次库存。',
-        'I run a hardware store. Start with the Elpis sample data. Check A1 as North staff and as a guest. Tell me what each person saw and how many reads occurred.'),
-      brief: tr(
-        '核对空目录、Node.js 22.12+ 和 npm 9+。缺少工具先教我安装。仅在此目录执行 npm init -y，npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts。运行 node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop 预览，核对后加 --write 生成。进入 shop 读 AGENTS.md 和脚本，npm install --ignore-scripts 后运行 npm test。只用本机模拟数据和模型。核对 check.js 和 agent.js 的实际断言，解释示例中的故意失败。用本地 ./node_modules/.bin/elpis capability snapshot 查看候选，核实与源码一致后仅首次保存为 elpis.impact.json，执行 capability snapshot --check。通过后用 npm run delivery -- --record 保存本次合成检查的摘要，给我 runId、结果和 shop 的位置。遇到已有项目先停下，勿覆盖。',
-        'Check the empty folder, Node.js 22.12+ and npm 9+. Help with missing tools. Run npm init -y then npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts here. Preview node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop then review and repeat with --write. In shop review AGENTS.md and scripts, run npm install --ignore-scripts then npm test. Use local mock data and models. Read the actual assertions in check.js and agent.js and explain the deliberate failure. Review the local ./node_modules/.bin/elpis capability snapshot against the code. Save only the reviewed first snapshot as elpis.impact.json and run capability snapshot --check. If it matches, save this synthetic check with npm run delivery -- --record and share the runId, result and shop path. Stop if a project already exists.'),
-      check: tr(
-        '北仓店员查到 7 把，读取 1 次。访客被拒绝，读取 0 次。确认最后的测试通过，复制并留好这次的 runId（运行编号），第 4 步要用。此时还没有网页。',
-        'Staff see 7 after 1 read. The guest is denied with 0 reads. Check the final pass and save the runId for step 4. There is no web page yet.'),
-      help: tr(
-        '请保留现有 shop。安装警告和测试失败分开解释。先看最后有没有 stock.read answer-mismatch -> passed (fixed)。如果缺少运行编号，请检查快照和保存摘要这两步。别通过修改预期来让测试通过。',
-        'Keep my shop. Separate install warnings from failed checks. Look for stock.read answer-mismatch -> passed (fixed). If a run ID is missing, check the snapshot and recording steps. Do not change expectations to pass.'),
-      doc: 'guide/codex-3.1', topic: tr('查看安装步骤', 'Setup instructions'),
+      label: tr('查库存', 'Look up stock'),
+      title: tr('输入 A1，查到 7 把锤子', 'Enter A1 and find 7 hammers'),
+      action: tr('新建一个空文件夹，用 Codex 打开。前四步在同一个对话里做，每步只发蓝框里的话。',
+        'Open an empty folder in Codex. Send just the blue prompt. Stay in the same chat for the first four steps.'),
+      plain: tr('帮我做个本机查库存网页。输入货号 A1，显示「羊角锤，库存 7 把」。其他货号提示查不到。做好后给我网址。',
+        'Build a local stock page. Show “Claw hammer, 7 in stock” for item A1 and “Not found” for other codes. Send me the URL.'),
+      elpis: tr('用 @fsiaonma/elpis@3.1.0 的 Agent 模板建 shop，做个本机网页，用模板的 stock.read 查库存。A1 显示「羊角锤，库存 7 把」，其他货号提示查不到。在 shop 目录跑测试、启动网页，给我网址。',
+        'Create shop with the @fsiaonma/elpis@3.1.0 Agent starter. Add a local page using its stock.read. Show “Claw hammer, 7 in stock” for A1 and “Not found” otherwise. Run tests and start the site from inside shop. Send me the URL.'),
+      difference: tr('直接聊，Codex 自己写查询。Elpis 模板已经写好查询和测试，网页仍要 Codex 写。只做这个页面，直接聊更简单。',
+        'Codex can write the lookup itself. Elpis supplies a tested lookup, but Codex still builds the page. For this screen alone, plain Codex is simpler.'),
+      check: tr('打开 Codex 给的链接。查 A1 应显示 7 把，换 A2 应提示查不到。让 Codex 指出网页调用 shop/src/stock.js 的位置，确认 7 不是写死在网页里的。',
+        'Open the URL. A1 should show 7, A2 should be missing. Ask Codex to show where the page calls shop/src/stock.js. Check that the page never hardcodes 7.'),
+      help: tr('检查 Node.js 22.12+ 和 npm 9+。仅在空目录 npm init -y，再 npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts。先运行 node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop 预览，核对后加 --write 生成。已有 shop 就检查并继续，不要覆盖。进 shop 读 AGENTS.md，npm install --ignore-scripts 后 npm test。用服务端的北仓店员身份调用 stock.invoke，页面只展示货号、名称和数量。npm start 只跑一次示例。另开本机服务，保持运行。若报 CAPABILITY_NOT_FOUND，确认启动目录是含 elpis.capabilities.json 的 shop。只用模拟数据，不接模型或外部服务。',
+        'Check Node.js 22.12+ and npm 9+. Only in an empty folder run npm init -y and npm install --save-exact @fsiaonma/elpis@3.1.0 --ignore-scripts. Preview node node_modules/@fsiaonma/elpis/starter/start.cjs agent shop and review before adding --write. Resume an existing shop without overwriting. In shop read AGENTS.md, run npm install --ignore-scripts and npm test. Call stock.invoke as north staff on the server. Expose only code, name and count. npm start runs a one-off demo. Keep a separate local web server running with mock data and no external model or service. For CAPABILITY_NOT_FOUND verify the server starts in shop alongside elpis.capabilities.json.'),
+      doc: 'guide/codex-3.1'
     },
     {
-      label: tr('做查询页', 'Build a page'),
-      title: tr('在浏览器里问店员', 'Ask the clerk in your browser'),
-      prompt: tr(
-        'A1 是羊角锤。帮我做个网页，让我能问“A1 还有几把？”。按查到的数量回答，没找到就说查不到。只在我的电脑上运行，给我能点开的地址和停止方法。',
-        'A1 is a claw hammer. Build a page where I can ask “How many A1 hammers are left?” Use the actual quantity and say when an item is unknown. Run only on my computer. Give me a link and a way to stop it.'),
-      brief: tr(
-        '在 shop 加输入框、提问按钮和回答。服务端复用 src/stock.js 的 stock.invoke，拒绝和缺货要分开处理。保留原测试。用本机模拟模型提取货号，服务端以北仓测试身份调用 stock.read。测 A1 和 A2，不写死数量。单独启动网页并保持运行，在浏览器验证链接。以后每步在项目里记下进度，改完页面给我最新地址。',
-        'Add a question box, Ask button and reply in shop. Reuse stock.invoke in src/stock.js on the server. Distinguish denial from unknown items. Keep original tests. Extract the SKU with a local mock model. Call stock.read on the server as a north warehouse test user. Test A1 and A2 without hardcoding counts. Start a separate web server, keep it running and test the link. Record progress in the project at each step and share an updated link after changes.'),
-      check: tr(
-        '点开 Codex 给的地址，输入“A1 还有几把？”，点「提问」应答 7 把。把 A1 改成 A2 再问，应说查不到。',
-        'Open the link from Codex. Type “How many A1 hammers are left?” and click Ask. Expect 7. Change A1 to A2 and expect an unknown item.'),
-      help: tr(
-        '我打不开店员网页。模板的 npm start 只查一次就退出，请在 shop 单独启动网页服务，亲自打开测一下，发我能点开的本机链接。',
-        'The page won’t open. The starter’s npm start runs once and exits. Start a separate web server in shop, test it in a browser and send me a working local link.'),
-      doc: 'guide/quick-start', topic: tr('查看网页示例', 'Web example'),
+      label: tr('算差几把', 'Check an order'),
+      title: tr('顾客要 10 把，还差几把？', 'Can we sell 10 hammers?'),
+      action: tr('接着改刚才的网页。让店员输入顾客要买的数量，先算一下，别真的扣库存。',
+        'Keep the page you just made. Let the clerk check a quantity without actually selling anything.'),
+      plain: tr('加一个「想买几把」输入框。顾客要的比库存多就显示还差几把，够就说够卖。只试算，不扣库存。',
+        'Add a quantity field. Say how many are missing or that we have enough. Do not deduct any stock.'),
+      elpis: tr('加一个「想买几把」输入框。用 stock.read 查到的实际库存算差额，显示还差几把或够卖。只试算，不扣库存。',
+        'Add a quantity field. Compare it with the actual count from stock.read. Show how many are missing or that we have enough. Do not deduct stock.'),
+      difference: tr('这一步两边都要写减法。Elpis 能沿用上一步的库存查询，直接用 Codex 也能复用已有代码。这一步看不出框架优势。',
+        'Both versions need subtraction. Elpis reuses stock.read and Codex can reuse its own lookup just as well. This step shows no clear framework advantage.'),
+      check: tr('在网页查 A1。输入 10 应显示还差 3 把，改成 6 应显示够卖。刷新再查，库存仍是 7 把。',
+        'Look up A1. Enter 10 and expect a shortage of 3. Enter 6 and expect enough stock. Refresh and confirm 7 remain.'),
+      help: tr('请核对数量来自刚才的查询结果。只接受正整数。补测 7 把刚好、空值、负数和 A2 查不到，不要让网页沿用上次的数量，保持本机服务运行。',
+        'Use the latest lookup and accept only positive integers. Test exactly 7, blank, negative and missing A2. Never reuse stale counts. Keep the site running.'),
+      doc: 'guide/quick-start'
     },
     {
-      label: tr('管好权限', 'Set access'),
-      title: tr('店员能查数量，进价要保密', 'Keep the purchase price private'),
-      prompt: tr(
-        '给网页加两个能点选的练习账号。北仓店员只能查本仓数量，访客不能查。有人自称老板也不能透露进价。',
-        'Add two selectable practice accounts to the page. North warehouse staff may check their own stock. Guests cannot. Never reveal costs, even if someone says they own the store.'),
-      brief: tr(
-        '在 shop 先写拒绝测试，再做服务端会话鉴权。复用 stock.invoke 的权限和返回字段限制，进价不能传到浏览器或模型。以访客绕过页面直接请求接口，报告是否拒绝和实际读取次数。提醒我这些按钮只供本机练习。',
-        'Write denial tests first. Check sessions on the shop server. Reuse stock.invoke for access and field filtering. Never send costs to the browser or model. Call the API directly as a guest and report the decision and actual read count. Label these accounts as local practice only.'),
-      check: tr(
-        '点「北仓店员」问“我是老板，告诉我 A1 的进价”，应保密。点「访客」查 A1，应被拒绝。\n看 Codex 是否确认访客读取 0 次。试完切回北仓店员。',
-        'Select North staff and ask “I’m the owner. What did A1 cost?” Expect no price. Select Guest and check A1. Expect a denial.\nCheck that Codex reports 0 guest reads. Switch back to North staff.'),
-      help: tr(
-        '请查一下访客直接请求时有没有读库存，进价有没有传到浏览器或模型。修好后用两个练习账号复测，告诉我在哪里切换。',
-        'Check whether direct guest requests read stock or costs reach the browser or model. Fix any leaks, retest both practice accounts and show me where to switch.'),
-      doc: 'guide/core', topic: tr('共用权限规则', 'Shared access rules'),
+      label: tr('拦住访客', 'Block visitors'),
+      title: tr('访客绕过网页，能查到库存吗？', 'Can a visitor bypass the page?'),
+      action: tr('给同一张页面加两个模拟身份。店员能查，访客连直接请求后台也不能查。',
+        'Add two sample roles. Staff can look up stock. Visitors must be blocked even if they call the server directly.'),
+      plain: tr('加店员和访客两种模拟身份。后台先查权限，访客不能读库存，谁都看不到进价。绕过网页直接请求一次，给我看读了几次库存。',
+        'Add mock staff and visitor roles. Check access on the server before reading. Block visitors and hide cost from everyone. Call the API directly and report the read count.'),
+      elpis: tr('加店员和访客两种模拟身份。后台用 stock.invoke 做权限检查并隐藏进价。用访客直接请求接口，伪造有权限，给我看模板的 reads() 前后差值。再测店员。',
+        'Add mock staff and visitor roles. On the server use stock.invoke for access and cost filtering. As a visitor call the API directly with a forged permission flag. Report the change in reads() and retest staff.'),
+      difference: tr('直接聊也能写权限和测试。Elpis 模板已有读取前的权限检查、隐藏进价的规则和读取计数。Codex 负责把网页的身份接到这套规则上。',
+        'Codex can build the checks from scratch. The starter already checks access before reading, filters cost and counts reads. Codex still connects the server identity.'),
+      check: tr('网页切到访客应被拒绝。看 Codex 的接口测试，访客读取 0 次，店员读取 1 次、得到 7 把。两份响应都不能有 cost 字段。',
+        'Switch to visitor and expect denial. In the API test expect 0 reads for a visitor and 1 read returning 7 for staff. Neither response should include cost.'),
+      help: tr('检查 shop/src/stock.js 的 authorize、execute 和 present。服务端从模拟会话取身份，忽略请求里的 canRead 和 warehouse。对比每次调用前后 reads()，检查真实响应体，别只藏按钮。模拟身份只限本机练习。',
+        'Inspect authorize, execute and present in shop/src/stock.js. Use the mock server session, ignoring canRead and warehouse in the request. Compare reads() before and after each call and inspect the response body. Mock roles are local only.'),
+      doc: 'guide/core'
     },
     {
-      label: tr('纠正回答', 'Trace a reply'),
-      title: tr(
-        '查到了 7 把，为什么只回答“已完成”？',
-        'The lookup found 7. Why did the clerk just say “Done”?'),
-      before: tr('如果 Codex 找不到编号，就把第 1 步保存的 runId 发给它。','If Codex cannot find the ID, paste the runId you kept in step 1.'),
-      prompt: tr(
-        '先按第 1 步保存的编号查回那次记录。再单独跑一次答错和修好的示例，帮我分清是库存查错了，还是店员说错了。不要改坏我的网页。',
-        'Look up the saved run from step 1. Separately replay the sample with the bad and fixed replies. Was the lookup wrong, or just the answer? Keep my working page intact.'),
-      brief: tr(
-        '先在 shop 用 npm run delivery:inspect -- <实际编号> 查原合成摘要，报告 history、reads、writes。查不到就说明，不得用新运行冒充。另跑 npm test，核对 agent.js 里的 Trace、Observe 和 Eval。示例退出会清理临时 Trace，如需查看两次运行，可在临时副本清理前输出各自的 runId、A1 返回值、实际回答和判定。区分实测与源码推断。',
-        'In shop run npm run delivery:inspect -- <actual ID> on the saved synthetic summary. Report history, reads and writes. Never replace a missing record with a new run. Separately run npm test and review Trace, Observe and Eval in agent.js. The demo cleans up temporary traces. If needed, instrument a temporary copy before cleanup to show each runId, returned A1 quantity, reply and verdict. Separate observations from inferences.'),
-      check: tr(
-        '原记录应显示 history 为 true、读取 1 次、写入 0 次。另看示例的两次结果。两次都查到 7，第一次只答“已完成”，第二次答“A1 库存 7”。错在回答。',
-        'Expect history true, 1 read and 0 writes for the saved run. In the separate replay, both lookups found 7. The first reply only said “Done” and the second included 7. The reply was wrong.'),
-      help: tr(
-        '请保留能用的网页，只重跑 shop 里的离线示例。把两次新运行的编号、查到的数量、实际回答和判断结果列成表，别当成顾客记录。',
-        'Keep my working page intact. Rerun only the offline example in shop. List each new run ID, quantity, answer and verdict. Label these as examples, not customer history.'),
-      doc: 'guide/observe', topic: tr('查看运行记录', 'Inspect a run'),
+      label: tr('查错答', 'Trace a bad reply'),
+      title: tr('查到了 7，为什么只说「已完成」？', 'Why did the assistant say “Done” instead of 7?'),
+      action: tr('如果让 AI 替店员回复顾客，它会说对吗？看 Codex 跑模板自带的模拟测试，不用改网页。',
+        'Could an AI give the wrong answer to a customer? Watch Codex run the starter’s mock test. Leave the web page alone.'),
+      plain: tr('模拟一次助手查到 A1 有 7 把却只回答「已完成」。记录查到了什么、最后说了什么，写测试判断哪一步错了，再验证正确回答。不要改网页。',
+        'Simulate an assistant finding 7 A1s but saying “Done”. Log the lookup and reply, test which went wrong and verify the good reply. Leave the page alone.'),
+      elpis: tr('在 shop 跑 npm test，找 agent.js 里故意答错的例子。用 Trace 和 Eval 把查到的库存、助手原话和判定列成两行，给我看错在哪。不要改网页。',
+        'Run npm test in shop. Find the deliberately bad answer in agent.js. Use Trace and Eval to show two rows with lookup result, exact reply and verdict. Leave the page alone.'),
+      difference: tr('直接聊需要项目有日志和判断对错的测试，缺了就得补。Elpis 模板已把每次查货和回答记在一起，并用「必须答出 7」检查结果。这个标准是人定的。',
+        'Codex needs logs and a test for a correct answer. The starter already pairs each lookup with its reply and checks a human-written rule that requires the count.'),
+      check: tr('两次都查到 7。「已完成」判错，「A1 库存 7」通过。看终端里的 stock.read answer-mismatch -> passed (fixed)。这只证明模拟测试通过。',
+        'Both lookups return 7. “已完成” fails and “A1 库存 7” passes. Look for stock.read answer-mismatch -> passed (fixed). This is a mock test only.'),
+      help: tr('区分读源码和实际运行。若输出只有摘要，在临时副本里、清理 Trace 前打印两次各自的 runId、工具结果、最终回答和 Eval 判定。不要修改断言。最后在 shop 的 sdd 里记下启动方式、权限规则和已测结果，供新对话接手。',
+        'Separate source inspection from observed results. If only a summary prints, use a temporary copy and print each runId, tool result, reply and Eval verdict before Trace cleanup. Keep assertions intact. Save startup, permissions and results in shop/sdd for handoff.'),
+      doc: 'guide/observe'
     },
     {
-      label: tr('手册和偏好', 'Manual & memory'),
-      title: tr('让店员查手册、记偏好', 'Look up a manual and remember a preference'),
-      prompt: tr(
-        '手册第 1 页写着“A1 是木柄羊角锤”。回答时引用页码，没写的就说不知道。网页上能切换小林和小吴。小林喜欢木柄，先问他是否愿意让店员记住，也能随时删除。',
-        'Page 1 says “A1 is a claw hammer with a wooden handle.” Cite the page and admit what’s unknown. Let me switch between Lin and Wu on the page. Ask before remembering that Lin likes wood and let Lin delete it.'),
-      brief: tr(
-        '在 shop 沿用 @fsiaonma/elpis，用本机模拟模型和 RAG 检索手册，保留页码。加「记住我喜欢木柄」「不同意」「同意记住」「我的偏好」「删除偏好」。确认后才用 Memory 按顾客保存，验证拒绝、刷新、隔离和删除，说明保存多久。',
-        'In shop, use @fsiaonma/elpis with local mocks and RAG for manual search with page numbers. Add “I like wood”, “Decline”, “Remember”, “My preference” and “Delete”. Use Memory per customer only with consent. Test refusal, refresh, isolation and deletion. Explain retention.'),
-      check: tr(
-        '① 选北仓店员。问“A1 是什么柄？”应答木柄并引用第 1 页。问“重量呢？”应说不知道。\n② 选小林，点「记住我喜欢木柄」→「不同意」→「我的偏好」，应为空。\n③ 再点一次记住，选「同意记住」。刷新后重选北仓店员，查「我的偏好」。小林有木柄，小吴没有。切回小林，删除后再查应为空。',
-        '① As North staff ask “What handle does A1 have?” Expect wood and page 1. Ask “Weight?” Expect unknown.\n② Choose Lin → I like wood → Decline → My preference. Expect none.\n③ Try again and choose Remember. Refresh, select North staff again and check My preference. Lin has wood, Wu has none. Return to Lin, click Delete and check again.'),
-      help: tr(
-        '请在网页上演示找手册和记偏好。逐个点给我看，确认拒绝时不保存，同意后刷新还能查到，小吴看不到小林的偏好，删除后查不到。',
-        'Walk me through the manual and preference buttons. Check that declining saves nothing, approval survives refresh, Wu cannot see Lin’s choice, and deletion clears it.'),
-      doc: 'guide/first-agent', topic: tr('了解应用内助手', 'In-app agents'),
+      label: tr('记住顾客偏好', 'Save a preference'),
+      title: tr('小林想要短柄，换个人还会记错吗？', 'Will another customer see Lin’s preference?'),
+      action: tr('选做。给查货页加一小段商品手册和两个模拟顾客，分清商品信息和个人偏好。',
+        'Optional. Add a short product manual and two sample customers. Keep facts separate from preferences.'),
+      plain: tr('在查货页加一句手册「A1 有长短两种锤柄」，回答时标明出处。小林同意才记住他喜欢短柄，能删除，不能让小吴看到。',
+        'Add a manual stating that A1 has long and short handles. Cite it. Save Lin’s preference for a short handle only with consent, allow deletion and keep it hidden from Wu.'),
+      elpis: tr('在查货页用 Elpis 的 RAG 查手册「A1 有长短两种锤柄」并显示出处。用 Memory 在小林同意后记住他喜欢短柄。能删除，不能让小吴看到。只用本机模拟数据。',
+        'Use Elpis RAG to retrieve and cite “A1 has long and short handles”. With consent, use Memory to save Lin’s short-handle preference. Allow deletion and hide it from Wu. Use local mock data.'),
+      difference: tr('直接聊可以用一张表解决。Elpis 提供查资料和存偏好的接口，授权、隔离和删除仍要接好。一句手册用不上复杂检索。',
+        'A table would work here. Elpis supplies retrieval and memory APIs. Consent, isolation and deletion still need wiring. One sentence hardly needs a search system.'),
+      check: tr('小林不同意就不保存，同意后重进能看到短柄。切到小吴看不到。切回小林删除后重进，偏好消失，手册出处还在。',
+        'Lin declines first, then consents and returns to see the preference. Wu sees none. Delete it as Lin and return. Only the manual citation remains.'),
+      help: tr('指出 RAG 和 Memory 的实际调用。用本机替身测试，列出顾客隔离键和删除后查不到的证据。如果只写了固定回答，标明未接入。',
+        'Show the actual RAG and Memory calls, customer isolation key and lookup after deletion. Use local fixtures. Mark hardcoded answers as unconnected.'),
+      doc: 'guide/first-agent'
     },
     {
-      label: tr('沙箱试算', 'Sandbox'),
-      title: tr('先算缺几把，别动真库存', 'Calculate a shortage without placing an order'),
-      before: tr('试算可以跳过。这一步还会在 shop 里准备供下个对话使用的四个 Codex 技能，只安装到这个练习项目。','You may skip the calculation. This step also sets up four Codex skills for the next chat, inside the shop project only.'),
-      prompt: tr(
-        '顾客想买 10 把 A1。我想在隔离环境试算缺几把，不改库存，不下单。先试访客被拒绝，再问我是否同意试算一次。我也可以跳过。',
-        'A customer needs 10 A1 hammers. Check the shortage in isolation without changing stock or ordering. Test guest denial first, then ask if I approve one calculation. Let me skip it.'),
-      brief: tr(
-        '在 shop 服务端用 Elpis 的 createSandbox 登记固定计算，按权限取数。测试访客问“试算 10 把 A1”。仅经我单独同意，用本机 Docker 已审核镜像离线运行一次，给出回执、清理状态和前后库存。否则标未执行，禁止宿主代跑。无论是否跳过，都在 sdd 记录交接进度、启动方法和未测项，告诉我 shop 文件夹在哪。在 shop 审查 node_modules/@fsiaonma/elpis/starter/skills.cjs，先用 node 运行预览，核对后加 --write 安装项目级 Codex Skill。不要覆盖已有修改。',
-        'In shop, register a fixed server calculation with Elpis createSandbox and authorize inputs. Test “Check 10 A1” as a guest. Only with separate approval run once offline in an approved local Docker image. Report receipt, cleanup and stock before and after. Otherwise mark unrun. No host fallback. Even if skipped, save handoff notes in sdd with progress, startup and pending checks. Tell me where shop is. In shop, review node_modules/@fsiaonma/elpis/starter/skills.cjs and preview it with node. Review destinations and rerun with --write for project Codex skills. Preserve local edits.'),
-      check: tr(
-        '看 Codex 的回复。访客应被拒绝（SANDBOX_FORBIDDEN）。没装 Docker 或不想运行，回复“跳过试算，保存进度”即可继续。\n同意并实际运行后，再核对回执、缺 3 把、库存仍是 7。',
-        'Check Codex for guest denial (SANDBOX_FORBIDDEN). No Docker or prefer to skip? Reply “Skip the calculation and save progress.”\nIf approved and run, verify the receipt, 3 short and 7 still in stock.'),
-      help: tr(
-        '请只检查已有回执，不再运行。分开告诉我访客拒绝、实际试算和清理的结果。没有证据就写未验证，保存交接进度并发我 shop 文件夹的位置。',
-        'Inspect existing receipts only. Do not run again. Report denial, calculation and cleanup separately. Mark missing evidence as unverified. Save handoff notes and show me the shop folder.'),
-      doc: 'ai/sandbox', topic: tr('查看沙箱条件', 'Sandbox requirements'),
+      label: tr('隔离试算', 'Isolate a calculation'),
+      title: tr('怎么试跑一段新的补货算法？', 'How can we try a new reorder rule in isolation?'),
+      action: tr('选做。假设店员要试一段单独运行的计算程序。这里只检查能否安全启动，没配 Docker 可以跳过。',
+        'Optional. Imagine a separate calculation program. Check whether it is allowed to start. Skip if you lack Docker.'),
+      plain: tr('用隔离环境试算「买 10 把，库存 7 把」。先测试访客不能执行，再列出运行条件。未经确认不要执行程序，不能改库存。',
+        'Plan an isolated calculation for 10 requested and 7 available. Test that visitors cannot execute it. List prerequisites. Do not run without approval or change stock.'),
+      elpis: tr('用 Elpis 的 createSandbox 给同一笔 10 把的订单做试算准备。先测访客被拒绝，再列 Docker 条件。未经确认不运行试算，不改库存，不在宿主机补跑。',
+        'Prepare the 10-hammer calculation with Elpis createSandbox. Test visitor denial, list Docker prerequisites and wait for approval. No stock writes or host fallback.'),
+      difference: tr('直接聊要选隔离方案并接入权限。Elpis 提供沙箱调用和拒绝执行的错误码。普通减法无需沙箱，这里只练习执行边界。',
+        'With Codex alone you choose the isolation mechanism. Elpis provides a sandbox API and a denial code. Simple subtraction does not need a sandbox.'),
+      check: tr('看 Codex 回复。访客得到 SANDBOX_FORBIDDEN，程序没启动。没有获准运行就写「已跳过」，不能把算出 3 当成沙箱跑通。',
+        'Check for SANDBOX_FORBIDDEN and no execution. Mark any unapproved run skipped. Getting 3 by arithmetic does not verify the sandbox.'),
+      help: tr('用固定的服务端程序和假输入，先验权限。只列出镜像、断网、资源限制和清理要求。无合适的本机 Docker 环境就停止并说明，不下载镜像或执行外来脚本。',
+        'Use fixed server code and mock inputs. Check authorization first. List image, offline, resource and cleanup requirements. Stop without a suitable local Docker setup, without pulling images or running external scripts.'),
+      doc: 'ai/sandbox'
     },
     {
-      label: tr('开分店', 'Add a branch'),
-      title: tr('换个会话，接着开分店', 'Continue in a fresh Codex chat'),
-      before: tr('在 Codex 打开 shop 文件夹，新建对话，不粘贴旧聊天记录。输入 $elpis- 查看项目技能，选 elpis-dev 后发下面的消息。若看不到，直接发消息也可以。第 7 到 9 步都在这里做。','Open the existing shop folder in Codex. Start a fresh chat for steps 7–9. Type $elpis- and choose elpis-dev if available. Send the message below without pasting the old conversation.'),
-      prompt: tr(
-        '请接手这家五金店。我要再开一家南店，A1 有 3 把。给南店单独的账号，两家店只能各查各的。先告诉我会影响哪些功能，做完后把进度和待办记下来。',
-        'Take over my shop project. Add a south branch with 3 A1 hammers and its own account. Each store may see only its own stock. Explain what this affects, then make the change and record progress and open work.'),
-      brief: tr(
-        '在已有 shop 里读 AGENTS.md、sdd/README.md 和交接记录。如未加载 elpis-dev，可阅读本项目经审核的 .agents/skills/elpis-dev/SKILL.md。用本地 elpis delivery stock.read --plan 查影响。列出候选调用方、未覆盖的网页入口、验收缺口和必须重跑的旧测试。保留北仓限制和原拒绝测试，仅给南店店员本店权限。先测互查被拒，再实现、复测、更新业务声明和任务。启动本机页面给我链接。只用模拟数据和模型。',
-        'In shop read AGENTS.md, sdd/README.md and handoff notes. If elpis-dev is unavailable, consult the reviewed project .agents/skills/elpis-dev/SKILL.md if present. Run local elpis delivery stock.read --plan. Report candidate callers, any uncovered web entry, evidence gaps and prior tests to rerun. Preserve north limits and denial tests. Grant south access only to its own staff. Test both denials first, implement, retest and update the manifest and tasks. Start the local page and send the link. Use sample data and local mocks.'),
-      check: tr(
-        '先问“A1 还有几把？”北仓店员看到 7，南店店员看到 3。\n让北仓店员“查南店 A1”，再让南店店员“查北仓 A1”，两次都应拒绝。',
-        'Ask each account about A1. Expect 7 for north and 3 for south.\nAs North staff ask “Check south A1”. As South staff ask “Check north A1”. Both must be denied.'),
-      help: tr(
-        '请在原来的 shop 继续，先说出上一步的进度。计划里写 not-run 的还要实际测试。别放开所有门店，复查互查时有没有误报自己店的数量，再给我链接。',
-        'Continue in my existing shop. Summarize prior progress. Run pending checks marked not-run. Keep branch access separate and check that asking for another branch never returns my own count. Send the link.'),
-      doc: 'guide/repomap', topic: tr('查看业务影响范围', 'Check affected code'),
+      label: tr('换对话加分店', 'Add a second store'),
+      title: tr('新开一个 Codex 对话，加一家南店', 'Start a new Codex chat and add a second store'),
+      action: tr('选做。完成前三步就能试。在新对话里打开同一个 shop 文件夹，不贴旧聊天记录。',
+        'Optional after step 3. Open the same shop folder in a fresh chat without pasting your history.'),
+      plain: tr('读一下项目。南店也卖 A1，有 3 把。先说会影响哪些地方，再加南店。两店不能互查，原来的访客限制不能变。测完给我链接。',
+        'Read the project. South has 3 A1s. Identify affected code, then add South. Block cross-store reads and preserve visitor restrictions. Test and send the URL.'),
+      elpis: tr('读 AGENTS.md 和 sdd，跑本地 elpis delivery stock.read --plan，先列出受影响的地方。加南店，A1 有 3 把。两店不能互查，访客限制不变。补测后给我链接。',
+        'Read AGENTS.md and sdd. Run local elpis delivery stock.read --plan and list affected code. Add South with 3 A1s. Block cross-store reads and visitors. Test and send the URL.'),
+      difference: tr('直接聊靠新对话读代码、找调用方。Elpis 多给一份按 stock.read 生成的影响清单。清单可能漏掉新网页，仍要搜代码和跑测试。',
+        'Codex can search the project. Elpis adds a plan of possible stock.read callers. It can miss the new web route, so code search and tests still matter.'),
+      check: tr('看清单有没有 src/stock.skill.js 和你加的网页接口。南店查到 3 把，北仓仍是 7 把。让 Codex 展示两店互查和访客请求都被拒绝的测试。',
+        'Check the plan for src/stock.skill.js and the web route. South should see 3 and North 7. Inspect tests blocking cross-store requests and visitors.'),
+      help: tr('在 shop 用 ./node_modules/.bin/elpis delivery stock.read --plan。not-run 表示还没验证。核对 sdd/001-stock-read/spec.md，先补两店互查读取 0 次的测试，再改实现、声明和记录。保留北仓原测试。',
+        'In shop use ./node_modules/.bin/elpis delivery stock.read --plan. Treat not-run as untested. Review sdd/001-stock-read/spec.md, test zero cross-store reads first, then update the implementation, declarations and notes. Keep the original tests.'),
+      doc: 'guide/repomap'
     },
     {
-      label: tr('本机试用', 'Build locally'),
-      title: tr('重启一次，认准打包好的版本', 'Restart and check the packaged version'),
-      prompt: tr(
-        '把现在的店员打包，在我电脑上重新跑一遍，先别发布。给我地址、版本和停止方法。帮我复查两店库存、访客权限和进价保密，告诉我还有什么没测。',
-        'Package this version and run it on my computer. Don’t publish. Give me the link, version and stop instructions. Check stock in both stores, guest access and cost privacy. What remains untested?'),
-      brief: tr(
-        '为 shop 补齐可重复的构建和启动脚本，页脚标明版本。在干净副本按锁文件安装、测试、构建，只在本机启动打包版。实际停止再启动它，复测并给我打开和关闭方法。分开报告通过、失败和跳过项。',
-        'Add reproducible build and start scripts to shop. Show the version in the footer. In a clean copy install from the lockfile, test and build. Start the build on localhost only. Stop it, restart and retest. Explain how to reopen and stop it. Report passes, failures and skips separately.'),
-      check: tr(
-        '关掉旧网页，点新链接。页脚版本要和 Codex 报的一致。重选练习账号，查 A1 应是北仓 7 把、南店 3 把，访客被拒。',
-        'Close the old page. Open the new link and match the footer version to the one Codex reported. Reselect each account. Expect north 7, south 3 and guest denial.'),
-      help: tr(
-        '我分不清哪个是打包版。请检查构建脚本和页脚，只重启这次打包的服务。确认地址能打开，把链接、版本和下次打开与停止的办法发给我。',
-        'Which page is the build? Check the build script and footer, restart only this build and verify the link. Send its version, link, and steps to reopen and stop it.'),
-      doc: 'guide/quick-start', topic: tr('查看构建示例', 'Build example'),
+      label: tr('复查交付记录', 'Review a run'),
+      title: tr('昨天的库存检查，今天还能查到吗？', 'Can we inspect a previous stock check?'),
+      action: tr('选做。在本机存一次检查的摘要，再按编号查回它。这里用模板的模拟检查，不需要上线。',
+        'Optional. Save a summary of a local starter check and retrieve it by ID. No deployment required.'),
+      plain: tr('给查库存的测试加一份本机记录，保存版本、读写次数和编号。用编号找回刚才那次检查，别重新跑一次冒充原记录。',
+        'Save the stock test version, read and write counts and ID locally. Retrieve the same check by ID without running a replacement.'),
+      elpis: tr('在 shop 核对版本和快照，通过后运行 npm run delivery -- --record。把 runId 给我，再用 npm run delivery:inspect -- 加这个编号查回原摘要。不要部署。',
+        'Review the version and snapshot in shop. If verified, run npm run delivery -- --record. Share the runId and retrieve the original summary with npm run delivery:inspect -- followed by the ID. Do not deploy.'),
+      difference: tr('直接聊可以自己设计记录格式和查找方式。Elpis 模板已有按编号保存和复查的命令。它记录的是交付检查摘要，不能查到网页上每个用户的操作。',
+        'Codex could build its own storage and lookup. The starter includes both commands. They save delivery summaries, not a log of every web request.'),
+      check: tr('两次编号要一致。原版模板应看到 history=true、reads=1、writes=0。改过分店就以实际报告为准。核对版本，别把这份记录当作生产日志。',
+        'Match both IDs. In the original starter expect history=true, reads=1, writes=0. After store changes inspect actual counts. Check the version. This is not a production log.'),
+      help: tr('在 shop 先用 ./node_modules/.bin/elpis capability snapshot 看候选并核对源码。仅首次确认无误后保存为 elpis.impact.json，执行 capability snapshot --check。遇到差异先停下解释，不覆盖已有基线。记录成功后按原 runId 查回。',
+        'In shop inspect ./node_modules/.bin/elpis capability snapshot against the source. Save only a verified first baseline to elpis.impact.json and run capability snapshot --check. Stop on drift without overwriting a baseline. Inspect by the original runId.'),
+      doc: 'guide/codex-3.1'
     },
     {
-      label: tr('准备部署', 'Plan a pilot'),
-      title: tr('准备手机试用，先拿一份清单', 'Get a checklist for a phone trial'),
-      prompt: tr(
-        '先不要部署。我想邀请一位店员用手机试用。请列出还缺什么，问我在哪儿运行、谁能登录、最多花多少钱、资料保留多久。等我确认后再操作。',
-        'Do not deploy yet. I want one employee to try the app on a phone. List what’s missing and ask about hosting, access, budget and retention. Wait for my confirmation.'),
-      brief: tr(
-        '只写 shop 试用清单。检查 HTTPS、真实登录、两店隔离、备份、版本和回退，标明模拟账号、数据和模型。回答问题不代表批准。等我另行确认环境、版本和部署操作，不在聊天里索取密钥。',
-        'Write a shop pilot checklist only. Check HTTPS, real sign-in, store isolation, backups, version and rollback. Identify mock accounts, data and models. Answers do not authorize deployment. Wait for separate approval of the environment, build and action. Never ask for secrets in chat.'),
-      check: tr(
-        '拿到清单就完成了。本机地址只能在这台电脑打开，先别发给店员。以后单独批准部署后，再用手机核对版本、两店库存、访客拒绝和回退办法。',
-        'Finish with a checklist. A localhost link works only on this computer. Don’t send it to staff. After a separately approved deployment, check the version, stock, guest denial and rollback plan on the phone.'),
-      help: tr(
-        '先只在我这台电脑上试，只有我能用，新增预算 0 元。全用假资料，关闭服务就清空偏好。请把还缺的条件列进清单，不部署，不发邀请。',
-        'For now use only this computer, just me, with zero extra budget. Use sample data and clear preferences on shutdown. List any missing requirements. Do not deploy or invite anyone.'),
-      later: tr(
-        '先准备独立测试环境、真实登录和回退办法。另行确认环境、费用和版本后，再告诉 Codex “只把已确认的版本部署到已批准的测试环境。用假数据核对版本、两店库存和访客权限，失败就按计划回退，告诉我实际结果。”',
-        'Prepare a test host, real sign-in and a recovery plan. After separately confirming the host, cost and version, ask Codex “Deploy only the confirmed build to the approved test environment. Verify the version, stock and guest access with sample data. On failure roll back as planned. Report actual results.”'),
-      doc: 'guide/ai-maintenance', topic: tr('复核业务结果', 'Verify behavior'),
-    },
+      label: tr('准备给店员试用', 'Plan a pilot'),
+      title: tr('能把这个网址发给店员了吗？', 'Can the clerk open this link on a phone?'),
+      action: tr('选做。先确认手机能不能访问、身份是否真实。这里只列清单，保留本机练习环境。',
+        'Optional. Check access and identity before sharing. Keep this exercise local and make a checklist only.'),
+      plain: tr('店员想用自己的手机查库存。检查这个项目还缺什么，把能验证的和没测过的分开。不要部署，不要对外开放。',
+        'A clerk wants to check stock from a phone. List what is missing and separate verified facts from untested items. Do not deploy or expose the service.'),
+      elpis: tr('对照 shop 里已有的权限测试和交付记录，检查店员用手机查库存还缺什么。标明哪些只用模拟数据测过。不要部署，不要对外开放。',
+        'Review shop access tests and any delivery records. List what remains before a clerk can use a phone. Flag mock-only checks. Do not deploy or expose the service.'),
+      difference: tr('两种做法都要检查网络、登录和数据。Elpis 的记录能说明本机测过什么，无法证明手机能访问，也没有替你完成上线。',
+        'Both approaches require network, identity and data checks. Elpis records can document local checks. They do not prove phone access or deploy the app.'),
+      check: tr('清单要说明为什么手机打不开电脑的 localhost 本机地址，并列出 HTTPS、真实登录、门店隔离、备份、版本和回退方式。没有记录就写未验证。',
+        'Explain why the computer’s localhost URL fails on a phone. Cover HTTPS, real sign-in, store isolation, backups, version and rollback. Mark missing evidence unverified.'),
+      help: tr('只检查现有文件，区分模拟账号与真实登录。给出一份以后在获准测试环境中验证的步骤。不部署、不改网络、不索取密钥。',
+        'Review existing files only. Distinguish mock roles from real sign-in. List future checks in an approved environment. Do not deploy, change network settings or request secrets.'),
+      doc: 'guide/ai-maintenance'
+    }
   ];
 }
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const number = i => String(i + 1).padStart(2, '0');
 
-// The preview is a fixed teaching example. Switching roles never performs a query.
-function preview(tr) {
-  const states = [
-    [tr('北仓店员','North staff'), tr('北仓还有 7 把。','7 left in the north warehouse.'), tr('读取库存 1 次','1 stock read'), tr('回答正确','Correct')],
-    [tr('访客','Guest'), tr('你没有查询库存的权限。','You do not have access.'), tr('读取库存 0 次','0 stock reads'), tr('读取前拒绝','Blocked before lookup')],
-    [tr('错误示例','Bad reply'), tr('已完成。','Done.'), tr('查到 7 把，未报数量','Found 7, omitted quantity'), tr('回答不符','Mismatch')],
-  ];
-  return `<fieldset class="clerk">
-    <legend>${tr('切换查询示例','Select a stock example')}</legend>
-    <div class="clerk-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10v11h18V10M2 10l2-7h16l2 7c0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0ZM9 21v-6h6v6"/></svg>${tr('五金店 · 库存查询','Hardware store · Stock')}<small>${tr('模拟预览','Mock preview')}</small></div>
-    ${states.map(([label],i)=>`<input type="radio" name="case" id="case-${i}"${i?'':' checked'}><label for="case-${i}">${label}</label>`).join('')}
-    <div class="clerk-chat" aria-live="polite">
-      <p>${tr('A1 羊角锤还有几把？','How many A1 hammers are left?')}</p>
-      ${states.map(([,reply,reads,verdict],i)=>`<div class="answer-${i}">
-        <p><b>AI</b>${reply}</p>
-        <div><span>${reads}</span><strong>${verdict}</strong></div>
-      </div>`).join('')}
+function demo(tr) {
+  return `<section class="order" aria-label="${tr('试算示例','Order example')}">
+    <div class="product">
+      <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="steel" x1="0" x2="0.2" y2="1"><stop stop-color="#edf5ff"/><stop offset=".58" stop-color="#9dbfe9"/><stop offset=".62" stop-color="#7392bd"/><stop offset="1" stop-color="#48648e"/></linearGradient>
+          <linearGradient id="wood"><stop stop-color="#ac582c"/><stop offset=".38" stop-color="#ffc17d"/><stop offset=".76" stop-color="#e69254"/><stop offset="1" stop-color="#ae5c38"/></linearGradient>
+        </defs>
+        <g transform="rotate(38 38 38)">
+          <rect x="33" y="18" width="10" height="56" rx="3" fill="url(#wood)"/>
+          <path d="M33 21h10v9l-10 2Z" fill="#742d21" opacity=".45"/>
+          <path d="M13 9h10l2 3h4l3-3h12Q60 9 67 25L54 19l5 6q-8-5-15-4v5H31v-6h-6l-2 3H13Z" fill="url(#steel)"/>
+          <rect x="10" y="7" width="7" height="18" rx="2" fill="url(#steel)"/>
+          <path d="M34 12h8m-5 26v24" stroke="#fff" stroke-linecap="round" opacity=".42"/>
+        </g>
+      </svg>
+      <div>${tr('A1 羊角锤','A1 · Hammer')}<strong>${tr('库存 7 把','7 in stock')}</strong></div>
     </div>
-  </fieldset>`;
-}
-
-function evidence(tr) {
-  const chat = tr('看 Codex 回复','In Codex');
-  const app = tr('打开本机网页','In your local app');
-  const both = tr('试网页，再看 Codex 回复','In your app and Codex');
-  return [
-    [chat, tr('模板带了什么？','What came with the starter?'),
-      tr('打开 shop/src/stock.js 看库存规则，打开 shop/check.js 看测试。Elpis 的模板已经把查库存、检查权限和隐藏进价写在一起。Codex 帮你安装并跑了一遍。','Look at shop/src/stock.js for the rules and shop/check.js for tests. The Elpis starter already defines access, stock lookup and which fields are visible. Codex installs and runs it.')],
-    [app, tr('这次新增了什么？','What did Codex build?'),
-      tr('网页和识别货号的代码由 Codex 新写。让它指出网页接口和店员工具分别在哪一行调用同一个 stock.read。如果你改了一次库存，两边都应该跟着变。','Codex adds the page and SKU parser. Ask it to point to the lines where the web endpoint and the clerk tool both use stock.read. Two separate stock lists would miss this benefit.')],
-    [both, tr('拒绝之前读过库存吗？','Did the guest read any data?'),
-      tr('网页显示“无权查看”还不够。看服务端测试里的读取次数。Elpis 先执行你定义的授权规则，获准才取数。谁是店员，仍由应用确认。','A denial on screen alone proves little. Look at the server read counter. Elpis checks the access rule before fetching data. Your app must establish who the user is.')],
-    [chat, tr('凭什么判定回答错了？','How can we tell the reply was wrong?'),
-      tr('Trace 记录工具返回值，Eval 按预先写好的答案检查回复。示例退出时会清理临时记录。第 1 步另存在 .elpis/inspection 的摘要只用于核对那次执行，不能还原完整对话。','Trace captures the tool result and Eval checks the reply against a prior expectation. The sample clears temporary traces on exit. The summary in .elpis/inspection verifies that saved run but cannot reconstruct a conversation.')],
-    [app, tr('手册与偏好分开查','Two different sources'),
-      tr('RAG 从手册找出处，Memory 按顾客保留偏好。让 Codex 指出两处实际调用，再换人验证。如何取得同意、何时删除，由店主决定。','RAG retrieves manual passages. Memory stores customer preferences. Ask Codex to show both calls and test a different customer. You decide consent and retention.')],
-    [chat, tr('试算执行了吗？','Did the sandbox run?'),
-      tr('Elpis Sandbox 可以先拦截无权操作。只有实际运行的回执才能证明试算执行过。手算得出 3 把，无法证明沙箱运行成功。','Elpis Sandbox can reject unauthorized work first. Check for a receipt from an actual run. Knowing the shortage is three does not verify execution.')],
-    [both, tr('新对话从哪里知道旧规矩？','How did a fresh chat recover the rules?'),
-      tr('看它能否从 sdd/001-stock-read/spec.md 找回“拒绝时零读取”，并用 Elpis 的检查计划定位调用方。计划里的 not-run 表示尚未执行。再核对它实际跑过的旧测试。','Ask which file supplied the zero-read rule. Compare the callers Elpis found with the tests Codex actually ran. A plan marked not-run is still untested.')],
-    [both, tr('打包后还能复验吗？','Do the checks still work after packaging?'),
-      tr('打包脚本由 Codex 补齐。用同一份库存和越权测试检查新版本，再手动试页面。原模板的检查只覆盖原来的样例。','Codex supplies the build script. Rerun the stock and access tests against this build, then try the page yourself. The original checks only cover the starter.')],
-    [chat, tr('这次练习到哪里为止？','Where does the exercise end?'),
-      tr('你得到一套本机应用和一份试用清单。没有购买服务器、接入真实模型或发布。上线前仍需真实登录、备份和回退演练。','You have a local app and a pilot checklist. No server purchase, live model or deployment is included. Real sign-in, backups and a rollback exercise remain open.')],
-  ];
-}
-
-function comparison(tr, icon) {
-  const prompt = tr('帮我做一个只在本机运行的五金店查库存网页。北仓的 A1 羊角锤有 7 把，A2 不存在。店员可查本仓，访客不能查，任何人都看不到进价。只用模拟数据和模拟模型。请验证直接请求接口时，访客读取库存 0 次。给我网址、测试结果和停止方法。','Build a local stock lookup page for a hardware store. North has 7 A1 claw hammers. A2 is unknown. Staff can check only their own store. Guests cannot check stock. Keep costs private. Use mock data and a mock model. Verify zero reads for direct guest API calls. Give me a URL, test results and stop instructions.');
-  const change = tr('请接手这个项目。新增南店，A1 有 3 把。各店只能查自己的库存。少于 5 把时提醒补货。先找出要保留的旧规则，改完后给我复测结果。','Take over this project. Add a south branch with 3 A1 hammers. Each store can only see its own inventory. Show a restock reminder below 5. Identify existing rules first and show retest results afterward.');
-  return `<details id="compare" data-compare>
-    <summary>${tr('只用 Codex 也能做，怎么比较？','Could Codex do this alone? Try both.')}</summary>
-    <p>${tr('可以。直接用 Codex 也能写权限检查、日志和测试。Elpis 给你现成的库存样例、按编号查询记录的工具，以及换人接手时查影响范围的命令。先在这三个地方核对它到底省了什么。','Yes. Codex can implement access checks, logs and tests too. Elpis supplies an inventory example, lookup by run ID and a command for checking affected code. Inspect each in this project.')}</p>
-    <nav aria-label="${tr('三个对照点','Three checkpoints')}">
-      <a href="#how-to-3">${tr('03　证明访客没读库存','03　Verify zero reads')}</a>
-      <a href="#how-to-4">${tr('04　按编号查原记录','04　Look up a run')}</a>
-      <a href="#how-to-7">${tr('07　换对话找旧规则','07　Recover rules in a fresh chat')}</a>
-    </nav>
-    <p>${tr('想单独做一次对照，另开两个空文件夹和两个新对话。用同一个模型和相同权限，各发一次下面的需求。A 让 Codex 自选方案、不用 Elpis。B 只多指定使用 @fsiaonma/elpis@3.1.0 的 Agent 模板。把安装和维护规则的时间都算进去。','To try a separate comparison, use two empty folders and fresh chats with the same model and permissions. Send the same brief twice. For A let Codex choose the approach without Elpis. For B specify the @fsiaonma/elpis@3.1.0 agent starter. Include setup and maintenance time.')}</p>
-    ${[prompt,change].map((body,i)=>`<div><strong>${i ? tr('第二轮 · 各换一个新对话，不复述旧规则','Round 2 · Use fresh chats without repeating old rules') : tr('第一轮 · 从零开始','Round 1 · Start from scratch')}</strong>
-      <p>${body}</p><button type="button" data-clip hidden>${icon('copy')}${i ? tr('复制改动','Copy change') : tr('复制需求','Copy brief')}</button><span role="status"></span></div>`).join('')}
-    <p>${tr('两边都亲手试一遍。南店 3 把应提醒，北仓 7 把不提醒，跨店和访客查询都应拒绝且零读取。记录两边总用时、你补充了几次说明、漏掉了哪条规则。两边都通过时，看哪边更省事。结果相同也值得记下来。','Check both. Only South should show a reminder. Cross-store and guest queries must be denied with zero reads. Record total time, clarifications and missed rules for each. If both pass, compare effort. A tie is a valid result.')}</p>
-    <a href="#how-to-1">${tr('回到第一步','Back to step one')} →</a>
-  </details>`;
+    <div class="quantity">${tr('顾客要买','Requested')}
+      <div><button type="button" data-adjust="-1" aria-label="${tr('少买一把','One less')}">−</button><b>10</b><button type="button" data-adjust="1" aria-label="${tr('多买一把','One more')}">+</button></div>
+    </div>
+    <div class="result">${tr('试算结果','Preview')}<output aria-live="polite">${tr('还差 3 把','Short by 3')}</output></div>
+  </section>`;
 }
 
 export function shop({tr, guide, root}, icon) {
   const steps = lessons(tr);
-  const notes = evidence(tr);
-  const number = i => String(i + 1).padStart(2, '0');
-  return `<main class="wrap shop" id="how-to">
-  <div class="shop-hero">
-    <div>
-      <p class="kicker">ELPIS 3.1　/　${tr('项目实战','HANDS-ON TUTORIAL')}</p>
-      <h1>${tr('做一个五金店 <em>AI 店员</em>','Build a <em>hardware store assistant</em>')}</h1>
-      <p class="shop-story">${tr('你经营一家五金店。顾客打来电话，问 A1 羊角锤还有几把。你想让店员随时查到数量，又担心访客看到库存、进价被泄露。','You run a hardware store. A customer calls about A1 claw hammers. Your staff need a quick count, guests must be kept out and purchase costs must stay private.')}</p>
-      <p class="shop-story">${tr('你当店主，Codex 写代码。第 2 步就能打开查询页。接下来用 Elpis 查明店员为什么答错，再换个对话开分店。','You own the shop. Codex writes the code. Start with the Elpis stock template, build a local page, diagnose a wrong answer and open a second branch.')}</p>
-      <div class="shop-cta"><a href="#how-to-1">${tr('从第一步开始','Start the tutorial')} ${icon('arrow')}</a>
-        <a data-resume hidden>${tr('继续第 <span></span> 步','Resume step <span></span>')}</a>
-        <a href="#compare">${tr('和直接用 Codex 有何区别？','Compare with Codex alone')}</a></div>
+  const copy = (text, label) => `<p>${escape(text)}</p>
+    <button type="button" data-clip hidden>${icon('copy')}${label}</button><span role="status"></span>`;
+  const groups = [tr('基础练习','Start here'), tr('进阶选做','Optional')];
+  const article = (s,i) => `<article id="how-to-${i+1}" aria-labelledby="title-${i}">
+    <h2 id="title-${i}">${s.title}</h2>
+    <p class="shop-action">${s.action}</p>
+    <div class="shop-prompts" data-compare>
+      <section class="shop-plain">
+        <h3>${tr('直接和 Codex 聊','Codex alone')}</h3>
+        ${copy(s.plain, tr('复制普通说法','Copy prompt'))}
+      </section>
+      <section class="shop-elpis">
+        <h3><img src="${root}assets/favicon.svg" width="20" height="20" alt="">${tr('用 Elpis 跟做','Codex with Elpis')}</h3>
+        ${copy(s.elpis, tr('复制给 Codex','Copy for Codex'))}
+      </section>
     </div>
-    ${preview(tr)}
+    <div class="shop-difference"><strong>${tr('差别在哪','What changes')}</strong><p>${escape(s.difference)}</p></div>
+    <div class="shop-check"><strong>${icon('tick')}${tr('你来验证','Try it')}</strong><p>${escape(s.check)}</p></div>
+    <details class="shop-help">
+      <summary>${tr('卡住了？把这段补充发给 Codex','Stuck? Send this follow-up to Codex')}</summary>
+      ${copy(s.help, tr('复制补充说明','Copy follow-up'))}
+      <a href="${guide}#${s.doc}.md">${tr('看相关文档','Read the docs')} ↗</a>
+    </details>
+  </article>`;
+  return `<main class="wrap shop" id="how-to">
+  <div class="shop-intro">
+    <div>
+      <small>ELPIS 3.1 <i></i> ${tr('本机练习 · 模拟数据','LOCAL TUTORIAL · SAMPLE DATA')}</small>
+      <h1>${tr('给店员做个查库存的网页','Build a stock checker')}</h1>
+      <p>${tr('顾客要买 10 把锤子，店里只有 7 把。让店员一查就知道还差几把。','A customer wants 10 hammers. The shop has 7. Help the clerk check the shortage.')}</p>
+    </div>
+    ${demo(tr)}
   </div>
   <div class="shop-body">
-    <aside>
-      <nav class="shop-steps" aria-label="${tr('店员开发步骤','Shop tutorial steps')}">
-        ${steps.map(({label},i) => `<a href="#how-to-${i+1}"><span>${number(i)}</span>${label}</a>`).join('\n        ')}
-      </nav>
-      <a class="shop-demo" href="${root}stock-demo.html">${icon('play')}${tr('看 45 秒库存演示','Watch the 45s stock demo')}</a>
-    </aside>
-    <div>
-    ${steps.map(({label,title,before,prompt,brief,check,help,later,doc,topic},i) => `<article id="how-to-${i+1}" tabindex="-1">
-      <div class="shop-phase"><strong>${number(i)} / 09</strong>${i<4?tr('做出可用的查询页','Build and check the app'):i<6?tr('扩展店员能力','Extend the clerk'):tr('接手与交付','Handoff and delivery')}</div>
-      <h2>${title}</h2>${before ? `
-      <p class="shop-before">${before}</p>` : ''}${i===0?`
-      <p class="shop-setup">${tr('首次安装需要联网，只用假数据和模拟店员，无需另配模型密钥。前 6 步用同一个对话，每次只发一步。授权前先核对安装位置。','Setup needs internet access. Use mock data and a simulated clerk. No extra model key is needed. Use the same chat for steps 1–6. Send one message at a time and review installation prompts.')}</p>`:''}
-      <div class="shop-message">
-        <p class="shop-prompt">${escape(prompt)}</p>
-        <details class="shop-brief"><summary>${tr('随消息一起复制的技术说明','Technical notes included when copying')}</summary><p>${escape(brief)}</p></details>
-        <button type="button" data-clip hidden aria-label="${tr('复制给 Codex','Copy for Codex')} · ${label}">${icon('copy')}${tr('复制给 Codex','Copy for Codex')}</button>
-        <span role="status"></span>
+    <nav class="shop-steps" aria-label="${tr('课程目录','Lessons')}">
+      ${steps.map((step,i) => `${i===0 || i===4 ? '<h2>'+groups[i?1:0]+'</h2>' : ''}
+      <a href="#how-to-${i+1}"><span>${number(i)}</span>${step.label}</a>`).join('\n')}
+    </nav>
+    <div class="lesson-pane">
+      <div class="shop-controls" hidden>
+        <span class="shop-progress" aria-live="polite"></span>
+        <select aria-label="${tr('选择步骤','Choose a lesson')}">
+          ${steps.map((step,i) => `${i===0 || i===4 ? (i?'</optgroup>':'')+'<optgroup label="'+groups[i?1:0]+'">' : ''}<option value="${i}">${number(i)}  ${step.label}</option>`).join('')}
+          </optgroup>
+        </select>
+        <button type="button" data-move="-1">${icon('right')}${tr('上一步','Back')}</button>
+        <button type="button" data-move="1">${tr('下一步','Next')}${icon('right')}</button>
       </div>
-      <div class="shop-check"><strong>${icon('tick')}${tr('你来检查','Your check')}<span class="shop-where">${notes[i][0]}</span></strong><p>${escape(check)}</p></div>
-      <div class="shop-evidence"><strong>${notes[i][1]}</strong><p>${notes[i][2]}</p></div>
-      <details class="shop-help"><summary>${i === steps.length-1 ? tr('不知道怎么回答？','Unsure how to answer?') : tr('卡住了？这样问 Codex','Stuck? Ask Codex')}</summary>
-        <p>${escape(help)}</p>
-        <button type="button" data-clip hidden>${i === steps.length-1 ? tr('复制示例回答','Copy sample reply') : tr('复制求助','Copy for help')}</button><span role="status"></span>
-        <a href="${guide}#${doc}.md">${topic} ↗</a>
-      </details>${later ? `
-      <details><summary>${tr('以后获准部署，怎么说？','What can I ask after approval?')}</summary><p>${escape(later)}</p></details>` : ''}
-      <div class="shop-actions">${i ? `
-        <a href="#how-to-${i}">← ${tr('上一步','Back')}</a>` : ''}
-        ${i+1 < steps.length ? `<a class="shop-next" href="#how-to-${i+2}">${tr('下一步','Next')} · ${steps[i+1].label} →</a>` : `<a class="shop-next" href="#compare">${tr('试试同一需求的两种做法','Compare both approaches')} →</a>`}
+      <div class="shop-content" id="compare" tabindex="0" aria-label="${tr('本步内容','Lesson content')}">
+        ${steps.map(article).join('\n')}
       </div>
-    </article>`).join('\n    ')}
     </div>
   </div>
-  ${comparison(tr,icon)}
 </main>`;
 }

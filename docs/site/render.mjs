@@ -97,7 +97,7 @@ function hero({guide,tr,en,root}) {
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
-      <a href="${root}${en ? 'en/' : ''}tutorial/index.html">${tr('跟着做 AI 店员','Build an AI clerk')} ${icon('arrow')}</a>
+      <a href="${root}${en ? 'en/' : ''}tutorial/index.html">${tr('做个查库存网页','Build a stock app')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
@@ -251,8 +251,8 @@ function metadata(base, {en,full,tutorial}) {
 async function standalone(ctx, assets) {
   const {en, full, root, guide, home, tr, tutorial} = ctx;
   const path = tutorial ? (en ? 'en/tutorial/' : 'tutorial/') : full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
-  const title = tutorial ? tr('用 Codex 做五金店 AI 店员 · Elpis 实战教程','Build a hardware store assistant with Codex · Elpis tutorial') : full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = tutorial ? tr('跟着九步教程，做出能查库存、拦截越权请求的本机应用。复查一次错误回答，再换个对话开分店。','Build a local stock assistant in nine steps. Check guest access, investigate a wrong answer and hand off a second branch to a new chat.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
+  const title = tutorial ? tr('用 Codex 做查库存网页 · Elpis 实战教程','Build a stock checker with Codex · Elpis tutorial') : full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
+  const description = tutorial ? tr('跟着四步给店员做个查库存的网页。每一步对比直接和 Codex 聊、用 Elpis 跟做的区别，再亲手验证。','Build a local stock checker in four steps. Compare Codex alone with Codex using Elpis and verify each result.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>
