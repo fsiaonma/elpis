@@ -1,0 +1,141 @@
+/* Independent tutorial, including the no-script stock examples. */
+body.lessons {
+  margin:0;
+  background:radial-gradient(ellipse 54% 460px at 77% 205px,#132956 0%,transparent 88%) no-repeat,var(--ink);
+}
+.lessons .wrap {max-width:1240px}
+.shop {padding-bottom:80px;overflow-wrap:anywhere}
+.shop-hero {
+  position:relative;display:grid;grid-template-columns:1.22fr 1fr;gap:7%;align-items:center;
+  padding:clamp(36px,4vw,68px) 0 clamp(44px,4.6vw,75px);
+  border-bottom:1px solid var(--rule);
+}
+.shop-hero::before {
+  content:"";position:absolute;pointer-events:none;inset:-14% -4% 0 38%;
+  background:radial-gradient(#9fc9ff50 .75px,transparent 1px) 0 0 / 16px 16px;
+  mask-image:radial-gradient(ellipse,#000 24%,transparent 73%);
+}
+.shop .kicker {margin-bottom:12px;color:#89bcff;letter-spacing:.12em;font-size:13px}
+.shop h1 {font-size:clamp(36px,3.65vw,56px);line-height:1.21;letter-spacing:-.04em;text-wrap:balance}
+.shop em {color:#9bc3ff;font-style:normal;white-space:nowrap}
+:lang(en) .shop em {white-space:normal}
+.shop .shop-story {font-size:17px;line-height:1.8;margin-top:14px;max-width:34em;color:#c2cfe4;text-wrap:pretty}
+.shop .shop-story+p {margin-top:6px}
+.shop-cta,.shop-cta a,.shop-steps a,.shop-actions,.shop-actions a,.shop-check strong,.shop-demo {display:flex;align-items:center}
+.shop-cta {gap:14px 23px;flex-wrap:wrap;margin-top:24px}
+.shop-cta a {font-size:15px;color:#b2ccf6;min-height:40px}
+.shop-cta a:hover,.shop-actions a:hover,.shop details a:hover,.shop-demo:hover {color:white}
+.shop-cta a:first-child,.shop .shop-message button {
+  background:#b5d5ff;color:#061d3b;font-weight:650;gap:10px;padding:12px 19px;border-radius:10px;font-size:15px;
+}
+.shop-cta a:first-child:hover,.shop .shop-message button:hover {background:#dfedff}
+.shop-cta [data-resume] span {margin-inline:.24em}
+.clerk {
+  min-width:0;position:relative;margin:0;padding:22px 24px;
+  background:linear-gradient(128deg,#172b4d,#0c182e 75%);
+  border:1px solid #a3c8ff4a;border-radius:20px;box-shadow:0 18px 52px #02061466;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+}
+.clerk legend,.clerk input {position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.clerk-head,.clerk-chat {grid-column:1/-1}
+.clerk-head {display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px}
+.clerk-head svg {width:23px;height:23px;color:#9ecbff}
+.clerk-head small {font-size:12px;font-weight:500;margin-left:auto;color:#a9beda}
+.clerk label {font-size:14px;line-height:1.35;color:#b8c7dd;cursor:pointer;border:1px solid #88acd12a;background:#08162b;border-radius:8px;display:grid;place-items:center;min-height:38px;padding:6px;text-align:center}
+.clerk label:hover {color:white}
+.clerk input:focus-visible+label {outline:2px solid #fff}
+.clerk input:checked+label {background:#284772;border-color:#699ee1;color:white;font-weight:600}
+.clerk-chat {min-height:142px;padding-top:16px}
+.clerk-chat>p {padding:9px 14px;margin-left:auto;background:#335b94;color:#f3f7ff;border-radius:13px 13px 3px 13px;width:fit-content;font-size:15px}
+.clerk-chat>div {display:none}
+#case-0:checked~.clerk-chat .answer-0,#case-1:checked~.clerk-chat .answer-1,#case-2:checked~.clerk-chat .answer-2 {display:block}
+.clerk-chat div p {display:flex;gap:10px;align-items:center;margin:15px 0 18px;font-size:16px}
+.clerk-chat b {font:600 13px/30px ui-monospace,monospace;width:30px;flex:none;text-align:center;background:#a3cbff;color:#153568;border-radius:50%}
+.clerk-chat div div {padding-top:14px;border-top:1px dashed #88aad545;display:flex;justify-content:space-between;gap:10px;color:#b7cce9;font-size:14px}
+.clerk-chat strong {color:#8de4cc;font-weight:550;text-align:right}
+.answer-2 strong {color:#ffbf8c}
+.shop-body {display:grid;grid-template-columns:minmax(196px,23%) minmax(0,1fr);align-items:start;gap:4%;padding-top:36px}
+.shop-steps {display:grid;gap:5px}
+.shop-steps a {gap:16px;padding:11px 16px;min-height:46px;border-radius:10px;color:#bbc9e2}
+.shop-steps span,.shop-phase strong {font:600 13px ui-monospace,monospace;color:#92aacf}
+.shop-steps a:hover {background:#101b30}
+.shop-steps [aria-current] {background:#182f51;color:#e6efff;font-weight:600}
+.shop-steps [aria-current] span {color:#a3c9ff}
+.shop-steps [aria-current]::after {content:"";width:7px;height:7px;margin-left:auto;background:#90c3ff;border-radius:50%;box-shadow:0 0 10px #689aff88}
+.shop-demo {font-size:14px;gap:8px;color:#a3bce3;margin-top:18px;padding:18px 10px;border-top:1px solid var(--rule)}
+.shop article {scroll-margin:24px;padding:4px 0 16px}
+.shop article:focus {outline:none}
+.shop article+article {margin-top:32px}
+.shop article[hidden]+article {margin-top:0}
+.shop-phase {display:flex;align-items:center;gap:12px;font-size:14px;color:#a6c4ed;margin-bottom:8px}
+.shop-phase strong {color:#95bfff;letter-spacing:.035em;border-right:1px solid #aac8ff55;padding-right:12px}
+.shop h2 {font-size:clamp(24px,2.1vw,34px);letter-spacing:-.025em;line-height:1.35}
+.shop .shop-before {color:#e2ebf9;line-height:1.75;margin-top:13px;font-size:17px}
+.shop .shop-setup {color:#a7b7d3;line-height:1.7;font-size:15px;margin-top:5px}
+.shop-message {margin:21px 0 24px;padding:20px 23px;background:linear-gradient(110deg,#12213b,#0d172a);border:1px solid #89aff547;border-radius:15px}
+.shop-message p {line-height:1.8;font-size:17px;white-space:pre-line}
+.shop .shop-message button {margin-top:12px;font-size:14px;padding:10px 16px;min-height:42px}
+.shop .shop-brief summary {font-size:14px;color:#aac1e7}
+.shop .shop-brief p {font-size:14px;line-height:1.8;margin:4px 0 10px}
+.shop [role=status] {color:#8de4cc;font-size:14px;margin-left:8px}
+.shop-check,.shop-evidence {line-height:1.75;color:#d4def0;white-space:pre-line}
+.shop-check strong {color:#87e5c6;gap:6px;font-size:15px;flex-wrap:wrap;margin-bottom:5px}
+.shop-where {font-weight:400;margin-left:5px;color:#b8d3cb;font-size:14px}
+.shop-evidence {margin:19px 0 9px;padding-left:16px;border-left:2px solid #6898de;color:#b5c6e0;font-size:15px}
+.shop-evidence strong {color:#b0d2ff;font-weight:600}
+.shop details {font-size:15px;color:#b5c5e0;line-height:1.75;margin-top:6px}
+.shop summary {cursor:pointer;color:#afcbff;width:fit-content;padding:6px 0}
+.shop details a {display:inline-block;color:#adcbff;margin-top:8px}
+.shop-help button,#compare button {border:1px solid #a4ccff70;color:#c6deff;padding:6px 13px;border-radius:8px;margin-top:10px;gap:7px}
+.shop-help button:hover,#compare button:hover {background:#162846}
+.shop-help a {margin-left:10px}
+.shop-actions {gap:14px;justify-content:space-between;border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.shop-actions a {min-height:40px;color:#b9c8e3;font-size:15px}
+.shop-actions .shop-next {color:#adcbff;margin-left:auto;font-weight:600;text-align:right}
+#compare {scroll-margin:30px;border-top:1px solid var(--rule);padding:22px 0 10px;margin-top:12px;font-size:16px}
+#compare summary {font-size:clamp(18px,1.6vw,24px);font-weight:600;color:#e6eeff}
+#compare nav {display:flex;flex-wrap:wrap;gap:5px 24px}
+#compare nav a {margin:0;color:#a2c5ff;font-weight:550}
+#compare>p {margin:13px 0;max-width:60em}
+#compare>div {padding:17px 20px;background:#101b2e;border-radius:12px;color:#d9e6f8;margin:16px 0;max-width:60em}
+#compare>div p {margin-top:6px}
+@media(max-width:1000px) {
+  .shop-hero {gap:4%;grid-template-columns:1fr 1fr}
+  .shop .shop-story,.shop .shop-before,.shop-message p {font-size:16px}
+  .clerk {padding:17px}
+}
+@media(max-width:880px) {
+  .shop-hero,.shop-body {grid-template-columns:100%;gap:24px}
+  .shop-hero {padding:32px 0}
+  .clerk {max-width:550px;width:100%}
+  .shop-steps {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .shop-steps a {justify-content:center;padding:6px;gap:7px;background:#0d1422;font-size:14px;min-height:42px}
+  .shop-steps [aria-current]::after {display:none}
+  .shop-steps [aria-current] {box-shadow:inset 0 0 0 1px #86afff80}
+  .shop-demo {margin-top:8px;border:0;padding:4px 0}
+  .shop-body {padding-top:18px;gap:12px}
+}
+@media(max-width:560px) {
+  .shop-hero {padding:26px 0}
+  .shop .kicker {font-size:11px}
+  .shop h1 {font-size:clamp(27px,7.4vw,36px)}
+  .shop h2 {font-size:22px}
+  .shop-cta {gap:8px 15px;margin-top:14px}
+  .shop-cta a,.shop-cta a:first-child {font-size:14px}
+  .shop-cta a:first-child {padding:10px 12px}
+  .clerk {padding:14px;border-radius:15px}
+  .clerk-head {font-size:14px;gap:5px}
+  .clerk-head small {font-size:11px}
+  .clerk label,.clerk-chat div div {font-size:13px}
+  .shop-steps a {font-size:13px;padding:4px;gap:5px;line-height:1.25}
+  .shop-steps span {font-size:11px}
+  .shop-message {margin:15px 0;padding:15px}
+  .shop .shop-story,.shop .shop-before,.shop-message p,.shop-check,.shop-evidence,#compare {font-size:15px;line-height:1.7}
+  .shop-actions a {font-size:14px}
+  .shop-actions {margin-top:9px;padding-top:8px}
+}
+@media(max-width:370px) {
+  .shop-steps a {font-size:12px;gap:3px}
+  .shop-cta {gap:3px 14px}
+  .clerk label {font-size:12px;padding:5px 1px}
+}

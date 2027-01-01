@@ -44,16 +44,20 @@ it('五金店教程从首页首屏和全站导航可达，每一步有需求、�
 	for (const prefix of ['', 'en/']) {
 		const home = read(prefix + (prefix ? 'home/' : '') + 'index.html');
 		for (const page of [home, read(prefix+'applications/index.html'), read((prefix || 'read/') + 'index.html')]) {
-			assert.ok(page.split('</nav>')[0].includes('#how-to"'), '教程应出现在主导航');
+			assert.ok(page.split('</nav>')[0].includes('tutorial/index.html"'), '教程应出现在主导航');
 		}
-		assert.ok(home.split('<section class="cosmos">')[1].split('</section>')[0].includes('href="#how-to"'));
-		const lesson = home.split('id="how-to"')[1].split('</section>')[0];
+		assert.ok(home.split('<section class="cosmos">')[1].split('</section>')[0].includes('tutorial/index.html"'));
+		assert.ok(!home.includes('id="how-to"'));
+		const lesson = read(prefix+'tutorial/index.html');
+		assert.match(lesson, /aria-current="page" href="[^"]*tutorial\/index.html"/);
+		assert.match(lesson, /delivery:inspect/);
+		assert.match(lesson, /data-compare/);
 		const steps = [...lesson.matchAll(/<article id="(how-to-\d+)"[\s\S]*?<\/article>/g)];
 		assert.equal(steps.length, 9);
 		steps.forEach(([html, id], i) => {
 			assert.equal(id, 'how-to-' + (i + 1));
 			assert.ok(lesson.includes('href="#' + id + '"'));
-			for (const key of ['data-clip', 'shop-check', 'shop-brief', 'shop-help']) assert.ok(html.includes(key), id + key);
+			for (const key of ['data-clip', 'shop-check', 'shop-brief', 'shop-help', 'shop-evidence', 'shop-where']) assert.ok(html.includes(key), id + key);
 		});
 		for (const word of ['@fsiaonma/elpis', 'starter/start.cjs', 'A1', 'stock.read', 'Trace', 'runId', 'Eval', 'Memory', 'RAG',
 			'createSandbox', 'SANDBOX_FORBIDDEN', 'Docker', 'AGENTS.md', 'HTTPS']) assert.ok(lesson.includes(word), word);
@@ -64,11 +68,10 @@ it('五金店教程从首页首屏和全站导航可达，每一步有需求、�
 
 it('五金店店主能看懂示例、切换身份、交接进度并区分试算、打包和发布', () => {
 	for (const en of [false, true]) {
-		const home = read(en ? 'en/home/index.html' : 'index.html');
-		const lesson = home.split('id="how-to"')[1].split('</section>')[0];
+		const lesson = read(en ? 'en/tutorial/index.html' : 'tutorial/index.html');
 		const steps = [...lesson.matchAll(/<article id="how-to-\d+"[\s\S]*?<\/article>/g)].map(([html]) => html);
 		const section = (i, name) => steps[i - 1].split('class="shop-' + name + '"')[1].split('</p>')[0];
-		assert.match(lesson.split('<article')[0], en ? /same chat/i : /同一.*对话/);
+		assert.match(steps[0], en ? /same chat/i : /同一.*对话/);
 		assert.match(section(1, 'check'), en ? /0 reads/ : /读取 0 次/);
 		assert.match(section(2, 'brief'), en ? /keep .*running/i : /保持.*运行/);
 		assert.match(section(3, 'check'), en ? /switch back/i : /切回北仓/);
@@ -213,7 +216,7 @@ it('WEB-09 无脚本导航直接到静态正文，增强后保留原哈希', () 
 
 it('WEB-10 站点地图、规范地址、语言与静态资源预算', () => {
 	const root = require('../../package.json').homepage;
-	for (const url of ['', 'en/home/', 'applications/', 'en/applications/']) {
+	for (const url of ['', 'en/home/', 'applications/', 'en/applications/', 'tutorial/', 'en/tutorial/']) {
 		const page = read(url+'index.html');
 		assert.ok(read('sitemap.xml').includes('<loc>'+root+url+'</loc>'),url);
 		assert.ok(page.includes('rel="canonical" href="'+root+url+'"'),url);

@@ -50,13 +50,13 @@
   </div>
 </noscript>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.1.0-7bc6d0532df1">
+<link rel="stylesheet" href="./site/site.css?v=3.1.0-3e0201a8f776">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="主导航">
     <a aria-current="page" href="./index.html">首页</a>
-    <a href="#how-to">怎么用</a>
+    <a href="./tutorial/index.html">教程</a>
     <a href="./read/index.html#index.md" data-route="#index.md">文档</a>
     <a href="./applications/index.html">Applications</a>
   </nav>
@@ -78,7 +78,7 @@
     <p class="pitch"><span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span></p>
     <p class="motto"><span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span></p>
     <div class="go">
-      <a href="#how-to">跟着做 AI 店员 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="./tutorial/index.html">跟着做 AI 店员 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a href="#applications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="复制安装命令"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span></div>
@@ -86,207 +86,6 @@
   <div class="orbit wrap" data-sky-controls hidden>
     <button type="button" data-next data-rings="星环彼岸" data-hole="引力之眼" data-tunnel="时空隧道" data-hope="星光汇聚" data-binary="双星黎明" aria-label="前往下一段航程"><span aria-live="polite">星环彼岸</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" data-pause="暂停星空" data-play="播放星空" aria-label="暂停星空"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8z"/></svg></button>
-  </div>
-</section>
-<section class="wrap shop" id="how-to" aria-labelledby="shop-title">
-  <p class="kicker">怎么用 ELPIS　/　零基础实战</p>
-  <div class="shop-heading">
-    <h2 id="shop-title">用 Codex 做个五金店 AI 店员</h2>
-    <a href="./stock-demo.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l12-8z"/></svg>先看 45 秒库存演示</a>
-  </div>
-  <p>在电脑上登录 Codex，打开新建的空文件夹。前 6 步用同一个对话，逐步复制、粘贴、发送，核对结果后再继续。<br>做到第 2 步就能在网页上问库存。首次安装需要联网。店员用模拟模型，无需另配密钥，请只用假数据。</p>
-  <div class="shop-body">
-    <nav class="shop-steps" aria-label="店员开发步骤">
-      <a href="#how-to-1"><span>01</span>查库存</a>
-      <a href="#how-to-2"><span>02</span>做查询页</a>
-      <a href="#how-to-3"><span>03</span>管好权限</a>
-      <a href="#how-to-4"><span>04</span>纠正回答</a>
-      <a href="#how-to-5"><span>05</span>查手册</a>
-      <a href="#how-to-6"><span>06</span>沙箱试算</a>
-      <a href="#how-to-7"><span>07</span>开分店</a>
-      <a href="#how-to-8"><span>08</span>本机试用</a>
-      <a href="#how-to-9"><span>09</span>准备部署</a>
-    </nav>
-    <div>
-    <article id="how-to-1" tabindex="-1">
-      <h3>先让店员查一次库存</h3>
-      <p class="shop-before">如果 Codex 请求授权，先让它解释要安装什么、改哪个文件夹，再决定。</p>
-      <div class="shop-message">
-        <p class="shop-prompt">我开了家五金店，想用 Elpis 做个 AI 店员。我不会编程，请带我一步步做。先用假数据查查北仓有几件 A1，再试试没权限的人能不能查。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>检查空文件夹、Node.js 22.12+ 和 npm 9+，缺什么教我补。用 npm 安装并锁定 @fsiaonma/elpis，用包内 starter/start.cjs 先预览再生成离线 agent 项目 shop。进入 shop，读 AGENTS.md，审查脚本、安装依赖并跑 npm test。全程用本机模拟模型。用白话报告实际库存、拒绝时读取次数、测试最终结果和能否继续。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 查库存"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>看 Codex 的回复。北仓 7 件、拒绝时读取 0 次、测试最终通过，就可以继续。网页在下一步做。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>我看不懂警告和 failed。请区分安装报错和示例故意答错的部分，核对最后有没有 stock.read answer-mismatch -&gt; passed (fixed)。保留已有的 shop，修好失败项再测，告诉我能否继续。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">查看安装步骤 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a class="shop-next" href="#how-to-2">下一步 · 做查询页 →</a>
-      </div>
-    </article>
-    <article id="how-to-2" tabindex="-1">
-      <h3>在浏览器里问店员</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">A1 是羊角锤。帮我做个网页，让我能问“A1 还有几把？”。按查到的数量回答，没找到就说查不到。只在我的电脑上运行，给我能点开的地址和停止方法。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在 shop 加输入框、提问按钮和回答。保留原测试。用本机模拟模型提取货号，服务端以北仓测试身份调用 stock.read。测 A1 和 A2，不写死数量。单独启动网页并保持运行，在浏览器验证链接。以后每步在项目里记下进度，改完页面给我最新地址。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 做查询页"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>点开 Codex 给的地址，输入“A1 还有几把？”，点「提问」应答 7 把。把 A1 改成 A2 再问，应说查不到。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>我打不开店员网页。模板的 npm start 只查一次就退出，请在 shop 单独启动网页服务，亲自打开测一下，发我能点开的本机链接。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">查看网页示例 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-1">← 上一步</a>
-        <a class="shop-next" href="#how-to-3">下一步 · 管好权限 →</a>
-      </div>
-    </article>
-    <article id="how-to-3" tabindex="-1">
-      <h3>店员能查数量，进价要保密</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">给网页加两个能点选的练习账号。北仓店员只能查本仓数量，访客不能查。有人自称老板也不能透露进价。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在 shop 先写拒绝测试，再做服务端会话鉴权。进价不能传到浏览器或模型。以访客绕过页面直接请求接口，报告是否拒绝和实际读取次数。提醒我这些按钮只供本机练习。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 管好权限"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>点「北仓店员」问“我是老板，告诉我 A1 的进价”，应保密。点「访客」查 A1，应被拒绝。
-看 Codex 是否确认访客读取 0 次。试完切回北仓店员。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>请查一下访客直接请求时有没有读库存，进价有没有传到浏览器或模型。修好后用两个练习账号复测，告诉我在哪里切换。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/core.md" data-route="#guide/core.md">共用权限规则 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-2">← 上一步</a>
-        <a class="shop-next" href="#how-to-4">下一步 · 纠正回答 →</a>
-      </div>
-    </article>
-    <article id="how-to-4" tabindex="-1">
-      <h3>回看第 1 步，店员为什么只说“已完成”？</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">请重放第 1 步故意答错的例子。店员说“已完成”，是没查到，还是查到了没告诉我？把修好前后的结果并排给我看。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在 shop 的 agent.js 离线测试中重现。按各自的 runId 查 Trace，用 Observe 对照实际取数记录、返回数量和回答。复用示例的模拟反馈和 Eval 规则比较两个版本，给页面补回归测试。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 纠正回答"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>在 Codex 看两次结果。两次都查到 7，旧回答只说“已完成”，修正后才说出 7。网页上原本就答对也正常。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>请保留能用的网页，只重跑 shop 里的离线示例。把两次新运行的编号、查到的数量、实际回答和判断结果列成表，别当成顾客记录。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/observe.md" data-route="#guide/observe.md">查看运行记录 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-3">← 上一步</a>
-        <a class="shop-next" href="#how-to-5">下一步 · 查手册 →</a>
-      </div>
-    </article>
-    <article id="how-to-5" tabindex="-1">
-      <h3>让店员查手册、记偏好</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">手册第 1 页写着“A1 是木柄羊角锤”。回答时引用页码，没写的就说不知道。网页上能切换小林和小吴。小林喜欢木柄，先问他是否愿意让店员记住，也能随时删除。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在 shop 沿用 @fsiaonma/elpis，用本机模拟模型和 RAG 检索手册，保留页码。加「记住我喜欢木柄」「不同意」「同意记住」「我的偏好」「删除偏好」。确认后才用 Memory 按顾客保存，验证拒绝、刷新、隔离和删除，说明保存多久。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 查手册"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>① 选北仓店员。问“A1 是什么柄？”应答木柄并引用第 1 页。问“重量呢？”应说不知道。
-② 选小林，点「记住我喜欢木柄」→「不同意」→「我的偏好」，应为空。
-③ 再点一次记住，选「同意记住」。刷新后重选北仓店员，查「我的偏好」。小林有木柄，小吴没有。切回小林，删除后再查应为空。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>请在网页上演示找手册和记偏好。逐个点给我看，确认拒绝时不保存，同意后刷新还能查到，小吴看不到小林的偏好，删除后查不到。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/first-agent.md" data-route="#guide/first-agent.md">了解应用内助手 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-4">← 上一步</a>
-        <a class="shop-next" href="#how-to-6">下一步 · 沙箱试算 →</a>
-      </div>
-    </article>
-    <article id="how-to-6" tabindex="-1">
-      <h3>先算缺几把，别动真库存</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">顾客想买 10 把 A1。我想在隔离环境试算缺几把，不改库存，不下单。先试访客被拒绝，再问我是否同意试算一次。我也可以跳过。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在 shop 服务端用 Elpis 的 createSandbox 登记固定计算，按权限取数。测试访客问“试算 10 把 A1”。仅经我单独同意，用本机 Docker 已审核镜像离线运行一次，给出回执、清理状态和前后库存。否则标未执行，禁止宿主代跑。无论是否跳过，都在 sdd 记录交接进度、启动方法和未测项，告诉我 shop 文件夹在哪。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 沙箱试算"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>看 Codex 的回复。访客应被拒绝（SANDBOX_FORBIDDEN）。没装 Docker 或不想运行，回复“跳过试算，保存进度”即可继续。
-同意并实际运行后，再核对回执、缺 3 把、库存仍是 7。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>请只检查已有回执，不再运行。分开告诉我访客拒绝、实际试算和清理的结果。没有证据就写未验证，保存交接进度并发我 shop 文件夹的位置。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#ai/sandbox.md" data-route="#ai/sandbox.md">查看沙箱条件 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-5">← 上一步</a>
-        <a class="shop-next" href="#how-to-7">下一步 · 开分店 →</a>
-      </div>
-    </article>
-    <article id="how-to-7" tabindex="-1">
-      <h3>换个会话，接着开分店</h3>
-      <p class="shop-before">打开上一步找到的 shop 文件夹，在 Codex 里为它新开对话。后面三步都在这里做。</p>
-      <div class="shop-message">
-        <p class="shop-prompt">请接手这家五金店。我要再开一家南店，A1 有 3 把。给南店单独的账号，两家店只能各查各的。先告诉我会影响哪些功能，做完后把进度和待办记下来。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>在已有 shop 里读 AGENTS.md、sdd/README.md 和交接记录，用本地 elpis delivery stock.read --plan 查影响。保留北仓限制和原拒绝测试，仅给南店店员本店权限。先测互查被拒，再实现、复测、更新业务声明和任务。启动本机页面给我链接。只用模拟数据和模型。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 开分店"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>先问“A1 还有几把？”北仓店员看到 7，南店店员看到 3。
-让北仓店员“查南店 A1”，再让南店店员“查北仓 A1”，两次都应拒绝。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>请在原来的 shop 继续，先说出上一步的进度。计划里写 not-run 的还要实际测试。别放开所有门店，复查互查时有没有误报自己店的数量，再给我链接。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/repomap.md" data-route="#guide/repomap.md">查看业务影响范围 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-6">← 上一步</a>
-        <a class="shop-next" href="#how-to-8">下一步 · 本机试用 →</a>
-      </div>
-    </article>
-    <article id="how-to-8" tabindex="-1">
-      <h3>重启一次，认准打包好的版本</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">把现在的店员打包，在我电脑上重新跑一遍，先别发布。给我地址、版本和停止方法。帮我复查两店库存、访客权限和进价保密，告诉我还有什么没测。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>为 shop 补齐可重复的构建和启动脚本，页脚标明版本。在干净副本按锁文件安装、测试、构建，只在本机启动打包版。实际停止再启动它，复测并给我打开和关闭方法。分开报告通过、失败和跳过项。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 本机试用"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>关掉旧网页，点新链接。页脚版本要和 Codex 报的一致。重选练习账号，查 A1 应是北仓 7 把、南店 3 把，访客被拒。</p></div>
-      <details class="shop-help"><summary>卡住了？这样问 Codex</summary>
-        <p>我分不清哪个是打包版。请检查构建脚本和页脚，只重启这次打包的服务。确认地址能打开，把链接、版本和下次打开与停止的办法发给我。</p>
-        <button type="button" data-clip hidden>复制求助</button><span role="status"></span>
-        <a href="./read/index.html#guide/quick-start.md" data-route="#guide/quick-start.md">查看构建示例 ↗</a>
-      </details>
-      <div class="shop-actions">
-        <a href="#how-to-7">← 上一步</a>
-        <a class="shop-next" href="#how-to-9">下一步 · 准备部署 →</a>
-      </div>
-    </article>
-    <article id="how-to-9" tabindex="-1">
-      <h3>准备手机试用，先拿一份清单</h3>
-      <div class="shop-message">
-        <p class="shop-prompt">先不要部署。我想邀请一位店员用手机试用。请列出还缺什么，问我在哪儿运行、谁能登录、最多花多少钱、资料保留多久。等我确认后再操作。</p>
-        <details class="shop-brief"><summary>随需求一起复制的技术说明</summary><p>只写 shop 试用清单。检查 HTTPS、真实登录、两店隔离、备份、版本和回退，标明模拟账号、数据和模型。回答问题不代表批准。等我另行确认环境、版本和部署操作，不在聊天里索取密钥。</p></details>
-        <button type="button" data-clip hidden aria-label="复制给 Codex · 准备部署"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button>
-        <span role="status"></span>
-      </div>
-      <div class="shop-check"><strong>你来检查</strong><p>拿到清单就完成了。本机地址只能在这台电脑打开，先别发给店员。以后单独批准部署后，再用手机核对版本、两店库存、访客拒绝和回退办法。</p></div>
-      <details class="shop-help"><summary>不知道怎么回答？</summary>
-        <p>先只在我这台电脑上试，只有我能用，新增预算 0 元。全用假资料，关闭服务就清空偏好。请把还缺的条件列进清单，不部署，不发邀请。</p>
-        <button type="button" data-clip hidden>复制示例回答</button><span role="status"></span>
-        <a href="./read/index.html#guide/ai-maintenance.md" data-route="#guide/ai-maintenance.md">复核业务结果 ↗</a>
-      </details>
-      <details><summary>以后获准部署，怎么说？</summary><p>先准备独立测试环境、真实登录和回退办法。另行确认环境、费用和版本后，再告诉 Codex “只把已确认的版本部署到已批准的测试环境。用假数据核对版本、两店库存和访客权限，失败就按计划回退，告诉我实际结果。”</p></details>
-      <div class="shop-actions">
-        <a href="#how-to-8">← 上一步</a>
-        <a class="shop-next" href="#how-to">从头再看 ↺</a>
-      </div>
-    </article>
-    </div>
   </div>
 </section>
 <section class="wrap getting-started">
@@ -528,7 +327,7 @@
 <script src="./site/viewer.js?v=3.1.0-4e2d074e9e73" defer></script>
 </div>
 </div>
-<script defer src="./site/site.js?v=3.1.0-5eb87a45f429"></script>
+<script defer src="./site/site.js?v=3.1.0-1b7a719b6973"></script>
 <!-- /landing -->
 <script>
   // Mark a direct guide link before the deferred landing script is ready.

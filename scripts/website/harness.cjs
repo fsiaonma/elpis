@@ -10,10 +10,10 @@ run(async (open, base) => {
       for (const width of [320, 561, 760, 1440]) {
         await page.setViewportSize({ width, height: 840 });
         const links = page.locator('.site-nav nav a:visible');
-        assert.deepEqual(await links.allTextContents(), en ? ['Home', 'How to use', 'Docs', 'Applications'] : ['首页', '怎么用', '文档', 'Applications']);
+        assert.deepEqual(await links.allTextContents(), en ? ['Home', 'Tutorial', 'Docs', 'Applications'] : ['首页', '教程', '文档', 'Applications']);
       }
     }
-    await page.locator('.site-nav a[href$="#how-to"]').click();
+    await page.locator('.site-nav a[href$="tutorial/index.html"]').click();
     assert.equal(await page.locator('#how-to article:visible').count(), 9);
     await page.locator('.shop-steps a').last().click();
     assert.ok(await page.locator('#how-to-9:target').isVisible());
@@ -28,9 +28,16 @@ run(async (open, base) => {
     for (const width of [1440,390,320]) {
       const p = await open({viewport:{width,height:840}});
       await p.goto(base + lang);
-      await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
       await p.locator('.intro .go a').first().click();
-      await p.waitForURL(base + lang + '#how-to');
+      const course = base + (lang ? 'en/' : '') + 'tutorial/index.html';
+      await p.waitForURL(course);
+      await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+      await p.locator('label[for="case-1"]').click();
+      assert.ok(await p.locator('.answer-1').isVisible());
+      await p.locator('label[for="case-2"]').click();
+      assert.ok(await p.locator('.answer-2').isVisible());
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await p.locator('.shop-cta a[href="#how-to-1"]').click();
       for (let n = 1; n <= 9; n++) {
         const step = p.locator('#how-to-' + n);
         await step.waitFor();
@@ -66,8 +73,25 @@ run(async (open, base) => {
       assert.match(await help.locator('[role=status]').innerText(), lang ? /copy manually/i : /手动复制/);
       await p.locator('.site-nav nav a[href$="#index.md"]').click();
       await p.waitForSelector(lang ? 'article[id="index.md"]' : '#guide-shell .hero');
-      await p.locator('.site-nav nav a[href$="#how-to"]').click();
+      await p.locator('.site-nav nav a[href$="tutorial/index.html"]').click();
       await p.locator('#how-to-1').waitFor();
+      await p.locator('[data-resume]').click();
+      await p.locator('#how-to-8').waitFor();
+      await p.locator('.shop-cta a[href="#compare"]').click();
+      await p.locator('#compare p').first().waitFor();
+      await p.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{writeText:t=>{window.copied=t;}}}));
+      for (const block of await p.locator('#compare>div').all()) {
+        await block.locator('button').click();
+        assert.equal(await p.evaluate(() => window.copied), await block.locator('p').textContent());
+      }
+      await p.locator('#compare a[href="#how-to-7"]').click();
+      await p.locator('#how-to-7').waitFor();
+      await p.locator('.site-tools [lang]').click();
+      await p.waitForURL(base+(lang ? '' : 'en/')+'tutorial/index.html#how-to-7');
+      await p.locator('#how-to-7').waitFor();
+      await p.goto(base+lang+'#how-to-4');
+      await p.waitForURL(course+'#how-to-4');
+      await p.locator('#how-to-4').waitFor();
       await p.close();
     }
   }

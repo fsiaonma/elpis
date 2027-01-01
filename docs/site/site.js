@@ -5,7 +5,6 @@
   const homeLanguage = language.href;
   const guide = document.getElementById('guide-shell');
   const tutorial = document.getElementById('how-to');
-  const lessons = [...tutorial.querySelectorAll('article')];
   const menu = site.querySelector('.site-nav nav');
   const title = document.title;
   for (const link of site.querySelectorAll('[data-route]')) link.href = link.dataset.route;
@@ -32,7 +31,7 @@
           getSelection().addRange(range);
         } else getSelection().selectAllChildren(block);
         const english = document.documentElement.lang === 'en';
-        status.textContent = tutorial.contains(copy)
+        status.textContent = tutorial
           ? (english ? 'Selected. Copy manually.' : '已选中，请手动复制')
           : (english ? 'Selected' : '已选中');
       }
@@ -40,18 +39,63 @@
     };
   }
 
+  if (tutorial) {
+    const steps = [...tutorial.querySelectorAll('article')];
+    const compare = document.getElementById('compare');
+    const resume = document.querySelector('[data-resume]');
+    const key = 'elpis-shop-v1-step';
+    function restore() {
+      try {
+        const id = localStorage.getItem(key);
+        const i = steps.findIndex(step => step.id === id);
+        resume.hidden = i < 1;
+        if (i > 0) {
+          resume.href = '#' + id;
+          resume.querySelector('span').textContent = String(i + 1);
+        }
+      } catch { resume.hidden = true; }
+    }
+    function lesson() {
+      const hash = location.hash;
+      const match = steps.find(step => '#' + step.id === hash);
+      const active = match || steps[0];
+      if (hash !== '#compare') {
+        for (const item of steps) item.hidden = item !== active;
+        tutorial.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        tutorial.querySelector('.shop-steps a[href="#' + active.id + '"]').setAttribute('aria-current', 'step');
+      }
+      language.href = homeLanguage + hash;
+      if (match) {
+        try { localStorage.setItem(key, active.id); } catch { /* optional */ }
+        restore();
+        active.focus({preventScroll:true});
+        tutorial.querySelector('.shop-body').scrollIntoView();
+      } else if (hash === '#compare') {
+        compare.open = true;
+        compare.scrollIntoView();
+      } else window.scrollTo(0, 0);
+    }
+    restore();
+    window.addEventListener('hashchange', lesson);
+    lesson();
+    return;
+  }
+
   let guideState = 'idle';
   let sky = false;
   function route() {
     const hash = location.hash;
-    const step = lessons.find(item => '#' + item.id === hash);
-    const learning = hash === '#how-to' || !!step;
-    const docs = guide && !!hash && hash !== '#applications' && !learning;
+    if (/^#how-to(-[1-9])?$/.test(hash)) {
+      const target = menu.querySelector('a[href$="tutorial/index.html"]').href;
+      location.replace(target + (hash === '#how-to' ? '' : hash));
+      return;
+    }
+    const docs = guide && !!hash && hash !== '#applications';
     landing.hidden = !!docs;
-    const active = menu.querySelector(docs ? '[data-route]' : learning ? '[href="#how-to"]' : 'a:first-child');
+    const active = menu.querySelector(docs ? '[data-route]' : 'a:first-child');
     menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
     active.setAttribute('aria-current', 'page');
-    language.href = docs ? './en/index.html' : homeLanguage + (learning ? hash : '');
+    language.href = docs ? './en/index.html' : homeLanguage;
     if (guide) {
       document.documentElement.classList.toggle('guide-open', docs);
       guide.hidden = !docs || guideState !== 'ready';
@@ -59,14 +103,6 @@
     }
     if (!docs) {
       document.title = title;
-      const current = step || lessons[0];
-      for (const lesson of lessons) lesson.hidden = lesson !== current;
-      tutorial.querySelector('[aria-current]')?.removeAttribute('aria-current');
-      tutorial.querySelector('a[href="#' + current.id + '"]').setAttribute('aria-current', 'step');
-      if (learning) {
-        step?.focus({preventScroll:true});
-        (step ? tutorial.querySelector('.shop-body') : tutorial).scrollIntoView();
-      }
       if (!sky) {
         const script = document.createElement('script');
         script.src = landing.dataset.skySrc;

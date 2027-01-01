@@ -23,15 +23,15 @@ const repo = 'https://github.com/fsiaonma/elpis';
 
 const external = 'target="_blank" rel="noopener noreferrer"';
 
-function header({en, root, guide, gallery, home, full, tr, reader}) {
+function header({en, root, guide, gallery, home, full, tr, reader, tutorial}) {
   const current = condition => condition ? ' aria-current="page"' : '';
-  const other = full ? 'applications/' : '';
+  const other = tutorial ? 'tutorial/' : full ? 'applications/' : '';
   const language = en ? root + other : root + 'en/' + (reader ? '' : other || 'home/');
   return `<header class="site-nav wrap">
   <a class="wordmark" href="${home}"><img src="${root}assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
   <nav aria-label="${tr('主导航','Main')}">
-    <a${current(!full && !reader)} href="${home}">${tr('首页','Home')}</a>
-    <a href="${reader || full ? home : ''}#how-to">${tr('怎么用','How to use')}</a>
+    <a${current(!full && !reader && !tutorial)} href="${home}">${tr('首页','Home')}</a>
+    <a${current(tutorial)} href="${root}${en ? 'en/' : ''}tutorial/index.html">${tr('教程','Tutorial')}</a>
     <a${current(reader)} href="${guide}#index.md">${tr('文档','Docs')}</a>
     <a${current(full)} href="${gallery}">Applications</a>
   </nav>
@@ -83,7 +83,7 @@ function scenarios({guide, tr}) {
 </section>`;
 }
 
-function hero({guide,tr,en}) {
+function hero({guide,tr,en,root}) {
   const rings = tr('星环彼岸','Beyond the rings');
   const pause = tr('暂停星空','Pause sky');
   return `<section class="cosmos">
@@ -97,7 +97,7 @@ function hero({guide,tr,en}) {
     <p class="pitch">${tr('<span>为 Coding Agent 打造的</span> <span><strong>AI 全栈</strong> 开发框架</span>', 'A <strong>full-stack AI</strong> framework built for coding agents')}</p>
     <p class="motto">${tr('<span>当 AI 赋予我们穿越星际的速度，</span><span>Elpis 让我们始终知道方向。</span>', 'Beyond Code. <br>Guided by Elpis.')}</p>
     <div class="go">
-      <a href="#how-to">${tr('跟着做 AI 店员','Build an AI clerk')} ${icon('arrow')}</a>
+      <a href="${root}${en ? 'en/' : ''}tutorial/index.html">${tr('跟着做 AI 店员','Build an AI clerk')} ${icon('arrow')}</a>
       <a href="#applications">${icon('grid')} Applications</a>
     </div>
     <div class="command"><code>npm i @fsiaonma/elpis</code><button type="button" data-clip hidden aria-label="${tr('复制安装命令','Copy install command')}">${icon('copy')}${icon('tick')}</button><span role="status"></span></div>
@@ -208,7 +208,6 @@ ${header(ctx)}
 <div data-sky-src="${root}site/sky.js?v=${sky}">
 <div role="main">
 ${hero(ctx)}
-${shop(ctx, icon)}
 <section class="wrap getting-started">
   <p class="kicker">${tr('从一个小应用开始','GET STARTED')}</p>
   <h2>${tr('做一个 Web 应用，或给它加上 AI 助手','Build a Web app or add an AI assistant')}</h2>
@@ -240,9 +239,9 @@ ${viewer(ctx,viewerScript)}
 <script defer src="${root}site/site.js?v=${script}"></script>`;
 }
 
-function metadata(base, {en,full}) {
-  const zh = new URL(full ? 'applications/' : '',base);
-  const english = new URL(full ? 'en/applications/' : 'en/home/',base);
+function metadata(base, {en,full,tutorial}) {
+  const zh = new URL(tutorial ? 'tutorial/' : full ? 'applications/' : '',base);
+  const english = new URL(tutorial ? 'en/tutorial/' : full ? 'en/applications/' : 'en/home/',base);
   return `<link rel="canonical" href="${en ? english : zh}">
   <link rel="alternate" hreflang="zh-CN" href="${zh}">
   <link rel="alternate" hreflang="en" href="${english}">
@@ -250,10 +249,10 @@ function metadata(base, {en,full}) {
 }
 
 async function standalone(ctx, assets) {
-  const {en, full, root, guide, home, tr} = ctx;
-  const path = full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
-  const title = full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
+  const {en, full, root, guide, home, tr, tutorial} = ctx;
+  const path = tutorial ? (en ? 'en/tutorial/' : 'tutorial/') : full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
+  const title = tutorial ? tr('用 Codex 做五金店 AI 店员 · Elpis 实战教程','Build a hardware store assistant with Codex · Elpis tutorial') : full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
+  const description = tutorial ? tr('跟着九步教程，做出能查库存、拦截越权请求的本机应用。复查一次错误回答，再换个对话开分店。','Build a local stock assistant in nine steps. Check guest access, investigate a wrong answer and hand off a second branch to a new chat.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>
@@ -263,9 +262,13 @@ async function standalone(ctx, assets) {
   <meta name="description" content="${description}">
   ${metadata(assets.base,ctx)}
   <link rel="icon" href="${root}assets/favicon.svg">
-  ${full ? `<link rel="stylesheet" href="${root}site/site.css?v=${assets.style}">` : '<style>body{margin:0;background:#050811}</style>'}
+  ${full || tutorial ? `<link rel="stylesheet" href="${root}site/site.css?v=${assets.style}">` : '<style>body{margin:0;background:#050811}</style>'}${tutorial ? `
+  <link rel="stylesheet" href="${root}site/tutorial.css?v=${assets.lessonStyle}">` : ''}
 </head>
-${full ? `<body class="site collection">
+${tutorial ? `<body class="site lessons">
+${header(ctx)}
+${shop(ctx, icon)}
+<script defer src="${root}site/site.js?v=${assets.script}"></script>` : full ? `<body class="site collection">
 ${header(ctx)}
 <main class="wrap">
   <h1>Applications</h1>
@@ -286,12 +289,17 @@ export async function renderSite(html, assetVersion, base) {
   const assets = {
     base,
     style: await assetVersion('site/site.css'),
+    lessonStyle: await assetVersion('site/tutorial.css'),
     script: await assetVersion('site/site.js'),
     viewerScript: await assetVersion('site/viewer.js'),
     sky: await assetVersion('site/sky.js'),
   };
   for (const ctx of [context(false,true), context(true,true), context(true,false)]) {
     await standalone(ctx, assets);
+  }
+  for (const en of [false, true]) {
+    const ctx = context(en, true);
+    await standalone({...ctx, full:false, tutorial:true}, assets);
   }
   // Plain links remain usable if scripts are disabled or blocked.
   const markup = landing(context(false,false),assets)
