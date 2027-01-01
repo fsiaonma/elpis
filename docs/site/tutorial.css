@@ -67,8 +67,14 @@
 .shop-difference, .shop-check {display:grid; grid-template-columns:6.25em 1fr; margin-bottom:14px}
 .shop-difference:lang(en), .shop-check:lang(en) {grid-template-columns:9em 1fr}
 .shop-kit {margin:10px 0; font-size:14px; color:#bfd0e6}
-.shop-kit a {font-weight:600; color:var(--blue)}
-.shop-kit a:hover {text-decoration:underline}
+.shop-start {display:flex; align-items:center; flex-wrap:wrap; gap:10px 15px; margin-top:16px}
+.shop-start a {display:inline-flex; align-items:center; gap:8px; border-radius:8px; padding:8px 14px; font-weight:600; background:#acd0ff; color:#0a2344}
+.shop-start a:hover {background:#d1e6ff}
+.shop-start small {font-size:12px; opacity:.74}
+.shop-start p {color:#c3d1e8}
+.shop-plain h3 {flex-wrap:wrap; gap:4px 12px}
+.shop-plain h3 small {color:#9aafcb; font-weight:400; font-size:13px}
+.shop-content .shop-instructions {margin-top:0}
 .shop-difference {margin-top:15px; padding:12px 15px; background:#111f33; border-left:3px solid #7db4ff; border-radius:0 8px 8px 0; font-size:15px}
 .shop-difference strong {color:var(--blue)}
 .shop-check strong {gap:5px; color:#8ae3d2; align-self:start}

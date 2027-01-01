@@ -45,7 +45,7 @@ export function shop({tr, root, guide}, icon) {
   const chapters = [
     [tr('开发查货台','Development'), ['1','2','3','agent']],
     [tr('接手与发布','Handoff and release'), ['7','8','infra','deploy']],
-    [tr('线上排查','Investigation'), ['replicas','4','slow','scope']],
+    [tr('排查问题','Investigation'), ['replicas','4','slow','scope']],
     [tr('修复与回退','Repair and recovery'), ['repair','upgrade','9']]
   ];
   const steps = chapters.flatMap(([group,ids]) => ids.map((id,index) => ({
@@ -62,8 +62,8 @@ export function shop({tr, root, guide}, icon) {
     slow: ['ai/trace-eval', 'Trace / Eval', tr('把运行步骤和最终回答分开检查。实际取数身份需要业务代码提供。','Inspect the run steps separately from the final answer. The application supplies the actual reader.')],
   };
   const extra = id => {
-    if (id === '9') return `<details class="shop-skills"><summary>${tr('查看本轮发布实测','See the test results')}</summary>
-      <p>${tr('同一登录持续查北店 A1，按错版、升级、回退的顺序统计。默认 Docker 路径分别成功 155、176、79 次，独立 Deploy 路径分别成功 137、247、150 次。两次练习采样均无失败，未验证真实门店的可用性。','One login per switch kept checking A1 during a mismatch, upgrade and rollback. Docker recorded 155, 176 and 79 successful probes. The optional Deploy path recorded 137, 247 and 150. Both samples had zero failures. Real store availability remains untested.')}</p>
+    if (id === '9') return `<details class="shop-skills"><summary>${tr('查看本机发布实测','See the test results')}</summary>
+      <p>${tr('同一登录持续查北店 A1，按错版、升级、回退的顺序统计。用教程里的 15 句中文跟做，默认 Docker 路径分别成功 160、179、78 次。此前单独测试的 Deploy 路径分别成功 137、247、150 次。两次练习采样均无失败，未验证真实门店的可用性。','One login per switch kept checking A1 during a mismatch, upgrade and rollback. A run using all 15 Chinese prompts with Docker recorded 160, 179 and 78 successful probes. An earlier test with the optional Deploy tool recorded 137, 247 and 150. Both samples had zero failures. Real store availability remains untested.')}</p>
       <a href="https://github.com/fsiaonma/elpis/blob/main/examples/shop-lab/ops/release.js" target="_blank" rel="noopener noreferrer">${tr('查看发布与探测脚本','See release and probe code')} ↗</a></details>`;
     if (!extras[id]) return '';
     const [doc,name,description] = extras[id];
@@ -72,13 +72,15 @@ export function shop({tr, root, guide}, icon) {
   };
   const article = (s,i) => `<article id="how-to-${s.id}" data-progress="${s.progress}" aria-labelledby="title-${i}">
     <h2 id="title-${i}">${s.title}</h2>
-    <p class="shop-action">${s.action}</p>
-${s.id === '1' ? `<div class="shop-kit">${tr('准备好 Git、Node 22.13+、npm 和 OpenSSL。第 7 步起需要本机 Docker。','Use Git, Node 22.13+, npm and OpenSSL. Local Docker is needed from step 7.')} <a href="https://github.com/fsiaonma/elpis/tree/main/examples/shop-lab" target="_blank" rel="noopener noreferrer">${tr('查看练习工程','View source')} ↗</a></div>` : ''}
+${i === 0 ? `    <div class="shop-start">
+      <a href="${root}site/shop.zip" download="shop.zip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>${tr('下载练习包','Download lab')} <small>ZIP</small></a>
+      <p>${s.action}</p>
+    </div>` : `    <p class="shop-action">${s.action}</p>`}
     <div class="shop-difference"><strong>${tr('差别在哪','What changes')}</strong><p>${escape(s.difference)}</p></div>
 ${exercise(s, tr)}
     <div class="shop-prompts" data-compare>
       <section class="shop-plain">
-        <h3>${tr('直接和 Codex 聊','Codex alone')}</h3>
+        <h3>${tr('直接和 Codex 聊','Codex alone')}${i === 0 ? `<small>${tr('另开空目录对照','Separate empty folder')}</small>` : ''}</h3>
         ${copy(s.plain, tr('复制普通说法','Copy prompt'))}
       </section>
       <section class="shop-elpis">
@@ -89,8 +91,14 @@ ${exercise(s, tr)}
     <div class="shop-check"><strong>${icon('tick')}${tr('你来验证','Try it')}</strong><p>${escape(s.check)}</p></div>
 ${s.id === '9' ? `<div class="shop-kit">${tr('生产前还要验证正式账号、共享会话、真实库存、可信 HTTPS、备份恢复与真机访问。请勿公开本练习的故障版。','Before production verify accounts, shared sessions, real stock, trusted HTTPS, backups and phone access. Keep the training fault private.')}</div>` : ''}
     <details class="shop-help">
-      <summary>${tr('卡住了？把这段补充发给 Codex','Stuck? Send this follow-up to Codex')}</summary>
+      <summary>${tr('卡住了？再问一句','Stuck? Try a follow-up')}</summary>
       ${copy(s.help, tr('复制补充说明','Copy follow-up'))}
+    </details>
+    <details class="shop-skills shop-instructions">
+      <summary>${i === 0 ? tr('为什么一句话就能启动？查看环境和命令','How does one sentence work? Setup and commands') : tr('查看这一步的操作和命令','See the steps and commands')}</summary>
+      <p>${escape(s.commands)}</p>
+      <p>${escape(s.notes)}</p>
+${i === 0 ? `      <a href="https://github.com/fsiaonma/elpis/tree/main/examples/shop-lab" target="_blank" rel="noopener noreferrer">${tr('查看源码和项目说明','See source and project instructions')} ↗</a>` : ''}
     </details>
 ${extra(s.id)}
   </article>`;

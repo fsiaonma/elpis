@@ -8,18 +8,20 @@ The training order deliberately reproduces an identity error in v1. Use mock dat
 
 ## 准备与运行 · Setup
 
-需要 Git、Node 22.13+、npm、支持 `-addext` 的 OpenSSL，以及使用本机 Unix socket 的 Docker Linux 容器环境。端口 3177 与 3178 需空闲。发版前准备 `node:22-bookworm`。实测 macOS、Node 22、Docker Desktop 的 Linux 引擎。先确保当前文件夹下没有 shop 或 lesson-src。
+[下载练习包](https://fsiaonma.github.io/elpis/site/shop.zip)，解压后用 Codex 打开含有 AGENTS.md 的 shop 文件夹，说「帮我启动查货台，给我网址。」后续沿用同一目录。AGENTS.md 提供每步操作指引，按需执行。只跟做无需克隆仓库。
+
+[Download the lab](https://fsiaonma.github.io/elpis/site/shop.zip), unzip it and open the shop folder containing AGENTS.md in Codex. Say “Start the stock desk and give me the link.” Stay in this folder for the following lessons.
+
+准备 Node 22.13+、npm、支持 `-addext` 的 OpenSSL 和空闲端口 3177、3178。首次安装需要访问 npm。第 7 步起需要本机 Unix socket 的 Docker Linux 容器环境和 `node:22-bookworm` 镜像。实测 macOS、Node 22 和 Docker Desktop 的 Linux 引擎。
+
+手动启动时，在解压出的 shop 目录执行以下命令。Manual start from inside the extracted shop folder:
 
 ```sh
-git clone --depth 1 --filter=blob:none --sparse https://github.com/fsiaonma/elpis.git lesson-src
-git -C lesson-src sparse-checkout set examples/shop-lab
-test ! -e shop && cp -R lesson-src/examples/shop-lab shop
-cd shop
 npm ci --ignore-scripts
-npm start
+npm run open
 ```
 
-保留这个终端。用浏览器打开 [查货台](http://127.0.0.1:3177/)，选择北店小林，点切换身份，查 A1 与 A2。测试客户端经本地 HTTPS 3178 访问同一个入口，仅信任本次启动生成的临时证书。Keep the desk running and use a second terminal inside shop. Switching the user is a demonstration, not authentication.
+后台服务可用 `npm run close` 关闭。若系统不允许后台运行，可用 `npm start` 并保留该终端。用浏览器打开 [查货台](http://127.0.0.1:3177/)，选择北店小林，点切换身份，查 A1 与 A2。测试客户端经本地 HTTPS 3178 访问同一个入口，仅信任本次启动生成的临时证书。Keep the desk running. Use `npm run close` to close the background desk after cleanup. Switching the user is a demonstration, not authentication.
 
 ## 改代码与查交付记录 · Develop and inspect
 
@@ -38,9 +40,9 @@ npm start
 4. `npm run lesson -- fix`。复核 src/binding.js 的身份与版本。`npm test`、`npm run snapshot`，审查后 `npm run snapshot -- --reviewed`。`npm run wrong` 验证错误镜像仍被拦住。仅该实验期望 version-mismatch。
 5. `npm run upgrade`、`npm run compare`、`npm run replicas`。应看到 v2、scope-mismatch、passed、缺记录 incomparable。修复对照使用事先给定的标准与模拟审核，不能代替真实业务审批。
 6. `npm run rollback`、`npm run replicas`，再跑 `npm run incident`、`npm run audit`。回到 v1 后训练故障也回来。源文件仍是修好的版本。`.shop/window-动作` 保留同一登录的连续 HTTPS 查货记录，failed 应为 0。成功采样不保证任何负载下都不中断。
-7. `npm run stop` 只回收本课容器、网络与镜像，留下本机记录，入口回到 dev。启动终端按 Ctrl+C。若中途失败，先查 .shop 的记录。保留 npm start 或在同一目录重启它，再用 npm run stop 收尾。重启入口须重新登录。重新从 v1 练习请复制全新的目录。
+7. `npm run stop` 只回收本课容器、网络与镜像，留下本机记录，入口回到 dev。用 `npm run close` 关闭后台入口。若使用前台启动，在启动终端按 Ctrl+C。若中途失败，先查 .shop 的记录。保留入口或在同一目录重启它，再用 npm run stop 收尾。重启入口须重新登录。重新从 v1 练习请复制全新的目录。
 
-The public path uses local Docker. Keep one terminal running the desk. The other runs the commands above in order. A version mismatch should leave v1 running. Examine the authenticated samples in .shop/window-upgrade and .shop/window-rollback. Run npm run stop before closing the desk. Restarting the desk loses its live sessions. No public host, real accounts, production TLS, database backups or availability guarantees are included.
+The public path uses local Docker. Keep the desk running and follow the steps in order. A version mismatch should leave v1 running. Examine the authenticated samples in .shop/window-upgrade and .shop/window-rollback. Run npm run stop before closing the desk. Restarting the desk loses its live sessions. No public host, real accounts, production TLS, database backups or availability guarantees are included.
 
 ### 可选独立工具 · Optional local tools
 

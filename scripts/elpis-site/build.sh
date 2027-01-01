@@ -27,7 +27,7 @@ function copy(dir){
   const file=path.join(dir,f.name);
   if(f.name.startsWith(".")||f.isSymbolicLink())throw Error("unapproved static file");
   if(f.isDirectory()){copy(file);continue}
-  if(!f.isFile()||!/\.(html|js|css|md|svg|jpg|webp|png|json|txt|xml)$/.test(f.name))continue;
+  if(!f.isFile()||(!/\.(html|js|css|md|svg|jpg|webp|png|json|txt|xml)$/.test(f.name)&&path.relative(from,file)!=='site/shop.zip'))continue;
   const dest=path.join(to,path.relative(from,file));
   fs.mkdirSync(path.dirname(dest),{recursive:true});
   fs.copyFileSync(file,dest,fs.constants.COPYFILE_EXCL);

@@ -40,7 +40,7 @@ async function serve(req,res){
   res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'");
   if(req.method==='GET' && req.url==='/ready'){
     const ports=read('route',[]).map(h=>h.port);
-    return res.end(JSON.stringify({lab:read('lab'),busy:Object.fromEntries(busy),ports}));
+    return res.end(JSON.stringify({lab:read('lab'),pid:process.pid,busy:Object.fromEntries(busy),ports}));
   }
   res.setHeader('Content-Type','text/html; charset=utf-8');
   const token=req.headers.cookie?.match(/(?:^|;\s*)shop=([^;]+)/)?.[1];

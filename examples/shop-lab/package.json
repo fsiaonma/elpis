@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node ops/desk.js",
+    "open": "node ops/open.js",
+    "close": "node ops/open.js close",
     "test": "node check.js && node --test test.cjs",
     "plan": "elpis delivery stock.read --plan",
     "snapshot": "node ops/snapshot.js",
