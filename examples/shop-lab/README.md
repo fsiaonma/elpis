@@ -1,6 +1,8 @@
 # 两家店的查货台 · Stock desk lab
 
-[中文 15 步](https://fsiaonma.github.io/elpis/tutorial/) · [English walkthrough](https://fsiaonma.github.io/elpis/en/tutorial/)
+本目录保留旧版的预制查货台，供单独复现实验。[官网新教程](https://fsiaonma.github.io/elpis/tutorial/)从空目录开发不同的应用，无需本示例。
+
+This is a separate, prebuilt example. The [current tutorial](https://fsiaonma.github.io/elpis/en/tutorial/) starts in an empty folder without it.
 
 一笔模拟订单买 10 把 A1。北店小林查到 7 把，南店小南查到 3 把。v1 只有“模拟订单”入口故意把小林的查询交给北店小吴。不要使用真实顾客、订单、库存、密钥或公网服务器。页面、脚本和内容属于练习工程。库存服务、Agent 运行时、Guardrail、Trace、Eval 和交付检查使用公开的 Elpis 3.1.0。模型在本机按固定规则回复。
 
@@ -8,13 +10,13 @@ The training order deliberately reproduces an identity error in v1. Use mock dat
 
 ## 准备与运行 · Setup
 
-[下载练习包](https://fsiaonma.github.io/elpis/site/shop.zip)，解压后用 Codex 打开含有 AGENTS.md 的 shop 文件夹，说「帮我启动查货台，给我网址。」后续沿用同一目录。AGENTS.md 提供每步操作指引，按需执行。只跟做无需克隆仓库。
+如要重现旧实验，将本目录受版本管理的文件复制到新的 shop 目录，在其中操作。不要带入本地依赖、证书或运行记录。
 
-[Download the lab](https://fsiaonma.github.io/elpis/site/shop.zip), unzip it and open the shop folder containing AGENTS.md in Codex. Say “Start the stock desk and give me the link.” Stay in this folder for the following lessons.
+To reproduce the old lab, copy the tracked files in this directory into a fresh shop folder. Leave out local dependencies, certificates and run history.
 
 准备 Node 22.13+、npm、支持 `-addext` 的 OpenSSL 和空闲端口 3177、3178。首次安装需要访问 npm。第 7 步起需要本机 Unix socket 的 Docker Linux 容器环境和 `node:22-bookworm` 镜像。实测 macOS、Node 22 和 Docker Desktop 的 Linux 引擎。
 
-手动启动时，在解压出的 shop 目录执行以下命令。Manual start from inside the extracted shop folder:
+手动启动时，在 shop 目录执行以下命令。Manual start from inside the copied folder:
 
 ```sh
 npm ci --ignore-scripts

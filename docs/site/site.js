@@ -36,7 +36,13 @@
     const pane = tutorial.querySelector('.shop-content');
     const select = tutorial.querySelector('select');
     const moves = tutorial.querySelectorAll('[data-move]');
-    const previous = {'#how-to-5':'3','#how-to-vendor':'agent','#how-to-6':'infra'};
+    // Preserve links shared from older editions of the tutorial.
+    const previous = {
+      '#how-to-3':'rules', '#how-to-4':'handoff', '#how-to-5':'agent', '#how-to-6':'trace',
+      '#how-to-7':'handoff', '#how-to-8':'rules', '#how-to-9':'rollback', '#how-to-vendor':'agent',
+      '#how-to-infra':'deploy', '#how-to-replicas':'deploy', '#how-to-scope':'trace',
+      '#how-to-repair':'upgrade', '#how-to-slow':'trace'
+    };
     if (Object.hasOwn(previous,location.hash)) history.replaceState(null, '', '#how-to-'+previous[location.hash]);
     let current = -1;
     function lesson() {
@@ -52,7 +58,7 @@
       moves[0].disabled = index === 0;
       moves[1].disabled = index === steps.length - 1;
       tutorial.querySelector('.shop-progress').textContent = steps[index].dataset.progress;
-      tutorial.querySelector('.shop-shortcut').hidden = steps[index].id === 'how-to-scope';
+      tutorial.querySelector('.shop-shortcut').hidden = steps[index].id === 'how-to-handoff';
       const nav = links[index].parentElement;
       const top = links[index].getBoundingClientRect().top - nav.getBoundingClientRect().top;
       const bottom = top + links[index].offsetHeight;
@@ -72,36 +78,54 @@
       event.preventDefault();
       navigate(steps.findIndex(step => '#' + step.id === link.hash));
     };
-    for (const lab of tutorial.querySelectorAll('.shop-lab')) {
-      const picker = lab.querySelector('.lab-pick');
-      const choices = [...picker.querySelectorAll('button')];
-      const results = lab.querySelectorAll('.lab-results div');
-      function show(index) {
-        choices.forEach((button,i) => {
-          results[i].hidden = i !== index;
-          button.setAttribute('aria-pressed',String(i === index));
-        });
+    const editor = tutorial.querySelector('.project-dialog');
+    if (typeof editor.showModal === 'function') {
+      const open = tutorial.querySelector('[data-project]');
+      const form = editor.querySelector('form');
+      const fields = [...form.querySelectorAll('[name]')];
+      const bindings = [...tutorial.querySelectorAll('[data-own]')].map(node => [node,node.textContent]);
+      let active = null;
+      function update(values) {
+        active = values;
+        for (const [node,original] of bindings) {
+          node.textContent = values ? node.dataset.own.replace(/\{(idea|rule|change)\}/g,(_,key)=>values[key]) : original;
+        }
+        for (const detail of tutorial.querySelectorAll('details')) detail.open = false;
+        editor.close();
+        navigate(0);
+        pane.scrollTop = 0;
       }
-      choices.forEach((button,i) => button.onclick = () => show(i));
-      picker.hidden = false;
-      show(0);
+      open.hidden = false;
+      open.onclick = () => {
+        form.reset();
+        for (const field of fields) {
+          field.setCustomValidity('');
+          if (active) field.value = active[field.name];
+        }
+        editor.showModal();
+      };
+      editor.querySelector('[data-dismiss]').onclick = () => editor.close();
+      editor.querySelector('[data-example]').onclick = () => update(null);
+      for (const field of fields) field.oninput = () => field.setCustomValidity('');
+      form.onsubmit = event => {
+        event.preventDefault();
+        const values = {};
+        for (const field of fields) {
+          const value = field.value.trim().replace(/\s+/g,' ').replace(/[.。]+$/,'').trim();
+          if (!value) {
+            field.setCustomValidity(en ? 'Describe the feature or rule.' : '请写下具体需求。');
+            field.reportValidity();
+            return;
+          }
+          values[field.name] = value;
+        }
+        update(values);
+      };
     }
     select.onchange = () => navigate(select.selectedIndex);
     for (const button of moves) button.onclick = () => navigate(current + Number(button.dataset.move));
     window.addEventListener('popstate',lesson);
     window.addEventListener('hashchange',lesson);
-    const quantity = tutorial.querySelector('.quantity b');
-    const output = tutorial.querySelector('output');
-    const adjust = tutorial.querySelectorAll('[data-adjust]');
-    for (const button of adjust) button.onclick = () => {
-      const count = Number(quantity.textContent) + Number(button.dataset.adjust);
-      quantity.textContent = count;
-      adjust[0].disabled = count <= 1;
-      adjust[1].disabled = count >= 99;
-      output.classList.toggle('enough', count <= 7);
-      output.textContent = count > 7 ? (en ? 'Short by ' + (count-7) : '还差 ' + (count-7) + ' 把')
-        : count === 7 ? (en ? 'Exact fit' : '刚好够卖') : (en ? 'Enough' : '够卖');
-    };
     tutorial.querySelector('.shop-controls').hidden = false;
     site.classList.add('in-session');
     lesson();

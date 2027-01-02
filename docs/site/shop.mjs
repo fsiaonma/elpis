@@ -1,133 +1,146 @@
 import { cases } from './shop-cases.mjs';
 
-// Keep each comparison about the same outcome. Copy only what the reader sees.
-const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const number = i => String(i + 1).padStart(2, '0');
+const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const number = i => String(i+1).padStart(2,'0');
 
-function demo(tr) {
-  return `<section class="order" aria-label="${tr('试算示例','Order example')}">
-    <div class="product">
-      <svg viewBox="0 0 76 76" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="steel" x1="0" x2="0.2" y2="1"><stop stop-color="#edf5ff"/><stop offset=".58" stop-color="#9dbfe9"/><stop offset=".62" stop-color="#7392bd"/><stop offset="1" stop-color="#48648e"/></linearGradient>
-          <linearGradient id="wood"><stop stop-color="#ac582c"/><stop offset=".38" stop-color="#ffc17d"/><stop offset=".76" stop-color="#e69254"/><stop offset="1" stop-color="#ae5c38"/></linearGradient>
-        </defs>
-        <g transform="rotate(38 38 38)">
-          <rect x="33" y="18" width="10" height="56" rx="3" fill="url(#wood)"/>
-          <path d="M33 21h10v9l-10 2Z" fill="#742d21" opacity=".45"/>
-          <path d="M13 9h10l2 3h4l3-3h12Q60 9 67 25L54 19l5 6q-8-5-15-4v5H31v-6h-6l-2 3H13Z" fill="url(#steel)"/>
-          <rect x="10" y="7" width="7" height="18" rx="2" fill="url(#steel)"/>
-          <path d="M34 12h8m-5 26v24" stroke="#fff" stroke-linecap="round" opacity=".42"/>
-        </g>
-      </svg>
-      <div>${tr('A1 羊角锤','A1 · Hammer')}<strong>${tr('库存 7 把','7 in stock')}</strong></div>
-    </div>
-    <div class="quantity">${tr('顾客要买','Requested')}
-      <div><button type="button" data-adjust="-1" aria-label="${tr('少买一把','One less')}">−</button><b>10</b><button type="button" data-adjust="1" aria-label="${tr('多买一把','One more')}">+</button></div>
-    </div>
-    <div class="result">${tr('北店试算','Preview')}<output aria-live="polite">${tr('还差 3 把','Short by 3')}</output></div>
-  </section>`;
+// Local substitutions only. The clipboard reads the visible paragraph in both modes.
+const own = pattern => pattern ? ` data-own="${escape(pattern)}"` : '';
+function projectEditor(t) {
+  return `<button class="project-switch" data-project hidden type="button" aria-haspopup="dialog">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8a3 3 0 0 1 3-3h7l4 4h10a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#4871c4"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#a1cbff"/><path d="M16 15v8m-4-4h8" stroke="#183565" stroke-width="2"/></svg>
+    <span><strong${own(t('修改我的项目','Edit my project'))}>${t('换成我的项目','Use my own idea')}</strong>${t('按你的需求改写步骤','Adapt the steps to your needs')}</span>
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+  <dialog class="project-dialog" aria-labelledby="project-heading">
+    <form>
+      <h2 id="project-heading">${t('你想做什么？','What are you building?')}</h2>
+      <p>${t('写一个小功能就够了。内容只在当前页面替换，不会提交给 Codex。请勿填写真实用户信息。','Start with one small feature. Edits stay on this page and are not sent to Codex. Leave out private data.')}</p>
+      <label>${t('第一版能做什么','What should the first version do?')}
+        <textarea name="idea" rows="2" required maxlength="160" placeholder="${t('例：做个设备借用网页，能借出、归还和查记录','Build an equipment checkout page with returns and history')}"></textarea>
+      </label>
+      <label>${t('权限规则（可改）','Access rule')}
+        <input name="rule" required maxlength="120" value="${t('每个人只能看自己的记录','Users can see only their own records')}">
+      </label>
+      <label>${t('下次迭代（可改）','Next change')}
+        <input name="change" required maxlength="120" value="${t('增加导出功能','Add an export feature')}">
+      </label>
+      <div>
+        <button type="button" data-example>${t('恢复报修案例','Use repair example')}</button>
+        <button type="button" data-dismiss>${t('取消','Cancel')}</button>
+        <button type="submit">${t('生成我的步骤','Apply to steps')}</button>
+      </div>
+    </form>
+  </dialog>`;
 }
 
-function exercise(s, tr) {
-  if (!s.lab) return '';
-  const {heading, choices} = s.lab;
-  return `<section class="shop-lab" aria-label="${heading}">
-    <div class="lab-title">${heading} <span>${tr('离线结果回放','Offline results')}</span></div>
-    <div class="lab-pick" hidden>${choices.map(([label]) => `<button type="button">${label}</button>`).join('')}</div>
-    <div class="lab-results" aria-live="polite">${choices.map(([label,summary,value]) =>
-      `<div><span>${label} · </span>${summary} <code>${value}</code></div>`).join('')}</div>
-  </section>`;
+function adapt(t) {
+  return {
+    1:{title:t('从一个能用的功能开始','Start with one working feature'),
+      difference:t('直接聊由 Codex 自选技术栈。指定 Elpis 后，检查项目是否真的调用框架。你的页面、存储和业务逻辑仍要从零写。','Codex alone chooses its stack. With Elpis, check actual framework calls. Both paths still need the page, storage and logic.'),
+      plain:t('从空目录开始，{idea}。本机跑起来。','{idea}. Build it from scratch and run it locally.'),
+      check:t('亲自试一次刚才提出的功能。刷新结果，确认后端实际处理了请求。','Try the feature you requested. Reload and verify the server processed it.')},
+    2:{title:t('先验证权限规则','Test the access rule'),
+      difference:t('两个项目都必须实现你刚写的权限规则。Elpis 不会自动推断你的用户能看哪些数据。','Both projects must implement the rule you provided. Elpis cannot infer who may read the data.'),
+      action:t('先用模拟数据和两个不同身份。','Use sample data and two distinct identities.'),
+      plain:t('用模拟账号实现这个规则，直接调接口验证。{rule}。','Use mock accounts and test this rule directly through the API. {rule}.'),
+      check:t('分别试一次允许和拒绝的操作。检查响应内容和实际数据变化。','Try an allowed and a denied action. Check both the response and the underlying data.'),
+      help:t('绕过页面按钮，直接测接口的拒绝用例。','Test the denied request directly through the API.')},
+    rules:{difference:t('直接聊可以写项目说明和测试。Elpis 还提供统一的能力清单与引用检查，需要自己登记并维护。','Codex alone can write notes and tests. Elpis adds a manifest and reference checks. Keep it up to date.'),
+      action:t('下一步会换对话，先把规则和用例留在项目里。','Save the rule and tests before switching chats.'),
+      plain:t('把刚才的规则、代码位置和测试写进项目，跑一次验证。','Document the rule, code and tests in the project. Run the test.'),
+      elpis:t('把刚才的功能登记成 Elpis 能力，关联规则、代码和测试，跑一次验证。','Register that feature as an Elpis capability. Link the rule, code and tests. Verify it.'),
+      check:t('打开 elpis.capabilities.json，检查实现和测试引用。确认实际测试跑过。','Inspect the implementation and tests in elpis.capabilities.json. Confirm the tests ran.')},
+    handoff:{title:t('新对话能接着改吗？','Can a new chat make the next change?'),
+      difference:t('直接聊可以查项目文档和代码。Elpis 能按登记过的能力查入口与测试。如果清单不全，还得手动检查遗漏。','Codex can search notes and code. Elpis can retrieve registered entry points and checks. Missing entries need review.'),
+      plain:t('先查影响范围，再{change}。复测原权限。','Identify affected code. {change}. Retest access.'),
+      elpis:t('先用 Elpis 查影响范围，再{change}。复测原权限。','Check impact with Elpis. {change}. Retest access.'),
+      check:t('新功能按要求工作，老的通过和拒绝用例仍然成立。','Verify the new behavior and both old access cases.')},
+    agent:{difference:t('直接聊可以自定义查询和日志。Elpis Agent 提供执行步骤，项目要接好权限和存储。','You can build your own lookup and logging. Elpis Agent supplies execution steps, while the app provides access checks and storage.'),
+      title:t('选做 · 增加一个只读助手','Optional · Add a read-only assistant'),
+      action:t('业务不需要助手，可以直接去第 7 步。用模拟模型验证，只开放上一步允许的查询。','Skip to step 7 if you do not need an assistant. Use a simulated model with the same access rule.'),
+      plain:t('加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。','Add an offline query assistant with the same access rule. Trigger a denial and keep the run ID.'),
+      elpis:t('用 Elpis 加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。','Use Elpis for an offline query assistant with the same access rule. Trigger a denial and keep the run ID.'),
+      check:t('允许的用户能查，禁止的用户被拒，并能查回拒绝记录。','Check allowed and denied queries. Keep the denied run for inspection.')},
+    trace:{difference:t('直接聊依赖你留下的日志。Elpis Trace 有分步记录，但也要事先保存，退出进程可能丢失内存里的记录。','Codex alone depends on existing logs. Elpis Trace supplies steps. Save them before the process exits.'),
+      plain:t('查回上次拒绝的记录，哪里拦的？有没有读取受限数据？别重跑。','Find the denied run. Where was it blocked? Was restricted data read? Do not rerun.')},
+    deploy:{plain:t('用本机 Docker 发布第一版，仅限本机访问。留测试数据和回退版本。','Deploy v1 with local Docker on loopback only. Keep test data and the rollback image.'),
+      check:t('打开容器地址，核对功能、测试数据和镜像标识。','Open the container URL. Check the feature, sample data and image ID.')},
+    upgrade:{title:t('更新后，原来的数据还在吗？','Does the update preserve data?'),
+      plain:t('网页标题加上 2.0，在本机发布第二版，确认数据还在。','Add 2.0 to the page title, deploy v2 locally and check the original data.'),
+      check:t('核对新版标题和原测试数据。','Check the new title and existing data.')},
+    rollback:{plain:t('回退第一版，核对标题、数据和原权限。','Roll back to v1. Verify the title, data and access rule.'),
+      check:t('核对第 7 步的镜像标识与原测试数据。复测允许、拒绝两种情况。','Check the image ID from step 7, stored data and both access cases.')}
+  };
 }
 
-export function shop({tr, root, guide}, icon) {
-  const byId = cases(tr);
-  const chapters = [
-    [tr('开发查货台','Development'), ['1','2','3','agent']],
-    [tr('接手与发布','Handoff and release'), ['7','8','infra','deploy']],
-    [tr('排查问题','Investigation'), ['replicas','4','slow','scope']],
-    [tr('修复与回退','Repair and recovery'), ['repair','upgrade','9']]
-  ];
-  const steps = chapters.flatMap(([group,ids]) => ids.map((id,index) => ({
-    ...byId[id], id, group, start:index===0, progress:group+'  '+(index+1)+' / '+ids.length
-  })));
-
-  const copy = (text, label) => `<p>${escape(text)}</p>
+export function shop({tr:t, root},icon) {
+  const parts=[t('从零开发','Build from scratch'),t('换人接手','Handoff'),t('助手与排查','Assistant and trace'),t('本机发布与回退','Local releases')];
+  const steps=cases(t);
+  const group=i=>i<2?0:i<4?1:i<6?2:3;
+  const custom=adapt(t);
+  const copy=(text,pattern,label)=>`<p${own(pattern)}>${escape(text)}</p>
     <button type="button" data-clip hidden>${icon('copy')}${label}</button><span role="status"></span>`;
-  const extras = {
-    2: ['ai/sandbox', 'Sandbox', tr('减法不需要沙箱。想试受限程序时，按文档只跑拒绝示例。应得到 SANDBOX_FORBIDDEN，启动容器 0 次。','Subtraction needs no sandbox. Try the denial example only. Look for SANDBOX_FORBIDDEN and zero containers started.')],
-    3: ['ai/rag', 'RAG', tr('只有一条手册时直接展示即可。需要从多份手册找出处时，再试检索并核对引用是否属于 A1。','One line is enough here. When the store has many manuals, try retrieval and check that the citation belongs to A1.')],
-    agent: ['ai/multi-agent','Multi-Agent',tr('需要向采购询问缺的 3 把何时能到时，再试 invoke_agent。只允许采购读到货时间，供应商断开就回答未知。','If the clerk needs an ETA for the missing 3, try invoke_agent. Only purchasing may read the ETA. A disconnected supplier leaves it unknown.')],
-    7: ['guide/assistant','Codex Skills',tr('新对话也能直接读项目。想看四个 Skill 各自帮什么忙，再阅读安装指引。','A fresh chat can read the app directly. See the setup guide for the four optional Skills.')],
-    slow: ['ai/trace-eval', 'Trace / Eval', tr('把运行步骤和最终回答分开检查。实际取数身份需要业务代码提供。','Inspect the run steps separately from the final answer. The application supplies the actual reader.')],
+  const article=(s,i)=>{
+    const alt=custom[s.id];
+    const single=!s.elpis&&!s.prefix;
+    const heading=single?t('两边都发这一句','Same prompt for both'):t('用 Elpis 跟做','Codex with Elpis');
+    const elpis=s.prefix?s.prefix+s.plain:s.elpis||s.plain;
+    const ownPrompt=s.prefix?s.prefix+alt.plain:alt.elpis||alt.plain;
+    return `<article id="how-to-${s.id}" data-progress="${parts[group(i)]}   ·   ${number(i)} / ${number(steps.length-1)}" aria-labelledby="title-${i}">
+      <h2 id="title-${i}"${own(alt.title)}>${s.title}</h2>
+      <p class="shop-action"${own(alt.action)}>${s.action}</p>
+${i===0?`      <div class="shop-kit">${t('新电脑先准备 Codex、Node.js 22.13+ 和 npm 9+，允许联网安装依赖。第 7 步才用 Docker。','Prepare Codex, Node.js 22.13+ and npm 9+. Allow package downloads. Docker starts at step 7.')}</div>`:''}
+      <div class="shop-prompts${single?' same':''}" data-compare>
+${single?'':`        <section class="shop-plain">
+          <h3>${t('直接和 Codex 聊','Codex alone')}</h3>
+          ${copy(s.plain,alt.plain,t('复制普通说法','Copy prompt'))}
+        </section>`}
+        <section class="shop-elpis">
+          <h3>${single?'':`<img src="${root}assets/favicon.svg" width="20" height="20" alt="">`}${heading}</h3>
+          ${copy(elpis,ownPrompt,t('复制给 Codex','Copy for Codex'))}
+        </section>
+      </div>
+      <div class="shop-difference"><strong>${t('差别在哪','What changes')}</strong><p${own(alt.difference)}>${s.difference}</p></div>
+      <div class="shop-check"><strong>${icon('tick')}${t('你来验证','Try it')}</strong><p${own(alt.check)}>${s.check}</p></div>
+${i===0?`      <details class="shop-setup">
+        <summary>${t('新电脑还没装好环境？','New computer? Check your setup')}</summary>
+        ${copy(t('检查 Node.js 22.13+ 和 npm 9+，缺什么等我确认再装。','Check for Node.js 22.13+ and npm 9+. Wait for my approval before installing anything.'),null,t('复制检查请求','Copy setup check'))}
+        <div class="shop-kit">${t('本次实测用 macOS、Node.js 22.22、npm 10 和已登录的 Codex。开发阶段不需要下载仓库、装全局 Elpis 或提供模型密钥。','Tested on macOS with Node.js 22.22, npm 10 and a signed-in Codex. No repository download, global Elpis installation or model key is needed.')}</div>
+      </details>`:''}
+      <details class="shop-help"><summary>${t('卡住了？再问一句','Stuck? Ask a follow-up')}</summary>
+        ${copy(s.help,alt.help,t('复制追问','Copy follow-up'))}
+      </details>
+      <details class="shop-skills"><summary>${t('报修案例 · 实测与核对方法','Repair example · What to inspect')}</summary>
+        <p>${s.evidence}</p>
+      </details>
+    </article>`;
   };
-  const extra = id => {
-    if (id === '9') return `<details class="shop-skills"><summary>${tr('查看本机发布实测','See the test results')}</summary>
-      <p>${tr('同一登录持续查北店 A1，按错版、升级、回退的顺序统计。用教程里的 15 句中文跟做，默认 Docker 路径分别成功 160、179、78 次。此前单独测试的 Deploy 路径分别成功 137、247、150 次。两次练习采样均无失败，未验证真实门店的可用性。','One login per switch kept checking A1 during a mismatch, upgrade and rollback. A run using all 15 Chinese prompts with Docker recorded 160, 179 and 78 successful probes. An earlier test with the optional Deploy tool recorded 137, 247 and 150. Both samples had zero failures. Real store availability remains untested.')}</p>
-      <a href="https://github.com/fsiaonma/elpis/blob/main/examples/shop-lab/ops/release.js" target="_blank" rel="noopener noreferrer">${tr('查看发布与探测脚本','See release and probe code')} ↗</a></details>`;
-    if (!extras[id]) return '';
-    const [doc,name,description] = extras[id];
-    return `<details class="shop-skills"><summary>${tr('选读','Optional')} · ${name}</summary>
-      <p>${description}</p><a href="${guide}#${doc}.md">${tr('看相关文档','Read the docs')} ↗</a></details>`;
-  };
-  const article = (s,i) => `<article id="how-to-${s.id}" data-progress="${s.progress}" aria-labelledby="title-${i}">
-    <h2 id="title-${i}">${s.title}</h2>
-${i === 0 ? `    <div class="shop-start">
-      <a href="${root}site/shop.zip" download="shop.zip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>${tr('下载练习包','Download lab')} <small>ZIP</small></a>
-      <p>${s.action}</p>
-    </div>` : `    <p class="shop-action">${s.action}</p>`}
-    <div class="shop-difference"><strong>${tr('差别在哪','What changes')}</strong><p>${escape(s.difference)}</p></div>
-${exercise(s, tr)}
-    <div class="shop-prompts" data-compare>
-      <section class="shop-plain">
-        <h3>${tr('直接和 Codex 聊','Codex alone')}${i === 0 ? `<small>${tr('另开空目录对照','Separate empty folder')}</small>` : ''}</h3>
-        ${copy(s.plain, tr('复制普通说法','Copy prompt'))}
-      </section>
-      <section class="shop-elpis">
-        <h3><img src="${root}assets/favicon.svg" width="20" height="20" alt="">${tr('用 Elpis 跟做','Codex with Elpis')}</h3>
-        ${copy(s.elpis, tr('复制给 Codex','Copy for Codex'))}
-      </section>
-    </div>
-    <div class="shop-check"><strong>${icon('tick')}${tr('你来验证','Try it')}</strong><p>${escape(s.check)}</p></div>
-${s.id === '9' ? `<div class="shop-kit">${tr('生产前还要验证正式账号、共享会话、真实库存、可信 HTTPS、备份恢复与真机访问。请勿公开本练习的故障版。','Before production verify accounts, shared sessions, real stock, trusted HTTPS, backups and phone access. Keep the training fault private.')}</div>` : ''}
-    <details class="shop-help">
-      <summary>${tr('卡住了？再问一句','Stuck? Try a follow-up')}</summary>
-      ${copy(s.help, tr('复制补充说明','Copy follow-up'))}
-    </details>
-    <details class="shop-skills shop-instructions">
-      <summary>${i === 0 ? tr('为什么一句话就能启动？查看环境和命令','How does one sentence work? Setup and commands') : tr('查看这一步的操作和命令','See the steps and commands')}</summary>
-      <p>${escape(s.commands)}</p>
-      <p>${escape(s.notes)}</p>
-${i === 0 ? `      <a href="https://github.com/fsiaonma/elpis/tree/main/examples/shop-lab" target="_blank" rel="noopener noreferrer">${tr('查看源码和项目说明','See source and project instructions')} ↗</a>` : ''}
-    </details>
-${extra(s.id)}
-  </article>`;
   return `<main class="wrap shop" id="how-to">
   <div class="shop-intro">
     <div>
-      <small>ELPIS 3.1 <i></i> ${tr('本机 Docker 实战 · 模拟数据','LOCAL DOCKER · SAMPLE DATA')}</small>
-      <h1>${tr('两家店的 AI 查货台','A two-store stock desk')}</h1>
-      <p>${tr('顾客要买 10 把锤子。北店有 7 把，南店有 3 把。做出查货助手，发布到本机，再追查一次用错店员身份的订单，修复并回退。','A customer wants 10 hammers. North has 7, South has 3. Build and deploy a local assistant, trace a mixed-up order, fix it and roll back.')}</p>
+      <small>ELPIS 3.1 <i></i> ${t('CODEX 实战 · 从空目录开始','CODEX · FROM AN EMPTY FOLDER')}</small>
+      <h1${own(t('从空目录做我的项目','Build my own project'))}>${t('从零做一个报修网页','Build a repair app from scratch')}</h1>
+      <p${own('{idea}')}>${t('住户提交报修、查看进度，只能看自家的单。换个对话加导出，查清助手为什么拒绝查询，最后在本机发布和回退。','Residents file repairs and track only their own tickets. Add export in a new chat, inspect assistant access, then deploy and roll back locally.')}</p>
     </div>
-    ${demo(tr)}
+    ${projectEditor(t)}
   </div>
   <div class="shop-body">
-    <nav class="shop-steps" aria-label="${tr('课程目录','Lessons')}">
-      ${steps.map((step,i) => `${step.start ? '<h2>'+step.group+'</h2>' : ''}
+    <nav class="shop-steps" aria-label="${t('课程目录','Lessons')}">
+      ${steps.map((step,i)=>`${i===0||group(i)!==group(i-1)?'<h2>'+parts[group(i)]+'</h2>':''}
       <a href="#how-to-${step.id}"><span>${number(i)}</span>${step.label}</a>`).join('\n')}
     </nav>
     <div class="lesson-pane">
       <div class="shop-controls" hidden>
         <span class="shop-progress" aria-live="polite"></span>
-        <a class="shop-shortcut" href="#how-to-scope">${tr('排查一次串号','Investigate a mix-up')} ${icon('arrow')}</a>
-        <select aria-label="${tr('选择步骤','Choose a lesson')}">
-          ${steps.map((step,i) => `${step.start ? (i?'</optgroup>':'')+'<optgroup label="'+step.group+'">' : ''}<option value="${i}">${number(i)}  ${step.label}</option>`).join('')}
+        <a class="shop-shortcut" href="#how-to-handoff">${t('看换对话实测','See the handoff')} ${icon('arrow')}</a>
+        <select aria-label="${t('选择步骤','Choose a lesson')}">
+          ${steps.map((s,i)=>`${i===0||group(i)!==group(i-1)?(i?'</optgroup>':'')+'<optgroup label="'+parts[group(i)]+'">':''}<option value="${i}">${number(i)}  ${s.label}</option>`).join('')}
           </optgroup>
         </select>
-        <button type="button" data-move="-1">${icon('right')}${tr('上一步','Back')}</button>
-        <button type="button" data-move="1">${tr('下一步','Next')}${icon('right')}</button>
+        <button type="button" data-move="-1">${icon('right')}${t('上一步','Back')}</button>
+        <button type="button" data-move="1">${t('下一步','Next')}${icon('right')}</button>
       </div>
-      <div class="shop-content" id="compare" tabindex="0" aria-label="${tr('本步内容','Lesson content')}">
+      <div class="shop-content" id="compare" tabindex="0" aria-label="${t('本步内容','Lesson content')}">
         ${steps.map(article).join('\n')}
       </div>
     </div>
