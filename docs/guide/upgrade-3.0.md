@@ -1,11 +1,15 @@
-# 从 3.0.0 或 2.2.0 升级到 3.1.0
+# 从 3.0.0 或 2.2.0 升级到 3.1.1
 
-**3.1.0 通过单个 `@fsiaonma/elpis` 包交付。** RepoMap、Context、Observe、Eval 和 Sandbox 仍为内置能力。起步模板和四个 Codex Skill 由开发者选择使用。旧项目保留原配置，不需要重新生成。
+**3.1.1 通过单个 `@fsiaonma/elpis` 包交付。** RepoMap、Context、Observe、Eval 和 Sandbox 仍为内置能力。起步模板和四个 Codex Skill 由开发者选择使用。旧项目保留原配置，不需要重新生成。
+
+## 从 3.1.0 升级
+
+3.1.1 移除了 npm 包中的库存应用和示例专用脚本。已有业务项目沿用原代码、声明和测试，升级前保存锁文件。旧演示若直接引用 `starter/delivery.cjs` 或 `examples/stock`，保留原锁以运行历史练习。自己的业务可在应用中实现 `elpis.delivery.cjs`，再按实际能力 ID 验证。恢复时还原原来的清单与锁文件并执行 `npm ci`。
 
 ## 从 3.0.0 升级
 
 1. 保存当前源码、配置、package.json、锁文件、构建与数据备份。在副本中安装，运行原应用测试并核对 HTTP、SSE、Job 和授权边界。若应用直接使用 `superagent` 或 `generate-password`，请自行声明依赖。
-2. 在空目录试用 `starter/start.cjs` 或把所需 Skill 安装到项目。执行写入前先预览，保留既有 AGENTS.md 和业务规则。见[开发指南](https://github.com/fsiaonma/elpis/blob/v3.1.0/DEVELOPMENT.md)。
+2. 在空目录试用 `starter/start.cjs` 或把所需 Skill 安装到项目。执行写入前先预览，保留既有 AGENTS.md 和业务规则。见[开发指南](https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md)。
 3. 仅在允许留存执行记录时启用 `ai.store.trace.mode = 'summary'`。先用合成请求检查运行号、业务步骤与保存内容。旧记录不会自动脱敏。
 4. 回退到 3.0.0 前停止新写入并保存增量。旧版本会忽略摘要选项，可能保存原文。先恢复获准的旧版留存策略和原配置，移除对新增接口的依赖，再恢复原代码、清单与锁，运行 `npm ci` 并复测。数据恢复另行核对备份与增量，不能覆盖新记录。
 
@@ -16,12 +20,12 @@
 从 2.2.0 升级还要核对下方兼容性清单。先保存原始锁、配置、数据备份和可运行构建。
 
 ```sh
-npm view @fsiaonma/elpis@3.1.0 dist.integrity --registry=https://registry.npmjs.org/
-npm install --save-exact @fsiaonma/elpis@3.1.0
+npm view @fsiaonma/elpis@3.1.1 dist.integrity --registry=https://registry.npmjs.org/
+npm install --save-exact @fsiaonma/elpis@3.1.1
 npm ls @fsiaonma/elpis
 ```
 
-核对实际安装路径、应用锁的 `resolved` 与 `integrity`。将 npm 的 `dist.integrity` 与 [v3.1.0 Release](https://github.com/fsiaonma/elpis/releases/tag/v3.1.0) 登记的 SHA-512 对照。
+核对实际安装路径、应用锁的 `resolved` 与 `integrity`。将 npm 的 `dist.integrity` 与 [3.1.1 归档记录](https://github.com/fsiaonma/elpis/blob/main/sdd/part5-ai-engineering/release/v3-1-1.json) 登记的 SHA-512 对照。
 
 3.1 的应用最低版本为 Node.js 22.12.0。生产锁中 `file-type` 已要求 Node 22，Vite 在 Node 22 上要求至少 22.12.0。使用 Rolldown 的可选 WASM 绑定时另查其版本要求。框架开发工具要求更高的补丁版本，建议使用 22.22.3 起的 Node 22.x 或 24.15.0 起的 Node 24.x。复验使用 npm 10.9.4。先在目标平台检查应用锁及引擎限制。
 
@@ -30,18 +34,20 @@ npm ls @fsiaonma/elpis
 应用上线前如需用归档在独立环境试装，可从 npm 取得固定版本。在空目录运行以下命令，先将输出的 SHA-512 与正式版本登记值核对，一致后再继续。已安装该版本的应用可直接执行下方的版本检查和库存示例。
 
 ```sh
-npm pack @fsiaonma/elpis@3.1.0 --ignore-scripts
-node -e "const b=require('node:fs').readFileSync('fsiaonma-elpis-3.1.0.tgz'); console.log('sha512-'+require('node:crypto').createHash('sha512').update(b).digest('base64'))"
+npm pack @fsiaonma/elpis@3.1.1 --ignore-scripts
+node -e "const b=require('node:fs').readFileSync('fsiaonma-elpis-3.1.1.tgz'); console.log('sha512-'+require('node:crypto').createHash('sha512').update(b).digest('base64'))"
 ```
 
 ```sh
 npm init -y
-npm install --save-exact ./fsiaonma-elpis-3.1.0.tgz
+npm install --save-exact ./fsiaonma-elpis-3.1.1.tgz
 ```
+
+以下是可选的仓库示例复验，要求已审查的源码位于 `../elpis`，请在独立的空练习目录运行。已有业务使用自己的测试即可。
 
 ```sh
 node -p "require('./node_modules/@fsiaonma/elpis/package.json').version"
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability show stock.read
 ../node_modules/.bin/elpis capability verify stock.read
@@ -49,7 +55,7 @@ node check.js
 node agent.js
 ```
 
-版本应为 `3.1.0`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。3.0 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
+版本应为 `3.1.1`。库存检查输出 `stock.read OK`。Agent 第一版两次回答都说完成，实际执行为 `stock.read failed -> succeeded`。3.0 还输出 `stock.read answer-mismatch -> passed (fixed)`，核对两个版本的授权读取及完整回答。示例在临时应用里使用固定模型，关闭后清理临时数据。
 
 3.0 的[严格业务验收](./ai-maintenance.md)需要重新审核完整判据，并从受信业务审计提供实际访问记录。应用可继续读取旧 Trace、旧审核和片段断言。仅更换依赖不会自动取得严格验收证据，旧记录也不会被回填。若曾使用本地开发包，请核对安装来源和上文的正式版完整性摘要。
 
@@ -102,7 +108,7 @@ node agent.js
 
 | 场景 | 选择 | 运行条件 |
 | --- | --- | --- |
-| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D --save-exact @fsiaonma/elpis@3.1.0` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
+| 只给编程助手和 CI 查代码 | 在应用副本执行 `npm install -D --save-exact @fsiaonma/elpis@3.1.1` | 使用 `./node_modules/.bin/elpis`。仅作为开发依赖时，生产执行 `npm ci --omit=dev` 可以省去整个包 |
 | 传统业务要执行能力 | 作为生产依赖安装，从 `@fsiaonma/elpis/core` 导入 | 只加载声明和授权实现。无模型、Nest 上下文或 Docker 要求 |
 | Web、Job 或业务 Agent | 保留包根入口和 `@fsiaonma/elpis/nest` | 沿用服务端配置和 Guard。接入真实模型才需要相应凭据 |
 | 影响分析、运行复核、受控任务 | 同一安装中按需调用 | RepoMap 和 Context 需要显式声明范围，Observe 和 Eval 需要获准的记录。只有内置 Sandbox 执行需要本机 Docker 与审核镜像 |
@@ -153,7 +159,7 @@ node agent.js
 在框架源码根目录有两版所需 npm 缓存时，运行以下命令可离线演练开发依赖省略、实际升级和原锁文件回退。该命令只在临时目录操作，使用合成会话。它不会验证生产数据库或第三方服务。
 
 ```sh
-npm run verify:release -- outputs/fsiaonma-elpis-3.1.0.tgz
+npm run verify:release -- outputs/fsiaonma-elpis-3.1.1.tgz
 ```
 
 继续查看 [AI 接手指南](./ai-maintenance.md)和[工程基准](./benchmark-3.0.md)。

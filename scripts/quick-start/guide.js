@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { archive: publish } = require('../../sdd/part5-ai-engineering/release/v3-1-0.json');
+const { archive: publish } = require('../../sdd/part5-ai-engineering/release/v3-1-1.json');
 const { read } = require('../compat/projects');
 
-const { parseGuide: parse, entry } = require('../../starter/guide.cjs');
+const { parseGuide: parse, entry } = require('../../examples/starter/guide.cjs');
 
 function parseGuide(markdown) {
 	return parse(markdown, publish);

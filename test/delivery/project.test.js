@@ -56,13 +56,13 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
             return Object.entries(values).map(([kind,value])=>({id,revision:'v1',rule:'AC-1',kind,value,count:kind==='authorization'?3:1,passed:true,regression:'old-denial'}));
           }};
       };`);
-    const defs=require(path.join(cwd,'elpis.capabilities.json'));
+    assert.ok(!fs.existsSync(path.join(cwd,'elpis.capabilities.json')));
     for(const skills of [false,true]){
       if(skills){
         run([path.join(root,'starter/skills.cjs'),'--write']);
         def.id+='.renamed';
       }
-      save('elpis.capabilities.json',JSON.stringify([...defs,def]));
+      save('elpis.capabilities.json',JSON.stringify([def]));
       save('elpis.impact.json',JSON.stringify(run([cli,'capability','snapshot'])));
       const info=run([cli,'capability','verify',def.id]);
       assert.equal(info.acceptance,'not-run');
@@ -100,7 +100,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
         const parent={...def,id:'resume.previous',skills:[],implementation:'business/previous.js'};
         save('business/previous.js',"module.exports=r=>r.name;");
         save('business/service.js',"const extract=require('./previous');module.exports=(r,a,reads=[])=>{if(r.dept!==a.dept)return null;reads.push(r.id);return extract(r);};");
-        save('elpis.capabilities.json',JSON.stringify([...defs,def,parent]));
+        save('elpis.capabilities.json',JSON.stringify([def,parent]));
         save('elpis.impact.json',JSON.stringify(run([cli,'capability','snapshot'])));
         fs.unlinkSync(path.join(cwd,'observed'));
         assert.ok(run([cli,'delivery',def.id],false).gaps.includes('handoff:unreviewed'));
@@ -126,7 +126,7 @@ for(const mode of ['web','agent']) it('R05 runs reviewed '+mode+' capabilities b
       }
       review.expectations[0].value='other';
       save('review.json',JSON.stringify(review));
-      assert.equal(run(['delivery.cjs',def.id],false).state,'failed');
+      assert.equal(run([cli,'delivery',def.id],false).state,'failed');
       fs.unlinkSync(path.join(cwd,'review.json'));
       assert.equal(run([cli,'delivery',def.id],false).state,'incomplete');
       fs.unlinkSync(path.join(cwd,'loaded'));

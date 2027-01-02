@@ -29,7 +29,7 @@ stock.read answer-mismatch -> passed (fixed)
 
 ## 独立写下验收标准
 
-下例来自[随包验收脚本](https://github.com/fsiaonma/elpis/blob/main/examples/stock/agent.js)。它使用模拟身份和确定的库存数据，预期在执行前写好。
+下例来自[仓库示例验收脚本](https://github.com/fsiaonma/elpis/blob/main/examples/stock/agent.js)。它使用模拟身份和确定的库存数据，预期在执行前写好。
 
 ```js
 const rule = {

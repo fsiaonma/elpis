@@ -63,18 +63,48 @@ function adapt(t) {
       check:t('允许的用户能查，禁止的用户被拒，并能查回拒绝记录。','Check allowed and denied queries. Keep the denied run for inspection.')},
     trace:{difference:t('直接聊依赖你留下的日志。Elpis Trace 有分步记录，但也要事先保存，退出进程可能丢失内存里的记录。','Codex alone depends on existing logs. Elpis Trace supplies steps. Save them before the process exits.'),
       plain:t('查回上次拒绝的记录，哪里拦的？有没有读取受限数据？别重跑。','Find the denied run. Where was it blocked? Was restricted data read? Do not rerun.')},
-    deploy:{plain:t('用本机 Docker 发布第一版，仅限本机访问。留测试数据和回退版本。','Deploy v1 with local Docker on loopback only. Keep test data and the rollback image.'),
-      check:t('打开容器地址，核对功能、测试数据和镜像标识。','Open the container URL. Check the feature, sample data and image ID.')},
-    upgrade:{title:t('更新后，原来的数据还在吗？','Does the update preserve data?'),
-      plain:t('网页标题加上 2.0，在本机发布第二版，确认数据还在。','Add 2.0 to the page title, deploy v2 locally and check the original data.'),
-      check:t('核对新版标题和原测试数据。','Check the new title and existing data.')},
-    rollback:{plain:t('回退第一版，核对标题、数据和原权限。','Roll back to v1. Verify the title, data and access rule.'),
-      check:t('核对第 7 步的镜像标识与原测试数据。复测允许、拒绝两种情况。','Check the image ID from step 7, stored data and both access cases.')}
+    host:{}, deploy:{},
+    upgrade:{title:t('在测试环境复现一次故障','Reproduce a failure in the lab'),
+      plain:t('发 v2，标题加 2.0。让上次的测试查询返回 503，记录请求号和原因，实测一次。','Deploy v2 with 2.0 in the title. Return 503 on the last test lookup. Save its request ID and cause. Test once.'),
+      check:t('确认只影响测试请求，保留现场。','Confirm only the test request fails. Save its ID.')},
+    incident:{},
+    rollback:{plain:t('执行 bash ops.sh rollback v1，核对版本、测试数据和权限。','Run bash ops.sh rollback v1. Verify version, data and access.'),
+      check:t('核对第 8 步的发布标识与原测试数据。复测允许、拒绝两种情况。','Check the build from step 8, data and access tests.')}
   };
 }
 
+function serverGuide(t, icon) {
+  const external=(path, label)=>`<a href="https://cloud.tencent.com/document/product/1207/${path}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  return `<div class="lab-setup">
+    <div class="lab-step"><b>1</b><div>
+      <h3>${t('买一台练习用的 Linux 服务器','Choose a Linux test server')}</h3>
+      <p>${t('以腾讯云轻量应用服务器为例，选择适合你的地域、Ubuntu 24.04 LTS 系统镜像和公网 IPv4。练习建议从 2 核 2 GB 起，先买短周期。付款前核对流量、续费、到期处理和附加服务。','For example, select a Tencent Cloud Lighthouse region, Ubuntu 24.04 LTS system image and public IPv4. Start small, e.g. 2 CPUs and 2 GB RAM, for a short term. Check traffic, renewal, expiry and extras before payment.')}</p>
+      ${external('44548/',t('查看购买流程','Purchase guide'))}
+    </div></div>
+    <div class="lab-step"><b>2</b><div>
+      <h3>${t('只让自己的电脑通过 SSH 登录','Limit SSH access to your computer')}</h3>
+      <p>${t('在控制台绑定 SSH 公钥，确认登录用户名。防火墙只允许你当前的公网 IP 访问 TCP 22，检查已有放行规则。把私钥保存在本机项目目录之外，权限设为 600。不要贴给 Codex。','Bind your SSH public key and confirm the login user in the console. Restrict TCP 22 to your current public IP and check existing rules. Keep the private key outside the project with mode 600. Do not share it with Codex.')}</p>
+      ${external('44573',t('密钥设置','Manage keys'))}　${external('44577/',t('防火墙设置','Firewall rules'))}
+    </div></div>
+    <div class="lab-step"><b>3</b><div>
+      <h3>${t('在项目根目录新建 lab.ssh','Create lab.ssh at the project root')}</h3>
+      <p>${t('先把 lab.ssh 加入 .gitignore，禁止上传这个文件。用服务器地址、实际用户名和私钥路径替换下面三项。','Add lab.ssh to .gitignore and exclude it from uploads. Replace the example IP, user and key path.')}</p>
+      ${terminal('Host lab\n  HostName 192.0.2.10\n  User ubuntu\n  IdentityFile ~/.ssh/lab_key\n  IdentitiesOnly yes',t,icon,t('复制配置','Copy config'))}
+      <p>${t('先用云厂商的网页控制台登录新服务器。在服务器里查看主机的 ED25519 公钥指纹。','Open a console on the new server through your cloud provider. Read the ED25519 host key fingerprint there.')}</p>
+      ${terminal('ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub',t,icon)}
+      <p>${t('回到自己电脑的项目目录，执行下一条命令。第一次连接时核对密钥类型和 SHA256 指纹，完全一致再输入 yes。不同就停下来检查主机。','Back in your local project, run this command. On first connection, verify the key type and SHA256 fingerprint. Type yes only if both match. Otherwise stop and check the host.')}</p>
+      ${terminal('ssh -F lab.ssh lab "hostname && whoami && node -v && npm -v"',t,icon)}
+      <p>${t('Elpis 组需要 Node.js 22.13+ 和 npm 9+。缺少时按服务器架构安装','For Elpis, check for Node.js 22.13+ and npm 9+. If missing, install')} <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js ↗</a>${t('，重连后再检查。普通组按项目检查依赖，这次用的是 Python 3。只用 SSH 隧道验收，模拟账号不开放公网。',' for your architecture and reconnect. The baseline needs its own runtime, Python 3 in our test. Use an SSH tunnel. Keep simulated accounts off the public internet.')}</p>
+    </div></div>
+  </div>`;
+}
+
+function terminal(command,t,icon,label=t('复制命令','Copy command')) {
+  return `<div class="lab-command"><code>${escape(command)}</code><button type="button" data-clip hidden>${icon('copy')}${label}</button><span role="status"></span></div>`;
+}
+
 export function shop({tr:t, root},icon) {
-  const parts=[t('从零开发','Build from scratch'),t('换人接手','Handoff'),t('助手与排查','Assistant and trace'),t('本机发布与回退','Local releases')];
+  const parts=[t('从零开发','Build from scratch'),t('换人接手','Handoff'),t('助手与排查','Assistant and trace'),t('服务器上线与回退','Server releases')];
   const steps=cases(t);
   const group=i=>i<2?0:i<4?1:i<6?2:3;
   const custom=adapt(t);
@@ -89,7 +119,8 @@ export function shop({tr:t, root},icon) {
     return `<article id="how-to-${s.id}" data-progress="${parts[group(i)]}   ·   ${number(i)} / ${number(steps.length-1)}" aria-labelledby="title-${i}">
       <h2 id="title-${i}"${own(alt.title)}>${s.title}</h2>
       <p class="shop-action"${own(alt.action)}>${s.action}</p>
-${i===0?`      <div class="shop-kit">${t('新电脑先准备 Codex、Node.js 22.13+ 和 npm 9+，允许联网安装依赖。第 7 步才用 Docker。','Prepare Codex, Node.js 22.13+ and npm 9+. Allow package downloads. Docker starts at step 7.')}</div>`:''}
+${i===0?`      <div class="shop-kit">${t('新电脑先准备 Codex、Node.js 22.13+ 和 npm 9+，允许联网安装依赖。第 7 步再准备 Linux 服务器。','Prepare Codex, Node.js 22.13+ and npm 9+. Allow package downloads. Prepare a Linux server at step 7.')}</div>`:''}
+${s.id==='host'?serverGuide(t,icon):''}
       <div class="shop-prompts${single?' same':''}" data-compare>
 ${single?'':`        <section class="shop-plain">
           <h3>${t('直接和 Codex 聊','Codex alone')}</h3>
@@ -100,6 +131,14 @@ ${single?'':`        <section class="shop-plain">
           ${copy(elpis,ownPrompt,t('复制给 Codex','Copy for Codex'))}
         </section>
       </div>
+${s.command?`      <div class="lab-run"><strong>${t('本机终端','Local terminal')}</strong> ${t('项目脚本由 Codex 生成。核对脚本再授权执行，已经执行过就不用重复。','Review the generated project script first. Skip if Codex already ran it.')}${terminal(s.command,t,icon)}</div>`:''}
+${s.id==='deploy'?`      <div class="lab-run" data-tunnel>
+        <strong>${t('打开服务器上的网页','Open the deployed page')}</strong>
+        <p>${t('填上 Codex 给你的服务器监听端口，在项目根目录另开终端执行下面的命令。保持窗口打开，访问','Enter the server port reported by Codex. Run the command in another terminal at the project root. Keep it open and visit')} <code>http://127.0.0.1:18080/</code>${t('。如果网页有路径，把路径接在后面。用完按 Ctrl+C。',' with your app path if needed. Press Ctrl+C when done.')}</p>
+        <label>${t('服务器端口','Server port')} <input type="number" min="1" max="65535" required inputmode="numeric" placeholder="3110"></label>
+        <noscript>${t('请把 PORT 替换为实际端口。','Replace PORT with the actual port.')}</noscript>
+        ${terminal('ssh -F lab.ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:PORT lab',t,icon)}
+      </div>`:''}
       <div class="shop-difference"><strong>${t('差别在哪','What changes')}</strong><p${own(alt.difference)}>${s.difference}</p></div>
       <div class="shop-check"><strong>${icon('tick')}${t('你来验证','Try it')}</strong><p${own(alt.check)}>${s.check}</p></div>
 ${i===0?`      <details class="shop-setup">
@@ -118,9 +157,9 @@ ${i===0?`      <details class="shop-setup">
   return `<main class="wrap shop" id="how-to">
   <div class="shop-intro">
     <div>
-      <small>ELPIS 3.1 <i></i> ${t('CODEX 实战 · 从空目录开始','CODEX · FROM AN EMPTY FOLDER')}</small>
+      <small>ELPIS 3.1.1 <i></i> ${t('CODEX 实战 · 从空目录开始','CODEX · FROM AN EMPTY FOLDER')}</small>
       <h1${own(t('从空目录做我的项目','Build my own project'))}>${t('从零做一个报修网页','Build a repair app from scratch')}</h1>
-      <p${own('{idea}')}>${t('住户提交报修、查看进度，只能看自家的单。换个对话加导出，查清助手为什么拒绝查询，最后在本机发布和回退。','Residents file repairs and track only their own tickets. Add export in a new chat, inspect assistant access, then deploy and roll back locally.')}</p>
+      <p${own('{idea}')}>${t('住户报修，只能看自家的单。你和 Codex 从零做出网页，部署到 Linux 服务器，再按请求号查明一次故障，回退到可用版本。','Build a repair app with private tickets. Deploy over SSH, diagnose a failed lookup by request ID and roll back.')}</p>
     </div>
     ${projectEditor(t)}
   </div>

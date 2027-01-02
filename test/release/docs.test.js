@@ -87,7 +87,7 @@ describe('文档发布产物', () => {
 			const overview = read(file).split('<details>')[0];
 			assert.ok(overview.includes(stock.id), file);
 			for (const target of [manifest, dir + stock.rules, dir + stock.implementation.split('#')[0], dir + stock.verify]) {
-				assert.ok(overview.includes('](' + target + ')'), file + ' → ' + target);
+				assert.ok(overview.includes('](https://github.com/fsiaonma/elpis/blob/main/' + target.slice(2) + ')'), file + ' → ' + target);
 			}
 		}
 	});
@@ -100,7 +100,7 @@ describe('文档发布产物', () => {
 		assert.equal(en[0], 'npm init -y\nnpm install --save-exact @fsiaonma/elpis\n');
 		const demo = en.find(code => code.includes('node agent.js'));
 		assert.ok(demo && demo.includes('node check.js') && demo.includes('capability verify stock.read'));
-		assert.ok(demo.includes('cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock'));
+		assert.ok(demo.includes('cp -R ../elpis/examples/stock ./stock'));
 	});
 
 	it('3.0 正式日志集中列出升级差异，候选记录不再标为待发布', () => {
@@ -121,7 +121,10 @@ describe('文档发布产物', () => {
 		if (version.includes('-rc.')) assert.equal(window.ELPIS_PREVIEW, true);
 		assert.ok(window.DOCS_BUNDLE['changelog.md'].includes(
 			'https://github.com/fsiaonma/elpis/blob/v' + version + '/DEVELOPMENT.md'));
-		assert.ok(read('app.js').includes("'从-220-升级到-300': '从-300-或-220-升级到-310'"));
+		const currentHeading = '从-300-或-220-升级到-' + version.replaceAll('.', '');
+		for (const previous of ['从-220-升级到-300', '从-300-或-220-升级到-310']) {
+			assert.match(read('app.js'), new RegExp(`'${previous}'\\s*:\\s*'${currentHeading}'`));
+		}
 		const guide = window.DOCS_BUNDLE['guide/upgrade-3.0.md'];
 		assert.ok(guide.includes('fsiaonma-elpis-' + version + '.tgz'));
 		for (const section of ['发布前试装', '兼容性清单', '回退']) assert.ok(guide.includes('## ' + section));
@@ -483,7 +486,7 @@ it('DX-19 两种语言首屏能直接选择体验、接入或创建，演示结�
 	const files = ['../README.md', '../README.zh-CN.md'].map(read);
 	for (const body of files) {
 		const intro = body.split('```sh')[0];
-		for (const path of ['./examples/stock/README.md', '#guide/adopt.md', '#guide/assistant.md', '#guide/crud.md', '#guide/first-agent.md']) {
+		for (const path of ['https://github.com/fsiaonma/elpis/blob/main/examples/stock/README.md', '#guide/adopt.md', '#guide/assistant.md', '#guide/crud.md', '#guide/first-agent.md']) {
 			assert.ok(intro.includes(path), path);
 		}
 		assert.ok(intro.includes('aiRuntime: false'));

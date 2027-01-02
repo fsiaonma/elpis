@@ -41,9 +41,10 @@ describe('Part 9 · 编程助手', () => {
 			assert.equal(fs.readFileSync(path.join(cwd, 'AGENTS.md'), 'utf8'), 'keep');
 		});
 		for (const [mode, id] of [['web', 'hello.read'], ['agent', 'stock.read']]) {
-			it(mode + ' 生成可接手的应用，拒绝重复，核对规则和验证入口', function() {
+			it(mode + ' 仓库示例生成可接手的应用，拒绝重复，核对规则和验证入口', function() {
 				this.timeout(8000);
-				const made = run(mode, 'demo', '--write');
+				const made = spawnSync(process.execPath, [path.join(root, 'examples/starter/start.cjs'),
+					mode, 'demo', '--write'], { cwd, encoding: 'utf8' });
 				assert.equal(made.status, 0, made.stderr);
 				const dir = path.join(cwd, 'demo');
 				const file = name => fs.readFileSync(path.join(dir, name), 'utf8');
@@ -119,7 +120,7 @@ it('CA-12 首页与 README 展示项目交付流程，指南可逐项试用两�
 			}
 		}
 		const guide = en ? read('docs/en/index.html').split('<article id="' + chapter + '"')[1]?.split('</article>')[0] : read('docs/' + chapter);
-		for (const term of ['npm install --save-exact @fsiaonma/elpis', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'hello.read', 'stock.read', 'Trace']) {
+		for (const term of ['npm install --save-exact @fsiaonma/elpis', 'DEVELOPMENT.md', '$elpis-dev', 'elpis.capabilities.json', 'sdd/README.md', 'capability list', 'Trace']) {
 			assert.ok(guide.includes(term), term);
 		}
 		for (const mode of ['web', 'agent']) {
@@ -170,7 +171,7 @@ it('CA-12 双语 README 从正式安装到两种模板预览，再进入应用�
 			assert.ok(next.includes(command + '\n'), name + ' ' + command);
 			assert.ok(next.indexOf(command) < next.indexOf('--write'));
 		}
-		for (const term of ['elpis delivery stock.read --plan', 'not-run', '#guide/codex-3.1.md']) {
+		for (const term of ['elpis delivery <id> --plan', 'not-run', '#guide/codex-3.1.md']) {
 			assert.ok(next.includes(term), name + ' ' + term);
 		}
 	}
@@ -180,11 +181,11 @@ it('双语与无脚本指南区分只读计划、检查快照和运行交付用�
 	const chapter = 'guide/codex-3.1.md';
 	const commands = [
 		'npm install --save-exact ' + pkg.name,
-		'./node_modules/.bin/elpis delivery hello.read --plan',
-		'./node_modules/.bin/elpis delivery stock.read --plan',
+		'./node_modules/.bin/elpis capability list',
+		'./node_modules/.bin/elpis delivery "$ID" --plan',
 		'./node_modules/.bin/elpis capability snapshot',
 		'./node_modules/.bin/elpis capability snapshot --check',
-		'npm run delivery',
+		'./node_modules/.bin/elpis delivery "$ID"',
 	];
 	for (const file of ['docs/' + chapter, 'docs/en/index.html', 'docs/read/index.html']) {
 		const body = read(file);
@@ -193,7 +194,7 @@ it('双语与无脚本指南区分只读计划、检查快照和运行交付用�
 		assert.doesNotMatch(guide, /the preview adds|3\.1\.0 预览版/i);
 		let prev = -1;
 		for (const cmd of commands) {
-			const pos = guide.indexOf(cmd, prev + 1);
+			const pos = guide.replaceAll('&quot;', '"').indexOf(cmd, prev + 1);
 			assert.ok(pos > prev, file + ' → ' + cmd);
 			prev = pos;
 		}

@@ -28,16 +28,16 @@ npm init -y
 npm install --save-exact @fsiaonma/elpis
 ```
 
-**预览两个模板**　Web 提供问候页面和签名接口。离线 Agent 演示库存权限检查和错误回答修复。以下命令只列出文件，无需模型密钥。
+**可选的空项目初始化**　在当前目录直接描述需求就能开始。若要另建子目录，先预览文件。只在清单恰好包含 `package.json`、`.gitignore`、`AGENTS.md`、`sdd/README.md` 时继续。若旧版列出示例文件，请跳过初始化。
 
 ```bash
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 ```
 
-核对清单后，选一条命令，在末尾加 `--write` 再运行。目标目录必须尚不存在。进入生成的项目，审查脚本后运行 `npm install` 和 `npm test`。
+目标目录必须尚不存在。选一条命令，在末尾加 `--write` 再运行。进入新目录，核对依赖后运行 `npm install`。页面、业务规则和测试由你和 Codex 根据实际需求编写。
 
-在 `my-agent` 中运行 `./node_modules/.bin/elpis delivery stock.read --plan`，查看候选调用方和建议测试。`acceptance: not-run` 表示本次只读规划没有执行测试。[审核快照并验证改动](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
+有了自己的实现和 `elpis.capabilities.json` 后，运行 `./node_modules/.bin/elpis delivery <id> --plan`，把 `<id>` 换成自己的能力 ID。`acceptance: not-run` 表示尚未执行测试。[审核快照并验证改动](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
 
 ## 用 Codex 开发员工管理系统
 
@@ -107,9 +107,9 @@ node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 
 ### 和编程助手一起维护已有项目
 
-保留原来的技术栈，先选一个业务操作。库存示例在 [elpis.capabilities.json](./examples/stock/elpis.capabilities.json) 里把查询库存登记为 `stock.read`。用这个名字就能找到下面三份文件。
+保留原来的技术栈，先选一个业务操作。库存示例在 [elpis.capabilities.json](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json) 里把查询库存登记为 `stock.read`。用这个名字就能找到下面三份文件。
 
-[业务规则](./examples/stock/README.md) · [查询函数](./examples/stock/src/stock.js) · [回归测试](./examples/stock/check.js)
+[业务规则](https://github.com/fsiaonma/elpis/blob/main/examples/stock/README.md) · [查询函数](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.js) · [回归测试](https://github.com/fsiaonma/elpis/blob/main/examples/stock/check.js)
 
 试着把这段话交给编程助手。
 
@@ -180,10 +180,10 @@ serverStart({
 <details>
 <summary>AI 示例 · 离线查库存，无需模型密钥</summary>
 
-按上文安装 Elpis 后，在同一目录执行以下命令（macOS、Linux 或 WSL）。示例使用模拟数据和固定回复的本地模型，无需数据库或 Docker。
+可选的源码仓库练习。仅在旁边已有 [Elpis 源码](https://github.com/fsiaonma/elpis/tree/main/examples/stock)（`../elpis`）时，在全新练习目录安装框架，审查示例后执行。自己的项目跳过这一节。
 
 ```sh
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability verify stock.read
 node check.js
@@ -200,7 +200,7 @@ stock.read failed -> succeeded
 stock.read answer-mismatch -> passed (fixed)
 ```
 
-第一版助手无论被拒绝还是查到库存，都说「已完成」。修复版根据查询结果回答「A1 库存 7」。[库存服务](./examples/stock/src/stock.js)决定谁可以查、可以看到哪些字段，[助手工具](./examples/stock/src/stock.skill.js)把请求交给它。
+第一版助手无论被拒绝还是查到库存，都说「已完成」。修复版根据查询结果回答「A1 库存 7」。[库存服务](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.js)决定谁可以查、可以看到哪些字段，[助手工具](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.skill.js)把请求交给它。
 
 </details>
 

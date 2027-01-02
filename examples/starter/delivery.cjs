@@ -5,7 +5,9 @@ const {serverStart, createDeliveryInspector, queryCapabilityImpact, discoverDeli
 module.exports = function run({id,revision,expected}) {
   const args=process.argv.slice(2);
   if (args.length===1 && /^[a-z0-9][a-z0-9._-]*$/i.test(args[0])) {
-    return require('../dist/delivery/project').runProject(args[0]);
+    const path = require('node:path');
+    const root = path.dirname(require.resolve('@fsiaonma/elpis'));
+    return require(path.join(root, 'dist/delivery/project')).runProject(args[0]);
   }
   const directory=require('node:path').resolve('.elpis','inspection');
   const fromApp = require('node:module').createRequire(require('node:path').resolve('package.json'));

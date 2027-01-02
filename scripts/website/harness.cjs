@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const run = require('./browser.cjs');
-const order = ['1','2','rules','handoff','agent','trace','deploy','upgrade','rollback'];
+const order = ['1','2','rules','handoff','agent','trace','host','deploy','upgrade','incident','rollback'];
 
 run(async (open, base) => {
   const page = await open({ javaScriptEnabled: false });
@@ -80,7 +80,7 @@ run(async (open, base) => {
       }
       const navY = () => p.locator('.shop-steps a').first().evaluate(el=>el.getBoundingClientRect().top);
       const first = await navY();
-      for (const n of [4,2,5,1,3,6,7,8,9]) {
+      for (const n of [4,2,5,1,3,6,7,8,9,10,11]) {
         const id = order[n-1];
         if (desktop) await p.locator('.shop-steps a').nth(n-1).click();
         else await select.selectOption(String(n-1));
@@ -91,6 +91,17 @@ run(async (open, base) => {
         assert.equal(await p.locator('.shop-content').evaluate(el=>el.scrollTop),0);
         assert.equal(await p.locator('#how-to article:visible').count(),1);
         assert.equal(await p.locator('.shop-steps [aria-current]').getAttribute('href'), '#how-to-' + id);
+        if (id==='deploy') {
+          const port = step.locator('[data-tunnel] input');
+          const button = step.locator('[data-tunnel] [data-clip]');
+          for(const invalid of ['', '65536', '1.5', '0']) {
+            await port.fill(invalid);
+            assert.ok(await button.isDisabled());
+          }
+          await port.fill('8311');
+          await button.click();
+          assert.equal(await p.evaluate(()=>window.copied),'ssh -F lab.ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:8311 lab');
+        }
         for (const kind of ['plain','elpis','help']) {
           const box = step.locator('.shop-' + kind);
           if (kind === 'plain' && !await box.count()) continue;
@@ -106,7 +117,7 @@ run(async (open, base) => {
       await p.locator('#how-to-rollback').waitFor();
       assert.deepEqual(await position(),start);
       assert.ok(!await p.evaluate(() => !!window.DOCS_BUNDLE));
-      for (const id of ['upgrade','deploy','trace','rules','1','agent','2','handoff']) {
+      for (const id of ['incident','upgrade','deploy','host','trace','rules','1','agent','2','handoff']) {
         await p.goBack();
         await p.locator('#how-to-' + id).waitFor();
       }

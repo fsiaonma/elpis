@@ -40,7 +40,7 @@
 
 ## 把约定关联到可复查的原文
 
-下面是[随包声明](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json)里 `analysis` 的内容。它只扫描 `src`，并为规则文件和验证脚本各保留一条依据。
+下面是[仓库示例声明](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json)里 `analysis` 的内容。它只扫描 `src`，并为规则文件和验证脚本各保留一条依据。
 
 ```json
 {

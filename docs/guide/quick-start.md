@@ -8,14 +8,14 @@
 
 先用 `npm view @fsiaonma/elpis name version repository.url homepage` 核对[官方仓库](https://github.com/fsiaonma/elpis)和[官网](https://fsiaonma.github.io/elpis/)。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 `package-lock.json`，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 `npm ci` 回装。版本号相同的本地预览归档也要单独核对。
 
-按[升级与回退](#guide/upgrade-3.0.md)核对 npm 归档摘要与应用锁，摘要不一致时停止安装。想直接体验现有项目，可以先[预览起步模板](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。安装后也可以将 `node_modules/@fsiaonma/elpis/examples/stock` 复制到未占用的 `stock` 目录，在其中运行 `node check.js` 和 `node agent.js`。应看到 `stock.read OK` 和 `answer-mismatch -> passed`。
+按[升级与回退](#guide/upgrade-3.0.md)核对 npm 归档摘要与应用锁，摘要不一致时停止安装。想另建空目录，可以先[预览初始化清单](https://fsiaonma.github.io/elpis/#guide/codex-3.1.md)。
 
 准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。本教程使用固定版本的 [Elpis](https://www.npmjs.com/package/@fsiaonma/elpis) 和配套开发工具，无需下载框架仓库。
 
 ```bash
 mkdir my-app && cd my-app
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
+npm install --save-exact @fsiaonma/elpis@3.1.1
 npm install -D typescript@6 @types/node@22 @types/express@5 nodemon
 mkdir -p app/modules/hello app/pages/project-list config
 touch config/config.default.js config/config.local.js config/config.prod.js

@@ -10,13 +10,13 @@ export function workflow(arrow, {guide,tr}) {
   <div>
     <p class="kicker">AI WORKFLOW</p>
     <h2>${tr('“已完成”就算查到了吗？','What did “done” actually mean?')}</h2>
-    <p class="lead">${tr('在离线 Agent 模板里，先查权限，再核对库存和回答。','In the offline agent starter, check who can read stock and whether the reply matches what the service read.')}</p>
+    <p class="lead">${tr('以下是源码仓库的独立示例。先查权限，再核对库存和回答。','In this separate repository example, check who can read stock and whether the reply matches what the service read.')}</p>
     <ol class="delivery-steps">
-      <li><code>./node_modules/.bin/elpis delivery stock.read --plan</code>${tr('只读查看候选调用方和建议测试。','Inspect possible callers and suggested tests without running them.')}</li>
-      <li><code>npm run delivery</code>${tr('审核快照与脚本，获准后再运行。结果仅覆盖合成数据。','Review the snapshot and scripts first. With permission, run the checks on synthetic data.')}</li>
+      <li><code>../node_modules/.bin/elpis delivery stock.read --plan</code>${tr('只读查看候选调用方和建议测试。','Inspect possible callers and suggested tests without running them.')}</li>
+      <li><code>node agent.js</code>${tr('审查示例脚本后运行，只用合成数据。','Review the sample script before testing on synthetic data.')}</li>
     </ol>
     <a class="read-on" href="${tr("./stock-demo.html","../../stock-demo.html")}">${tr("45 秒演示","45 s walkthrough")} ${arrow}</a>
-    <a class="read-on" href="${guide}#guide/codex-3.1.md">${tr('跟着步骤验证','Run the checks')} ${arrow}</a>
+    <a class="read-on" href="${guide}#guide/codex-3.1.md">${tr('创建空项目','Start a project')} ${arrow}</a>
     <a class="read-on" href="${guide}#guide/ai-maintenance.md">${tr('排查错误回答','Trace the answer')} ${arrow}</a>
   </div>
   <div class="receipt">

@@ -1,6 +1,6 @@
 # 用 Codex 创建和接手应用
 
-从 npm 安装 Elpis，选一个小项目，走一遍创建、接手和验证。Web 模板提供带签名接口的问候页面。离线 Agent 模板用模拟数据查库存，演示服务端查对了、助手却答错了的情况。两者都不需要模型密钥。
+在空目录告诉 Codex 你的需求，让它安装 `@fsiaonma/elpis`、阅读 `DEVELOPMENT.md`，按需求写业务和测试。直接在当前目录开发时，安装后跳到第 3 节。接下来的预览和初始化仅用于另建项目。
 
 也可以[直接向 Codex 描述业务需求](#guide/collaboration.md)。[四个可选 Skill](#guide/assistant.md) 分别用于开发、排查慢请求、检查权限和验证修复。它们供编程助手使用，不会被应用内 Agent 加载。
 
@@ -15,85 +15,72 @@ node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 ```
 
-## 2. 选一个模板创建
+## 2. 可选，另建一个空项目
 
-核对清单后，只执行下方一组命令。目标目录必须尚不存在。`--write` 会写入项目文件，不会安装依赖或启动服务。
+仅当清单恰好为 `package.json`、`.gitignore`、`AGENTS.md` 和 `sdd/README.md` 时，才选择一组命令。如果旧版脚本列出演示文件，请跳过写入，直接在当前目录开发。目标目录必须尚不存在。`--write` 会写入项目文件，不会安装依赖或启动服务。
 
-### Web 问候页面
+### Web 开发指引
 
 ```sh
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web --write
 cd my-web
 ```
 
-### 离线 Agent
+### Agent 开发指引
 
 ```sh
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write
 cd my-agent
 ```
 
-## 3. 核对第一条测试
+## 3. 写自己的第一条业务规则
 
-在生成的项目里阅读 `AGENTS.md` 和 `package.json`，确认项目锁定了生成模板时使用的 Elpis 版本。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 [DEVELOPMENT.md](https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md)。
+在新项目中核对 `package.json` 的框架依赖与来源，再安装并保留锁文件。试装本地候选包时先把依赖改为同一份归档的绝对路径，避免装回同号正式包。
 
 ```sh
 npm install
-npm test
+./node_modules/.bin/elpis --help
 ```
 
-- **Web**　看到 `hello.read OK` 说明问候函数通过。页面另验，按 `AGENTS.md` 启动后输入 Mina，页面与接口都应返回 `Hello, Mina`。无签名请求应返回业务码 445。
-- **Agent**　无权时读取 0 次，获准时读取 1 次。测试复现错误回答，再用相同库存核对修复，输出 `stock.read answer-mismatch -> passed (fixed)`。
+现在只有框架和开发指引。把自己的需求交给 Codex，先约定允许和拒绝的行为，再写测试、实现和能力声明。可以这样说。
+
+> 给我的报修系统加一条规则。提交人只能看自己的报修单。先写一个跨账号访问失败的测试，跑通后把实际实现和测试登记到 elpis.capabilities.json。
 
 ## 4. 改动前先查影响
 
-在 `elpis.capabilities.json` 找到业务 ID。只运行当前项目对应的命令。
-
-**Web**
+在已有声明的项目中查看能力 ID。
 
 ```sh
-./node_modules/.bin/elpis delivery hello.read --plan
+./node_modules/.bin/elpis capability list
 ```
 
-**Agent**
+将下方的 `$ID` 设置为清单里实际存在的 ID。`--plan` 不运行测试。`acceptance: not-run` 表示还没有执行验收。查看 `candidateCallers`、`local.command` 和 `gaps`。
 
 ```sh
-./node_modules/.bin/elpis delivery stock.read --plan
+./node_modules/.bin/elpis delivery "$ID" --plan
 ```
-
-`--plan` 只读。看 `candidateCallers`、`local.command` 和 `gaps`。例如库存模板会列出 `src/stock.skill.js` 和 `npm run verify:stock.read`。`acceptance: not-run` 表示这一步没有运行测试。`identity.state` 为 `unresolved` 时只做合成数据演示，真实身份与访问范围留给应用负责人确认。
 
 ## 5. 验证改动并交接
 
-首次在新模板中打印候选快照。按 `elpis.capabilities.json` 核对扫描目录、调用方和业务规则。
+先生成候选快照，核对来源目录、调用方和业务规则。
 
 ```sh
 ./node_modules/.bin/elpis capability snapshot
 ```
 
-审核后，把这份 JSON 保存为应用根目录的 `elpis.impact.json`。已有快照先对比差异，保留旧基线。检查保存的快照。
+审核后将 JSON 保存为 `elpis.impact.json`，已有快照先比较差异。再核对是否为 `matched`。
 
 ```sh
 ./node_modules/.bin/elpis capability snapshot --check
 ```
 
-确认结果为 `matched`，再审查 `delivery.cjs` 的独立预期、npm 脚本与钩子。获准后运行模板的服务端检查。
+先运行自己写的测试。若应用已接入 `elpis.delivery.cjs` 和独立预期，审查脚本并获准后再运行以下命令，它会执行应用代码。
 
 ```sh
-npm run delivery
+./node_modules/.bin/elpis delivery "$ID"
 ```
 
-- `passed` 只覆盖本次合成数据检查。Web 看 `requestId`，Agent 看 `runId`。页面、真实用户权限和线上模型仍需分别验证。
-- `failed` 时保留失败用例。例如库存为 7，助手却只答“已完成”。按同一个 ID 对照读取记录和回答，修复后复跑，确认拒绝路径仍为零读取。
-- `incomplete` 时先看 `gaps`，补齐证据。已有应用需要自行配置检查。直接运行 `elpis delivery <id>` 会执行应用的 `elpis.delivery.cjs`，须先审核并取得授权。参阅[业务验收指南](#guide/ai-maintenance.md)。
-
-在 `sdd/README.md` 找到对应任务，记录版本、脱敏结果、未验范围和复跑命令。下次会话可使用 `$elpis-dev`，也可以直接发送这段话。
-
-```text
-请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
-找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
-告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
-```
+`passed` 只覆盖本次检查。`failed` 时保留失败请求，用 requestId 或 runId 核对 Trace。`incomplete` 时检查缺失的证据。重开 Codex 后用 `$elpis-dev` 或直接让它读 AGENTS.md、实际需求、测试和脱敏验收记录，再继续开发。
 
 ## 从一份业务需求开始
 
@@ -107,7 +94,7 @@ npm run delivery
 - **plan.md** 记录实际调用方、授权和回退方案。已有能力声明时，先查 [RepoMap](#guide/repomap.md) 的覆盖范围。
 - **tasks.md** 按条件列出测试、实现和复验任务。例如 T-01 先用只读身份复现 AC-02，T-02 修复后重跑，同时验证有权提交。
 
-Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。
+首次初始化只提供空索引。让编程助手根据实际需求建立记录。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。
 
 ## 按需保留执行摘要
 

@@ -12,7 +12,7 @@ for(const mode of ['agent','web']) it('VD-02A '+mode+' generated workflow withou
     return r.stdout;
   }
   try {
-    run([path.join(root,'starter/start.cjs'),mode,'app','--write'],true,dir);
+    run([path.join(root,'examples/starter/start.cjs'),mode,'app','--write'],true,dir);
     const file=name=>path.join(cwd,name);
     assert.ok(require(file('package.json')).scripts.delivery);
     assert.match(fs.readFileSync(file('AGENTS.md'),'utf8'),/npm run delivery/);

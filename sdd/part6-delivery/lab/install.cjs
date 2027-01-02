@@ -19,7 +19,7 @@ if (require.main === module) {
   const lock = fs.existsSync(file) && JSON.parse(fs.readFileSync(file)).packages?.[dir];
   const has = name => fs.existsSync(path.join(dir,name));
   const result = inspect({lock,existing:!!fs.lstatSync(target,{throwIfNoEntry:false}),
-    template:has('starter/start.cjs'),delivery:has('starter/delivery.cjs'),guide:has('docs/guide/quick-start.md')},
+    template:has('starter/start.cjs'),delivery:has('dist/delivery/project.js'),guide:has('docs/guide/quick-start.md')},
     {version:require('../../../package.json').version,integrity});
   console.log(result);
   if (result !== 'ready') process.exitCode=1;

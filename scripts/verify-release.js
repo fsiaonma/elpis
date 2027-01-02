@@ -95,7 +95,9 @@ function verify(tmp, { file: archive, integrity }) {
 		console.log(entry, Object.keys(api).length, '->', Object.keys(candidate[entry]).length);
 	}
 	const sample = path.join(app, 'sample');
-	fs.cpSync(path.join(installed(app), 'examples/stock'), sample, { recursive: true });
+	assert.ok(!fs.existsSync(path.join(installed(app), 'examples')));
+	// The example is a separate consumer of the installed framework.
+	fs.cpSync(path.join(__dirname, '../examples/stock'), sample, { recursive: true });
 	const cli = (...args) => JSON.parse(run(sample, bin(app), ['capability', ...args]));
 	assert.equal(cli('verify', 'stock.read').acceptance, 'not-run');
 	fs.writeFileSync(path.join(sample, 'elpis.impact.json'), JSON.stringify(cli('snapshot')));

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>从空目录做报修网页 · Elpis 与 Codex 开发教程</title>
-  <meta name="description" content="从空文件夹出发，逐步比较直接用 Codex 和配合 Elpis 开发。用自己的需求试一遍，验证权限、排查记录并在本机发布和回退。">
+  <meta name="description" content="从空文件夹出发，逐步比较直接用 Codex 和配合 Elpis 开发。用自己的需求试一遍，验证跨户权限，用 SSH 部署到 Linux，按请求号查错并回退。">
   <link rel="canonical" href="https://fsiaonma.github.io/elpis/tutorial/">
   <link rel="alternate" hreflang="zh-CN" href="https://fsiaonma.github.io/elpis/tutorial/">
   <link rel="alternate" hreflang="en" href="https://fsiaonma.github.io/elpis/en/tutorial/">
   <link rel="alternate" hreflang="x-default" href="https://fsiaonma.github.io/elpis/tutorial/">
   <link rel="icon" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../site/site.css?v=3.1.0-3e0201a8f776">
-  <link rel="stylesheet" href="../site/tutorial.css?v=3.1.0-913822ba486d">
+  <link rel="stylesheet" href="../site/site.css?v=3.1.1-3e0201a8f776">
+  <link rel="stylesheet" href="../site/tutorial.css?v=3.1.1-440701fd8fac">
 </head>
 <body class="site lessons">
 <header class="site-nav wrap">
@@ -30,9 +30,9 @@
 <main class="wrap shop" id="how-to">
   <div class="shop-intro">
     <div>
-      <small>ELPIS 3.1 <i></i> CODEX 实战 · 从空目录开始</small>
+      <small>ELPIS 3.1.1 <i></i> CODEX 实战 · 从空目录开始</small>
       <h1 data-own="从空目录做我的项目">从零做一个报修网页</h1>
-      <p data-own="{idea}">住户提交报修、查看进度，只能看自家的单。换个对话加导出，查清助手为什么拒绝查询，最后在本机发布和回退。</p>
+      <p data-own="{idea}">住户报修，只能看自家的单。你和 Codex 从零做出网页，部署到 Linux 服务器，再按请求号查明一次故障，回退到可用版本。</p>
     </div>
     <button class="project-switch" data-project hidden type="button" aria-haspopup="dialog">
     <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8a3 3 0 0 1 3-3h7l4 4h10a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#4871c4"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z" fill="#a1cbff"/><path d="M16 15v8m-4-4h8" stroke="#183565" stroke-width="2"/></svg>
@@ -74,43 +74,50 @@
       <a href="#how-to-agent"><span>05</span>加查询助手</a>
 
       <a href="#how-to-trace"><span>06</span>查回拒绝记录</a>
-<h2>本机发布与回退</h2>
-      <a href="#how-to-deploy"><span>07</span>本机发布 v1</a>
+<h2>服务器上线与回退</h2>
+      <a href="#how-to-host"><span>07</span>准备服务器</a>
 
-      <a href="#how-to-upgrade"><span>08</span>更新到 v2</a>
+      <a href="#how-to-deploy"><span>08</span>上线第一版</a>
 
-      <a href="#how-to-rollback"><span>09</span>回退并复查</a>
+      <a href="#how-to-upgrade"><span>09</span>复现新版故障</a>
+
+      <a href="#how-to-incident"><span>10</span>按请求号查错</a>
+
+      <a href="#how-to-rollback"><span>11</span>回退并复查</a>
     </nav>
     <div class="lesson-pane">
       <div class="shop-controls" hidden>
         <span class="shop-progress" aria-live="polite"></span>
         <a class="shop-shortcut" href="#how-to-handoff">看换对话实测 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         <select aria-label="选择步骤">
-          <optgroup label="从零开发"><option value="0">01  做出第一版</option><option value="1">02  验证权限</option></optgroup><optgroup label="换人接手"><option value="2">03  留下查询规则</option><option value="3">04  换对话迭代</option></optgroup><optgroup label="助手与排查"><option value="4">05  加查询助手</option><option value="5">06  查回拒绝记录</option></optgroup><optgroup label="本机发布与回退"><option value="6">07  本机发布 v1</option><option value="7">08  更新到 v2</option><option value="8">09  回退并复查</option>
+          <optgroup label="从零开发"><option value="0">01  做出第一版</option><option value="1">02  验证权限</option></optgroup><optgroup label="换人接手"><option value="2">03  留下查询规则</option><option value="3">04  换对话迭代</option></optgroup><optgroup label="助手与排查"><option value="4">05  加查询助手</option><option value="5">06  查回拒绝记录</option></optgroup><optgroup label="服务器上线与回退"><option value="6">07  准备服务器</option><option value="7">08  上线第一版</option><option value="8">09  复现新版故障</option><option value="9">10  按请求号查错</option><option value="10">11  回退并复查</option>
           </optgroup>
         </select>
         <button type="button" data-move="-1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>上一步</button>
         <button type="button" data-move="1">下一步<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="shop-content" id="compare" tabindex="0" aria-label="本步内容">
-        <article id="how-to-1" data-progress="从零开发   ·   01 / 09" aria-labelledby="title-0">
+        <article id="how-to-1" data-progress="从零开发   ·   01 / 11" aria-labelledby="title-0">
       <h2 id="title-0" data-own="从一个能用的功能开始">提交一张报修单，刷新后还能看到吗？</h2>
       <p class="shop-action">用 Codex 打开一个空文件夹，发蓝框这一句。要比较，再开另一个空文件夹发灰框。</p>
-      <div class="shop-kit">新电脑先准备 Codex、Node.js 22.13+ 和 npm 9+，允许联网安装依赖。第 7 步才用 Docker。</div>
+      <div class="shop-kit">新电脑先准备 Codex、Node.js 22.13+ 和 npm 9+，允许联网安装依赖。第 7 步再准备 Linux 服务器。</div>
+
       <div class="shop-prompts" data-compare>
         <section class="shop-plain">
           <h3>直接和 Codex 聊</h3>
-          <p data-own="从空目录开始，{idea}。本机跑起来。">从零做个报修网页，能提交、查进度，刷新还在。本机跑起来。</p>
+          <p data-own="从空目录开始，{idea}。本机跑起来。">从零做个报修网页，能提交、按单号查进度，刷新还在。本机跑起来。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制普通说法</button><span role="status"></span>
         </section>
         <section class="shop-elpis">
           <h3><img src="../assets/favicon.svg" width="20" height="20" alt="">用 Elpis 跟做</h3>
-          <p data-own="用 npm 上的 @fsiaonma/elpis@3.1.0 从空目录开始，{idea}。本机跑起来。">用 npm 上的 @fsiaonma/elpis@3.1.0 从零做个报修网页，能提交、查进度，刷新还在。本机跑起来。</p>
+          <p data-own="用 npm 的 @fsiaonma/elpis@3.1.1 做后端。从空目录开始，{idea}。本机跑起来。">用 npm 的 @fsiaonma/elpis@3.1.1 做后端。从零做个报修网页，能提交、按单号查进度，刷新还在。本机跑起来。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
+
+
       <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊由 Codex 自选技术栈。指定 Elpis 后，检查项目是否真的调用框架。你的页面、存储和业务逻辑仍要从零写。">这次直接聊，Codex 选了 Python 和 SQLite。指定 Elpis 后，它用 serverStart 启动后端，数据仍存 SQLite。第一版没看出用 Elpis 更省事。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="亲自试一次刚才提出的功能。刷新结果，确认后端实际处理了请求。">打开返回的网址，提交「厨房水管漏水」，记下单号。刷新后还能看到这张单和当前进度。先用虚构信息。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="亲自试一次刚才提出的功能。刷新结果，确认后端实际处理了请求。">用虚构信息提交「厨房水管漏水」，记下单号，刷新后查进度。网址打不开时，在项目目录执行 Codex 给的启动命令，保持终端打开。本次用的是 npm start。</p></div>
       <details class="shop-setup">
         <summary>新电脑还没装好环境？</summary>
         <p>检查 Node.js 22.13+ 和 npm 9+，缺什么等我确认再装。</p>
@@ -122,12 +129,13 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>用两个空目录各试一次，普通组首轮约 159 秒，Elpis 组约 209 秒。计时包含工具等待与首次下载，不能推算长期效率。Elpis 组的 package.json 有 3.1.0，server.js 也实际调用了框架。两边的命令行会话结束后服务都停了，蓝框组用上面的追问恢复。</p>
+        <p>这次从空目录安装了公开 npm 包。打开 package-lock.json，检查 @fsiaonma/elpis 锁定在 3.1.1，再看 server.js 有没有调用 serverStart。我们在浏览器提交后收到 201，刷新查询是 200。重启后，原单号仍显示「待受理」。页面和工单逻辑由 Codex 生成。</p>
       </details>
     </article>
-<article id="how-to-2" data-progress="从零开发   ·   02 / 09" aria-labelledby="title-1">
+<article id="how-to-2" data-progress="从零开发   ·   02 / 11" aria-labelledby="title-1">
       <h2 id="title-1" data-own="先验证权限规则">小吴拿到小林的单号，能看到内容吗？</h2>
       <p class="shop-action" data-own="先用模拟数据和两个不同身份。">第一版没区分住户。现在给两人各建一张测试单，别把没有归属的旧单随意分给其中一人。</p>
+
 
       <div class="shop-prompts same" data-compare>
 
@@ -137,7 +145,9 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p data-own="两个项目都必须实现你刚写的权限规则。Elpis 不会自动推断你的用户能看哪些数据。">两边都通过了跨户测试，靠的都是服务端按当前住户过滤数据。装了 Elpis 也得把归属规则写清楚。</p></div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p data-own="两个项目都必须实现你刚写的权限规则。Elpis 不会自动推断你的用户能看哪些数据。">两边都要自己实现权限。服务端必须同时核对当前登录人和单号。装好框架不会自动知道工单属于哪一户。</p></div>
       <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="分别试一次允许和拒绝的操作。检查响应内容和实际数据变化。">小林能查自己的单。换小吴直接请求同一单号，响应里没有小林的报修内容和联系方式。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
@@ -145,12 +155,13 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>Elpis 组的接口测试中，本人查单得到 200，未登录得到 401，另一户查同一单得到 404。限制来自 Codex 写的服务端查询条件。模拟账号只能用在本机。</p>
+        <p>两组都通过接口验证了本人 200、跨户 404。Elpis 组还试了提交时伪造归属、退出后复用旧登录。后端按登录人写入归属，旧登录得到 401。第一步没有归属的单据保留，两人都查不到。</p>
       </details>
     </article>
-<article id="how-to-rules" data-progress="换人接手   ·   03 / 09" aria-labelledby="title-2">
+<article id="how-to-rules" data-progress="换人接手   ·   03 / 11" aria-labelledby="title-2">
       <h2 id="title-2">换个对话，怎么找到这条权限规则？</h2>
       <p class="shop-action" data-own="下一步会换对话，先把规则和用例留在项目里。">先把刚才的查询和跨户测试留在项目里，下一步再换对话。</p>
+
 
       <div class="shop-prompts" data-compare>
         <section class="shop-plain">
@@ -160,24 +171,27 @@
         </section>
         <section class="shop-elpis">
           <h3><img src="../assets/favicon.svg" width="20" height="20" alt="">用 Elpis 跟做</h3>
-          <p data-own="把刚才的功能登记成 Elpis 能力，关联规则、代码和测试，跑一次验证。">把查报修登记成 Elpis 能力，关联权限规则、代码和测试，跑一次验证。</p>
+          <p data-own="把刚才的功能登记成 Elpis 能力，关联规则、代码和测试，跑一次验证。">登记 Elpis 能力 repair.read，关联权限、代码和测试。核对引用并跑测试。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
+
+
       <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊可以写项目说明和测试。Elpis 还提供统一的能力清单与引用检查，需要自己登记并维护。">普通组写了 README 和接口测试。Elpis 组另外登记了一份清单，能检查引用的文件有没有丢。多出来的清单也要维护。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="打开 elpis.capabilities.json，检查实现和测试引用。确认实际测试跑过。">打开 elpis.capabilities.json，找查询的名称、实现和测试文件。再看跨户测试有没有真跑过，光看到文件存在还不够。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="打开 elpis.capabilities.json，检查实现和测试引用。确认实际测试跑过。">打开 elpis.capabilities.json，找到 repair.read 的权限规则、实现和测试。向 Codex 要接口测试的输出和退出码。只看到 present，说明文件在，权限是否生效还要另测。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
         <p>把检查文件和实际运行测试的结果分开给我。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>初版没有清单，登记后才有了 repair.read。我们在副本里把测试文件改名，elpis capability verify repair.read 报 missing。放回同名空文件，检查就通过了，仍显示 not-run。真正验证接口的是 npm run verify:repair.read。</p>
+        <p>普通组写 README.md，再跑 verify.py。Elpis 组的 ./node_modules/.bin/elpis capability verify repair.read 显示四项 present，验收是 not-run。Codex 说已通过时，命令记录仍在运行。我们在隔离副本启动服务，另跑 npm run verify:repair.read，核对了 PASS、退出码 0 和跨户 404。</p>
       </details>
     </article>
-<article id="how-to-handoff" data-progress="换人接手   ·   04 / 09" aria-labelledby="title-3">
+<article id="how-to-handoff" data-progress="换人接手   ·   04 / 11" aria-labelledby="title-3">
       <h2 id="title-3" data-own="新对话能接着改吗？">导出表格会不会把邻居的工单也带出去？</h2>
       <p class="shop-action">做完前 3 步，在同一个项目新开 Codex 对话，不贴聊天记录，让它自己找权限检查。</p>
+
 
       <div class="shop-prompts" data-compare>
         <section class="shop-plain">
@@ -187,11 +201,13 @@
         </section>
         <section class="shop-elpis">
           <h3><img src="../assets/favicon.svg" width="20" height="20" alt="">用 Elpis 跟做</h3>
-          <p data-own="先用 Elpis 查影响范围，再{change}。复测原权限。">先用 Elpis 查改动范围，再加导出。实测只能导出自己的报修。</p>
+          <p data-own="先用 Elpis 查影响范围，再{change}。复测原权限。">先用 Elpis 的只读计划查改动范围，再加导出。实测只能导出自己的报修。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊可以查项目文档和代码。Elpis 能按登记过的能力查入口与测试。如果清单不全，还得手动检查遗漏。">两个新对话都做对了导出。Elpis 多列出了两个已登记的接口和测试命令，但没找到调用方，仍要搜源码。</p></div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊可以查项目文档和代码。Elpis 能按登记过的能力查入口与测试。如果清单不全，还得手动检查遗漏。">两边都保住了权限。直接聊看 README 和源码。Elpis 组按 repair.read 找到入口和测试，还主动把新导出登记为 repair.export。你能在清单里查到这次新增了什么。</p></div>
       <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="新功能按要求工作，老的通过和拒绝用例仍然成立。">用小林账号下载表格，打开文件核对内容。要有自己的单，不能有小吴的单。再看 Codex 改之前实际查过什么。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
@@ -199,39 +215,43 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>实测执行了 elpis delivery repair.read --plan。它列出 GET /repairs、GET /repairs/:id 和 npm run verify:repair.read。但 candidateCallers 为空，impact 为 absent，Codex 仍要搜索源码。acceptance 为 not-run，测试还得另跑。</p>
+        <p>新对话执行 ./node_modules/.bin/elpis delivery repair.read --plan，找到查单、最近列表、查询框和建议测试。impact 是 absent，没列出调用方，仍需查源码。改完查看 elpis.capabilities.json，多了 repair.export。用两个账号下载 CSV，核对文件里都只有自己的单号。</p>
       </details>
     </article>
-<article id="how-to-agent" data-progress="助手与排查   ·   05 / 09" aria-labelledby="title-4">
+<article id="how-to-agent" data-progress="助手与排查   ·   05 / 11" aria-labelledby="title-4">
       <h2 id="title-4" data-own="选做 · 增加一个只读助手">助手查单，也得遵守同一条规则</h2>
-      <p class="shop-action" data-own="业务不需要助手，可以直接去第 7 步。用模拟模型验证，只开放上一步允许的查询。">这里的助手是住户用的功能。Codex 负责开发。用固定回复模拟模型决策，先验证工具和权限，无需模型密钥。</p>
+      <p class="shop-action" data-own="业务不需要助手，可以直接去第 7 步。用模拟模型验证，只开放上一步允许的查询。">让 Codex 加一个能按单号查进度的离线助手。用本地模拟模型和虚构数据，不需要模型密钥。我们这次得到的是命令行助手，网页没有新增按钮。</p>
+
 
       <div class="shop-prompts" data-compare>
         <section class="shop-plain">
           <h3>直接和 Codex 聊</h3>
-          <p data-own="加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。">做个离线查单助手，沿用原权限。试一次跨户查询，留运行编号。</p>
+          <p data-own="加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。">做个离线查单助手，沿用原权限。跨户查一次，保存日志和编号。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制普通说法</button><span role="status"></span>
         </section>
         <section class="shop-elpis">
           <h3><img src="../assets/favicon.svg" width="20" height="20" alt="">用 Elpis 跟做</h3>
-          <p data-own="用 Elpis 加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。">用 Elpis 做个离线查单助手，沿用原权限。试一次跨户查询，留运行编号。</p>
+          <p data-own="用 Elpis 加个离线查询助手，沿用原权限。试一次拒绝，留运行编号。">用 Elpis Agent 做离线查单助手，沿用原权限。跨户查一次，保存 Trace 和编号。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊可以自定义查询和日志。Elpis Agent 提供执行步骤，项目要接好权限和存储。">普通组写了命令行查询和日志。Elpis 组接入 Agent，记录规划、工具调用和回答。两边都要自己接好身份和存储。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="允许的用户能查，禁止的用户被拒，并能查回拒绝记录。">同一个单号，本人能查，另一个人被拒。保留拒绝那次的编号。看到编号后还要确认能查回记录。</p></div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊可以自定义查询和日志。Elpis Agent 提供执行步骤，项目要接好权限和存储。">两组都做了命令行查询。直接聊要自己设计日志。用 Elpis，项目接好查单工具和存储后，每次运行都有 runId，能顺着它看到助手调用了什么、拿到什么、怎么回答。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="允许的用户能查，禁止的用户被拒，并能查回拒绝记录。">让 Codex 用两个模拟账号查同一单。本人能查，跨户被拒。记下被拒那次的运行编号，打开它给的记录文件。不要把登录凭据贴进对话。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
         <p>助手和网页是不是共用同一处权限检查？</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>这次由 Codex 编写 read-repair 查询工具，接入 Elpis 的 Agent。用 TraceService.flush 确认写入后，在 logs/repair-runs 里按编号保存记录。这个路径由项目配置，其他项目可能不同。</p>
+        <p>普通组把单号和结果写在 lookup-test.jsonl。Elpis 组的小林查小吴的模拟单，返回「未找到工单」。在编辑器打开 evidence/run-id.txt，再打开同目录下以该编号命名的 JSON。你的路径可能不同。成功记录可能带有工单详情，不要公开上传。</p>
       </details>
     </article>
-<article id="how-to-trace" data-progress="助手与排查   ·   06 / 09" aria-labelledby="title-5">
+<article id="how-to-trace" data-progress="助手与排查   ·   06 / 11" aria-labelledby="title-5">
       <h2 id="title-5">看到「无权查看」，就能确定数据没泄露吗？</h2>
       <p class="shop-action">只读上一步留下的记录。重新发一个请求得不到当时的现场。</p>
+
 
       <div class="shop-prompts same" data-compare>
 
@@ -241,7 +261,9 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊依赖你留下的日志。Elpis Trace 有分步记录，但也要事先保存，退出进程可能丢失内存里的记录。">这次普通组只留下了编号、测试摘要和代码。Elpis 组从原始 Trace 查到了失败的工具调用。普通项目也能保存这些步骤，关键是提前记录并保留。</p></div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p data-own="直接聊依赖你留下的日志。Elpis Trace 有分步记录，但也要事先保存，退出进程可能丢失内存里的记录。">普通日志能回答请求结果。Elpis 多记录了助手怎么选工具、收到什么、最后回答了什么。两边都要对照查询代码，才能解释为什么被拒。</p></div>
       <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p>查到同一个编号，区分「调用过查询工具」「取到一条记录」「把内容发给用户」。证据缺了就应回答无法判断。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
@@ -249,82 +271,174 @@
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>普通组的原始日志随临时测试目录清理了。Elpis 组打开原编号对应的 JSON，看到 read-repair 没有返回工单。再查服务端，SQL 同时限制单号与当前住户。查询确实执行过。单看这条 Trace 分不清单号不存在和不属于本人。</p>
+        <p>按第 5 步的编号打开 JSON，在 steps 中看 read-repair 的 SKILL_ERROR、observe 和 final。记录里有请求的单号，没返回工单详情。核对 lookup.js，查询同时限制登录人和单号。跨户身份来自测试记录。仅凭 Trace 无法判断单号是否存在，也不能推断数据库读取次数。</p>
       </details>
     </article>
-<article id="how-to-deploy" data-progress="本机发布与回退   ·   07 / 09" aria-labelledby="title-6">
-      <h2 id="title-6">把第一版装进容器，留一个能退回的版本</h2>
-      <p class="shop-action">从这里才用到 Docker。先在电脑上启动它。只使用模拟数据和本机地址，不把练习账号暴露到公网。</p>
+<article id="how-to-host" data-progress="服务器上线与回退   ·   07 / 11" aria-labelledby="title-6">
+      <h2 id="title-6">先确认你能登录自己的服务器</h2>
+      <p class="shop-action">已经有空闲 Linux 主机？从下面第 2 项开始。首次练习只放虚构数据。</p>
+
+<div class="lab-setup">
+    <div class="lab-step"><b>1</b><div>
+      <h3>买一台练习用的 Linux 服务器</h3>
+      <p>以腾讯云轻量应用服务器为例，选择适合你的地域、Ubuntu 24.04 LTS 系统镜像和公网 IPv4。练习建议从 2 核 2 GB 起，先买短周期。付款前核对流量、续费、到期处理和附加服务。</p>
+      <a href="https://cloud.tencent.com/document/product/1207/44548/" target="_blank" rel="noopener noreferrer">查看购买流程 ↗</a>
+    </div></div>
+    <div class="lab-step"><b>2</b><div>
+      <h3>只让自己的电脑通过 SSH 登录</h3>
+      <p>在控制台绑定 SSH 公钥，确认登录用户名。防火墙只允许你当前的公网 IP 访问 TCP 22，检查已有放行规则。把私钥保存在本机项目目录之外，权限设为 600。不要贴给 Codex。</p>
+      <a href="https://cloud.tencent.com/document/product/1207/44573" target="_blank" rel="noopener noreferrer">密钥设置 ↗</a>　<a href="https://cloud.tencent.com/document/product/1207/44577/" target="_blank" rel="noopener noreferrer">防火墙设置 ↗</a>
+    </div></div>
+    <div class="lab-step"><b>3</b><div>
+      <h3>在项目根目录新建 lab.ssh</h3>
+      <p>先把 lab.ssh 加入 .gitignore，禁止上传这个文件。用服务器地址、实际用户名和私钥路径替换下面三项。</p>
+      <div class="lab-command"><code>Host lab
+  HostName 192.0.2.10
+  User ubuntu
+  IdentityFile ~/.ssh/lab_key
+  IdentitiesOnly yes</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制配置</button><span role="status"></span></div>
+      <p>先用云厂商的网页控制台登录新服务器。在服务器里查看主机的 ED25519 公钥指纹。</p>
+      <div class="lab-command"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div>
+      <p>回到自己电脑的项目目录，执行下一条命令。第一次连接时核对密钥类型和 SHA256 指纹，完全一致再输入 yes。不同就停下来检查主机。</p>
+      <div class="lab-command"><code>ssh -F lab.ssh lab &quot;hostname &amp;&amp; whoami &amp;&amp; node -v &amp;&amp; npm -v&quot;</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div>
+      <p>Elpis 组需要 Node.js 22.13+ 和 npm 9+。缺少时按服务器架构安装 <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js ↗</a>，重连后再检查。普通组按项目检查依赖，这次用的是 Python 3。只用 SSH 隧道验收，模拟账号不开放公网。</p>
+    </div></div>
+  </div>
+      <div class="shop-prompts same" data-compare>
+
+        <section class="shop-elpis">
+          <h3>两边都发这一句</h3>
+          <p>用 ssh -F lab.ssh lab 只读检查环境。给我部署方案，保留数据和旧版。</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
+        </section>
+      </div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p>两边都需要一台能登录的主机。npm 包不会买服务器或设置防火墙。这次用 SSH 检查，没用独立的 Elpis Infra。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p>把返回的主机名和控制台对上，再看磁盘、系统架构、运行环境和空闲端口。连错机器就停。</p></div>
+
+      <details class="shop-help"><summary>卡住了？再问一句</summary>
+        <p>这是全新的练习机，没有旧版。只检查环境，不上传本地数据库。</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
+      </details>
+      <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
+        <p>两组各用一台 Docker 隔离的 Linux 测试机，SSH 登录普通用户。Elpis 组检查到 Node 22、npm 10，也提醒容器重建可能丢数据。没有实测云端购买、公网访问、防火墙或域名。</p>
+      </details>
+    </article>
+<article id="how-to-deploy" data-progress="服务器上线与回退   ·   08 / 11" aria-labelledby="title-7">
+      <h2 id="title-7">把第一版放到服务器，记下一张单号</h2>
+      <p class="shop-action">先核对 lab 是专用测试机。让 Codex 写发布命令并执行，使用 SSH 隧道访问。</p>
+
 
       <div class="shop-prompts same" data-compare>
 
         <section class="shop-elpis">
           <h3>两边都发这一句</h3>
-          <p data-own="用本机 Docker 发布第一版，仅限本机访问。留测试数据和回退版本。">用本机 Docker 发布第一版，只在本机访问。建一张测试单，留好回退版本。</p>
+          <p>写并执行 bash ops.sh deploy v1，部署到 lab，仅回环访问。建单留号。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p>这步两边都由 Codex 写容器配置。安装 Elpis 3.1 不会附送服务器，也不会自动装上独立的 Infra 和 Deploy。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="打开容器地址，核对功能、测试数据和镜像标识。">打开容器地址，记下网页标题、测试单号和镜像标识。重启容器，确认旧单还在。</p></div>
+      <div class="lab-run"><strong>本机终端</strong> 项目脚本由 Codex 生成。核对脚本再授权执行，已经执行过就不用重复。<div class="lab-command"><code>bash ops.sh deploy v1</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div></div>
+      <div class="lab-run" data-tunnel>
+        <strong>打开服务器上的网页</strong>
+        <p>填上 Codex 给你的服务器监听端口，在项目根目录另开终端执行下面的命令。保持窗口打开，访问 <code>http://127.0.0.1:18080/</code>。如果网页有路径，把路径接在后面。用完按 Ctrl+C。</p>
+        <label>服务器端口 <input type="number" min="1" max="65535" required inputmode="numeric" placeholder="3110"></label>
+        <noscript>请把 PORT 替换为实际端口。</noscript>
+        <div class="lab-command"><code>ssh -F lab.ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:PORT lab</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div>
+      </div>
+      <div class="shop-difference"><strong>差别在哪</strong><p>两边都要写发布脚本。这里由 Codex 处理上传、安装、启动和数据目录。Elpis 提供应用运行时，本次没有调用 Elpis Deploy。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p>从服务器打开页面，记录版本、单号和所属账号。关掉本地开发服务再试，排除连到了自己的电脑。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
-        <p>数据存在哪里？换容器后还能查到吗？</p>
+        <p>给我 SSH 隧道命令和浏览器地址，确认查的是服务器数据。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>在 Docker Desktop 看运行容器、端口与挂载位置。实测第一版用了独立的数据目录，和开发服务的数据库分开。真实上线还需正式身份、域名、HTTPS、持久化、备份恢复和授权的目标环境。</p>
+        <p>普通组监听 8311，Elpis 组监听 3110。后者的脚本上传源码和依赖锁，服务器执行 npm ci。进程在 ~/repair/releases/v1，工单在 ~/repair/shared/repairs.sqlite。我们用隧道打开 http://127.0.0.1:18080/repair，小林能查回刚建的单，小吴查同一单返回 404。端口和网页路径以你的项目为准。</p>
       </details>
     </article>
-<article id="how-to-upgrade" data-progress="本机发布与回退   ·   08 / 09" aria-labelledby="title-7">
-      <h2 id="title-7" data-own="更新后，原来的数据还在吗？">更新网页后，昨天的报修还在吗？</h2>
-      <p class="shop-action">改一个一眼能看出的地方，用同一网址验证容器已经换版。</p>
+<article id="how-to-upgrade" data-progress="服务器上线与回退   ·   09 / 11" aria-labelledby="title-8">
+      <h2 id="title-8" data-own="在测试环境复现一次故障">第二版上线，为什么查单失败了？</h2>
+      <p class="shop-action">只在专用测试机故意制造一次错误。保留第一版，不动真实业务。</p>
+
 
       <div class="shop-prompts same" data-compare>
 
         <section class="shop-elpis">
           <h3>两边都发这一句</h3>
-          <p data-own="网页标题加上 2.0，在本机发布第二版，确认数据还在。">把网页标题改成「报修中心 2.0」，本机发布第二版，确认旧单还在。</p>
+          <p data-own="发 v2，标题加 2.0。让上次的测试查询返回 503，记录请求号和原因，实测一次。">用 ops.sh 发 v2，标题加 2.0。让上张测试单查一次报 503，留请求号和原因。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p>两边的版本切换都靠 Docker。Elpis 项目可以复用已登记的测试，但还要打开新网页检查标题和数据。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="核对新版标题和原测试数据。">浏览器标签出现 2.0。用原账号查上一步的单号，内容和进度不变。</p></div>
+      <div class="lab-run"><strong>本机终端</strong> 项目脚本由 Codex 生成。核对脚本再授权执行，已经执行过就不用重复。<div class="lab-command"><code>bash ops.sh deploy v2</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div></div>
+
+      <div class="shop-difference"><strong>差别在哪</strong><p>两组都是 Codex 在查单接口里加了一次测试故障。页面还能打开，只有指定请求返回 503。Elpis 组的请求号也是项目代码生成的。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="确认只影响测试请求，保留现场。">核对 2.0 标题和第 8 步的单号。保留第一次 503 的请求号。一次性故障可能重试就恢复，别覆盖第一次的记录。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
-        <p>给我看当前容器和第一版的镜像标识。</p>
+        <p>只影响这张测试单，给我响应状态和对应的请求号。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>Elpis 组两版镜像开头分别是 b30e2c59 和 751bf348。我们在同一网址看到新标题，两个账号原有的单都还在。你构建的镜像标识会不同。</p>
+        <p>两组在 v2 上都让同一张单先返回 503，再返回 200。Elpis 组只给这张单的一次测试请求加了故障标记。普通查询已经成功，进程目录仍是 releases/v2。看到 200 不能证明回退了。</p>
       </details>
     </article>
-<article id="how-to-rollback" data-progress="本机发布与回退   ·   09 / 09" aria-labelledby="title-8">
-      <h2 id="title-8">换回第一版，数据和权限还正常吗？</h2>
-      <p class="shop-action">要求使用保存下来的第一版镜像。不要清空数据，也不要只把标题改回来。</p>
+<article id="how-to-incident" data-progress="服务器上线与回退   ·   10 / 11" aria-labelledby="title-9">
+      <h2 id="title-9">定位刚才那次 503，不再查一遍</h2>
+      <p class="shop-action">继续同一对话。如果 Codex 不记得编号，把刚才的请求号贴给它。只查原日志，不重启。</p>
+
 
       <div class="shop-prompts same" data-compare>
 
         <section class="shop-elpis">
           <h3>两边都发这一句</h3>
-          <p data-own="回退第一版，核对标题、数据和原权限。">回退第一版，核对标题、旧单和跨户权限。</p>
+          <p>按刚才的请求号查服务器日志，给我版本、失败位置和依据。别重跑，先别修。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
         </section>
       </div>
-      <div class="shop-difference"><strong>差别在哪</strong><p>这步没有框架专属优势。两边都要核对镜像、用户实际看到的内容和拒绝用例。代码回退不能替代数据库恢复。</p></div>
-      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="核对第 7 步的镜像标识与原测试数据。复测允许、拒绝两种情况。">镜像标识与第 7 步相同，标题恢复。本人仍能查旧单，另一户仍被拒。结束后可以让 Codex 只停止这个项目的服务。</p></div>
+
+
+      <div class="shop-difference"><strong>差别在哪</strong><p>这次出错的是网页接口，两边都依赖服务器日志。第 6 步的 Agent Trace 只能解释那次助手调用。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p>日志和响应的请求号相同。确认是哪个版本、哪个处理函数、哪条条件触发错误，不能只靠猜。</p></div>
 
       <details class="shop-help"><summary>卡住了？再问一句</summary>
-        <p>只停这个项目的服务，保留代码和数据。</p>
+        <p>给我能在自己终端复查这条记录的只读命令，隐去私人信息。</p>
     <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
       </details>
       <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
-        <p>两组都恢复了第一版镜像和标题。回退后分别用两户账号导出，都只有本人的单。普通组切换时有一次请求收到空响应。两组都没验证零停机，也没演练数据库迁移。</p>
+        <p>普通组按请求号查 v2.log，再看 server.py。Elpis 组在 ~/repair/shared/logs/v2.log 找到同一个请求号、503 和 LAB_ONE_SHOT_FAULT。核对运行目录和 v2 的 dist/modules/repair.module.js，发现 find 已查到工单，返回前命中一次性测试标记。你的日志路径由项目决定。</p>
+      </details>
+    </article>
+<article id="how-to-rollback" data-progress="服务器上线与回退   ·   11 / 11" aria-labelledby="title-10">
+      <h2 id="title-10">换回第一版，数据和权限还正常吗？</h2>
+      <p class="shop-action">先看 ops.sh 是否支持 rollback。两组最初都只有 deploy。发下面这句后，Codex 补了回退命令。在同意执行前，确认它会保留数据、备份并启动原来的 v1。</p>
+
+
+      <div class="shop-prompts same" data-compare>
+
+        <section class="shop-elpis">
+          <h3>两边都发这一句</h3>
+          <p data-own="执行 bash ops.sh rollback v1，核对版本、测试数据和权限。">执行 bash ops.sh rollback v1，核对版本、旧单和跨户权限，保留数据。</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制给 Codex</button><span role="status"></span>
+        </section>
+      </div>
+      <div class="lab-run"><strong>本机终端</strong> 项目脚本由 Codex 生成。核对脚本再授权执行，已经执行过就不用重复。<div class="lab-command"><code>bash ops.sh rollback v1</code><button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制命令</button><span role="status"></span></div></div>
+
+      <div class="shop-difference"><strong>差别在哪</strong><p>两组都要保留可运行的旧版、分开存数据、回退后再测。Elpis 的清单能帮你找权限测试。恢复服务靠项目脚本，这次没看出 Elpis 能少做哪一步。</p></div>
+      <div class="shop-check"><strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>你来验证</strong><p data-own="核对第 8 步的发布标识与原测试数据。复测允许、拒绝两种情况。">标题恢复。若登录失效，重新登录，用原账号查回同一张单，换另一账号应被拒。演练结束按 Ctrl+C 关闭隧道，核对云主机续费及资源费用。</p></div>
+
+      <details class="shop-help"><summary>卡住了？再问一句</summary>
+        <p>缺回退命令就补上，用保留的第一版，别改库或重写源码。</p>
+    <button type="button" data-clip hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg>复制追问</button><span role="status"></span>
+      </details>
+      <details class="shop-skills"><summary>报修案例 · 实测与核对方法</summary>
+        <p>两组都切回了保留的第一版。Elpis 组的进程目录从 releases/v2 回到 releases/v1，首版代码摘要、数据库位置和工单内容都与首发时一致。用 Chrome 再查同一单，两组都是本人 200、跨户 404，导出的 CSV 里没有别人的工单。</p>
       </details>
     </article>
       </div>
     </div>
   </div>
 </main>
-<script defer src="../site/site.js?v=3.1.0-ea76bc4d6195"></script>
+<script defer src="../site/site.js?v=3.1.1-fbace317606d"></script>
 </body>
 </html>

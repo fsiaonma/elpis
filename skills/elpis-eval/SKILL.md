@@ -17,7 +17,7 @@ description: 为 Elpis（@fsiaonma/elpis）应用制定和执行质量回归，�
 
 Web 应用用浏览器和服务端分别核对输入、响应及刷新后的真实状态，同时保留拒绝不变、边界输入和失败恢复用例。按项目实际测试脚本复跑，不凭页面文字或启动日志判定。
 
-Agent 参考随包 examples/stock/agent.js。按各自 runId 回读获准读取的 Trace，核对部署版本、实际 Skill、执行状态和受信数据层 executions 的对象、范围与次数，再分别对比返回字段和最终回答。工具成功但回答错误仍判失败。准备一个故意答错的合成反例，确保测试能检出。
+用应用自己的 Agent 验证。按各自 runId 回读获准读取的 Trace，核对部署版本、实际 Skill、执行状态和受信数据层 executions 的对象、范围与次数，再分别对比返回字段和最终回答。工具成功但回答错误仍判失败。准备一个故意答错的合成反例，确保测试能检出。
 
 使用 compareCapabilityRuns 时保留原 candidate，核对独立审核的 reviews 与当前 rule 对应，并传入可比的 before、after 和真实 executions。不得照搬示例里的模拟审核。未审核、版本或证据不可比时保留 not-reviewed 或 incomparable，不能宣称 fixed。只有同一预期下的失败转为通过才算修复。复测其他对象和无权路径。
 

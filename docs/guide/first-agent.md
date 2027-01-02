@@ -5,15 +5,15 @@
 ## 建立独立练习
 
 ```text
-请在空目录按本页创建离线店员。保留随包服务的权限和字段约束，只改变调用者权限或回答生成方式。用真实 Job 跑三次并核对步骤、读数、返回字段和回答。不要请求外部模型，不能用日志替代断言。
+请在空目录按本页创建离线店员。保留练习服务的权限和字段约束，只改变调用者权限或回答生成方式。用真实 Job 跑三次并核对步骤、读数、返回字段和回答。不要请求外部模型，不能用日志替代断言。
 ```
 
-使用 Node.js 22.12+，在新的目录执行。只复用[库存示例](#guide/ai-maintenance.md)已有的声明和服务。先核对 `src/stock.js` 与 `src/stock.skill.js`。第一项检查应显示 `stock.read OK`。
+这是独立的源码练习。使用 Node.js 22.12+，在 [Elpis 源码](https://github.com/fsiaonma/elpis) 旁的新目录执行，确认 `../elpis/examples/stock` 存在。只复用[库存示例](#guide/ai-maintenance.md)已有的声明和服务。先核对 `src/stock.js` 与 `src/stock.skill.js`。第一项检查应显示 `stock.read OK`。
 
 ```sh
 npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./clerk
+cp -R ../elpis/examples/stock ./clerk
 cd clerk
 node check.js
 mkdir -p config dist/jobs dist/agents dist/skills

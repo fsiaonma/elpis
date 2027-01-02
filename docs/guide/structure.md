@@ -97,7 +97,7 @@ elpis/
 | --- | --- |
 | 核对公开入口 | `index.js`、`nest.js` 和同名 `.d.ts` 对应包根入口和 `/nest`。`/core` 和 CLI 的构建路径由 `package.json` 声明。 |
 | 复验一项业务 | 根目录 `elpis.capabilities.json` 和 `elpis.impact.json` 是 `project.query` 的声明与影响快照。按[接手指南](#guide/ai-maintenance.md)先复核再更新。 |
-| 找可运行示例 | `examples/stock/` 随包安装。`examples/project-query/` 用于源码回归。`examples/harness-integration/` 和 `docs/harness/` 只保留历史演示。 |
+| 找可运行示例 | `examples/stock/` 仅用于源码练习。`examples/project-query/` 用于源码回归。`examples/harness-integration/` 和 `docs/harness/` 只保留历史演示。 |
 | 测试与复验 | `test/` 读取编译结果。先执行 `npm run build`，再执行 `npm test`。`scripts/` 包含发布验证、实机检查和历史对照脚本，使用前确认环境和权限。 |
 | 更新官网与开发记录 | `docs/` 保存站点源文件。更新页面或根目录 `CHANGELOG.md` 后执行 `npm run docs:build`，同步提交 `docs.bundle.js` 和 `index.html`。按阶段查 [SDD 索引](https://github.com/fsiaonma/elpis/tree/main/sdd)。 |
 | 区分本机构建产物 | `node_modules/`、`dist/`、`app/public/dist/`、`outputs/` 和 `*.tsbuildinfo` 不入库。`outputs/` 可能包含发布原件与验收数据，请单独保全。 |

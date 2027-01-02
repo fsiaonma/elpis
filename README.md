@@ -28,16 +28,16 @@ npm init -y
 npm install --save-exact @fsiaonma/elpis
 ```
 
-**Preview the starters.** Web pairs a greeting page with a signed API. The offline agent checks warehouse access and catches an incorrect stock answer. Neither command writes files or needs a model key.
+**Optional blank project.** You can start building in the current folder. To use a new subdirectory, preview the files first. Continue only if the list contains exactly `package.json`, `.gitignore`, `AGENTS.md` and `sdd/README.md`. If an older initializer lists sample files, skip it.
 
 ```bash
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 ```
 
-Review the list, then rerun one command with `--write` in a directory where the target does not exist. Open the new project, review its scripts and run `npm install` and `npm test`.
+Choose one command and append `--write`. Use a new directory. Open it, review the dependency and run `npm install`. Develop the app, rules and tests with Codex from your own requirements.
 
-In `my-agent`, run `./node_modules/.bin/elpis delivery stock.read --plan` to find callers and tests. `acceptance: not-run` means this read-only step did not run any tests. [Review the snapshot and run the checks](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md).
+Once you have an implementation and `elpis.capabilities.json`, replace `<id>` in `./node_modules/.bin/elpis delivery <id> --plan` with your capability ID. `acceptance: not-run` means no tests have run. [Review the snapshot and run the checks](https://fsiaonma.github.io/elpis/en/#guide/codex-3.1.md).
 
 ## Build an employee directory with Codex
 
@@ -107,9 +107,9 @@ When a clerk asks “How many units of A1 are left?”, the model supplies the p
 
 ### Work with a coding assistant
 
-Keep your existing stack and start with one operation. The inventory example names the lookup `stock.read` in [elpis.capabilities.json](./examples/stock/elpis.capabilities.json). Use that name to find these three files.
+Keep your existing stack and start with one operation. The inventory example names the lookup `stock.read` in [elpis.capabilities.json](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json). Use that name to find these three files.
 
-[Rules](./examples/stock/README.md) · [Lookup function](./examples/stock/src/stock.js) · [Tests](./examples/stock/check.js)
+[Rules](https://github.com/fsiaonma/elpis/blob/main/examples/stock/README.md) · [Lookup function](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.js) · [Tests](https://github.com/fsiaonma/elpis/blob/main/examples/stock/check.js)
 
 Before adding a report, try this prompt with your coding assistant.
 
@@ -180,10 +180,10 @@ serverStart({
 <details>
 <summary>AI agent · Run without an API key</summary>
 
-After installing Elpis above, run these commands in the same directory on macOS, Linux or WSL. This example uses synthetic data and a scripted local model. It needs no database or Docker.
+Optional repository exercise. With the [Elpis source checkout](https://github.com/fsiaonma/elpis/tree/main/examples/stock) at `../elpis`, install the framework in a fresh practice directory and review the sample before running it. Skip this section for your own project.
 
 ```sh
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 ../node_modules/.bin/elpis capability verify stock.read
 node check.js
@@ -200,7 +200,7 @@ stock.read failed -> succeeded
 stock.read answer-mismatch -> passed (fixed)
 ```
 
-The first assistant says “Done” whether the server denies the request or returns the stock level. The fixed version reports 7 units of A1. The [inventory service](./examples/stock/src/stock.js) decides who can read which fields. The [agent tool](./examples/stock/src/stock.skill.js) delegates the lookup to that service.
+The first assistant says “Done” whether the server denies the request or returns the stock level. The fixed version reports 7 units of A1. The [inventory service](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.js) decides who can read which fields. The [agent tool](https://github.com/fsiaonma/elpis/blob/main/examples/stock/src/stock.skill.js) delegates the lookup to that service.
 
 </details>
 

@@ -37,23 +37,27 @@ function check(root, archive) {
 	assert.ok(read(release).includes('/blob/' + tag + '/'), release);
 	const heading = read('CHANGELOG.md').match(/^## (.*) · \d{4}-\d{2}-\d{2}$/m);
 	assert.ok(heading && heading.index === read('CHANGELOG.md').search(/^## /m) && heading[1] === pkg.version, 'CHANGELOG.md');
-	const example = 'examples/stock/README.md';
-	assert.doesNotMatch(read(example), /候选包|待发布/, example);
-	for (const command of ['node check.js', 'node agent.js']) {
-		for (const file of [example, release, 'README.md', 'README.zh-CN.md']) {
-			assert.ok(read(file).includes(command), file + ' · ' + command);
-		}
+	for (const name of pkg.files) {
+		assert.doesNotMatch(name, /^(?:\.\/)?examples(?:\/|$)/, 'package.json · repository examples');
 	}
+	assert.deepEqual(pkg.files.filter(name => name.startsWith('starter/')).sort(),
+		['starter/skills.cjs', 'starter/start.cjs'], 'package.json · starter');
+	for (const hook of ['preinstall', 'install', 'postinstall']) assert.ok(!pkg.scripts[hook], hook);
 	if (!archive) return;
 
 	const { file } = candidateArchive(archive);
+	const entries = execFileSync('tar', ['-tzf', file], { encoding: 'utf8', timeout: 10000 }).trim().split('\n');
+	for (const entry of entries) {
+		assert.doesNotMatch(entry, /^package\/examples(?:\/|$)/, entry);
+		if (entry.startsWith('package/starter/')) assert.ok(pkg.files.includes(entry.slice('package/'.length)), entry);
+	}
 	const content = name => execFileSync('tar', ['-xOf', file, 'package/' + name], { encoding: 'utf8', timeout: 10000 });
 	const manifest = JSON.parse(content('package.json'));
-	for (const key of ['name', 'version', 'description', 'homepage', 'repository', 'engines', 'dependencies', 'files']) {
+	for (const key of ['name', 'version', 'description', 'homepage', 'repository', 'engines', 'dependencies', 'files', 'scripts']) {
 		assert.deepEqual(manifest[key], pkg[key], 'package.json · ' + key);
 	}
 	for (const name of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md',
-		...pkg.files.filter(name => name === 'DEVELOPMENT.md' || name.startsWith('skills/') || name.startsWith('starter/') || name.startsWith('docs/guide/') || name.startsWith('examples/stock/'))]) {
+		...pkg.files.filter(name => name === 'DEVELOPMENT.md' || name.startsWith('skills/') || name.startsWith('starter/') || name.startsWith('docs/guide/'))]) {
 		assert.ok(content(name) === read(name), name + ' · archive differs from source');
 	}
 }

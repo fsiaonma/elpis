@@ -15,7 +15,7 @@
 把需求发给空目录里的编程助手。若助手找不到项目，附上本文件或[快速开始](https://fsiaonma.github.io/elpis/#guide/quick-start.md)。记录额外指导。安装已核验的包后可离线阅读以下相对路径。缺文件时使用对应发布版本的指南，离线缓存不足时报告缺口，勿混入另一个版本。
 
 - **仅 Web**。按 [quick-start](docs/guide/quick-start.md) 建页面、签名请求与 Nest 模块。显式使用 `aiRuntime: false`。按 [CRUD](docs/guide/crud.md) 逐步换成实际业务，补应用授权与持久化。
-- **有应用 Agent**。先用 [离线 Agent](docs/guide/first-agent.md) 和 [库存示例](examples/stock/README.md) 验证真实分派。把服务端授权与允许返回的字段放在共用业务入口。内置 AI HTTP 在应用配置 `ai.access`。固定模型只用于机制验证。
+- **有应用 Agent**。按项目需求定义工具。把服务端授权与允许返回的字段放在共用业务入口。内置 AI HTTP 在应用配置 `ai.access`。需要了解分派机制时单独阅读[离线 Agent 指南](docs/guide/first-agent.md)。
 - **已有项目**。保留现有指令，按 [助手接入](docs/guide/assistant.md) 合并项目约定。出现 `MANIFEST_NOT_FOUND` 时检查应用根目录。没有声明时先按[能力参考](docs/guide/capability-reference.md)登记一项真实业务，再按[维护指南](docs/guide/ai-maintenance.md)分析影响和复验。
 
 ## 从需求文档到下一次交接
@@ -27,11 +27,11 @@
 3. 用 plan.md 记录实际能力、调用方、授权位置、测试和回退。已有声明先看 capability impact 的严格重扫覆盖范围。用 tasks.md 把 T-01 拒绝反例、T-02 实现、T-03 正反回归分别关联到对应 AC 和前置任务。范围明确且获准实施后先跑失败用例。
 4. 沿用同一任务记录。运行核查补请求 ID 或 runId 的脱敏引用，权限检查补读写与通知计数，回归按独立预期记录实测。获准时追加版本、命令、结论和下一步，只读时给建议。审批规则改变后保留旧证据，重开受影响任务，重新验证。
 
-起步模板从内置示例生成第一组记录，项目需求由助手解读。应用运行时不读取任务进度。示例声明的 rules 引用 spec.md，analysis.knowledge 指向公开规则。修改这份规格后，用严格重扫核对过期状态，复核引文和调用方后再更新快照。已有项目保留原规则来源，索引可直接链接原文件。回退时保留历史，成组恢复规则、声明、测试及锁文件。
+从真实需求开始。首条规则明确后再建规格，代码落地后登记能力和测试。应用运行时不读取任务进度。沿用已有项目的规则来源和历史。
 
-## 3.1.0 附带的起步模板
+## 可选的空目录初始化
 
-先在一个临时工具目录安装 `@fsiaonma/elpis@3.1.0`，或在包含本文件的源码目录操作。仅当本包包含 `starter/start.cjs` 时使用。已发布的 3.0.0 没有该文件。以下以已安装目录为例，`agent` 可代替 `web` 生成无密钥的离线 Job。
+已有项目或直接在当前空目录开发时跳过本节。若需新建子目录，先预览 `web` 或 `agent`。两者只区分开发指引。清单应只有 package.json、.gitignore、AGENTS.md 和 sdd/README.md。若出现应用代码或演示文件，停在预览，不执行写入。已发布的 3.1.0 使用旧示例，直接在当前目录按自己的需求开发即可。
 
 ```sh
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-app
@@ -43,7 +43,7 @@ cd my-app
 
 ## 敏感应用怎样保留执行证据
 
-仅在确认使用 3.1.0 且允许留存时，在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。正式 3.0.0 会忽略新选项，可能保存原文。升级和回退前先隔离数据，使用虚构内容检查实际文件。不要让空存储代替验收。
+仅在确认使用 3.1.x 且允许留存时，在服务端将 ai.store.trace 设为 { mode: 'summary', path: '.elpis/audit' }。正式 3.0.0 会忽略新选项，可能保存原文。升级和回退前先隔离数据，使用虚构内容检查实际文件。不要让空存储代替验收。
 
 授权操作者先核对同一 runId 的 TraceService.flush 和 load，检查 summary.execution、observeCapabilityRun 返回的能力版本和执行结果。用受信访问记录核对对象和次数，另查本次响应与独立预期。摘要只保留执行元数据，HTTP 不提供回读。存储期限、目录权限、Memory 与日志由应用分别管理。
 
@@ -51,7 +51,7 @@ cd my-app
 
 [创建项目](skills/elpis-dev/SKILL.md) · [运行核查](skills/elpis-observe/SKILL.md) · [权限检查](skills/elpis-security/SKILL.md) · [质量回归](skills/elpis-eval/SKILL.md)
 
-3.1.0 提供四个可选 Skill，3.0.0 正式包不含这些文件。先审阅指令和脚本。若已在应用安装 3.1.0，请从应用根目录运行第一条命令预览，确认后再运行第二条。若仅有源码，用源码中 starter/skills.cjs 的绝对路径替换脚本路径。
+3.1.x 提供四个可选 Skill，3.0.0 正式包不含这些文件。先审阅指令和脚本。若已在应用安装 3.1.x，请从应用根目录运行第一条命令预览，确认后再运行第二条。若仅有源码，用源码中 starter/skills.cjs 的绝对路径替换脚本路径。
 
 ```sh
 node node_modules/@fsiaonma/elpis/starter/skills.cjs
@@ -62,9 +62,9 @@ node node_modules/@fsiaonma/elpis/starter/skills.cjs --write
 
 重开 Codex 会话，用 $elpis-dev、$elpis-observe、$elpis-security 或 $elpis-eval 选择任务。未发现时可附上对应文件。不要把开发指令放入应用的 dist/skills。见[项目用法](docs/guide/assistant.md)。
 
-## 用 3.1.0 交接一次业务变更
+## 用 3.1.x 交接一次业务变更
 
-起步模板随项目提供独立示例预期和一个 `npm run delivery` 入口。使用前先核对应用指令、脚本和包的来源。首次建立影响快照须经人工复核。
+先在自己的应用登记能力和独立预期。运行 `elpis delivery <id> --plan` 看缺口，审查应用侧 `elpis.delivery.cjs` 并获授权后用 `elpis delivery <id>` 执行。首次建立影响快照须经人工复核。
 
 1. **发现**　从 `sdd/README.md` 定位 AC，按 `capability impact <id> --strict` 核对范围。
 2. **排查**　获准后运行交付检查。按输出的入口、requestId 或 runId 找当前合成请求，检查 finding 和 gaps。
@@ -73,7 +73,7 @@ node node_modules/@fsiaonma/elpis/starter/skills.cjs --write
 
 ### 已有应用的可选接入
 
-以下接口只适用于 3.1.0，正式 3.0.0 不提供。应用在服务端从 `@fsiaonma/elpis/nest` 引入。它们没有注册新的路由，也不会自动运行项目脚本。以下示例中的 `definitions` 为完整应用声明，`ctx` 为已启动的应用上下文。
+以下接口适用于 3.1.x，正式 3.0.0 不提供。应用在服务端从 `@fsiaonma/elpis/nest` 引入。它们没有注册新的路由，也不会自动运行项目脚本。以下示例中的 `definitions` 为完整应用声明，`ctx` 为已启动的应用上下文。
 
 ```js
 const { queryCapabilityImpact, planCapabilityChecks } = require('@fsiaonma/elpis/nest');

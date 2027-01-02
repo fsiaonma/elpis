@@ -6,12 +6,12 @@
 
 ## 从库存例子开始
 
-一位助手说“已完成”，但它有权查库存吗？用 Node.js 22.12.0 及以上版本，在空目录执行以下命令。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。
+一位助手说“已完成”，但它有权查库存吗？这是单独的仓库示例。请在 [Elpis 源码](https://github.com/fsiaonma/elpis) 旁建一个空练习目录，确认 `../elpis/examples/stock` 存在，再用 Node.js 22.12.0 及以上版本执行以下命令。自己的项目无需复制任何示例。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。
 
 ```sh
 npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 node check.js
 node agent.js
@@ -25,25 +25,25 @@ node agent.js
 
 ## 从普通服务接入 Agent
 
-这是一条独立练习，配合[给应用增加 Agent 的对话](https://fsiaonma.github.io/elpis/#guide/collaboration.md#给应用增加-agent)使用。先在空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis`。已经安装过的读者可以回到含 `node_modules/` 的练习根目录。只在新建的 `service/` 中操作，不修改安装包。
+这是一条独立练习，配合[给应用增加 Agent 的对话](https://fsiaonma.github.io/elpis/#guide/collaboration.md#给应用增加-agent)使用。沿用上文源码仓库旁的目录布局，先在空目录执行 `npm init -y` 和 `npm install --save-exact @fsiaonma/elpis`。已经安装过的读者可以回到含 `node_modules/` 的练习根目录。只在新建的 `service/` 中操作，不修改安装包。
 
-**先验证普通服务。** 读过随包的 `examples/stock/` 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。
+**先验证普通服务。** 读过源码仓库的 `examples/stock/` 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。
 
 ```sh
 mkdir service && cd service &&
-sample=../node_modules/@fsiaonma/elpis/examples/stock &&
+sample=../../elpis/examples/stock &&
 mkdir src &&
 cp "$sample/README.md" "$sample/check.js" "$sample/elpis.capabilities.json" . &&
 cp "$sample/src/stock.js" src/ &&
 node check.js
 ```
 
-看到 `stock.read OK` 后停在 `service/`。此时声明已提到 `read-stock`，目录里还没有 Skill 和 Agent。打开 `src/stock.js` 核对授权、取数和返回字段，再审查随包的两个待加文件。让助手操作时，下面的步骤交给它执行一次即可。
+看到 `stock.read OK` 后停在 `service/`。此时声明已提到 `read-stock`，目录里还没有 Skill 和 Agent。打开 `src/stock.js` 核对授权、取数和返回字段，再审查源码仓库的两个待加文件。让助手操作时，下面的步骤交给它执行一次即可。
 
 **确认后增加入口。** 在同一个 `service/` 中执行。若目标文件已存在，先检查来源和内容，不要覆盖。
 
 ```sh
-sample=../node_modules/@fsiaonma/elpis/examples/stock
+sample=../../elpis/examples/stock
 test ! -e src/stock.skill.js && test ! -e agent.js &&
 cp -n "$sample/src/stock.skill.js" src/ &&
 cp -n "$sample/agent.js" . &&

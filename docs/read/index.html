@@ -4,7 +4,7 @@
 <title>Elpis 中文指南 · 静态阅读</title>
 <meta name="description" content="无需脚本即可阅读 Elpis 的安装、完整代码、已有项目接入与业务验收示例。">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../site/site.css?v=3.1.0-3e0201a8f776">
+<link rel="stylesheet" href="../site/site.css?v=3.1.1-3e0201a8f776">
 <style>
 :root { color-scheme: light dark; --line: #8893ab66; --panel: light-dark(#f0f4fe,#172235); }
 html { scroll-padding-top: var(--site-nav-height); }
@@ -252,12 +252,12 @@ blockquote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--
 <h3 id="guide/collaboration.md#给应用增加-agent">给应用增加 Agent</h3>
 <p><strong>准备</strong>　按<a href="#guide/ai-maintenance.md#从普通服务接入-agent">普通服务副本</a>完成第一段命令。看到 stock.read OK 后，在 service 目录打开 Codex。练习只用合成数据和固定模型。</p>
 <h4>先说明谁能查库存</h4>
-<pre><code class="language-text">让应用里的 clerk 回答“A1 还有多少库存？”请只读检查普通服务和上一级已安装包的 examples/stock。
+<pre><code class="language-text">让应用里的 clerk 回答“A1 还有多少库存？”请只读检查普通服务和源码仓库的 examples/stock。
 说明 read-stock 如何复用服务端授权，怎样验证无权时零读取、有权时只读一次。等我确认再接入。
 </code></pre>
 <p>核对规则。只有获准访问北仓的人能查 A1。身份取自服务端，结果只含 sku 和 available，不能泄露成本。</p>
 <h4>确认后，接入并运行测试</h4>
-<pre><code class="language-text">确认只在练习副本中增加随包的 src/stock.skill.js 和 agent.js，保留原服务和预期。
+<pre><code class="language-text">确认只在练习副本中增加仓库示例的 src/stock.skill.js 和 agent.js，保留原服务和预期。
 运行 node check.js 和 node agent.js。分别报告拒绝、获准但答错、修复后的读取次数、返回字段和回答。
 不接外部模型或真实数据。
 </code></pre>
@@ -345,7 +345,7 @@ not-run 表示业务测试未运行。审查脚本后在授权范围内复跑，
 </details>
 </article>
 <article id="guide/codex-3.1.md"><a href="#contents">返回目录</a> · <a href="../guide/codex-3.1.md">Markdown 原文</a><h1 id="guide/codex-3.1.md#用-codex-创建和接手应用">用 Codex 创建和接手应用</h1>
-<p>从 npm 安装 Elpis，选一个小项目，走一遍创建、接手和验证。Web 模板提供带签名接口的问候页面。离线 Agent 模板用模拟数据查库存，演示服务端查对了、助手却答错了的情况。两者都不需要模型密钥。</p>
+<p>在空目录告诉 Codex 你的需求，让它安装 <code>@fsiaonma/elpis</code>、阅读 <code>DEVELOPMENT.md</code>，按需求写业务和测试。直接在当前目录开发时，安装后跳到第 3 节。接下来的预览和初始化仅用于另建项目。</p>
 <p>也可以<a href="#guide/collaboration.md">直接向 Codex 描述业务需求</a>。<a href="#guide/assistant.md">四个可选 Skill</a> 分别用于开发、排查慢请求、检查权限和验证修复。它们供编程助手使用，不会被应用内 Agent 加载。</p>
 <h2 id="guide/codex-3.1.md#1-安装并预览">1. 安装并预览</h2>
 <p>准备 Node.js 22.12+ 和 npm 9+。在空目录运行以下命令（macOS、Linux 或 WSL）。已安装 Elpis 时只需运行最后两行。两次预览都会列出文件，<code>write: false</code> 表示未创建项目。</p>
@@ -354,54 +354,43 @@ npm install --save-exact @fsiaonma/elpis
 node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web
 node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent
 </code></pre>
-<h2 id="guide/codex-3.1.md#2-选一个模板创建">2. 选一个模板创建</h2>
-<p>核对清单后，只执行下方一组命令。目标目录必须尚不存在。<code>--write</code> 会写入项目文件，不会安装依赖或启动服务。</p>
-<h3 id="guide/codex-3.1.md#web-问候页面">Web 问候页面</h3>
+<h2 id="guide/codex-3.1.md#2-可选另建一个空项目">2. 可选，另建一个空项目</h2>
+<p>仅当清单恰好为 <code>package.json</code>、<code>.gitignore</code>、<code>AGENTS.md</code> 和 <code>sdd/README.md</code> 时，才选择一组命令。如果旧版脚本列出演示文件，请跳过写入，直接在当前目录开发。目标目录必须尚不存在。<code>--write</code> 会写入项目文件，不会安装依赖或启动服务。</p>
+<h3 id="guide/codex-3.1.md#web-开发指引">Web 开发指引</h3>
 <pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/start.cjs web my-web --write
 cd my-web
 </code></pre>
-<h3 id="guide/codex-3.1.md#离线-agent">离线 Agent</h3>
+<h3 id="guide/codex-3.1.md#agent-开发指引">Agent 开发指引</h3>
 <pre><code class="language-sh">node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write
 cd my-agent
 </code></pre>
-<h2 id="guide/codex-3.1.md#3-核对第一条测试">3. 核对第一条测试</h2>
-<p>在生成的项目里阅读 <code>AGENTS.md</code> 和 <code>package.json</code>，确认项目锁定了生成模板时使用的 Elpis 版本。审核安装和测试脚本后运行以下命令，保留生成的锁文件。已有项目请保留原锁和指令，参阅 <a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/DEVELOPMENT.md">DEVELOPMENT.md</a>。</p>
+<h2 id="guide/codex-3.1.md#3-写自己的第一条业务规则">3. 写自己的第一条业务规则</h2>
+<p>在新项目中核对 <code>package.json</code> 的框架依赖与来源，再安装并保留锁文件。试装本地候选包时先把依赖改为同一份归档的绝对路径，避免装回同号正式包。</p>
 <pre><code class="language-sh">npm install
-npm test
+./node_modules/.bin/elpis --help
 </code></pre>
-<ul>
-<li><strong>Web</strong>　看到 <code>hello.read OK</code> 说明问候函数通过。页面另验，按 <code>AGENTS.md</code> 启动后输入 Mina，页面与接口都应返回 <code>Hello, Mina</code>。无签名请求应返回业务码 445。</li>
-<li><strong>Agent</strong>　无权时读取 0 次，获准时读取 1 次。测试复现错误回答，再用相同库存核对修复，输出 <code>stock.read answer-mismatch -&gt; passed (fixed)</code>。</li>
-</ul>
+<p>现在只有框架和开发指引。把自己的需求交给 Codex，先约定允许和拒绝的行为，再写测试、实现和能力声明。可以这样说。</p>
+<blockquote>
+<p>给我的报修系统加一条规则。提交人只能看自己的报修单。先写一个跨账号访问失败的测试，跑通后把实际实现和测试登记到 elpis.capabilities.json。</p>
+</blockquote>
 <h2 id="guide/codex-3.1.md#4-改动前先查影响">4. 改动前先查影响</h2>
-<p>在 <code>elpis.capabilities.json</code> 找到业务 ID。只运行当前项目对应的命令。</p>
-<p><strong>Web</strong></p>
-<pre><code class="language-sh">./node_modules/.bin/elpis delivery hello.read --plan
+<p>在已有声明的项目中查看能力 ID。</p>
+<pre><code class="language-sh">./node_modules/.bin/elpis capability list
 </code></pre>
-<p><strong>Agent</strong></p>
-<pre><code class="language-sh">./node_modules/.bin/elpis delivery stock.read --plan
+<p>将下方的 <code>$ID</code> 设置为清单里实际存在的 ID。<code>--plan</code> 不运行测试。<code>acceptance: not-run</code> 表示还没有执行验收。查看 <code>candidateCallers</code>、<code>local.command</code> 和 <code>gaps</code>。</p>
+<pre><code class="language-sh">./node_modules/.bin/elpis delivery &quot;$ID&quot; --plan
 </code></pre>
-<p><code>--plan</code> 只读。看 <code>candidateCallers</code>、<code>local.command</code> 和 <code>gaps</code>。例如库存模板会列出 <code>src/stock.skill.js</code> 和 <code>npm run verify:stock.read</code>。<code>acceptance: not-run</code> 表示这一步没有运行测试。<code>identity.state</code> 为 <code>unresolved</code> 时只做合成数据演示，真实身份与访问范围留给应用负责人确认。</p>
 <h2 id="guide/codex-3.1.md#5-验证改动并交接">5. 验证改动并交接</h2>
-<p>首次在新模板中打印候选快照。按 <code>elpis.capabilities.json</code> 核对扫描目录、调用方和业务规则。</p>
+<p>先生成候选快照，核对来源目录、调用方和业务规则。</p>
 <pre><code class="language-sh">./node_modules/.bin/elpis capability snapshot
 </code></pre>
-<p>审核后，把这份 JSON 保存为应用根目录的 <code>elpis.impact.json</code>。已有快照先对比差异，保留旧基线。检查保存的快照。</p>
+<p>审核后将 JSON 保存为 <code>elpis.impact.json</code>，已有快照先比较差异。再核对是否为 <code>matched</code>。</p>
 <pre><code class="language-sh">./node_modules/.bin/elpis capability snapshot --check
 </code></pre>
-<p>确认结果为 <code>matched</code>，再审查 <code>delivery.cjs</code> 的独立预期、npm 脚本与钩子。获准后运行模板的服务端检查。</p>
-<pre><code class="language-sh">npm run delivery
+<p>先运行自己写的测试。若应用已接入 <code>elpis.delivery.cjs</code> 和独立预期，审查脚本并获准后再运行以下命令，它会执行应用代码。</p>
+<pre><code class="language-sh">./node_modules/.bin/elpis delivery &quot;$ID&quot;
 </code></pre>
-<ul>
-<li><code>passed</code> 只覆盖本次合成数据检查。Web 看 <code>requestId</code>，Agent 看 <code>runId</code>。页面、真实用户权限和线上模型仍需分别验证。</li>
-<li><code>failed</code> 时保留失败用例。例如库存为 7，助手却只答“已完成”。按同一个 ID 对照读取记录和回答，修复后复跑，确认拒绝路径仍为零读取。</li>
-<li><code>incomplete</code> 时先看 <code>gaps</code>，补齐证据。已有应用需要自行配置检查。直接运行 <code>elpis delivery &lt;id&gt;</code> 会执行应用的 <code>elpis.delivery.cjs</code>，须先审核并取得授权。参阅<a href="#guide/ai-maintenance.md">业务验收指南</a>。</li>
-</ul>
-<p>在 <code>sdd/README.md</code> 找到对应任务，记录版本、脱敏结果、未验范围和复跑命令。下次会话可使用 <code>$elpis-dev</code>，也可以直接发送这段话。</p>
-<pre><code class="language-text">请先只读查看 AGENTS.md、sdd/README.md、elpis.capabilities.json 和 check.js。
-找到本次需求的规格、方案和任务，核对业务入口、权限、调用方和测试命令。
-告诉我哪些结果仍有效，下一项任务是什么，还有哪些证据缺失。
-</code></pre>
+<p><code>passed</code> 只覆盖本次检查。<code>failed</code> 时保留失败请求，用 requestId 或 runId 核对 Trace。<code>incomplete</code> 时检查缺失的证据。重开 Codex 后用 <code>$elpis-dev</code> 或直接让它读 AGENTS.md、实际需求、测试和脱敏验收记录，再继续开发。</p>
 <h2 id="guide/codex-3.1.md#从一份业务需求开始">从一份业务需求开始</h2>
 <p>假设调岗规则写在应用的 docs/调岗.md。可以把下面这句话交给使用开发 Skill 的 Codex。</p>
 <blockquote>
@@ -413,7 +402,7 @@ npm test
 <li><strong>plan.md</strong> 记录实际调用方、授权和回退方案。已有能力声明时，先查 <a href="#guide/repomap.md">RepoMap</a> 的覆盖范围。</li>
 <li><strong>tasks.md</strong> 按条件列出测试、实现和复验任务。例如 T-01 先用只读身份复现 AC-02，T-02 修复后重跑，同时验证有权提交。</li>
 </ul>
-<p>Web 和离线 Agent 模板分别用问候和库存生成一组未验证的示例。实际业务由编程助手根据需求另行整理。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。</p>
+<p>首次初始化只提供空索引。让编程助手根据实际需求建立记录。已有 Spec Kit 项目沿用原功能目录，无需安装新工具。局部小改可直接验证。</p>
 <h2 id="guide/codex-3.1.md#按需保留执行摘要">按需保留执行摘要</h2>
 <p>获准保留运行记录时，可用 <code>ai.store.trace.mode = &quot;summary&quot;</code> 记录业务调用、版本和结果，省去简历和问答原文。已有 Trace 不会自动改写。</p>
 <details>
@@ -434,11 +423,11 @@ npm test
 <p>给编程助手的第一条需求可以写成「请使用 Elpis（@fsiaonma/elpis）从空目录创建一个问候页面并验证签名请求」。按<a href="#guide/collaboration.md#创建传统应用">创建传统应用的两轮对话</a>，先核对目录、安装命令和端口，确认后再让它创建应用并用浏览器验收。</p>
 <h2 id="guide/quick-start.md#1-安装框架">1. 安装框架</h2>
 <p>先用 <code>npm view @fsiaonma/elpis name version repository.url homepage</code> 核对<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis">官方仓库</a>和<a href="https://fsiaonma.github.io/elpis/">官网</a>。包名含组织前缀，搜索同名结果时以来源为准。已有应用先读 <code>package-lock.json</code>，核对来源与完整性。来源不符先停止，恢复已核准的锁文件并用 <code>npm ci</code> 回装。版本号相同的本地预览归档也要单独核对。</p>
-<p>按<a href="../guide/upgrade-3.0.md">升级与回退</a>核对 npm 归档摘要与应用锁，摘要不一致时停止安装。想直接体验现有项目，可以先<a href="#guide/codex-3.1.md">预览起步模板</a>。安装后也可以将 <code>node_modules/@fsiaonma/elpis/examples/stock</code> 复制到未占用的 <code>stock</code> 目录，在其中运行 <code>node check.js</code> 和 <code>node agent.js</code>。应看到 <code>stock.read OK</code> 和 <code>answer-mismatch -&gt; passed</code>。</p>
+<p>按<a href="../guide/upgrade-3.0.md">升级与回退</a>核对 npm 归档摘要与应用锁，摘要不一致时停止安装。想另建空目录，可以先<a href="#guide/codex-3.1.md">预览初始化清单</a>。</p>
 <p>准备 Node.js 22.12.0 或以上版本和 npm 9 或以上版本。以下命令和 npm 脚本使用 macOS、Linux 或 WSL 的 shell。本教程使用固定版本的 <a href="https://www.npmjs.com/package/@fsiaonma/elpis">Elpis</a> 和配套开发工具，无需下载框架仓库。</p>
 <pre><code class="language-bash">mkdir my-app &amp;&amp; cd my-app
 npm init -y
-npm install --save-exact @fsiaonma/elpis@3.1.0
+npm install --save-exact @fsiaonma/elpis@3.1.1
 npm install -D typescript@6 @types/node@22 @types/express@5 nodemon
 mkdir -p app/modules/hello app/pages/project-list config
 touch config/config.default.js config/config.local.js config/config.prod.js
@@ -783,12 +772,12 @@ npm run prod
 <article id="guide/first-agent.md"><a href="#contents">返回目录</a> · <a href="../guide/first-agent.md">Markdown 原文</a><h1 id="guide/first-agent.md#第一个离线-agent">第一个离线 Agent</h1>
 <p>创建一个查库存的店员。编程助手帮你写文件，应用里的 <code>clerk</code> 才是负责调用 Skill 的 Agent。我们用固定回复代替外部模型，实际运行注册、分派、授权和读取。安装后无需联网、密钥或数据库。</p>
 <h2 id="guide/first-agent.md#建立独立练习">建立独立练习</h2>
-<pre><code class="language-text">请在空目录按本页创建离线店员。保留随包服务的权限和字段约束，只改变调用者权限或回答生成方式。用真实 Job 跑三次并核对步骤、读数、返回字段和回答。不要请求外部模型，不能用日志替代断言。
+<pre><code class="language-text">请在空目录按本页创建离线店员。保留练习服务的权限和字段约束，只改变调用者权限或回答生成方式。用真实 Job 跑三次并核对步骤、读数、返回字段和回答。不要请求外部模型，不能用日志替代断言。
 </code></pre>
-<p>使用 Node.js 22.12+，在新的目录执行。只复用<a href="#guide/ai-maintenance.md">库存示例</a>已有的声明和服务。先核对 <code>src/stock.js</code> 与 <code>src/stock.skill.js</code>。第一项检查应显示 <code>stock.read OK</code>。</p>
+<p>这是独立的源码练习。使用 Node.js 22.12+，在 <a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis">Elpis 源码</a> 旁的新目录执行，确认 <code>../elpis/examples/stock</code> 存在。只复用<a href="#guide/ai-maintenance.md">库存示例</a>已有的声明和服务。先核对 <code>src/stock.js</code> 与 <code>src/stock.skill.js</code>。第一项检查应显示 <code>stock.read OK</code>。</p>
 <pre><code class="language-sh">npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./clerk
+cp -R ../elpis/examples/stock ./clerk
 cd clerk
 node check.js
 mkdir -p config dist/jobs dist/agents dist/skills
@@ -971,10 +960,10 @@ node -e &quot;require(&#39;node:assert/strict&#39;).equal(require(&#39;./src/rep
 </tbody></table>
 <p>登记声明后，已有接口的行为保持原样。Elpis 不会据此生成路由、注册 Skill 或授予权限。若两个入口仍各自查库，就得分别验证它们。</p>
 <h2 id="guide/capability.md#先找到一项能力">先找到一项能力</h2>
-<p>用 Node.js 22.12.0 或更高版本，在空目录复制正式包的库存示例。示例使用合成数据和固定模型，无需密钥、数据库或 Docker。已经按<a href="#guide/ai-maintenance.md">实践教程</a>进入 <code>stock/</code> 的读者可直接运行第二组命令。</p>
+<p>用 Node.js 22.12.0 或更高版本，在 <a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis">Elpis 源码</a> 旁的空练习目录复制仓库内的库存示例。示例使用合成数据和固定模型，无需密钥、数据库或 Docker。已经按<a href="#guide/ai-maintenance.md">实践教程</a>进入 <code>stock/</code> 的读者可直接运行第二组命令。</p>
 <pre><code class="language-sh">npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 </code></pre>
 <p>从含有 <code>elpis.capabilities.json</code> 的目录运行。这里的 CLI 装在上一级，读取的是当前目录的声明。</p>
@@ -1215,7 +1204,7 @@ serverStart({ name: &#39;Inventory&#39;, aiRuntime: false }).catch(console.error
 </tbody></table>
 <p>这时即使四个引用都显示 <code>present</code>，<code>registration</code> 仍为 <code>unknown</code>，<code>acceptance</code> 仍为 <code>not-run</code>。检查文件是否存在不会启动服务，也不会替你执行业务验收。</p>
 <h2 id="guide/context.md#把约定关联到可复查的原文">把约定关联到可复查的原文</h2>
-<p>下面是<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json">随包声明</a>里 <code>analysis</code> 的内容。它只扫描 <code>src</code>，并为规则文件和验证脚本各保留一条依据。</p>
+<p>下面是<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json">仓库示例声明</a>里 <code>analysis</code> 的内容。它只扫描 <code>src</code>，并为规则文件和验证脚本各保留一条依据。</p>
 <pre><code class="language-json">{
   &quot;sources&quot;: [&quot;src&quot;],
   &quot;knowledge&quot;: [
@@ -1561,7 +1550,7 @@ stock.read answer-mismatch -&gt; passed (fixed)
 </code></pre>
 <p>第一行比较<strong>同一版本、两种权限</strong>。第二行比较<strong>两版实现、相同权限</strong>。后者只选择获准读取的两次运行。不要把权限变化算成代码修复。</p>
 <h2 id="guide/eval.md#独立写下验收标准">独立写下验收标准</h2>
-<p>下例来自<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/agent.js">随包验收脚本</a>。它使用模拟身份和确定的库存数据，预期在执行前写好。</p>
+<p>下例来自<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/agent.js">仓库示例验收脚本</a>。它使用模拟身份和确定的库存数据，预期在执行前写好。</p>
 <pre><code class="language-js">const rule = {
   capabilityId: &#39;stock.read&#39;,
   skill: &#39;read-stock&#39;,
@@ -1625,10 +1614,10 @@ console.log(report.outcome, report.before?.verdict, report.after?.verdict);
 <div id="stock-replay"></div>
 
 <h2 id="guide/ai-maintenance.md#从库存例子开始">从库存例子开始</h2>
-<p>一位助手说“已完成”，但它有权查库存吗？用 Node.js 22.12.0 及以上版本，在空目录执行以下命令。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。</p>
+<p>一位助手说“已完成”，但它有权查库存吗？这是单独的仓库示例。请在 <a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis">Elpis 源码</a> 旁建一个空练习目录，确认 <code>../elpis/examples/stock</code> 存在，再用 Node.js 22.12.0 及以上版本执行以下命令。自己的项目无需复制任何示例。示例使用固定模型和合成数据，无需模型密钥、数据库或 Docker。</p>
 <pre><code class="language-sh">npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 node check.js
 node agent.js
@@ -1654,18 +1643,18 @@ node agent.js
 </tr>
 </tbody></table>
 <h2 id="guide/ai-maintenance.md#从普通服务接入-agent">从普通服务接入 Agent</h2>
-<p>这是一条独立练习，配合<a href="#guide/collaboration.md#给应用增加-agent">给应用增加 Agent 的对话</a>使用。先在空目录执行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis</code>。已经安装过的读者可以回到含 <code>node_modules/</code> 的练习根目录。只在新建的 <code>service/</code> 中操作，不修改安装包。</p>
-<p><strong>先验证普通服务。</strong> 读过随包的 <code>examples/stock/</code> 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。</p>
+<p>这是一条独立练习，配合<a href="#guide/collaboration.md#给应用增加-agent">给应用增加 Agent 的对话</a>使用。沿用上文源码仓库旁的目录布局，先在空目录执行 <code>npm init -y</code> 和 <code>npm install --save-exact @fsiaonma/elpis</code>。已经安装过的读者可以回到含 <code>node_modules/</code> 的练习根目录。只在新建的 <code>service/</code> 中操作，不修改安装包。</p>
+<p><strong>先验证普通服务。</strong> 读过源码仓库的 <code>examples/stock/</code> 后，复制规则、声明、服务和普通测试。若已有同名目录，换一个空目录开始。</p>
 <pre><code class="language-sh">mkdir service &amp;&amp; cd service &amp;&amp;
-sample=../node_modules/@fsiaonma/elpis/examples/stock &amp;&amp;
+sample=../../elpis/examples/stock &amp;&amp;
 mkdir src &amp;&amp;
 cp &quot;$sample/README.md&quot; &quot;$sample/check.js&quot; &quot;$sample/elpis.capabilities.json&quot; . &amp;&amp;
 cp &quot;$sample/src/stock.js&quot; src/ &amp;&amp;
 node check.js
 </code></pre>
-<p>看到 <code>stock.read OK</code> 后停在 <code>service/</code>。此时声明已提到 <code>read-stock</code>，目录里还没有 Skill 和 Agent。打开 <code>src/stock.js</code> 核对授权、取数和返回字段，再审查随包的两个待加文件。让助手操作时，下面的步骤交给它执行一次即可。</p>
+<p>看到 <code>stock.read OK</code> 后停在 <code>service/</code>。此时声明已提到 <code>read-stock</code>，目录里还没有 Skill 和 Agent。打开 <code>src/stock.js</code> 核对授权、取数和返回字段，再审查源码仓库的两个待加文件。让助手操作时，下面的步骤交给它执行一次即可。</p>
 <p><strong>确认后增加入口。</strong> 在同一个 <code>service/</code> 中执行。若目标文件已存在，先检查来源和内容，不要覆盖。</p>
-<pre><code class="language-sh">sample=../node_modules/@fsiaonma/elpis/examples/stock
+<pre><code class="language-sh">sample=../../elpis/examples/stock
 test ! -e src/stock.skill.js &amp;&amp; test ! -e agent.js &amp;&amp;
 cp -n &quot;$sample/src/stock.skill.js&quot; src/ &amp;&amp;
 cp -n &quot;$sample/agent.js&quot; . &amp;&amp;
@@ -1925,7 +1914,7 @@ module.exports = async id =&gt; {
 <p>初次使用先看<a href="#guide/capability.md">业务能力</a>。本页说明三个离线命令分别读取什么，以及如何在运行中的应用核对 Skill。</p>
 <h2 id="guide/capability-reference.md#最小声明">最小声明</h2>
 <p>在应用根目录创建普通文件 <code>elpis.capabilities.json</code>，顶层是 JSON 数组。CLI 和 <code>loadCapabilityDefinition(id)</code> 从<strong>进程当前工作目录</strong>读取，不向父目录查找。部署时也要核对启动目录。声明是公开资料，不写密钥、用户数据或私有请求内容。</p>
-<p>下面是能用 <code>show</code> 查看的一条最小定义。<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json">随包库存示例的完整声明</a>还列出了 Skill、规则、验收文件和分析范围。做对照时请保留 <code>stock/</code> 中的原文件。</p>
+<p>下面是能用 <code>show</code> 查看的一条最小定义。<a target="_blank" rel="noopener noreferrer" href="https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json">仓库库存示例的完整声明</a>还列出了 Skill、规则、验收文件和分析范围。做对照时请保留 <code>stock/</code> 中的原文件。</p>
 <pre><code class="language-json">[
   {
     &quot;id&quot;: &quot;stock.read&quot;,
@@ -2163,7 +2152,7 @@ function inspectStock(definitions, ctx, expectedRevision) {
 <li id="guide/harness-integration.md"><a href="../guide/harness-integration.md">2.2 历史演示 · 五项目联动</a></li>
 <li id="guide/structure.md"><a href="../guide/structure.md">项目结构与扫描约定</a></li>
 <li id="guide/upgrade-2.2.md"><a href="../guide/upgrade-2.2.md">从 2.1.6 升级到 2.2.0</a></li>
-<li id="guide/upgrade-3.0.md"><a href="../guide/upgrade-3.0.md">从 3.0.0 或 2.2.0 升级到 3.1.0</a></li>
+<li id="guide/upgrade-3.0.md"><a href="../guide/upgrade-3.0.md">从 3.0.0 或 2.2.0 升级到 3.1.1</a></li>
 <li id="guide/whats-new.md"><a href="../guide/whats-new.md">开发与维护工具</a></li>
 <li id="server/auth.md"><a href="../server/auth.md">鉴权与 Guard</a></li>
 <li id="server/builtin-api.md"><a href="../server/builtin-api.md">内置接口</a></li>

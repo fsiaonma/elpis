@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 it('R08 identifies the official npm package in both first prompts without tying the product to a release',()=>{
   const pkg=require('../../package.json');
-  assert.equal(pkg.version,'3.1.0');
+  assert.equal(pkg.version,'3.1.1');
   assert.equal(pkg.name,'@fsiaonma/elpis');
   assert.equal(pkg.homepage,'https://fsiaonma.github.io/elpis/');
   assert.equal(pkg.repository.url,'git+https://github.com/fsiaonma/elpis.git');
@@ -25,8 +25,9 @@ it('R19 separates the current integrity check from the pinned 3.0 rollback',()=>
   const guide=fs.readFileSync('docs/guide/quick-start.md','utf8');
   assert.ok(guide.includes('#guide/upgrade-3.0.md'));
   const upgrade=fs.readFileSync('docs/guide/upgrade-3.0.md','utf8');
-  assert.ok(upgrade.includes('npm view @fsiaonma/elpis@3.1.0 dist.integrity'));
+  assert.ok(upgrade.includes('npm view @fsiaonma/elpis@3.1.1 dist.integrity'));
   assert.ok(upgrade.includes('3.0.0'));
   assert.ok(upgrade.includes(published.integrity));
-  assert.ok(guide.includes('examples/stock'));
+  assert.ok(!guide.includes('examples/stock'));
+  assert.ok(!upgrade.includes('node_modules/@fsiaonma/elpis/examples/'));
 });

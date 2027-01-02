@@ -1,4 +1,5 @@
-// Local reviewed archive only. Runs the same production browser checks as DX-08.
+// Inspect the blank starter from the archive, then exercise the separate repository examples.
+const assert=require('node:assert/strict');
 const {candidateArchive}=require('../../../scripts/compat/candidate-archive');
 const {file:archive}=candidateArchive(process.argv[2]);
 const {chromium}=require('playwright-core');
@@ -13,8 +14,15 @@ async function main(){
   const exec=(cwd,bin,...args)=>execFileSync(bin,args,{cwd,env,timeout:90000,stdio:'pipe',encoding:'utf8'});
   exec(tmp,'tar','-xzf',archive);
   for(const type of ['agent','web']){
+    const name='empty-'+type;
+    const starter=(...args)=>JSON.parse(exec(tmp,process.execPath,'package/starter/start.cjs',type,name,...args));
+    const expected=['.gitignore','AGENTS.md','package.json','sdd/README.md'];
+    assert.deepEqual(starter().files.sort(),expected);
+    assert.ok(!fs.existsSync(path.join(tmp,name)));
+    assert.deepEqual(starter('--write').files.sort(),expected);
+    console.log(type,'archive created an empty project. Checking the separate repository example.');
     const dir=path.join(tmp,type);
-    exec(tmp,process.execPath,'package/starter/start.cjs',type,type,'--write');
+    exec(tmp,process.execPath,path.resolve(__dirname,'../../../examples/starter/start.cjs'),type,type,'--write');
     exec(dir,'npm','install','--package-lock-only',archive);
     exec(dir,'npm','ci');
     console.log(exec(dir,'npm','test').trim().split('\n').slice(-1));

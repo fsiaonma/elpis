@@ -178,13 +178,13 @@ export function readerHeader(en) {
 
 function starters({guide, tr}) {
   const modes = [
-    ['web', 'Web', tr('在问候页面输入 Mina，核对签名接口的返回值。','Enter Mina on the page and check the signed API response.')],
-    ['agent', tr('离线 Agent','Offline agent'), tr('查库存、拒绝越权读取，再验证助手的回答。','Check stock, deny unauthorized reads and verify the reply.')],
+    ['web', 'Web', tr('只创建配置和 Web 开发指引，页面与接口由你定义。','Start with Web guidance. Define your own pages and APIs.')],
+    ['agent', 'Agent', tr('只创建配置和 Agent 开发指引，工具与权限由你定义。','Start with Agent guidance. Define your own tools and permissions.')],
   ];
   return `<div class="starter-strip">
     <div>
-      <h3>${tr('先试一个模板','Try a starter')}</h3>
-      <p>${tr('安装 Elpis 后可预览文件。核对后加', 'After installing Elpis, preview the files. Add')} <code>--write</code> ${tr('生成项目和 AGENTS.md。','to generate the app and AGENTS.md.')}</p>
+      <h3>${tr('可选的空项目','Start an empty project')}</h3>
+      <p>${tr('先预览。若出现示例文件，跳过初始化。仅空项目加', 'Preview first. Skip setup if you see samples. Only add')} <code>--write</code> ${tr('写入配置和 AGENTS.md。','to create settings and AGENTS.md.')}</p>
       <a href="${guide}#guide/codex-3.1.md">${tr('从创建到验证','From setup to verification')} ${icon('arrow')}</a>
     </div>
     <fieldset class="starter-picker">
@@ -252,7 +252,7 @@ async function standalone(ctx, assets) {
   const {en, full, root, guide, home, tr, tutorial} = ctx;
   const path = tutorial ? (en ? 'en/tutorial/' : 'tutorial/') : full ? (en ? 'en/applications/' : 'applications/') : 'en/home/';
   const title = tutorial ? tr('从空目录做报修网页 · Elpis 与 Codex 开发教程','From an empty folder to a repair app · Elpis tutorial') : full ? tr('Applications · Elpis 应用展示','Applications · Elpis') : 'Elpis · A full-stack AI framework built for coding agents';
-  const description = tutorial ? tr('从空文件夹出发，逐步比较直接用 Codex 和配合 Elpis 开发。用自己的需求试一遍，验证权限、排查记录并在本机发布和回退。','Start in an empty folder and compare Codex alone with Elpis. Try your own idea, check access, investigate a denial and rehearse a Docker rollback locally.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
+  const description = tutorial ? tr('从空文件夹出发，逐步比较直接用 Codex 和配合 Elpis 开发。用自己的需求试一遍，验证跨户权限，用 SSH 部署到 Linux，按请求号查错并回退。','Start in an empty folder and compare Codex alone with Elpis. Try your own idea, test access, deploy to Linux over SSH, investigate a failed request and roll back.') : full ? tr(`体验 ${applications.length} 个 Elpis 应用，从商品海报制作、育儿计划到谈判预演和心理支持，查看业务样例和源码。`,`Explore ${applications.length} Elpis apps, from product posters and play plans to negotiation practice and teen support. Try the demos and browse the source.`) : 'Build TypeScript apps with Vue and NestJS, connect AI assistants to existing services and check permissions and answers with repeatable tests.';
   const html = `<!doctype html>
 <html lang="${tr('zh-CN','en')}">
 <head>

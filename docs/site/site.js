@@ -30,6 +30,20 @@
   }
 
   if (tutorial) {
+    const tunnel = tutorial.querySelector('[data-tunnel]');
+    if (tunnel) {
+      const port = tunnel.querySelector('input');
+      const code = tunnel.querySelector('.lab-command code');
+      const button = tunnel.querySelector('[data-clip]');
+      const template = code.textContent;
+      port.oninput = () => {
+        const valid = port.validity.valid && /^[1-9][0-9]{0,4}$/.test(port.value);
+        code.textContent = template.replace('PORT', valid ? port.value : 'PORT');
+        button.disabled = !valid;
+        tunnel.querySelector('[role=status]').textContent = '';
+      };
+      port.oninput();
+    }
     const en = document.documentElement.lang === 'en';
     const steps = [...tutorial.querySelectorAll('article')];
     const links = [...tutorial.querySelectorAll('.shop-steps a')];

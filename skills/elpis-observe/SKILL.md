@@ -14,7 +14,7 @@ description: 在 Elpis（@fsiaonma/elpis）应用中定位慢请求、错误、A
 - 先确定环境、部署版本、时间窗和关联标识。Web 请求从响应中的请求 ID 查服务端入口、业务结果码、总耗时和已记录的下游耗时。对齐单位，注意重试、并行和跨机时钟。HTTP 200、SSE 首帧或 done 不能证明业务完成。没有分段计时时只说明慢在哪个已测区间，不猜数据库或模型。
 - Agent 要用显式映射的 runId。不要用时间接近、同名用户或同一会话替代关联。核对 aiRuntime、Trace Store 与实际部署。若有业务 ID，用已安装的本地 elpis capability show 找声明。文件存在不证明运行时已绑定。
 - 仅在有权的服务端上下文查记录。新运行在原上下文检查 TraceService.flush(runId) 的执行与持久化状态，再 load(runId) 并核对 ID。历史运行直接核对留存记录。saved 但读不到时报告留存缺口，复查空存储、过期策略及实例配置。不得补造步骤。
-- 参考随包 examples/stock/agent.js。用 observeCapabilityRun(trace, id) 对照每次尝试、委派、状态与耗时，核对来自部署记录的 expectedRevision。版本不符时不要用当前代码断定历史原因。空 attempts 可能是旧标记缺失。工具成功不证明对象正确，需按同一运行核对受信数据访问记录。版本、授权、取数和回答分别给结论。
+- 从应用自己的实际调用开始。用 observeCapabilityRun(trace, id) 对照每次尝试、委派、状态与耗时，核对来自部署记录的 expectedRevision。版本不符时不要用当前代码断定历史原因。空 attempts 可能是旧标记缺失。工具成功不证明对象正确，需按同一运行核对受信数据访问记录。版本、授权、取数和回答分别给结论。
 
 ## 建立监控
 

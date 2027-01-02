@@ -6,7 +6,7 @@
 
 在应用根目录创建普通文件 `elpis.capabilities.json`，顶层是 JSON 数组。CLI 和 `loadCapabilityDefinition(id)` 从**进程当前工作目录**读取，不向父目录查找。部署时也要核对启动目录。声明是公开资料，不写密钥、用户数据或私有请求内容。
 
-下面是能用 `show` 查看的一条最小定义。[随包库存示例的完整声明](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json)还列出了 Skill、规则、验收文件和分析范围。做对照时请保留 `stock/` 中的原文件。
+下面是能用 `show` 查看的一条最小定义。[仓库库存示例的完整声明](https://github.com/fsiaonma/elpis/blob/main/examples/stock/elpis.capabilities.json)还列出了 Skill、规则、验收文件和分析范围。做对照时请保留 `stock/` 中的原文件。
 
 ```json
 [

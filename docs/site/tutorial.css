@@ -96,7 +96,7 @@
 .in-session :is(.shop,.shop-body,.lesson-pane,.shop-content) {min-height:0; flex:1}
 .in-session .shop-body {grid-template-rows:minmax(0,1fr)}
 .in-session .shop-steps {container-type:size}
-.in-session .shop-steps a {height:clamp(30px,calc((100cqh - 117px) / 9),48px)}
+.in-session .shop-steps a {height:clamp(30px,calc((100cqh - 117px) / 11),48px)}
 .in-session :is(.shop-content,.shop-steps) {overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#435675 transparent}
 
 @media(max-width:1100px) {
@@ -158,3 +158,26 @@
 @media(max-height:490px) {
   .in-session .shop-intro {display:none}
 }
+
+.lab-setup {margin:18px 0; border:1px solid #304665; background:#0c1423; border-radius:14px; padding:0 22px}
+.lab-step {display:grid; grid-template-columns:28px minmax(0,1fr); gap:14px; padding:18px 0}
+.lab-step+.lab-step {border-top:1px solid #263852}
+.lab-step>b {text-align:center; color:#bcdcff; background:#223e65; border-radius:9px; height:28px}
+.lab-step h3 {color:#edf5ff; font-size:17px}
+.lab-step p {margin:6px 0; color:#c2cfe1; font-size:15px}
+.lab-step a {color:#a7cfff; text-decoration:underline; text-underline-offset:3px; font-size:15px}
+.lab-step pre,.lab-command {border-radius:10px; color:#bcece2; background:#060b14; padding:12px 14px; margin:12px 0; font-size:14px}
+.lab-step pre {white-space:pre-wrap}
+.lab-command {display:flex; align-items:center; flex-wrap:wrap; gap:10px; border:1px solid #2d415e}
+.lab-command code {flex:1 1 auto; min-width:0; white-space:pre-wrap}
+.lab-command button:not([hidden]) {display:flex; gap:6px; align-items:center; font-size:14px; padding:6px 10px; color:#bcdcff; border:1px solid #466180; border-radius:7px; cursor:pointer}
+.lab-command svg {width:16px; height:16px}
+.lab-command [role=status]:empty {display:none}
+.lab-run {font-size:14px; color:#c2cfe1; margin:12px 0 20px}
+.lab-run strong {color:#85dccc}
+.lab-run label {display:flex; align-items:center; gap:10px; margin-top:8px}
+.lab-run input {width:100px; padding:5px 8px; background:#08111f; border:1px solid #557293; border-radius:7px; color:white; font:inherit}
+.lab-run input::placeholder {color:#889ebc}
+.lab-command button:disabled {opacity:.5; cursor:not-allowed}
+.lab-command code {overflow-wrap:anywhere; max-width:100%}
+@media(max-width:620px){.lab-setup {padding:0 12px}.lab-step {grid-template-columns:22px minmax(0,1fr);gap:8px}.lab-step>b{height:24px}.lab-step pre,.lab-command {padding:10px;font-size:13px}}

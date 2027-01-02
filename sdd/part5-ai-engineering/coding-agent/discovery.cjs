@@ -70,7 +70,7 @@ async function run() {
   const installed = visible(cwd,prompt);
   assert.ok(installed.skill);
   const explicit = visible(cwd,'$elpis-dev '+prompt);
-  execFileSync(process.execPath,[path.resolve(__dirname,'../../../starter/start.cjs'),'web','handoff','--write'],{cwd:root,env});
+  execFileSync(process.execPath,[path.resolve(__dirname,'../../../examples/starter/start.cjs'),'web','handoff','--write'],{cwd:root,env});
   const app = path.join(root,'handoff');
   const handoff = visible(app,'检查当前应用的业务和验证方式');
   assert.ok(handoff.rule && handoff.handoff);

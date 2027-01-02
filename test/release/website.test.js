@@ -40,9 +40,9 @@ it('WEB-03 品牌首页、文档概览与快速开始有各自的入口', () => 
 	assert.doesNotMatch(landing, /class="sidebar"/);
 });
 
-const courseOrder = ['1', '2', 'rules', 'handoff', 'agent', 'trace', 'deploy', 'upgrade', 'rollback'];
+const courseOrder = ['1', '2', 'rules', 'handoff', 'agent', 'trace', 'host', 'deploy', 'upgrade', 'incident', 'rollback'];
 
-it('首页和导航进入单独的空目录教程，九个步骤均可直达', () => {
+it('首页和导航进入单独的空目录教程，十一个步骤均可直达', () => {
 	for (const prefix of ['', 'en/']) {
 		const home = read(prefix + (prefix ? 'home/' : '') + 'index.html');
 		for (const page of [home, read(prefix+'applications/index.html'), read((prefix || 'read/') + 'index.html')]) {
@@ -75,7 +75,7 @@ it('从零开发的两条路线使用同一业务，复制区没有安装脚本�
 		const phrase = (html,key) => html.split('class="shop-' + key + '"')[1].split(/<p\b[^>]*>/)[1].split('</p>')[0];
 		for (const id of courseOrder) {
 			const html = steps[id];
-			const shared = ['2','trace','deploy','upgrade','rollback'].includes(id);
+			const shared = ['2','trace','host','deploy','upgrade','incident','rollback'].includes(id);
 			if (shared) {
 				assert.match(html, en ? /Same prompt for both/ : /两边都发这一句/);
 				assert.doesNotMatch(html, /class="shop-plain"/);
@@ -93,14 +93,23 @@ it('从零开发的两条路线使用同一业务，复制区没有安装脚本�
 		}
 		const initial = steps['1'];
 		assert.ok(phrase(initial,'elpis').includes(phrase(initial,'plain')));
-		assert.match(phrase(initial,'elpis'),/@fsiaonma\/elpis@3\.1\.0/);
+		assert.match(phrase(initial,'elpis'),/@fsiaonma\/elpis@3\.1\.1/);
 		assert.match(initial,en ? /repair/i : /报修/);
 		assert.match(initial,/Node\.js.*npm/);
+		assert.match(initial, en ? /keep the terminal open/i : /保持终端打开/);
+		assert.match(initial,/npm start/);
 		assert.match(steps.rules,/elpis\.capabilities\.json/);
 		assert.match(steps.handoff,/--plan/);
 		assert.match(steps.agent,/Agent/);
 		assert.match(steps.trace,/Trace/);
-		assert.match(steps.deploy,/Docker/);
+		assert.match(steps.host,/ssh -F lab\.ssh lab/);
+		assert.match(steps.host,/cloud\.tencent\.com\/document\/product\/1207\/44548/);
+		assert.match(steps.host,/ssh-keygen -lf \/etc\/ssh\/ssh_host_ed25519_key\.pub/);
+		assert.match(steps.deploy,/ExitOnForwardFailure=yes/);
+		assert.match(steps.deploy,/127\.0\.0\.1:18080:127\.0\.0\.1:PORT lab/);
+		assert.match(steps.deploy,/bash ops\.sh deploy v1/);
+		assert.match(steps.incident,en?/request ID/:/请求号/);
+		assert.match(steps.rollback,/bash ops\.sh rollback v1/);
 		assert.match(steps.upgrade,/2\.0/);
 		assert.match(steps.rollback,en ? /[Rr]oll back/ : /回退/);
 	}
@@ -255,7 +264,7 @@ it('WEB-03/08 两种起步模板只复制预览，库存回归区分计划与执
 			assert.ok(picker.replaceAll('<wbr>', '').includes('<code>' + command + '</code>') && guide.includes(command + '\n'));
 		}
 		const flow = home.split('<section class="wrap workflow">')[1].split('</section>')[0];
-		for (const part of ['elpis delivery stock.read --plan', 'npm run delivery', '#guide/codex-3.1.md', 'answer-mismatch', 'passed (fixed)']) {
+		for (const part of ['elpis delivery stock.read --plan', 'node agent.js', '#guide/codex-3.1.md', 'answer-mismatch', 'passed (fixed)']) {
 			assert.ok(flow.includes(part), file + ' → ' + part);
 		}
 	}

@@ -13,7 +13,7 @@ const write = (file,body) => {
   fs.writeFileSync(file,body);
 };
 const json = data => JSON.stringify(data,null,2)+'\n';
-execFileSync(process.execPath,[path.resolve(__dirname,'../../../../starter/start.cjs'),'web',name,'--write']);
+execFileSync(process.execPath,[path.resolve(__dirname,'../../../../examples/starter/start.cjs'),'web',name,'--write']);
 process.chdir(name);
 for (const f of ['greet.ts','hello.controller.ts','hello.module.ts']) fs.unlinkSync('app/modules/hello/'+f);
 const base = 'app/modules/'+name;

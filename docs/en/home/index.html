@@ -13,7 +13,7 @@
   <style>body{margin:0;background:#050811}</style>
 </head>
 <body>
-<link rel="stylesheet" href="../../site/site.css?v=3.1.0-3e0201a8f776">
+<link rel="stylesheet" href="../../site/site.css?v=3.1.1-3e0201a8f776">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="../../en/home/index.html"><img src="../../assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -28,7 +28,7 @@
     <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
 </header>
-<div data-sky-src="../../site/sky.js?v=3.1.0-562af6894c05">
+<div data-sky-src="../../site/sky.js?v=3.1.1-562af6894c05">
 <div role="main">
 <section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
@@ -57,22 +57,22 @@
   <p class="lead">Build pages with Vue and APIs with NestJS. Your dashboard and chat assistant can call the same service and share its permission checks.</p>
   <div class="starter-strip">
     <div>
-      <h3>Try a starter</h3>
-      <p>After installing Elpis, preview the files. Add <code>--write</code> to generate the app and AGENTS.md.</p>
+      <h3>Start an empty project</h3>
+      <p>Preview first. Skip setup if you see samples. Only add <code>--write</code> to create settings and AGENTS.md.</p>
       <a href="../index.html#guide/codex-3.1.md">From setup to verification <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <fieldset class="starter-picker">
       <legend>Choose a starter</legend>
-      <input type="radio" name="starter" id="starter-web" checked><label for="starter-web">Web</label><input type="radio" name="starter" id="starter-agent"><label for="starter-agent">Offline agent</label>
+      <input type="radio" name="starter" id="starter-web" checked><label for="starter-web">Web</label><input type="radio" name="starter" id="starter-agent"><label for="starter-agent">Agent</label>
       <div class="starter-example" data-starter="web">
-        <p>Enter Mina on the page and check the signed API response.</p>
+        <p>Start with Web guidance. Define your own pages and APIs.</p>
         <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs web my-web</code>
           <button type="button" data-clip hidden aria-label="Copy preview command · Web"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
         </div>
       </div><div class="starter-example" data-starter="agent">
-        <p>Check stock, deny unauthorized reads and verify the reply.</p>
+        <p>Start with Agent guidance. Define your own tools and permissions.</p>
         <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs agent my-agent</code>
-          <button type="button" data-clip hidden aria-label="Copy preview command · Offline agent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
+          <button type="button" data-clip hidden aria-label="Copy preview command · Agent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
         </div>
       </div>
     </fieldset>
@@ -234,13 +234,13 @@
   <div>
     <p class="kicker">AI WORKFLOW</p>
     <h2>What did “done” actually mean?</h2>
-    <p class="lead">In the offline agent starter, check who can read stock and whether the reply matches what the service read.</p>
+    <p class="lead">In this separate repository example, check who can read stock and whether the reply matches what the service read.</p>
     <ol class="delivery-steps">
-      <li><code>./node_modules/.bin/elpis delivery stock.read --plan</code>Inspect possible callers and suggested tests without running them.</li>
-      <li><code>npm run delivery</code>Review the snapshot and scripts first. With permission, run the checks on synthetic data.</li>
+      <li><code>../node_modules/.bin/elpis delivery stock.read --plan</code>Inspect possible callers and suggested tests without running them.</li>
+      <li><code>node agent.js</code>Review the sample script before testing on synthetic data.</li>
     </ol>
     <a class="read-on" href="../../stock-demo.html">45 s walkthrough <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="read-on" href="../index.html#guide/codex-3.1.md">Run the checks <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="../index.html#guide/codex-3.1.md">Start a project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a class="read-on" href="../index.html#guide/ai-maintenance.md">Trace the answer <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
   <div class="receipt">
@@ -275,9 +275,9 @@
   </div>
   <div class="viewer-body"><span role="status">Loading demo…</span></div>
 </dialog>
-<script src="../../site/viewer.js?v=3.1.0-4e2d074e9e73" defer></script>
+<script src="../../site/viewer.js?v=3.1.1-4e2d074e9e73" defer></script>
 </div>
 </div>
-<script defer src="../../site/site.js?v=3.1.0-ea76bc4d6195"></script>
+<script defer src="../../site/site.js?v=3.1.1-fbace317606d"></script>
 </body>
 </html>

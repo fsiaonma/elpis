@@ -27,9 +27,9 @@ description: 使用 Elpis（@fsiaonma/elpis）创建或维护 Vue、NestJS 全�
 
 ## 新建
 
-- 保持用户的业务需求。确定可写目录、安装权限、业务验收条件和受信身份。优先复用已安装包里的起步模板，先预览再写新目录。已有项目保留结构和原指令。禁止向应用复制框架仓库的 AGENTS.md。
+- 保持用户的业务需求。确定可写目录、安装权限、业务验收条件和受信身份。在用户指定的空目录按需求开发。仅在用户要另建子目录时预览起步脚本，遇到示例业务就跳过。已有项目保留结构和原指令。禁止向应用复制框架仓库的 AGENTS.md。
 - 传统 Web 用 serverStart 的 aiRuntime: false。实现 app/pages 的 entry 文件、Vue 页面及 app/modules 的 Nest API，分别构建前后端。保留签名，用浏览器核对一次真实读写、刷新与拒绝。
-- 应用 Agent 在 app/agents 与 app/skills 维护源码。Skill 和 Controller 共用 Service 或 Core 的解析、授权、执行与投影。身份取自服务端。内置 AI HTTP 使用 ai.access。用 examples/stock 核对无权零读取与有权结果，再接实际模型。
+- 应用 Agent 在 app/agents 与 app/skills 维护源码。Skill 和 Controller 共用 Service 或 Core 的解析、授权、执行与投影。身份取自服务端。内置 AI HTTP 使用 ai.access。用应用自己的测试核对无权零读取与有权结果，再接实际模型。
 - 简历等敏感业务先确认留存许可。在支持摘要的 3.1.0 中使用 ai.store.trace.mode = 'summary'，配置受保护的独立路径，用静态非敏感名称登记 Skill 和能力版本。先用虚构数据跑一次，flush 后按 runId 回读并确认 summary.execution 和实际分派。空实现、旧版不支持或读空时停止验收。分开检查 Memory、业务日志和原文清理策略。
 - 写入应用自己的运行、测试和交接方式。把真实业务的规则、实现、权限、独立验收入口关联到 elpis.capabilities.json。没有历史证据就保留缺口。
 

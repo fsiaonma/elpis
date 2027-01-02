@@ -104,7 +104,7 @@ it('DX-18 GitHub 文案核对当前标签和安装方法，同时保留 3.0.0 �
 	assert.ok(plan.description.includes('AI') && plan.description.includes('full-stack'));
 	assert.equal(new Set(plan.topics).size, plan.topics.length);
 	assert.ok(plan.topics.length && plan.topics.every(name => /^[a-z0-9-]+$/.test(name)));
-	const notes = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.1.0.md'), 'utf8');
+	const notes = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.1.1.md'), 'utf8');
 	const old = fs.readFileSync(path.join(root, 'sdd/part5-ai-engineering/dx/release-3.0.0.md'), 'utf8');
 	assert.ok(old.includes('npm install --save-exact ' + publish.name + '@' + publish.version));
 	assert.ok(notes.includes('npm install --save-exact ' + pkg.name + '@' + pkg.version));

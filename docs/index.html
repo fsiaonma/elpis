@@ -22,11 +22,11 @@
   <script src="./vendor/marked-17.0.1.js"></script>
   <script async src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
   <!-- @elpis-docs-build version-scripts -->
-  <script>window.ELPIS_VERSION="3.1.0";</script>
-  <script src="./docs.bundle.js?v=3.1.0-7f5fc5b5822c"></script>
+  <script>window.ELPIS_VERSION="3.1.1";</script>
+  <script src="./docs.bundle.js?v=3.1.1-1413424fa03d"></script>
   <!-- @elpis-docs-build end -->
-  <link rel="stylesheet" href="./styles.css?v=3.1.0-78765baeff22" />
-  <script src="./app.js?v=3.1.0-679d0fbe76a6"></script>
+  <link rel="stylesheet" href="./styles.css?v=3.1.1-78765baeff22" />
+  <script src="./app.js?v=3.1.1-51c2f20c1f71"></script>
   </template>
   <style>
     body{margin:0;background:#050811} [hidden]{display:none!important}
@@ -50,7 +50,7 @@
   </div>
 </noscript>
 <!-- landing -->
-<link rel="stylesheet" href="./site/site.css?v=3.1.0-3e0201a8f776">
+<link rel="stylesheet" href="./site/site.css?v=3.1.1-3e0201a8f776">
 <div class="site">
 <header class="site-nav wrap">
   <a class="wordmark" href="./index.html"><img src="./assets/favicon.svg" alt="" width="34" height="34">Elpis</a>
@@ -65,7 +65,7 @@
     <a href="https://github.com/fsiaonma/elpis" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.33-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.56 2.56 0 0 0 3.5 1 2.56 2.56 0 0 1 .76-1.61c-2.67-.3-5.47-1.33-5.47-5.93a4.64 4.64 0 0 1 1.24-3.22 4.3 4.3 0 0 1 .12-3.18s1.01-.32 3.3 1.23a11.38 11.38 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23a4.3 4.3 0 0 1 .12 3.18 4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92a2.87 2.87 0 0 1 .82 2.23v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg> <span>GitHub</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
 </header>
-<div data-sky-src="./site/sky.js?v=3.1.0-562af6894c05">
+<div data-sky-src="./site/sky.js?v=3.1.1-562af6894c05">
 <div role="main">
 <section class="cosmos">
   <canvas data-sky hidden aria-hidden="true"></canvas>
@@ -94,22 +94,22 @@
   <p class="lead">用 Vue 写页面，用 NestJS 写接口。给应用加上 AI 助手时，页面和对话可以共用同一套业务逻辑和权限检查。</p>
   <div class="starter-strip">
     <div>
-      <h3>先试一个模板</h3>
-      <p>安装 Elpis 后可预览文件。核对后加 <code>--write</code> 生成项目和 AGENTS.md。</p>
+      <h3>可选的空项目</h3>
+      <p>先预览。若出现示例文件，跳过初始化。仅空项目加 <code>--write</code> 写入配置和 AGENTS.md。</p>
       <a href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">从创建到验证 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <fieldset class="starter-picker">
       <legend>选择起步模板</legend>
-      <input type="radio" name="starter" id="starter-web" checked><label for="starter-web">Web</label><input type="radio" name="starter" id="starter-agent"><label for="starter-agent">离线 Agent</label>
+      <input type="radio" name="starter" id="starter-web" checked><label for="starter-web">Web</label><input type="radio" name="starter" id="starter-agent"><label for="starter-agent">Agent</label>
       <div class="starter-example" data-starter="web">
-        <p>在问候页面输入 Mina，核对签名接口的返回值。</p>
+        <p>只创建配置和 Web 开发指引，页面与接口由你定义。</p>
         <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs web my-web</code>
           <button type="button" data-clip hidden aria-label="复制预览命令 · Web"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
         </div>
       </div><div class="starter-example" data-starter="agent">
-        <p>查库存、拒绝越权读取，再验证助手的回答。</p>
+        <p>只创建配置和 Agent 开发指引，工具与权限由你定义。</p>
         <div class="command"><code>node node_modules/<wbr>@fsiaonma/elpis/<wbr>starter/start.cjs agent my-agent</code>
-          <button type="button" data-clip hidden aria-label="复制预览命令 · 离线 Agent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
+          <button type="button" data-clip hidden aria-label="复制预览命令 · Agent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h12v12H9zM15 5V3H3v12h2"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button><span role="status"></span>
         </div>
       </div>
     </fieldset>
@@ -283,13 +283,13 @@
   <div>
     <p class="kicker">AI WORKFLOW</p>
     <h2>“已完成”就算查到了吗？</h2>
-    <p class="lead">在离线 Agent 模板里，先查权限，再核对库存和回答。</p>
+    <p class="lead">以下是源码仓库的独立示例。先查权限，再核对库存和回答。</p>
     <ol class="delivery-steps">
-      <li><code>./node_modules/.bin/elpis delivery stock.read --plan</code>只读查看候选调用方和建议测试。</li>
-      <li><code>npm run delivery</code>审核快照与脚本，获准后再运行。结果仅覆盖合成数据。</li>
+      <li><code>../node_modules/.bin/elpis delivery stock.read --plan</code>只读查看候选调用方和建议测试。</li>
+      <li><code>node agent.js</code>审查示例脚本后运行，只用合成数据。</li>
     </ol>
     <a class="read-on" href="./stock-demo.html">45 秒演示 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="read-on" href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">跟着步骤验证 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="read-on" href="./read/index.html#guide/codex-3.1.md" data-route="#guide/codex-3.1.md">创建空项目 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a class="read-on" href="./read/index.html#guide/ai-maintenance.md" data-route="#guide/ai-maintenance.md">排查错误回答 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </div>
   <div class="receipt">
@@ -324,10 +324,10 @@
   </div>
   <div class="viewer-body"><span role="status">正在加载示例…</span></div>
 </dialog>
-<script src="./site/viewer.js?v=3.1.0-4e2d074e9e73" defer></script>
+<script src="./site/viewer.js?v=3.1.1-4e2d074e9e73" defer></script>
 </div>
 </div>
-<script defer src="./site/site.js?v=3.1.0-ea76bc4d6195"></script>
+<script defer src="./site/site.js?v=3.1.1-fbace317606d"></script>
 <!-- /landing -->
 <script>
   // Mark a direct guide link before the deferred landing script is ready.

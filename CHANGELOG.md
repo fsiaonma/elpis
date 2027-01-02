@@ -1,5 +1,12 @@
 # Elpis 更新日志
 
+## 3.1.1 · 2027-01-02
+
+`npm install --save-exact @fsiaonma/elpis@3.1.1`
+
+- npm 包移除库存示例和专用验收脚本。Web、Agent 可选初始化只写入 package.json、.gitignore、AGENTS.md 与 sdd/README.md，开发者自行定义业务。
+- 已有应用不用重新初始化。依赖旧版示例路径的练习保留原锁，详见[升级与回退](./docs/guide/upgrade-3.0.md)。框架运行时与公开类型不变。
+
 ## 3.1.0 · 2026-12-31
 
 ### 3.0.0 → 3.1.0

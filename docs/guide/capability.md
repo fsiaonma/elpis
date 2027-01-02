@@ -19,12 +19,12 @@
 
 ## 先找到一项能力
 
-用 Node.js 22.12.0 或更高版本，在空目录复制正式包的库存示例。示例使用合成数据和固定模型，无需密钥、数据库或 Docker。已经按[实践教程](#guide/ai-maintenance.md)进入 `stock/` 的读者可直接运行第二组命令。
+用 Node.js 22.12.0 或更高版本，在 [Elpis 源码](https://github.com/fsiaonma/elpis) 旁的空练习目录复制仓库内的库存示例。示例使用合成数据和固定模型，无需密钥、数据库或 Docker。已经按[实践教程](#guide/ai-maintenance.md)进入 `stock/` 的读者可直接运行第二组命令。
 
 ```sh
 npm init -y
 npm install --save-exact @fsiaonma/elpis
-cp -R node_modules/@fsiaonma/elpis/examples/stock ./stock
+cp -R ../elpis/examples/stock ./stock
 cd stock
 ```
 

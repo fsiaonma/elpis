@@ -115,7 +115,7 @@ run(async (open, base) => {
         await preview.locator('h1').waitFor();
         const chapter = await preview.innerText();
         assert.ok(chapter.includes('node node_modules/@fsiaonma/elpis/starter/start.cjs agent my-agent --write'));
-        assert.ok(chapter.includes('elpis delivery stock.read --plan') && chapter.includes('npm run delivery'));
+        assert.ok(chapter.includes('elpis delivery "$ID" --plan') && chapter.includes('elpis.delivery.cjs'));
         assert.ok(await preview.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
         await page.close();
       }
